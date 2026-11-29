@@ -45,7 +45,7 @@
       && comfort?.sensation === ThermalSensation.neutral
       && rating.colors.parameter(EnvironmentParameter.temperature)?.primary === "#F97316"
       && rating.colors.parameter(EnvironmentParameter.uvIndex)?.primary === "#6853BE"
-      && rating.colors.air(EnvironmentParameter.co2, AirQuality.moderate)?.graphic === "#FACC15";
+      && rating.colors.air(EnvironmentParameter.co2, AirQuality.moderate)?.graphic === "#DAD621";
     document.body.dataset.result = passed ? "pass" : "fail";
     document.body.textContent = passed ? "PASS" : "FAIL";
   } catch (error) {

@@ -69,7 +69,7 @@ env_rgb_t env_color_parameter(env_parameter_t parameter,
  *
  * env_color_air supports CO2, PM2.5, PM10, HCHO, O3, CO, SO2 and NO2. CO2 accepts its
  * actual GOOD/MODERATE/POOR results; its MODERATE result intentionally uses
- * the yellow palette used by MODERATE for other pollutants. There is no overall-air,
+ * the transition palette used by MODERATE for other pollutants. There is no overall-air,
  * tVOC, or Matter LevelValue color mapping.
  */
 env_rgb_t env_color_air(env_parameter_t parameter,

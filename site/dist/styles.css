@@ -144,7 +144,7 @@ main section { scroll-margin-top: 96px; }
 
 .aq-good { --tone:#16A34A; --bg:#DCFCE7; --label:#14532D; }
 .aq-fair { --tone:#65A30D; --bg:#ECFCCB; --label:#365314; }
-.aq-moderate { --tone:#CA8A04; --bg:#FEF9C3; --label:#713F12; }
+.aq-moderate { --tone:#A59408; --bg:#F7FBC6; --label:#5B4713; }
 .aq-poor { --tone:#EA580C; --bg:#FFEDD5; --label:#7C2D12; }
 .aq-very-poor { --tone:#DC2626; --bg:#FEE2E2; --label:#7F1D1D; }
 .aq-extreme { --tone:#7E22CE; --bg:#F3E8FF; --label:#581C87; }

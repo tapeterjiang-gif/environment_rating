@@ -94,13 +94,13 @@ static void test_air_colors(void)
     CHECK(env_color_air(ENV_PARAM_PM25, AIR_EXTREMELY_POOR,
                         ENV_COLOR_BACKGROUND) == UINT32_C(0xF3E8FF));
     CHECK(env_color_air(ENV_PARAM_CO2, AIR_MODERATE, ENV_COLOR_PRIMARY) ==
-          UINT32_C(0xCA8A04));
+          UINT32_C(0xA59408));
     CHECK(env_color_air(ENV_PARAM_CO2, AIR_MODERATE, ENV_COLOR_GRAPHIC) ==
-          UINT32_C(0xFACC15));
+          UINT32_C(0xDAD621));
     CHECK(env_color_air(ENV_PARAM_CO2, AIR_MODERATE, ENV_COLOR_BACKGROUND) ==
-          UINT32_C(0xFEF9C3));
+          UINT32_C(0xF7FBC6));
     CHECK(env_color_air(ENV_PARAM_CO2, AIR_MODERATE, ENV_COLOR_TEXT) ==
-          UINT32_C(0x713F12));
+          UINT32_C(0x5B4713));
     CHECK(env_color_air(ENV_PARAM_CO2, AIR_UNKNOWN, ENV_COLOR_PRIMARY) ==
           UINT32_C(0x64748B));
     CHECK(env_color_air(ENV_PARAM_CO2, AIR_FAIR, ENV_COLOR_PRIMARY) ==
@@ -141,12 +141,14 @@ int main(void)
 {
     int q, role, standard;
     const air_quality_t native[] = {AIR_UNKNOWN,AIR_GOOD,AIR_MODERATE,AIR_POOR,AIR_VERY_POOR,AIR_EXTREMELY_POOR};
+    const env_rgb_t aqi_yellow[] = {0xCA8A04,0xFEF9C3,0xFACC15,0x713F12};
     const env_rgb_t maroon[] = {0x9F1239,0xFFE4E6,0xFB7185,0x881337};
     for(role=0;role<4;role++) {
         for(q=0;q<=6;q++) {
             CHECK(env_color_index(OUTDOOR_INDEX_HJ_633_2026,(outdoor_index_grade_t)q,(env_color_role_t)role)==env_color_index(OUTDOOR_INDEX_EPA_AQI_2026,(outdoor_index_grade_t)q,(env_color_role_t)role));
-            if(q<6)CHECK(env_color_index(OUTDOOR_INDEX_HJ_633_2026,(outdoor_index_grade_t)q,(env_color_role_t)role)==env_color_air(ENV_PARAM_PM25,native[q],(env_color_role_t)role));
+            if(q<6 && q!=2)CHECK(env_color_index(OUTDOOR_INDEX_HJ_633_2026,(outdoor_index_grade_t)q,(env_color_role_t)role)==env_color_air(ENV_PARAM_PM25,native[q],(env_color_role_t)role));
         }
+        CHECK(env_color_index(OUTDOOR_INDEX_EPA_AQI_2026,OUTDOOR_INDEX_GRADE_2,(env_color_role_t)role)==aqi_yellow[role]);
         CHECK(env_color_index(OUTDOOR_INDEX_EPA_AQI_2026,OUTDOOR_INDEX_GRADE_6,(env_color_role_t)role)==maroon[role]);
     }
     CHECK(env_color_index((outdoor_index_std_t)2,OUTDOOR_INDEX_GRADE_1,ENV_COLOR_PRIMARY)==ENV_RGB_INVALID);

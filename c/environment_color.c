@@ -18,7 +18,7 @@ static const palette_t air_palettes[] = {
     PALETTE(64748B, F1F5F9, 94A3B8, 334155), /* Unknown */
     PALETTE(16A34A, DCFCE7, 4ADE80, 14532D), /* Good */
     PALETTE(65A30D, ECFCCB, A3E635, 365314), /* Fair */
-    PALETTE(CA8A04, FEF9C3, FACC15, 713F12), /* Moderate */
+    PALETTE(A59408, F7FBC6, DAD621, 5B4713), /* Moderate: between Fair and former yellow */
     PALETTE(EA580C, FFEDD5, FB923C, 7C2D12), /* Poor */
     PALETTE(DC2626, FEE2E2, F87171, 7F1D1D), /* Very poor */
     PALETTE(7E22CE, F3E8FF, C084FC, 581C87)  /* Extremely poor */
@@ -185,6 +185,7 @@ env_rgb_t env_color_index(outdoor_index_std_t standard,
                           outdoor_index_grade_t grade,
                           env_color_role_t role)
 {
+    static const palette_t aqi_yellow = PALETTE(CA8A04, FEF9C3, FACC15, 713F12);
     static const palette_t maroon = PALETTE(9F1239, FFE4E6, FB7185, 881337);
     const palette_t *palette;
     if (standard != OUTDOOR_INDEX_HJ_633_2026 &&
@@ -194,7 +195,7 @@ env_rgb_t env_color_index(outdoor_index_std_t standard,
         return ENV_RGB_INVALID;
     if (grade == OUTDOOR_INDEX_UNKNOWN) palette = &unknown_palette;
     else if (grade == OUTDOOR_INDEX_GRADE_1) palette = &air_palettes[AIR_GOOD];
-    else if (grade == OUTDOOR_INDEX_GRADE_2) palette = &air_palettes[AIR_MODERATE];
+    else if (grade == OUTDOOR_INDEX_GRADE_2) palette = &aqi_yellow;
     else if (grade == OUTDOOR_INDEX_GRADE_3) palette = &air_palettes[AIR_POOR];
     else if (grade == OUTDOOR_INDEX_GRADE_4) palette = &air_palettes[AIR_VERY_POOR];
     else if (grade == OUTDOOR_INDEX_GRADE_6)

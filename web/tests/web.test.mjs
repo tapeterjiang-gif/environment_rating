@@ -423,8 +423,9 @@ test("external index colors follow scheme meanings rather than ordinal equality"
   const native=[AirQuality.good,AirQuality.moderate,AirQuality.poor,AirQuality.veryPoor,AirQuality.extremelyPoor];
   grades.forEach((g,i)=>{
     assert.deepEqual(rating.colors.index(S.hj6332026,g),rating.colors.index(S.epaAQI2026,g));
-    if(i<5)assert.deepEqual(rating.colors.index(S.epaAQI2026,g),rating.colors.air(EnvironmentParameter.pm25,native[i]));
+    if(i<5 && i!==1)assert.deepEqual(rating.colors.index(S.epaAQI2026,g),rating.colors.air(EnvironmentParameter.pm25,native[i]));
   });
+  assert.deepEqual(rating.colors.index(S.epaAQI2026,G.grade2),{primary:'#CA8A04',background:'#FEF9C3',graphic:'#FACC15',text:'#713F12'});
   const maroon={primary:'#9F1239',background:'#FFE4E6',graphic:'#FB7185',text:'#881337'};
   assert.deepEqual(rating.colors.index(S.epaAQI2026,G.grade6),maroon);
   for(const s of Object.values(S)) {
@@ -432,4 +433,11 @@ test("external index colors follow scheme meanings rather than ordinal equality"
     assert.equal(rating.colors.index(s,'invalid'),null);
   }
   assert.equal(rating.colors.index('invalid',G.unknown),null);
+});
+
+test("air Moderate uses a transition palette while native AQI retains yellow",()=>{
+  const expected={primary:'#A59408',background:'#F7FBC6',graphic:'#DAD621',text:'#5B4713'};
+  for(const parameter of [EnvironmentParameter.co2,EnvironmentParameter.pm25,EnvironmentParameter.pm10,EnvironmentParameter.formaldehyde,EnvironmentParameter.o3,EnvironmentParameter.co,EnvironmentParameter.so2,EnvironmentParameter.no2]) {
+    assert.deepEqual(rating.colors.air(parameter,AirQuality.moderate),expected);
+  }
 });

@@ -76,7 +76,7 @@ PM2.5 与 PM10 在 Apple 端共用 `aqi.medium`，在其他平台共用 `blur_on
 | 状态 | 浓度 C | 色样 | 状态色 | 标签背景 | 图示色 | 标签文字 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 好 Good | 0 ≤ C < 1000 | ![#16A34A](../assets/colors/16A34A.svg) | `#16A34A` | `#DCFCE7` | ![#4ADE80](../assets/colors/4ADE80.svg) `#4ADE80` | `#14532D` |
-| 中等 Moderate | 1000 ≤ C ≤ 2000 | ![#CA8A04](../assets/colors/CA8A04.svg) | `#CA8A04` | `#FEF9C3` | ![#FACC15](../assets/colors/FACC15.svg) `#FACC15` | `#713F12` |
+| 中等 Moderate | 1000 ≤ C ≤ 2000 | ![#A59408](../assets/colors/A59408.svg) | `#A59408` | `#F7FBC6` | ![#DAD621](../assets/colors/DAD621.svg) `#DAD621` | `#5B4713` |
 | 差 Poor | C > 2000 | ![#EA580C](../assets/colors/EA580C.svg) | `#EA580C` | `#FFEDD5` | ![#FB923C](../assets/colors/FB923C.svg) `#FB923C` | `#7C2D12` |
 
 CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景、图示色和标签文字色。
@@ -89,7 +89,7 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 好 Good | ![#16A34A](../assets/colors/16A34A.svg) `#16A34A` | `#DCFCE7` | ![#4ADE80](../assets/colors/4ADE80.svg) `#4ADE80` | `#14532D` | 0–5 | 0–35 | 0.0–9.0 |
 | 尚可 Fair | ![#65A30D](../assets/colors/65A30D.svg) `#65A30D` | `#ECFCCB` | ![#A3E635](../assets/colors/A3E635.svg) `#A3E635` | `#365314` | >5–15 | 36–60 | 9.1–35.4 |
-| 中等 Moderate | ![#CA8A04](../assets/colors/CA8A04.svg) `#CA8A04` | `#FEF9C3` | ![#FACC15](../assets/colors/FACC15.svg) `#FACC15` | `#713F12` | >15–50 | 61–115 | 35.5–55.4 |
+| 中等 Moderate | ![#A59408](../assets/colors/A59408.svg) `#A59408` | `#F7FBC6` | ![#DAD621](../assets/colors/DAD621.svg) `#DAD621` | `#5B4713` | >15–50 | 61–115 | 35.5–55.4 |
 | 差 Poor | ![#EA580C](../assets/colors/EA580C.svg) `#EA580C` | `#FFEDD5` | ![#FB923C](../assets/colors/FB923C.svg) `#FB923C` | `#7C2D12` | >50–90 | 116–150 | 55.5–125.4 |
 | 很差 VeryPoor | ![#DC2626](../assets/colors/DC2626.svg) `#DC2626` | `#FEE2E2` | ![#F87171](../assets/colors/F87171.svg) `#F87171` | `#7F1D1D` | >90–140 | 151–250 | 125.5–225.4 |
 | 极差 ExtremelyPoor | ![#7E22CE](../assets/colors/7E22CE.svg) `#7E22CE` | `#F3E8FF` | ![#C084FC](../assets/colors/C084FC.svg) `#C084FC` | `#581C87` | >140 | ≥251 | ≥225.5 |
@@ -102,7 +102,7 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 好 Good | ![#16A34A](../assets/colors/16A34A.svg) `#16A34A` | `#DCFCE7` | ![#4ADE80](../assets/colors/4ADE80.svg) `#4ADE80` | `#14532D` | 0–15 | 0–50 | 0–54 |
 | 尚可 Fair | ![#65A30D](../assets/colors/65A30D.svg) `#65A30D` | `#ECFCCB` | ![#A3E635](../assets/colors/A3E635.svg) `#A3E635` | `#365314` | >15–45 | 51–120 | 55–154 |
-| 中等 Moderate | ![#CA8A04](../assets/colors/CA8A04.svg) `#CA8A04` | `#FEF9C3` | ![#FACC15](../assets/colors/FACC15.svg) `#FACC15` | `#713F12` | >45–120 | 121–250 | 155–254 |
+| 中等 Moderate | ![#A59408](../assets/colors/A59408.svg) `#A59408` | `#F7FBC6` | ![#DAD621](../assets/colors/DAD621.svg) `#DAD621` | `#5B4713` | >45–120 | 121–250 | 155–254 |
 | 差 Poor | ![#EA580C](../assets/colors/EA580C.svg) `#EA580C` | `#FFEDD5` | ![#FB923C](../assets/colors/FB923C.svg) `#FB923C` | `#7C2D12` | >120–195 | 251–350 | 255–354 |
 | 很差 VeryPoor | ![#DC2626](../assets/colors/DC2626.svg) `#DC2626` | `#FEE2E2` | ![#F87171](../assets/colors/F87171.svg) `#F87171` | `#7F1D1D` | >195–270 | 351–420 | 355–424 |
 | 极差 ExtremelyPoor | ![#7E22CE](../assets/colors/7E22CE.svg) `#7E22CE` | `#F3E8FF` | ![#C084FC](../assets/colors/C084FC.svg) `#C084FC` | `#581C87` | >270 | ≥421 | ≥425 |
@@ -115,7 +115,7 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 好 Good | ![#16A34A](../assets/colors/16A34A.svg) `#16A34A` | `#DCFCE7` | ![#4ADE80](../assets/colors/4ADE80.svg) `#4ADE80` | `#14532D` | 0–0.025 | 0–0.020 | 0–0.01375 |
 | 尚可 Fair | ![#65A30D](../assets/colors/65A30D.svg) `#65A30D` | `#ECFCCB` | ![#A3E635](../assets/colors/A3E635.svg) `#A3E635` | `#365314` | >0.025–0.050 | >0.020–0.040 | >0.01375–0.0275 |
-| 中等 Moderate | ![#CA8A04](../assets/colors/CA8A04.svg) `#CA8A04` | `#FEF9C3` | ![#FACC15](../assets/colors/FACC15.svg) `#FACC15` | `#713F12` | >0.050–0.100 | >0.040–0.080 | >0.0275–0.055 |
+| 中等 Moderate | ![#A59408](../assets/colors/A59408.svg) `#A59408` | `#F7FBC6` | ![#DAD621](../assets/colors/DAD621.svg) `#DAD621` | `#5B4713` | >0.050–0.100 | >0.040–0.080 | >0.0275–0.055 |
 | 差 Poor | ![#EA580C](../assets/colors/EA580C.svg) `#EA580C` | `#FFEDD5` | ![#FB923C](../assets/colors/FB923C.svg) `#FB923C` | `#7C2D12` | >0.100–0.200 | >0.080–0.160 | >0.055–0.110 |
 | 很差 VeryPoor | ![#DC2626](../assets/colors/DC2626.svg) `#DC2626` | `#FEE2E2` | ![#F87171](../assets/colors/F87171.svg) `#F87171` | `#7F1D1D` | >0.200–0.500 | >0.160–0.400 | >0.110–0.275 |
 | 极差 ExtremelyPoor | ![#7E22CE](../assets/colors/7E22CE.svg) `#7E22CE` | `#F3E8FF` | ![#C084FC](../assets/colors/C084FC.svg) `#C084FC` | `#581C87` | >0.500 | >0.400 | >0.275 |
