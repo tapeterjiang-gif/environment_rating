@@ -60,7 +60,25 @@ if (detail.includes('identity-card') || detail.includes('scale-colors') || detai
 if (detail.includes('class="icon-source"') || detail.includes('id="icon-sources"')) {
   throw new Error("Icon source information still appears in metric interpretation");
 }
-includesAll(design, "design.html", ["id=\"icon-resources\"", "id=\"color-resources\"", "id=\"rating-copy\"", "design-i18n.js", "SF Symbols", "Apache 2.0"]);
+includesAll(design, "design.html", ["id=\"icon-resources\"", "id=\"color-resources\"", "id=\"rating-copy\"", "design-i18n.js", "Material Symbols Rounded", "Apache 2.0"]);
+if (design.includes("<dt>Apple SF</dt>") || design.includes("developer.apple.com/sf-symbols")) {
+  throw new Error("The design reference must use Material for non-custom icons on every platform");
+}
+if ((design.match(/<dt>Material<\/dt>/g) ?? []).length !== 12) throw new Error("Material icon references are incomplete");
+const customCards = [...design.matchAll(/<article class="resource-card" data-icon-resource="custom"[\s\S]*?<\/article>/g)];
+if (customCards.length !== 3 || customCards.some(([card]) => /<dt>|PNG|Apple SF|<dt>Material<|device_thermostat|humidity_percentage|thermometer.medium|humidity.fill/.test(card))) {
+  throw new Error("Custom metric icons must provide SVG previews and downloads only");
+}
+for (const [metric, folder] of [["temperature", "dany2"], ["humidity", "dany2"], ["noise", "custom"]]) {
+  const canonical = await readFile(resolve(root, "../../assets/icons", folder, `${metric}.svg`), "utf8");
+  const published = await readFile(resolve(root, "assets/icons", folder, `${metric}.svg`), "utf8");
+  if (canonical !== published || !/<(?:path|rect)\b/.test(canonical) || /<image|data:image|base64/.test(canonical)) {
+    throw new Error(`Custom icon must be a consistent vector SVG: ${metric}`);
+  }
+  if (!customCards.some(([card]) => card.includes(`href="assets/icons/${folder}/${metric}.svg"`))) {
+    throw new Error(`Custom SVG download missing: ${metric}`);
+  }
+}
 if ((design.match(/class="resource-card"/g) ?? []).length !== 15) throw new Error("Design icon assets are incomplete");
 if ((design.match(/class="color-resource"/g) ?? []).length !== 15) throw new Error("Design identity colors are incomplete");
 if ((design.match(/class="metric-description"/g) ?? []).length !== 17) throw new Error("Design rating copy is incomplete");

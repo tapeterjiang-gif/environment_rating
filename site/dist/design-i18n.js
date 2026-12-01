@@ -7,11 +7,7 @@ window.ENV_DESIGN_I18N = {
     "颜色资源": "Color resources",
     "评级解读文案": "Rating copy",
     "每项指标使用哪个图标？": "Which icon represents each metric?",
-    "Android、Web、Linux 和设备屏幕使用随项目提供的 Material Symbols Rounded SVG；Apple 平台使用系统 SF Symbols。PM2.5 与 PM10 共用图形，通过名称和识别色区分。": "Android, Web, Linux, and device displays use the bundled Material Symbols Rounded SVGs. Apple platforms use system SF Symbols. PM2.5 and PM10 share an icon and are distinguished by their names and identity colors.",
     "下载 SVG ↓": "Download SVG ↓",
-    "图标来源：": "Icon sources:",
-    "（随附 SVG 使用 Apache 2.0 许可）与": "(bundled SVGs use the Apache 2.0 license) and",
-    "。Apple 符号由系统按名称加载，不提供 SVG 下载。": ". Apple symbols are loaded by name from the system and are not offered as SVG downloads.",
     "识别指标，表达状态": "Identify the metric, show its state",
     "固定识别色帮助辨认指标；等级状态色随着评级变化。图示色用于柱形图等较大面积图形，标签背景与标签文字用于状态标签。颜色须与名称和数值一起呈现。": "A fixed identity color identifies a metric; status colors change with its rating. Chart colors suit larger graphics, while label backgrounds and text colors form status labels. Always pair color with names and values.",
     "左侧色块是识别色；右侧浅色色块是大面积背景。TVOC 指数目前只有识别色，未定义评级状态色。": "The left swatch is the identity color; the pale swatch on the right is for larger backgrounds. The TVOC index currently has only an identity color, with no defined rating status colors.",
@@ -58,7 +54,10 @@ window.ENV_DESIGN_I18N = {
     "评级标准说明文案": "Rating reference copy",
     "名称、简介与发布组织": "Names, descriptions, and organizations",
     "按所引用的标准与指南整理，供标准选择和介绍页面使用；标准名称链接至出处，组织名称链接至官网。": "Copy for reference selection and introduction screens, organized by the cited standards and guides. Names link to the source; organizations link to their official websites.",
-    "发布组织": "Publishing organization"
+    "发布组织": "Publishing organization",
+    "温度、相对湿度和噪声使用本页提供的自定义 SVG。其余指标在所有平台统一使用 Material Symbols Rounded SVG，不区分 Apple、Android、Web 或设备屏幕；PM2.5 与 PM10 共用图形。": "Temperature, relative humidity and noise use the custom SVGs provided here. All other metrics use Material Symbols Rounded SVGs across Apple, Android, Web and device displays; PM2.5 and PM10 share a shape.",
+    "Material 图标库：": "Material icon library:",
+    "（随附 Material SVG 使用 Apache 2.0 许可）。": "(bundled Material SVGs use Apache 2.0)."
   },
   "ja": {
     "查找环境参数的图标资源、颜色值与各评级的建议解读文案。": "環境指標のアイコン、色の値、評価段階ごとの説明文を確認できます。",
@@ -67,11 +66,7 @@ window.ENV_DESIGN_I18N = {
     "颜色资源": "カラー資料",
     "评级解读文案": "評価説明文",
     "每项指标使用哪个图标？": "各指標にはどのアイコンを使う？",
-    "Android、Web、Linux 和设备屏幕使用随项目提供的 Material Symbols Rounded SVG；Apple 平台使用系统 SF Symbols。PM2.5 与 PM10 共用图形，通过名称和识别色区分。": "Android、Web、Linuxと機器画面では付属のMaterial Symbols Rounded SVGを使います。Apple製品ではシステムのSF Symbolsを使います。PM2.5とPM10は同じ図形を使い、名称と識別色で区別します。",
     "下载 SVG ↓": "SVGをダウンロード ↓",
-    "图标来源：": "アイコンの出典：",
-    "（随附 SVG 使用 Apache 2.0 许可）与": "（付属SVGはApache 2.0ライセンス）と",
-    "。Apple 符号由系统按名称加载，不提供 SVG 下载。": "。Appleのシンボルは名前を指定してシステムから読み込み、SVGのダウンロードは提供しません。",
     "识别指标，表达状态": "指標の識別と状態の表現",
     "固定识别色帮助辨认指标；等级状态色随着评级变化。图示色用于柱形图等较大面积图形，标签背景与标签文字用于状态标签。颜色须与名称和数值一起呈现。": "固定の識別色で指標を見分け、状態色で評価段階を示します。グラフ色は棒グラフなどの広い面に、ラベル背景と文字色は状態ラベルに使います。色は名称や数値と併記します。",
     "左侧色块是识别色；右侧浅色色块是大面积背景。TVOC 指数目前只有识别色，未定义评级状态色。": "左の色見本は識別色、右の淡色は広い面の背景色です。TVOC指数には現在、識別色のみを定義し、評価状態色は定めていません。",
@@ -118,7 +113,10 @@ window.ENV_DESIGN_I18N = {
     "评级标准说明文案": "評価基準の説明文",
     "名称、简介与发布组织": "名称・概要・発行機関",
     "按所引用的标准与指南整理，供标准选择和介绍页面使用；标准名称链接至出处，组织名称链接至官网。": "参照する基準とガイドの説明文を、基準選択や紹介画面向けにまとめました。名称は出典に、機関名は公式サイトにリンクします。",
-    "发布组织": "発行機関"
+    "发布组织": "発行機関",
+    "温度、相对湿度和噪声使用本页提供的自定义 SVG。其余指标在所有平台统一使用 Material Symbols Rounded SVG，不区分 Apple、Android、Web 或设备屏幕；PM2.5 与 PM10 共用图形。": "温度、相対湿度、騒音はここで提供するカスタムSVGを使います。その他の指標はApple、Android、Web、機器画面を問わずMaterial Symbols Rounded SVGに統一し、PM2.5とPM10は同じ図形を使います。",
+    "Material 图标库：": "Materialアイコンライブラリ：",
+    "（随附 Material SVG 使用 Apache 2.0 许可）。": "（同梱のMaterial SVGはApache 2.0ライセンス）。"
   },
   "zh-Hant": {
     "查找环境参数的图标资源、颜色值与各评级的建议解读文案。": "查找環境參數的圖標資源、顏色值與各評級的建議解讀文字。",
@@ -127,11 +125,7 @@ window.ENV_DESIGN_I18N = {
     "颜色资源": "顏色資源",
     "评级解读文案": "評級解讀文字",
     "每项指标使用哪个图标？": "每項指標使用哪個圖標？",
-    "Android、Web、Linux 和设备屏幕使用随项目提供的 Material Symbols Rounded SVG；Apple 平台使用系统 SF Symbols。PM2.5 与 PM10 共用图形，通过名称和识别色区分。": "Android、Web、Linux 與裝置螢幕使用隨專案提供的 Material Symbols Rounded SVG；Apple 平台使用系統 SF Symbols。PM2.5 與 PM10 共用圖形，透過名稱與識別色區分。",
     "下载 SVG ↓": "下載 SVG ↓",
-    "图标来源：": "圖標來源：",
-    "（随附 SVG 使用 Apache 2.0 许可）与": "（隨附 SVG 使用 Apache 2.0 授權）與",
-    "。Apple 符号由系统按名称加载，不提供 SVG 下载。": "。Apple 符號由系統按名稱載入，不提供 SVG 下載。",
     "识别指标，表达状态": "辨識指標，表達狀態",
     "固定识别色帮助辨认指标；等级状态色随着评级变化。图示色用于柱形图等较大面积图形，标签背景与标签文字用于状态标签。颜色须与名称和数值一起呈现。": "固定識別色協助辨認指標；等級狀態色隨評級變化。圖示色用於長條圖等較大面積圖形，標籤背景與標籤文字用於狀態標籤。顏色須與名稱及數值一起呈現。",
     "左侧色块是识别色；右侧浅色色块是大面积背景。TVOC 指数目前只有识别色，未定义评级状态色。": "左側色塊是識別色；右側淺色色塊用於大面積背景。TVOC 指數目前只有識別色，尚未定義評級狀態色。",
@@ -178,6 +172,9 @@ window.ENV_DESIGN_I18N = {
     "评级标准说明文案": "評級標準說明文字",
     "名称、简介与发布组织": "名稱、簡介與發布組織",
     "按所引用的标准与指南整理，供标准选择和介绍页面使用；标准名称链接至出处，组织名称链接至官网。": "依引用的標準與指南整理，供標準選擇與介紹頁面使用；標準名稱連結至出處，組織名稱連結至官網。",
-    "发布组织": "發布組織"
+    "发布组织": "發布組織",
+    "温度、相对湿度和噪声使用本页提供的自定义 SVG。其余指标在所有平台统一使用 Material Symbols Rounded SVG，不区分 Apple、Android、Web 或设备屏幕；PM2.5 与 PM10 共用图形。": "溫度、相對濕度與噪聲使用本頁提供的自訂 SVG。其餘指標在所有平台統一使用 Material Symbols Rounded SVG，不區分 Apple、Android、Web 或裝置螢幕；PM2.5 與 PM10 共用圖形。",
+    "Material 图标库：": "Material 圖示庫：",
+    "（随附 Material SVG 使用 Apache 2.0 许可）。": "（隨附 Material SVG 採用 Apache 2.0 授權）。"
   }
 };

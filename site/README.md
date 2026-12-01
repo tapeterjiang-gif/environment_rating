@@ -4,7 +4,7 @@
 
 - `dist/index.html`：评级方法、整体规则和评级依据
 - `dist/indicators.html`：环境指标解读，包含各参数分档图示与读数说明
-- `dist/design.html`：设计参考，提供图标 SVG、颜色值、16 套标准的名称/简介/组织，以及 17 项指标简介与可展开的分档提示
+- `dist/design.html`：设计参考，提供图标资源、颜色值、16 套标准的名称/简介/组织，以及 17 项指标简介与可展开的分档提示
 - `dist/developer.html`：开发参考，展示文案格式、生成流程、评级映射及各平台接入示例
 - `dist/colors.html`：旧颜色说明链接的兼容跳转页，转至设计参考
 
@@ -22,3 +22,9 @@
 发布前运行 `node scripts/version-site-assets.mjs`，为各页面引用的 CSS 和 JavaScript 添加基于内容的版本号，避免新版页面使用缓存中的旧资源。GitHub Pages 部署流程也会自动执行。
 
 网页检查入口统一在项目根目录 `scripts/check-site.mjs`，运行 `node scripts/check-site.mjs`。评级标准和颜色说明原文位于 `docs/`。
+
+设计参考页的温度、相对湿度仅提供可缩放的 SVG 图标预览与下载，文件位于 `assets/icons/dany2/`，网站副本位于 `site/dist/assets/icons/dany2/`（路径均相对于项目根目录）。SVG 使用真实路径与 currentColor，不内嵌 PNG。
+
+设计参考的噪声图标位于 `assets/icons/custom/noise.svg`，采用七根等宽圆头短线，以高低交错表达声波波动，提供 SVG 预览与下载。
+
+设计参考页中，温度、相对湿度、噪声为自定义 SVG，其余图标统一采用 Material Symbols Rounded，所有平台使用同一 SVG 资源，不再列出 Apple SF Symbols 选项。
