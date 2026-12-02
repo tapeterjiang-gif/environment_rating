@@ -32,8 +32,7 @@ static void test_parameter_colors(void)
           UINT32_C(0xEDF0F3));
     CHECK(env_color_parameter(ENV_PARAM_SO2, ENV_COLOR_PRIMARY) ==
           UINT32_C(0x9A6B0A));
-    CHECK(env_color_parameter(ENV_PARAM_POLLEN, ENV_COLOR_PRIMARY) ==
-          UINT32_C(0x3E8B5B));
+
     CHECK(env_color_parameter(ENV_PARAM_UV_INDEX, ENV_COLOR_BACKGROUND) ==
           UINT32_C(0xEEEAFB));
     CHECK(env_color_parameter(ENV_PARAM_CO2, ENV_COLOR_GRAPHIC) ==
@@ -74,9 +73,7 @@ static void test_parameter_icons(void)
                  "detector_smoke") == 0);
     CHECK(strcmp(env_icon_name(ENV_PARAM_SO2, ENV_ICON_SF_SYMBOLS),
                  "cloud.fog.fill") == 0);
-    CHECK(strcmp(env_icon_name(ENV_PARAM_POLLEN,
-                               ENV_ICON_MATERIAL_SYMBOLS_ROUNDED),
-                 "local_florist") == 0);
+
     CHECK(strcmp(env_icon_name(ENV_PARAM_UV_INDEX, ENV_ICON_SF_SYMBOLS),
                  "sun.max.fill") == 0);
     CHECK(env_icon_name((env_parameter_t)-1, ENV_ICON_SF_SYMBOLS) == 0);
@@ -140,6 +137,8 @@ static void test_other_state_colors(void)
 int main(void)
 {
     int q, role, standard;
+    CHECK(env_color_parameter((env_parameter_t)12,ENV_COLOR_PRIMARY)==ENV_RGB_INVALID);
+    CHECK(env_icon_name((env_parameter_t)12,ENV_ICON_MATERIAL_SYMBOLS_ROUNDED)==NULL);
     const air_quality_t native[] = {AIR_UNKNOWN,AIR_GOOD,AIR_MODERATE,AIR_POOR,AIR_VERY_POOR,AIR_EXTREMELY_POOR};
     const env_rgb_t aqi_yellow[] = {0xCA8A04,0xFEF9C3,0xFACC15,0x713F12};
     const env_rgb_t maroon[] = {0x9F1239,0xFFE4E6,0xFB7185,0x881337};

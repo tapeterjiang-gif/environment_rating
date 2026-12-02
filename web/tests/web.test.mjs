@@ -12,9 +12,6 @@ import {
   NoiseRating,
   NoiseScene,
   PMStandard,
-  PollenStandard,
-  PollenType,
-  PollenRating,
   UVIndexRating,
   ThermalSensation,
   createEnvironmentRating,
@@ -34,16 +31,6 @@ test("UV index follows WHO five exposure categories", () => {
   assert.equal(rating.uvIndex.rate(Number.NaN), UVIndexRating.unknown);
 });
 
-test("pollen uses daily taxon-specific C thresholds", () => {
-  assert.equal(rating.pollen.rate(0, PollenType.total, PollenStandard.nab), PollenRating.absent);
-  assert.equal(rating.pollen.rate(20, PollenType.total, PollenStandard.nab), PollenRating.unknown);
-  assert.equal(rating.pollen.rate(20, PollenType.grass, PollenStandard.nab), PollenRating.high);
-  assert.equal(rating.pollen.rate(20, PollenType.grass, PollenStandard.meteoswiss), PollenRating.moderate);
-  assert.equal(rating.pollen.rate(70, PollenType.birch, PollenStandard.meteoswiss), PollenRating.high);
-  assert.equal(rating.pollen.rate(70, PollenType.birch, PollenStandard.nab), PollenRating.unknown);
-  assert.equal(rating.pollen.rate(0, PollenType.tree, PollenStandard.meteoswiss), PollenRating.unknown);
-  assert.equal(rating.pollen.rate(-1, PollenType.grass, PollenStandard.nab), PollenRating.unknown);
-});
 
 test("Material icons expose packaged SVG assets", async () => {
   const temperature = materialIcon(EnvironmentParameter.temperature);
@@ -59,7 +46,6 @@ test("Material icons expose packaged SVG assets", async () => {
     [EnvironmentParameter.o3, "dehaze"],
     [EnvironmentParameter.co, "detector_smoke"],
     [EnvironmentParameter.so2, "foggy"],
-    [EnvironmentParameter.pollen, "local_florist"],
     [EnvironmentParameter.uvIndex, "flare"]
   ]) {
     const icon = materialIcon(parameter);
@@ -294,7 +280,6 @@ test("colors expose parameter and rating palettes from C", () => {
   assert.deepEqual(rating.colors.parameter(EnvironmentParameter.o3), { primary: "#3A6EAA", background: "#E8F1FB" });
   assert.deepEqual(rating.colors.parameter(EnvironmentParameter.co), { primary: "#56616D", background: "#EDF0F3" });
   assert.deepEqual(rating.colors.parameter(EnvironmentParameter.so2), { primary: "#9A6B0A", background: "#FAF1D8" });
-  assert.deepEqual(rating.colors.parameter(EnvironmentParameter.pollen), { primary: "#3E8B5B", background: "#E5F4E7" });
   assert.deepEqual(rating.colors.parameter(EnvironmentParameter.uvIndex), { primary: "#6853BE", background: "#EEEAFB" });
   assert.deepEqual(
     rating.colors.air(EnvironmentParameter.pm25, AirQuality.fair),
@@ -348,11 +333,8 @@ test("outdoor APIs reject invalid required measurements", () => {
     assert.equal(rating.air.so2Epa(invalid, 0), AirQuality.unknown);
     assert.equal(rating.air.so2Epa(0, invalid), AirQuality.unknown);
     assert.equal(rating.uvIndex.rate(invalid), UVIndexRating.unknown);
-    assert.equal(rating.pollen.rate(invalid, PollenType.grass, PollenStandard.nab), PollenRating.unknown);
   }
   for (const invalid of [undefined, null, "invalid", -1, 99]) {
-    assert.equal(rating.pollen.rate(0, invalid, PollenStandard.nab), PollenRating.unknown);
-    assert.equal(rating.pollen.rate(0, PollenType.grass, invalid), PollenRating.unknown);
   }
 });
 

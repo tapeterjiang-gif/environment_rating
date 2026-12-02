@@ -295,27 +295,6 @@
   <string name="env_pmv_rating_warm_detail" formatted="false">目前估計的冷熱感偏暖，可減少保暖、使用風扇或適當降溫；通風前先確認室外空氣與溫度是否合適。</string>
   <string name="env_pmv_rating_warm_label" formatted="false">暖</string>
   <string name="env_pmv_rating_warm_summary" formatted="false">目前估計的冷熱感偏暖，可減少保暖、使用風扇或適當降溫；通風前先確認室外空氣與溫度是否合適。</string>
-  <string name="env_pollen_advice" formatted="false">對花粉敏感的話，可以把這項讀數與自己的反應一起看。花粉較多時，減少長時間開窗，外出後更換外衣；同樣的濃度，不同花粉類型帶來的感受可能不同。</string>
-  <string name="env_pollen_description" formatted="false">花粉讀數表示單位體積空氣中的花粉數量，不同種類的致敏潛力不同，分檔也隨類型與標準變化。敏感者可結合個人反應安排出行；只有總數而沒有類型時，不應推斷具體負荷等級。</string>
-  <string name="env_pollen_name" formatted="false">花粉</string>
-  <string name="env_pollen_rating_absent_detail" formatted="false">本次測得花粉數為零。這僅代表本次採樣結果，不表示周邊一直沒有花粉，出行時仍可參考當地預報。</string>
-  <string name="env_pollen_rating_absent_label" formatted="false">未檢出</string>
-  <string name="env_pollen_rating_absent_summary" formatted="false">本次測得花粉數為零。這僅代表本次採樣結果，不表示周邊一直沒有花粉，出行時仍可參考當地預報。</string>
-  <string name="env_pollen_rating_high_detail" formatted="false">目前讀數顯示：花粉負荷較高，敏感者宜留意出行安排。對該類型花粉敏感時，可減少長時間戶外活動與開窗，外出後更換外衣。</string>
-  <string name="env_pollen_rating_high_label" formatted="false">高</string>
-  <string name="env_pollen_rating_high_summary" formatted="false">目前讀數顯示：花粉負荷較高，敏感者宜留意出行安排。對該類型花粉敏感時，可減少長時間戶外活動與開窗，外出後更換外衣。</string>
-  <string name="env_pollen_rating_low_detail" formatted="false">目前讀數顯示：該類型花粉負荷較低。可依自己的敏感程度安排活動；負荷較低也不代表每個人都不會有反應。</string>
-  <string name="env_pollen_rating_low_label" formatted="false">低</string>
-  <string name="env_pollen_rating_low_summary" formatted="false">目前讀數顯示：該類型花粉負荷較低。可依自己的敏感程度安排活動；負荷較低也不代表每個人都不會有反應。</string>
-  <string name="env_pollen_rating_moderate_detail" formatted="false">目前讀數顯示：花粉負荷處於中等區間，敏感者可留意個人反應。外出前可查看當地預報，並依自身反應調整戶外停留時間。</string>
-  <string name="env_pollen_rating_moderate_label" formatted="false">中</string>
-  <string name="env_pollen_rating_moderate_summary" formatted="false">目前讀數顯示：花粉負荷處於中等區間，敏感者可留意個人反應。外出前可查看當地預報，並依自身反應調整戶外停留時間。</string>
-  <string name="env_pollen_rating_unknown_detail" formatted="false">目前沒有可信的讀數。</string>
-  <string name="env_pollen_rating_unknown_label" formatted="false">未知</string>
-  <string name="env_pollen_rating_unknown_summary" formatted="false">目前沒有可信的讀數。</string>
-  <string name="env_pollen_rating_very_high_detail" formatted="false">目前讀數顯示：花粉負荷極高，敏感者應留意防護。對該類型花粉敏感時，盡量減少不必要的接觸，依當地預報調整出行與開窗安排。</string>
-  <string name="env_pollen_rating_very_high_label" formatted="false">極高</string>
-  <string name="env_pollen_rating_very_high_summary" formatted="false">目前讀數顯示：花粉負荷極高，敏感者應留意防護。對該類型花粉敏感時，盡量減少不必要的接觸，依當地預報調整出行與開窗安排。</string>
   <string name="env_so2_advice" formatted="false">室外 SO₂ 偏高時，可以少在污染較重的地方停留，把戶外活動改到空氣較好的時段。是否通風也要結合室外讀數，濃度高時不要盲目開窗。</string>
   <string name="env_so2_description" formatted="false">二氧化硫主要與含硫燃料燃燒及部分工業排放有關，也可能影響呼吸道。讀數應依所選標準的平均時間理解；濃度較高時，可結合當地提示減少相關暴露。</string>
   <string name="env_so2_name" formatted="false">二氧化硫 SO₂</string>
@@ -374,14 +353,6 @@
   <string name="env_standard_iso_7730_2025_name" formatted="false">ISO 7730:2025</string>
   <string name="env_standard_iso_7730_2025_organization" formatted="false">國際標準化組織（ISO）</string>
   <string name="env_standard_iso_7730_2025_organization_1" formatted="false">國際標準化組織（ISO）</string>
-  <string name="env_standard_meteoswiss_pollen_description" formatted="false">瑞士 MeteoSwiss 依樺樹、禾草、豚草等類型與致敏潛力，設定不同的花粉濃度邊界。本專案採用表中類型，展示日平均負荷等級；它不是歐盟統一標準，也不能僅憑等級預測個人的過敏反應。</string>
-  <string name="env_standard_meteoswiss_pollen_name" formatted="false">MeteoSwiss 花粉負荷等級</string>
-  <string name="env_standard_meteoswiss_pollen_organization" formatted="false">瑞士聯邦氣象與氣候局</string>
-  <string name="env_standard_meteoswiss_pollen_organization_1" formatted="false">瑞士聯邦氣象與氣候局</string>
-  <string name="env_standard_nab_pollen_description" formatted="false">美國國家過敏局依樹木、禾草與雜草等類別監測花粉濃度。本專案採用各類別的日平均濃度邊界，提供低、中、高、極高四檔提示，協助安排日常活動；未分類的總花粉數不能直接套用某一類的分檔。</string>
-  <string name="env_standard_nab_pollen_name" formatted="false">NAB 花粉等級</string>
-  <string name="env_standard_nab_pollen_organization" formatted="false">美國國家過敏局（NAB）</string>
-  <string name="env_standard_nab_pollen_organization_1" formatted="false">美國國家過敏局（NAB）</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">加州 OEHHA 的參考暴露水平用於評估空氣污染物的健康風險，甲醛的 1 小時急性參考值為 0.055 mg/m³。本專案提供此可選依據；它並非全美通用的法規限值，六檔提示也屬於產品映射。</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">加州 OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">加利福尼亞州環境健康危害評估辦公室（OEHHA）</string>

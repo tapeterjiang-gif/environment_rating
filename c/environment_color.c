@@ -90,7 +90,7 @@ const char *env_icon_name(env_parameter_t parameter,
         "sun.haze.fill",
         "smoke.fill",
         "cloud.fog.fill",
-        "leaf.fill",
+        0, /* Retired parameter slot. */
         "sun.max.fill",
         "car.side.fill"
     };
@@ -107,13 +107,13 @@ const char *env_icon_name(env_parameter_t parameter,
         "dehaze",
         "detector_smoke",
         "foggy",
-        "local_florist",
+        0, /* Retired parameter slot. */
         "flare",
         "directions_car"
     };
 
     if ((int)parameter < (int)ENV_PARAM_TEMPERATURE ||
-        (int)parameter > (int)ENV_PARAM_NO2)
+        (int)parameter > (int)ENV_PARAM_NO2 || (int)parameter == 12)
         return 0;
     if (icon_set == ENV_ICON_SF_SYMBOLS)
         return sf_symbols[(int)parameter];
@@ -138,13 +138,13 @@ env_rgb_t env_color_parameter(env_parameter_t parameter,
         { RGB(3A6EAA), RGB(E8F1FB) }, /* Outdoor O3 */
         { RGB(56616D), RGB(EDF0F3) }, /* Outdoor CO */
         { RGB(9A6B0A), RGB(FAF1D8) }, /* Outdoor SO2 */
-        { RGB(3E8B5B), RGB(E5F4E7) }, /* Pollen */
+        { ENV_RGB_INVALID, ENV_RGB_INVALID }, /* Retired parameter slot. */
         { RGB(6853BE), RGB(EEEAFB) }, /* UV index */
         { RGB(B4533C), RGB(F8EAE5) } /* NO2 */
     };
 
     if ((int)parameter < (int)ENV_PARAM_TEMPERATURE ||
-        (int)parameter > (int)ENV_PARAM_NO2)
+        (int)parameter > (int)ENV_PARAM_NO2 || (int)parameter == 12)
         return ENV_RGB_INVALID;
     if (role == ENV_COLOR_PRIMARY || role == ENV_COLOR_BACKGROUND)
         return colors[(int)parameter][(int)role];

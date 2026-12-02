@@ -2,7 +2,6 @@
 #include "air_quality_rating.h"
 #include "thermal_comfort.h"
 #include "sound_light_rating.h"
-#include "pollen_rating.h"
 #include "uv_index_rating.h"
 #include <assert.h>
 #include <stddef.h>
@@ -24,11 +23,9 @@ int main(void)
     assert(strcmp(env_text_rating_id("humidity", THERMAL_HUMIDITY_HUMID), "humid") == 0);
     assert(strcmp(env_text_rating_id("noise", NOISE_VERY_LOUD), "very_loud") == 0);
     assert(strcmp(env_text_rating_id("illuminance", ILLUMINANCE_READING), "reading") == 0);
-    assert(strcmp(env_text_rating_id("pollen", POLLEN_ABSENT), "absent") == 0);
     assert(strcmp(env_text_rating_id("uv_index", UV_INDEX_EXTREME), "extreme") == 0);
     assert(strcmp(env_text_get_rating("en", "co2", AIR_MODERATE, "label"), "Ventilate") == 0);
     assert(strcmp(env_text_get_rating("en", "co2", -99, "label"), "Unknown") == 0);
-    assert(strcmp(env_text_get_rating("en", "pollen", POLLEN_ABSENT, "label"), "Not detected") == 0);
     assert(env_text_get_rating("en", "tvoc", 1, "label") == NULL);
     assert(env_text_get_rating("en", "temperature", 1, "label") == NULL);
     assert(env_text_get_rating("en", "co2", AIR_GOOD, "invalid") == NULL);

@@ -438,42 +438,6 @@
         }
       ]
     },
-    "pollen": {
-      "group": "outdoor",
-      "enumType": "pollen_rating_t",
-      "ratings": [
-        {
-          "id": "unknown",
-          "enum": "POLLEN_UNKNOWN",
-          "value": 0
-        },
-        {
-          "id": "absent",
-          "enum": "POLLEN_ABSENT",
-          "value": 1
-        },
-        {
-          "id": "low",
-          "enum": "POLLEN_LOW",
-          "value": 2
-        },
-        {
-          "id": "moderate",
-          "enum": "POLLEN_MODERATE",
-          "value": 3
-        },
-        {
-          "id": "high",
-          "enum": "POLLEN_HIGH",
-          "value": 4
-        },
-        {
-          "id": "very_high",
-          "enum": "POLLEN_VERY_HIGH",
-          "value": 5
-        }
-      ]
-    },
     "uv_index": {
       "group": "outdoor",
       "enumType": "uv_index_rating_t",
@@ -770,26 +734,6 @@
         {
           "name": "美国照明协会（ALA）",
           "url": "https://alalighting.com/"
-        }
-      ]
-    },
-    "nab_pollen": {
-      "group": "outdoor",
-      "url": "https://pollenandmold.stlouisco.com/html/PollenLevels.html",
-      "organizations": [
-        {
-          "name": "美国国家过敏局（NAB）",
-          "url": "https://www.aaaai.org/nab"
-        }
-      ]
-    },
-    "meteoswiss_pollen": {
-      "group": "outdoor",
-      "url": "https://www.meteoswiss.admin.ch/dam/jcr%3A43b4f361-8bc1-4af7-a232-c126de0f2f80/Belastungsklassen-der-allergenen-Pollenarten_E.pdf",
-      "organizations": [
-        {
-          "name": "瑞士联邦气象与气候局",
-          "url": "https://www.meteoswiss.admin.ch/"
         }
       ]
     },

@@ -16,41 +16,6 @@ export declare const ConcentrationLevel: {
     readonly critical: "critical";
 };
 export type ConcentrationLevel = typeof ConcentrationLevel[keyof typeof ConcentrationLevel];
-export declare const PollenStandard: {
-    readonly nab: "nab";
-    readonly meteoswiss: "meteoswiss";
-};
-export type PollenStandard = typeof PollenStandard[keyof typeof PollenStandard];
-export declare const PollenType: {
-    readonly unknown: "unknown";
-    readonly total: "total";
-    readonly tree: "tree";
-    readonly grass: "grass";
-    readonly weed: "weed";
-    readonly hazel: "hazel";
-    readonly alder: "alder";
-    readonly ash: "ash";
-    readonly birch: "birch";
-    readonly hornbeam: "hornbeam";
-    readonly plane: "plane";
-    readonly oak: "oak";
-    readonly beech: "beech";
-    readonly chestnut: "chestnut";
-    readonly sorrel: "sorrel";
-    readonly plantain: "plantain";
-    readonly mugwort: "mugwort";
-    readonly ragweed: "ragweed";
-};
-export type PollenType = typeof PollenType[keyof typeof PollenType];
-export declare const PollenRating: {
-    readonly unknown: "unknown";
-    readonly absent: "absent";
-    readonly low: "low";
-    readonly moderate: "moderate";
-    readonly high: "high";
-    readonly veryHigh: "very-high";
-};
-export type PollenRating = typeof PollenRating[keyof typeof PollenRating];
 export declare const UVIndexRating: {
     readonly unknown: "unknown";
     readonly low: "low";
@@ -155,7 +120,6 @@ export declare const EnvironmentParameter: {
     readonly co: "co";
     readonly so2: "so2";
     readonly no2: "no2";
-    readonly pollen: "pollen";
     readonly uvIndex: "uv-index";
 };
 export type EnvironmentParameter = typeof EnvironmentParameter[keyof typeof EnvironmentParameter];
@@ -243,10 +207,6 @@ export interface SoundLightRatingApi {
     noise(decibels: number, scene: NoiseScene): NoiseRating;
     illuminance(lux: number): IlluminanceRating;
 }
-export interface PollenRatingApi {
-    /** Daily mean grains/m³; standard and measured taxon/group must match. */
-    rate(concentration: number, type: PollenType, standard: PollenStandard): PollenRating;
-}
 export interface UVIndexRatingApi {
     /** Global Solar UVI, rounded to the nearest integer for WHO categories. */
     rate(uvi: number): UVIndexRating;
@@ -275,7 +235,6 @@ export interface EnvironmentRating {
     readonly air: AirRatingApi;
     readonly thermal: ThermalComfortApi;
     readonly soundLight: SoundLightRatingApi;
-    readonly pollen: PollenRatingApi;
     readonly uvIndex: UVIndexRatingApi;
     readonly outdoorIndex: OutdoorIndexApi;
     readonly colors: EnvironmentColorsApi;

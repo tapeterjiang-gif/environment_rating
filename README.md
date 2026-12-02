@@ -7,13 +7,12 @@
 - [1. 热舒适度](#1-热舒适度)：PMV、PPD、冷热与湿度提示。
 - [2. 空气质量](#2-空气质量)：室内 CO₂、PM、甲醛及整体评级。
 - [3. 声光](#3-声光)：噪声提示与照度活动参考。
-- [4. 室外环境](#4-室外环境)：O₃、CO、SO₂、花粉与紫外线指数单项评级。
+- [4. 室外环境](#4-室外环境)：O₃、CO、SO₂与紫外线指数单项评级。
 
 | 模块 | 文件 |
 | --- | --- |
 | 热舒适度 | [thermal_comfort.h](c/thermal_comfort.h) / [thermal_comfort.c](c/thermal_comfort.c) |
 | 空气质量 | [air_quality_rating.h](c/air_quality_rating.h) / [air_quality_rating.c](c/air_quality_rating.c) |
-| 室外花粉 | [pollen_rating.h](c/pollen_rating.h) / [pollen_rating.c](c/pollen_rating.c) |
 | 紫外线指数 | [uv_index_rating.h](c/uv_index_rating.h) / [uv_index_rating.c](c/uv_index_rating.c) |
 | 声光 | [sound_light_rating.h](c/sound_light_rating.h) / [sound_light_rating.c](c/sound_light_rating.c) |
 | 界面颜色 | [environment_color.h](c/environment_color.h) / [environment_color.c](c/environment_color.c) |
@@ -75,7 +74,6 @@ node scripts/version-site-assets.mjs
 | 室外 O₃ | EEA/HJ：μg/m³；EPA：ppm | 按对应时段和标准单项评级，不参与整体评级 |
 | 室外 CO | HJ：mg/m³；EPA：ppm | 按对应时段和标准单项评级，不参与整体评级 |
 | 室外 SO₂ | EEA/HJ：μg/m³；EPA：ppb | 按对应时段和标准单项评级，不参与整体评级 |
-| 室外花粉 | 粒/m³ | 按具体类型或类别的日平均浓度单项评级，不参与整体评级 |
 | 紫外线指数 | 无量纲 | 按 WHO 五档评价太阳紫外线暴露，不参与整体评级 |
 | 甲醛（hcho） | mg/m³ | 按指定甲醛标准分档 |
 | 噪声（noise） | dB(A) | 当前 A 计权 Fast 声级，按住宅或睡眠场景分档 |
@@ -102,7 +100,6 @@ Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Mate
 | 室外环境 | 一氧化碳 CO | ![一氧化碳](assets/icons/material/detector_smoke.svg) | `smoke.fill` | `detector_smoke` |
 | 室外环境 | 二氧化硫 SO₂ | ![二氧化硫](assets/icons/material/foggy.svg) | `cloud.fog.fill` | `foggy` |
 | 室外环境 | 二氧化氮 NO₂ | ![二氧化氮](assets/icons/material/directions_car.svg) | `car.side.fill` | `directions_car` |
-| 室外环境 | 花粉 | ![花粉](assets/icons/material/local_florist.svg) | `leaf.fill` | `local_florist` |
 | 室外环境 | 紫外线指数 | ![紫外线指数](assets/icons/material/flare.svg) | `sun.max.fill` | `flare` |
 
 C/C++ 使用 `env_icon_name()` 查询两套名称；Swift 使用 `EnvironmentParameter.sfSymbolName`；Android 使用 `EnvironmentParameter.materialSymbolName` 和 `iconResource`；Web 使用 `materialIcon()` 取得名称及随包发布的 SVG 地址。Material SVG 原文件位于 [`assets/icons/material`](assets/icons/material)，采用 Apache 2.0 许可。
@@ -119,7 +116,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-本机测试覆盖空气质量、热舒适度、声光、花粉和紫外线指数的分档边界、颜色映射、异常输入、PMV/PPD 参考值及 C++ 链接。ESP32、RK3506 的 SDK 交叉构建和实机验证待完成。
+本机测试覆盖空气质量、热舒适度、声光和紫外线指数的分档边界、颜色映射、异常输入、PMV/PPD 参考值及 C++ 链接。ESP32、RK3506 的 SDK 交叉构建和实机验证待完成。
 
 macOS 上还可验证 Swift Package：
 
@@ -153,7 +150,7 @@ cd android
 按需将上表中模块的 `.c` 文件加入工程，把 `c/` 加入头文件搜索路径，包含对应 `.h` 即可调用。接口和参数说明以头文件注释为准。
 
 - **ESP-IDF**：将项目放入 `components/environment_rating`，在调用组件中添加 `REQUIRES environment_rating`，会编译全部评级模块和颜色模块。
-- **Linux**：使用本项目 CMake，按需链接 `air_quality_rating`、`thermal_comfort`、`sound_light_rating`、`pollen_rating`、`uv_index_rating`、`environment_color`；也可直接编译所需源文件，使用数学函数的模块需链接 `-lm`。只构建库可设置 `-DBUILD_TESTING=OFF`，无需 C++ 编译器。
+- **Linux**：使用本项目 CMake，按需链接 `air_quality_rating`、`thermal_comfort`、`sound_light_rating`、`uv_index_rating`、`environment_color`；也可直接编译所需源文件，使用数学函数的模块需链接 `-lm`。只构建库可设置 `-DBUILD_TESTING=OFF`，无需 C++ 编译器。
 - **iOS / Swift**：支持 iOS 26 及以上。在 Xcode 的 Add Package Dependencies 中添加 `https://github.com/tapeterjiang-gif/environment_rating`，版本选择 0.58.0 或更新，产品选择 `EnvironmentRating`，然后在 Swift 文件中 `import EnvironmentRating`。
 - **Android / Kotlin/Java**：支持 Android 13（API 33）及以上。使用 `android/environment-rating` 构建 AAR，提供 `arm64-v8a`、`armeabi-v7a` 和 `x86_64`，Kotlin/Java 通过 JNI 调用同一套 C 源码；完整示例见 [Android 使用指南](android/README.md)。
 - **Web / TypeScript**：使用 `web/dist` 中的 ES Module 和 Wasm，先异步调用 `createEnvironmentRating()`，再复用返回的无状态 API。支持浏览器、Web Worker 和 Node.js 18 及以上，完整示例见 [Web 使用指南](web/README.md)。
@@ -649,7 +646,7 @@ IES 照度目标通常是指定任务面上的维持照度，并可能分别规�
 
 ## 4. 室外环境
 
-室外 O₃、CO、SO₂、花粉和紫外线指数分别评级，不合并成室外整体等级。另可接收外部已发布的中国或美国 AQI，见 4.6。花粉与紫外线指数使用独立模块；室外污染物的 C 接口仍位于 `air_quality_rating.h/.c`。
+室外 O₃、CO、SO₂、NO₂ 和紫外线指数分别评级，不合并成室外整体等级。另可接收外部已发布的中国或美国 AQI，见 4.5。紫外线指数使用独立模块；室外污染物的 C 接口仍位于 `air_quality_rating.h/.c`。
 
 ### 4.1 室外 O₃ 单项评级
 
@@ -677,7 +674,7 @@ CO 使用中国 HJ 633—2026 实时报 **1 小时平均 mg/m³**，或美国 EP
 | Matter `AirQuality` | `LevelValue` | HJ 实时报 1 小时（mg/m³，修约后） | EPA 8 小时（ppm，截断后） |
 | --- | --- | --- | --- |
 | Good | Low | 0–5.0 | 0.0–4.4 |
-| Fair | Low | 5.1–10.0 | 4.5–9.4 |
+| Fair | Low | 5.1–10.0 | 4.4–9.4 |
 | Moderate | Medium | 10.1–35.0 | 9.5–12.4 |
 | Poor | High | 35.1–60.0 | 12.5–15.4 |
 | VeryPoor | High | 60.1–90.0 | 15.5–30.4 |
@@ -708,45 +705,7 @@ C 接口为 `air_rate_so2_eea()`、`air_rate_so2_hj_hourly()`、`air_rate_so2_hj
 
 来源：[EEA European Air Quality Index](https://airindex.eea.europa.eu/AQI/index.html)、[HJ 633—2026 表 3](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/W020260225366493492011.pdf)、[EPA AQI 技术文件表 6 及 SO₂ 说明](https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf)、[Matter 1.6 浓度测量数据模型](https://github.com/project-chip/connectedhomeip/blob/master/data_model/1.6/clusters/ConcentrationMeasurement.xml)。
 
-### 4.4 室外花粉负荷评级
-
-独立模块 `pollen_rating.h/.c` 接收已按来源要求计算的**日平均浓度**，单位为粒/m³。选择 `POLLEN_STD_NAB` 时，输入树木、禾草或杂草类别的总浓度；选择 `POLLEN_STD_METEOSWISS` 时，输入其列出的具体花粉类型（含禾草）。标准选择不代表设备地区，类型与标准不匹配时返回 `POLLEN_UNKNOWN`。桦树单项浓度不能冒充 NAB 的树木类别总浓度。
-
-NAB 分档：
-
-| 类型 | 低 | 中 | 高 | 极高 |
-| --- | ---: | ---: | ---: | ---: |
-| 树木 | 1–14 | 15–89 | 90–1499 | ≥1500 |
-| 禾草 | 1–4 | 5–19 | 20–199 | ≥200 |
-| 杂草 | 1–9 | 10–49 | 50–499 | ≥500 |
-
-MeteoSwiss 分档：
-
-| 类型 | 低 | 中 | 高 | 极高 |
-| --- | ---: | ---: | ---: | ---: |
-| 榛树、桤木、鹅耳枥 | 1–10 | 11–69 | 70–249 | ≥250 |
-| 白蜡树 | 1–10 | 11–99 | 100–349 | ≥350 |
-| 桦树 | 1–10 | 11–69 | 70–299 | ≥300 |
-| 悬铃木 | 1–49 | 50–99 | 100–399 | ≥400 |
-| 橡树、山毛榉 | 1–49 | 50–129 | 130–399 | ≥400 |
-| 栗树 | 1–99 | 100–199 | 200–699 | ≥700 |
-| 禾草 | 1–19 | 20–49 | 50–149 | ≥150 |
-| 酸模、车前草 | 1–14 | 15–24 | 25–59 | ≥60 |
-| 蒿属 | 1–5 | 6–14 | 15–49 | ≥50 |
-| 豚草 | 1–5 | 6–10 | 11–39 | ≥40 |
-
-两份来源均提供四个正值等级。本项目额外把**已测得的零值**显示为“未检出”：`POLLEN_ABSENT`；`POLLEN_UNKNOWN` 表示无法评级，二者不可混用。只有总花粉浓度时，零值可返回“未检出”，正值返回“未知”，界面仍可显示总量与趋势。无效数值和未知类型也返回“未知”。对小数采用连续区间：例如 MeteoSwiss 桦树 0<x<11 为低，11≤x<70 为中，不提前取整。这一小数处理是产品规则。
-
-```c
-pollen_rating_t level = pollen_rate(POLLEN_STD_NAB, POLLEN_GRASS, 20.0);
-/* POLLEN_HIGH；输入须为禾草类别日平均浓度，粒/m³ */
-```
-
-花粉等级只描述所选类型的浓度负荷，不预测个人过敏症状；不参与室内或室外整体空气质量，也不映射 Matter `AirQuality`、`LevelValue`。EAACI 的花粉季定义涉及连续多日数据，不用于此单日函数。
-
-来源：[NAB 网络分档](https://pollenandmold.stlouisco.com/html/PollenLevels.html)、[MeteoSwiss 花粉负荷表](https://www.meteoswiss.admin.ch/dam/jcr%3A43b4f361-8bc1-4af7-a232-c126de0f2f80/Belastungsklassen-der-allergenen-Pollenarten_E.pdf)、[EAACI 花粉季立场文件](https://onlinelibrary.wiley.com/doi/10.1111/all.13092)。
-
-### 4.5 室外紫外线指数（UVI）
+### 4.4 室外紫外线指数（UVI）
 
 独立模块 `uv_index_rating.h/.c` 接收已测量或预报的**全球太阳紫外线指数**（无量纲），返回 WHO 的五档紫外线暴露等级。UVI 表示具有致红斑效应的太阳紫外线强度，不能从照度 lux 或未加权紫外辐照度直接换算。本库不计算光谱加权、平均值或日最大值。
 
@@ -766,7 +725,7 @@ uv_index_rating_t level = uv_index_rate(7.5); /* UV_INDEX_VERY_HIGH */
 
 来源：[WHO《全球太阳紫外线指数：实用指南》，第 6 页](https://iris.who.int/bitstream/handle/10665/42459/9241590076.pdf#page=6)、[WHO 紫外线指数说明](https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-%28uv%29-index/)。
 
-### 4.6 外部空气质量指数：AQI
+### 4.5 外部空气质量指数：AQI
 
 `outdoor_index_rating.h/.c` 只接收外部按中国 HJ 633—2026 或美国 EPA AQI 发布的整数指数，不从设备污染物浓度重新计算综合指数。调用方负责确认来源、地点、更新时间和时段，并区分当前值、日报与预报。
 
@@ -793,7 +752,7 @@ const char *label = env_text_get_rating("zh-Hans", "aqi_epa", grade, "label");
 
 来源：[HJ 633—2026](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/t20260225_1144441.shtml)、[EPA AQI 技术指南](https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf)。
 
-### 4.7 室外 NO₂ 单项评级
+### 4.6 室外 NO₂ 单项评级
 
 `air_rate_no2_eea()`、`air_rate_no2_hj_hourly()`、`air_rate_no2_hj_daily()`、`air_rate_no2_epa()` 返回独立单项六档，不加入室内整体评级，不重新计算外部 AQI，也不提供 Matter LevelValue 映射。
 
@@ -822,8 +781,6 @@ Web 使用 `rating.air.no2Eea()`、`no2HjHourly()`、`no2HjDaily()`、`no2Epa()`
 | HJ 633—2026 | 环境空气质量指数（AQI）技术规定 | *Technical specifications on ambient air quality index* |
 | U.S. EPA | 每日空气质量报告技术援助文件——空气质量指数（AQI） | *Technical Assistance Document for the Reporting of Daily Air Quality – the Air Quality Index (AQI)* |
 | EEA | 欧洲空气质量指数 | *European Air Quality Index* |
-| NAB | 美国国家过敏局花粉分档 | *National Allergy Bureau pollen levels* |
-| MeteoSwiss | 过敏性花粉类型的负荷等级阈值 | *Threshold values for pollen load classes of allergenic pollen types* |
 | WHO 等，2002 | 全球太阳紫外线指数：实用指南 | *Global Solar UV Index: A Practical Guide* |
 | UBA 2008 | 室内空气中二氧化碳的健康评价 | *Health evaluation of carbon dioxide in indoor air* |
 | WHO 2010 | WHO 室内空气质量指南：特定污染物 | *WHO guidelines for indoor air quality: selected pollutants* |

@@ -295,27 +295,6 @@
   <string name="env_pmv_rating_warm_detail" formatted="false">The current estimate is warm. Use lighter clothing, a fan, or cooling as needed; check outdoor air and temperature before ventilating.</string>
   <string name="env_pmv_rating_warm_label" formatted="false">Warm</string>
   <string name="env_pmv_rating_warm_summary" formatted="false">The current estimate is warm. Use lighter clothing, a fan, or cooling as needed; check outdoor air and temperature before ventilating.</string>
-  <string name="env_pollen_advice" formatted="false">If you are sensitive to pollen, read the count alongside your own reactions. When pollen is abundant, avoid leaving windows open for long and change outer clothing after going out. Different pollen types can affect you differently at the same count.</string>
-  <string name="env_pollen_description" formatted="false">Pollen readings count grains per volume of air. Allergenic potential and rating thresholds differ by type and reference. Sensitive people can plan activities based on their own response. A total count without a type does not establish a load rating.</string>
-  <string name="env_pollen_name" formatted="false">Pollen</string>
-  <string name="env_pollen_rating_absent_detail" formatted="false">At this reading, the measured pollen count is zero. This reflects this sample, not a lasting absence nearby; check local forecasts when planning trips.</string>
-  <string name="env_pollen_rating_absent_label" formatted="false">Not detected</string>
-  <string name="env_pollen_rating_absent_summary" formatted="false">At this reading, the measured pollen count is zero. This reflects this sample, not a lasting absence nearby; check local forecasts when planning trips.</string>
-  <string name="env_pollen_rating_high_detail" formatted="false">At this reading, pollen load is high. Sensitive people may wish to plan outdoor activities. If sensitive to this pollen type, shorten outdoor activities and window-opening time, and change outer clothing after outings.</string>
-  <string name="env_pollen_rating_high_label" formatted="false">High</string>
-  <string name="env_pollen_rating_high_summary" formatted="false">At this reading, pollen load is high. If sensitive to this pollen type, shorten outdoor activities and window-opening time, and change outer clothing after outings.</string>
-  <string name="env_pollen_rating_low_detail" formatted="false">At this reading, the load of this pollen type is low. Plan activities around your sensitivity; a low load does not rule out individual reactions.</string>
-  <string name="env_pollen_rating_low_label" formatted="false">Low</string>
-  <string name="env_pollen_rating_low_summary" formatted="false">At this reading, the load of this pollen type is low. Plan activities around your sensitivity; a low load does not rule out individual reactions.</string>
-  <string name="env_pollen_rating_moderate_detail" formatted="false">At this reading, pollen load is moderate. Sensitive people can watch their symptoms. Check local forecasts before going out and adjust time outdoors to your own response.</string>
-  <string name="env_pollen_rating_moderate_label" formatted="false">Moderate</string>
-  <string name="env_pollen_rating_moderate_summary" formatted="false">At this reading, pollen load is moderate. Check local forecasts before going out and adjust time outdoors to your own response.</string>
-  <string name="env_pollen_rating_unknown_detail" formatted="false">No reliable reading is available.</string>
-  <string name="env_pollen_rating_unknown_label" formatted="false">Unknown</string>
-  <string name="env_pollen_rating_unknown_summary" formatted="false">No reliable reading is available.</string>
-  <string name="env_pollen_rating_very_high_detail" formatted="false">At this reading, pollen load is extreme. Sensitive people should consider protection. If sensitive to this pollen type, reduce unnecessary exposure and use local forecasts to plan outings and ventilation.</string>
-  <string name="env_pollen_rating_very_high_label" formatted="false">Extreme</string>
-  <string name="env_pollen_rating_very_high_summary" formatted="false">At this reading, pollen load is extreme. If sensitive to this pollen type, reduce unnecessary exposure and use local forecasts to plan outings and ventilation.</string>
   <string name="env_so2_advice" formatted="false">When outdoor SO₂ is high, spend less time in affected places and move outdoor activities to a cleaner-air period. Consider outdoor readings before ventilating; opening windows may not help when levels are high.</string>
   <string name="env_so2_description" formatted="false">Sulfur dioxide is mainly associated with sulfur-containing fuel combustion and some industrial emissions, and can affect breathing. Interpret readings over the selected reference’s averaging period. At elevated levels, follow local guidance to reduce exposure.</string>
   <string name="env_so2_name" formatted="false">Sulfur dioxide SO₂</string>
@@ -374,14 +353,6 @@
   <string name="env_standard_iso_7730_2025_name" formatted="false">ISO 7730:2025</string>
   <string name="env_standard_iso_7730_2025_organization" formatted="false">International Organization for Standardization (ISO)</string>
   <string name="env_standard_iso_7730_2025_organization_1" formatted="false">International Organization for Standardization (ISO)</string>
-  <string name="env_standard_meteoswiss_pollen_description" formatted="false">MeteoSwiss distinguishes pollen types such as birch, grasses, and ragweed, with concentration boundaries reflecting allergenic potential. The project shows daily-average load classes for supported types. These are not a common EU standard or predictions of an individual’s allergic reaction.</string>
-  <string name="env_standard_meteoswiss_pollen_name" formatted="false">MeteoSwiss pollen load classes</string>
-  <string name="env_standard_meteoswiss_pollen_organization" formatted="false">Swiss Federal Office of Meteorology and Climatology</string>
-  <string name="env_standard_meteoswiss_pollen_organization_1" formatted="false">Swiss Federal Office of Meteorology and Climatology</string>
-  <string name="env_standard_nab_pollen_description" formatted="false">The US National Allergy Bureau monitors pollen concentrations by category, including trees, grasses, and weeds. The project uses daily-average boundaries for Low, Moderate, High, and Very High messages to help daily planning. Unclassified total counts cannot use a single category’s thresholds.</string>
-  <string name="env_standard_nab_pollen_name" formatted="false">NAB pollen levels</string>
-  <string name="env_standard_nab_pollen_organization" formatted="false">U.S. National Allergy Bureau (NAB)</string>
-  <string name="env_standard_nab_pollen_organization_1" formatted="false">U.S. National Allergy Bureau (NAB)</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">California OEHHA’s reference exposure levels support health risk assessment. Its one-hour acute formaldehyde reference is 0.055 mg/m³. The project offers this option with six product-defined bands. It is a California health reference, not a nationwide US legal limit.</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">California OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">California Office of Environmental Health Hazard Assessment (OEHHA)</string>

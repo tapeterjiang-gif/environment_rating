@@ -21,7 +21,6 @@ Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Mate
 | 室外环境 | 一氧化碳 CO | ![一氧化碳](../assets/icons/material/detector_smoke.svg) | `smoke.fill` | `detector_smoke` |
 | 室外环境 | 二氧化硫 SO₂ | ![二氧化硫](../assets/icons/material/foggy.svg) | `cloud.fog.fill` | `foggy` |
 | 室外环境 | 二氧化氮 NO₂ | ![二氧化氮](../assets/icons/material/directions_car.svg) | `car.side.fill` | `directions_car` |
-| 室外环境 | 花粉 | ![花粉](../assets/icons/material/local_florist.svg) | `leaf.fill` | `local_florist` |
 | 室外环境 | 紫外线指数 | ![紫外线指数](../assets/icons/material/flare.svg) | `sun.max.fill` | `flare` |
 
 ## 1. 热舒适度
@@ -194,7 +193,7 @@ RP-11-26 的目标值针对指定任务面和测量方向。设备的墙面单�
 
 ## 4. 室外环境
 
-室外 O₃、CO、SO₂、花粉和紫外线指数分别评级，不合并成整体等级；外部 中国或美国 AQI单独接入，见 4.6。
+室外 O₃、CO、SO₂、NO₂ 和紫外线指数分别评级，不合并成整体等级；外部中国或美国 AQI 单独接入，见 4.5。
 
 ### 4.1 室外 O₃ 单项评级
 
@@ -220,7 +219,7 @@ CO 不参与室内整体评级，室外也不生成整体评级。中国 HJ 633�
 | AirQuality | LevelValue | HJ 1 小时（mg/m³，修约后） | EPA 8 小时（ppm，截断后） |
 | --- | --- | --- | --- |
 | Good | Low | 0–5.0 | 0.0–4.4 |
-| Fair | Low | 5.1–10.0 | 4.5–9.4 |
+| Fair | Low | 5.1–10.0 | 4.4–9.4 |
 | Moderate | Medium | 10.1–35.0 | 9.5–12.4 |
 | Poor | High | 35.1–60.0 | 12.5–15.4 |
 | VeryPoor | High | 60.1–90.0 | 15.5–30.4 |
@@ -243,32 +242,7 @@ SO₂ 仅作室外单项评级；EEA 与 HJ 使用 μg/m³，EPA 使用 ppb。
 
 HJ 先修约到整数、半值取偶；EPA 先截断到整数。EPA 两个时段的值都必须有效。Matter 1.6 没有 SO₂ 浓度测量 Cluster，因此本项没有 `LevelValue`。接口与来源见 [README](../README.md#43-室外-so₂-单项评级)。
 
-### 4.4 室外花粉负荷
-
-花粉独立评级，输入为对应类别或种类的日平均浓度（粒/m³）。四档来自所选 NAB 或 MeteoSwiss 表；零值“未检出”和正值总花粉“无法评级”为产品处理规则。花粉不参与空气质量整体评级，也无 Matter 等级映射。
-
-| NAB 类型 | 低 | 中 | 高 | 极高 |
-| --- | ---: | ---: | ---: | ---: |
-| 树木 | 1–14 | 15–89 | 90–1499 | ≥1500 |
-| 禾草 | 1–4 | 5–19 | 20–199 | ≥200 |
-| 杂草 | 1–9 | 10–49 | 50–499 | ≥500 |
-
-| MeteoSwiss 类型 | 低 | 中 | 高 | 极高 |
-| --- | ---: | ---: | ---: | ---: |
-| 榛树、桤木、鹅耳枥 | 1–10 | 11–69 | 70–249 | ≥250 |
-| 白蜡树 | 1–10 | 11–99 | 100–349 | ≥350 |
-| 桦树 | 1–10 | 11–69 | 70–299 | ≥300 |
-| 悬铃木 | 1–49 | 50–99 | 100–399 | ≥400 |
-| 橡树、山毛榉 | 1–49 | 50–129 | 130–399 | ≥400 |
-| 栗树 | 1–99 | 100–199 | 200–699 | ≥700 |
-| 禾草 | 1–19 | 20–49 | 50–149 | ≥150 |
-| 酸模、车前草 | 1–14 | 15–24 | 25–59 | ≥60 |
-| 蒿属 | 1–5 | 6–14 | 15–49 | ≥50 |
-| 豚草 | 1–5 | 6–10 | 11–39 | ≥40 |
-
-有效正值小数直接按下档起点比较；例如桦树 10.5 为低、11 为中。具体接口、类型名称和不匹配输入处理见 [pollen_rating.h](../c/pollen_rating.h)。来源：[NAB](https://pollenandmold.stlouisco.com/html/PollenLevels.html)、[MeteoSwiss](https://www.meteoswiss.admin.ch/dam/jcr%3A43b4f361-8bc1-4af7-a232-c126de0f2f80/Belastungsklassen-der-allergenen-Pollenarten_E.pdf)。
-
-### 4.5 紫外线指数（UVI）
+### 4.4 紫外线指数（UVI）
 
 WHO 全球太阳紫外线指数五档；算法输入已测量或预报的全球太阳 UVI（无量纲），`uv_index_rate()` 不从 lux 或未加权辐照度推算 UVI。
 
@@ -282,7 +256,7 @@ WHO 全球太阳紫外线指数五档；算法输入已测量或预报的全球�
 
 函数对非负小数按报告整数的最近值分档：2.5、5.5、7.5、10.5 归入高一档，恰好半整数向上；负值、NaN、无穷大返回 `UV_INDEX_UNKNOWN`。日最大值与当前值须分别标注；不参与空气质量、照度或室外综合评级。详见 [README](../README.md#45-室外紫外线指数uvi)。来源：[WHO 实用指南](https://iris.who.int/bitstream/handle/10665/42459/9241590076.pdf#page=6)。
 
-### 4.6 外部空气质量指数：AQI
+### 4.5 外部空气质量指数：AQI
 
 `outdoor_index_rating.h/.c` 只接收外部按中国 HJ 633—2026 或美国 EPA AQI 发布的整数指数，不从设备污染物浓度重新计算综合指数。调用方负责确认来源、地点、更新时间和时段，并区分当前值、日报与预报。
 
@@ -309,7 +283,7 @@ const char *label = env_text_get_rating("zh-Hans", "aqi_epa", grade, "label");
 
 来源：[HJ 633—2026](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/t20260225_1144441.shtml)、[EPA AQI 技术指南](https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf)。
 
-### 4.7 室外 NO₂ 单项评级
+### 4.6 室外 NO₂ 单项评级
 
 `air_rate_no2_eea()`、`air_rate_no2_hj_hourly()`、`air_rate_no2_hj_daily()`、`air_rate_no2_epa()` 返回独立单项六档，不加入室内整体评级，不重新计算外部 AQI，也不提供 Matter LevelValue 映射。
 

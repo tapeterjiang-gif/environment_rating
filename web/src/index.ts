@@ -23,27 +23,6 @@ export const ConcentrationLevel = {
 export type ConcentrationLevel =
   typeof ConcentrationLevel[keyof typeof ConcentrationLevel];
 
-export const PollenStandard = {
-  nab: "nab",
-  meteoswiss: "meteoswiss"
-} as const;
-export type PollenStandard = typeof PollenStandard[keyof typeof PollenStandard];
-
-export const PollenType = {
-  unknown: "unknown", total: "total", tree: "tree", grass: "grass",
-  weed: "weed", hazel: "hazel", alder: "alder", ash: "ash",
-  birch: "birch", hornbeam: "hornbeam", plane: "plane", oak: "oak",
-  beech: "beech", chestnut: "chestnut", sorrel: "sorrel",
-  plantain: "plantain", mugwort: "mugwort", ragweed: "ragweed"
-} as const;
-export type PollenType = typeof PollenType[keyof typeof PollenType];
-
-export const PollenRating = {
-  unknown: "unknown", absent: "absent", low: "low",
-  moderate: "moderate", high: "high", veryHigh: "very-high"
-} as const;
-export type PollenRating = typeof PollenRating[keyof typeof PollenRating];
-
 export const UVIndexRating = {
   unknown: "unknown", low: "low", moderate: "moderate",
   high: "high", veryHigh: "very-high", extreme: "extreme"
@@ -155,7 +134,6 @@ export const EnvironmentParameter = {
   co: "co",
   so2: "so2",
   no2: "no2",
-  pollen: "pollen",
   uvIndex: "uv-index"
 } as const;
 export type EnvironmentParameter =
@@ -176,7 +154,6 @@ const materialIconNames: Readonly<Record<EnvironmentParameter, string>> =
     [EnvironmentParameter.co]: "detector_smoke",
     [EnvironmentParameter.so2]: "foggy",
     [EnvironmentParameter.no2]: "directions_car",
-    [EnvironmentParameter.pollen]: "local_florist",
     [EnvironmentParameter.uvIndex]: "flare"
   });
 
@@ -225,19 +202,6 @@ const concentrationLevelValues = [
   ConcentrationLevel.critical
 ] as const;
 
-const pollenStandardValues = [PollenStandard.nab, PollenStandard.meteoswiss] as const;
-const pollenTypeValues = [
-  PollenType.unknown, PollenType.total, PollenType.tree, PollenType.grass,
-  PollenType.weed, PollenType.hazel, PollenType.alder, PollenType.ash,
-  PollenType.birch, PollenType.hornbeam, PollenType.plane, PollenType.oak,
-  PollenType.beech, PollenType.chestnut, PollenType.sorrel,
-  PollenType.plantain, PollenType.mugwort, PollenType.ragweed
-] as const;
-const pollenRatingValues = [
-  PollenRating.unknown, PollenRating.absent, PollenRating.low,
-  PollenRating.moderate, PollenRating.high, PollenRating.veryHigh
-] as const;
-
 const uvIndexRatingValues = [
   UVIndexRating.unknown, UVIndexRating.low, UVIndexRating.moderate,
   UVIndexRating.high, UVIndexRating.veryHigh, UVIndexRating.extreme
@@ -282,7 +246,6 @@ const illuminanceRatingValues = [
 
 interface NativeModule {
   _outdoor_index_rate(standard: number, value: number): number;
-  _pollen_rate(standard: number, type: number, concentration: number): number;
   _uv_index_rate(uvi: number): number;
   _air_level_co2(value: number): number;
   _air_level_pm25(standard: number, value: number): number;
@@ -438,11 +401,6 @@ export interface SoundLightRatingApi {
   illuminance(lux: number): IlluminanceRating;
 }
 
-export interface PollenRatingApi {
-  /** Daily mean grains/m³; standard and measured taxon/group must match. */
-  rate(concentration: number, type: PollenType, standard: PollenStandard): PollenRating;
-}
-
 export interface UVIndexRatingApi {
   /** Global Solar UVI, rounded to the nearest integer for WHO categories. */
   rate(uvi: number): UVIndexRating;
@@ -475,7 +433,6 @@ export interface EnvironmentRating {
   readonly air: AirRatingApi;
   readonly thermal: ThermalComfortApi;
   readonly soundLight: SoundLightRatingApi;
-  readonly pollen: PollenRatingApi;
   readonly uvIndex: UVIndexRatingApi;
   readonly outdoorIndex: OutdoorIndexApi;
   readonly colors: EnvironmentColorsApi;
@@ -508,7 +465,6 @@ function environmentParameterValue(parameter: EnvironmentParameter): number {
     case EnvironmentParameter.co: return 10;
     case EnvironmentParameter.so2: return 11;
     case EnvironmentParameter.no2: return 14;
-    case EnvironmentParameter.pollen: return 12;
     case EnvironmentParameter.uvIndex: return 13;
     default: return -1;
   }
@@ -705,17 +661,6 @@ function createSoundLightApi(native: NativeModule): SoundLightRatingApi {
   });
 }
 
-function createPollenApi(native: NativeModule): PollenRatingApi {
-  return Object.freeze({
-    rate: (concentration: number, type: PollenType, standard: PollenStandard) =>
-      enumValue(pollenRatingValues, native._pollen_rate(
-        valueIndex(pollenStandardValues, standard),
-        valueIndex(pollenTypeValues, type),
-        numeric(concentration)
-      ))
-  });
-}
-
 function createUVIndexApi(native: NativeModule): UVIndexRatingApi {
   return Object.freeze({
     rate: (uvi: number) =>
@@ -807,7 +752,6 @@ export async function createEnvironmentRating(
     air: createAirApi(native),
     thermal: createThermalApi(native),
     soundLight: createSoundLightApi(native),
-    pollen: createPollenApi(native),
     uvIndex: createUVIndexApi(native),
     outdoorIndex: Object.freeze({
       rate: (value: number, standard: OutdoorIndexStandard) => enumValue(

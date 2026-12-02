@@ -9,7 +9,7 @@ The `content/` directory is the single source for metric descriptions and rating
 
 Fields follow `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`. Call `description` “Description” below the metric name, `advice` “Interpretation” in the general card inside the rating section, and rating `summary` / `detail` “Advice”. The latter provide short and full versions respectively; write the short version independently for small screens. Do not truncate a long paragraph to create a short message at runtime.
 
-Temperature and PMV have separate IDs: `temperature` provides reading information; `pmv` has the seven thermal sensation ratings. `tvoc` has no ratings. For pollen, `unknown` means it cannot be rated, while `absent` means a zero count was measured. Every rated metric includes Unknown copy.
+Temperature and PMV have separate IDs: `temperature` provides reading information; `pmv` has the seven thermal sensation ratings. `tvoc` has no ratings. Every rated metric includes Unknown copy.
 
 ## Updating and generating
 

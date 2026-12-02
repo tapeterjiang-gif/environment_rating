@@ -295,27 +295,6 @@
   <string name="env_pmv_rating_warm_detail" formatted="false">現在の推定では暖かめです。衣服、扇風機、冷房で調整し、換気する前に屋外の空気や温度を確認しましょう。</string>
   <string name="env_pmv_rating_warm_label" formatted="false">暖かい</string>
   <string name="env_pmv_rating_warm_summary" formatted="false">現在の推定では暖かめです。衣服、扇風機、冷房で調整し、換気する前に屋外の空気や温度を確認しましょう。</string>
-  <string name="env_pollen_advice" formatted="false">花粉に敏感な方は、値とご自身の反応を合わせて見ましょう。花粉が多いときは窓を長く開けず、外出後に上着を替えるなどの工夫ができます。同じ数でも花粉の種類で感じ方は変わります。</string>
-  <string name="env_pollen_description" formatted="false">花粉値は空気の単位体積中の花粉数です。種類によってアレルゲン性と評価境界が異なります。敏感な方は自身の反応を踏まえて外出を計画できます。種類のない総数だけでは負荷段階を判断できません。</string>
-  <string name="env_pollen_name" formatted="false">花粉</string>
-  <string name="env_pollen_rating_absent_detail" formatted="false">今回の花粉測定数はゼロです。今回の試料の結果であり、周辺に常に花粉がないとは限りません。外出時は地域の予報も確認しましょう。</string>
-  <string name="env_pollen_rating_absent_label" formatted="false">未検出</string>
-  <string name="env_pollen_rating_absent_summary" formatted="false">今回の花粉測定数はゼロです。今回の試料の結果であり、周辺に常に花粉がないとは限りません。外出時は地域の予報も確認しましょう。</string>
-  <string name="env_pollen_rating_high_detail" formatted="false">現在の測定値では、花粉量が高い状態です。敏感な方は外出予定に注意してください。この種類に敏感な場合は長い屋外活動や窓開けを控え、帰宅後に上着を替えるなど工夫しましょう。</string>
-  <string name="env_pollen_rating_high_label" formatted="false">高い</string>
-  <string name="env_pollen_rating_high_summary" formatted="false">現在の測定値では、花粉量が高い状態です。この種類に敏感な場合は長い屋外活動や窓開けを控え、帰宅後に上着を替えるなど工夫しましょう。</string>
-  <string name="env_pollen_rating_low_detail" formatted="false">現在の測定値では、この種類の花粉量は低い状態です。自身の敏感さに合わせて活動を決めましょう。少ない場合でも反応には個人差があります。</string>
-  <string name="env_pollen_rating_low_label" formatted="false">低い</string>
-  <string name="env_pollen_rating_low_summary" formatted="false">現在の測定値では、この種類の花粉量は低い状態です。自身の敏感さに合わせて活動を決めましょう。少ない場合でも反応には個人差があります。</string>
-  <string name="env_pollen_rating_moderate_detail" formatted="false">現在の測定値では、花粉量は中程度です。敏感な方は体調の変化に注意してください。外出前に地域の予報を確認し、自身の反応に合わせて屋外で過ごす時間を調整しましょう。</string>
-  <string name="env_pollen_rating_moderate_label" formatted="false">中程度</string>
-  <string name="env_pollen_rating_moderate_summary" formatted="false">現在の測定値では、花粉量は中程度です。外出前に地域の予報を確認し、自身の反応に合わせて屋外で過ごす時間を調整しましょう。</string>
-  <string name="env_pollen_rating_unknown_detail" formatted="false">現在、信頼できる測定値がありません。</string>
-  <string name="env_pollen_rating_unknown_label" formatted="false">不明</string>
-  <string name="env_pollen_rating_unknown_summary" formatted="false">現在、信頼できる測定値がありません。</string>
-  <string name="env_pollen_rating_very_high_detail" formatted="false">現在の測定値では、花粉量が極めて高い状態です。敏感な方は対策に注意してください。この種類に敏感な場合は不要な接触を減らし、地域の予報に合わせて外出や換気を調整しましょう。</string>
-  <string name="env_pollen_rating_very_high_label" formatted="false">極めて高い</string>
-  <string name="env_pollen_rating_very_high_summary" formatted="false">現在の測定値では、花粉量が極めて高い状態です。この種類に敏感な場合は不要な接触を減らし、地域の予報に合わせて外出や換気を調整しましょう。</string>
   <string name="env_so2_advice" formatted="false">屋外のSO₂が高いときは、汚染の多い場所での滞在を減らし、空気の良い時間に活動しましょう。換気も屋外の値を踏まえ、高濃度のときはむやみに窓を開けないでください。</string>
   <string name="env_so2_description" formatted="false">二酸化硫黄は主に硫黄を含む燃料の燃焼や一部の工業排出に関係し、呼吸に影響することがあります。基準の平均時間に沿って読み取り、高い場合は地域の案内に応じて曝露を減らします。</string>
   <string name="env_so2_name" formatted="false">二酸化硫黄 SO₂</string>
@@ -374,14 +353,6 @@
   <string name="env_standard_iso_7730_2025_name" formatted="false">ISO 7730:2025</string>
   <string name="env_standard_iso_7730_2025_organization" formatted="false">国際標準化機構（ISO）</string>
   <string name="env_standard_iso_7730_2025_organization_1" formatted="false">国際標準化機構（ISO）</string>
-  <string name="env_standard_meteoswiss_pollen_description" formatted="false">MeteoSwissはカバノキ、イネ科、ブタクサなどの種類とアレルゲン性に応じて濃度境界を設けます。本製品は対応する種類の日平均負荷を示します。EU統一基準ではなく、個人のアレルギー反応を予測するものでもありません。</string>
-  <string name="env_standard_meteoswiss_pollen_name" formatted="false">MeteoSwiss 花粉量区分</string>
-  <string name="env_standard_meteoswiss_pollen_organization" formatted="false">スイス連邦気象・気候局</string>
-  <string name="env_standard_meteoswiss_pollen_organization_1" formatted="false">スイス連邦気象・気候局</string>
-  <string name="env_standard_nab_pollen_description" formatted="false">米国National Allergy Bureauは樹木、イネ科、雑草などの分類別に花粉濃度を監視します。本製品は日平均の境界から低い・中程度・高い・非常に高いの4段階を示します。未分類の総数に特定分類の境界は適用できません。</string>
-  <string name="env_standard_nab_pollen_name" formatted="false">NAB 花粉レベル</string>
-  <string name="env_standard_nab_pollen_organization" formatted="false">米国 National Allergy Bureau（NAB）</string>
-  <string name="env_standard_nab_pollen_organization_1" formatted="false">米国 National Allergy Bureau（NAB）</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">カリフォルニア州OEHHAの参考曝露レベルは健康リスク評価に用いられ、ホルムアルデヒドの1時間急性参考値は0.055 mg/m³です。本製品は選択肢として提供します。米国全体の法的限度値ではなく、6段階も製品の対応付けです。</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">カリフォルニア OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">カリフォルニア州環境健康有害性評価局（OEHHA）</string>

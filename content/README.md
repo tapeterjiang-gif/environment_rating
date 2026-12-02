@@ -9,7 +9,7 @@
 
 JSON 结构为 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。`description` 称为“说明”，展示于指标名称下方；`advice` 称为“解读”，展示于“分档提示”内的总述卡片；各档位后的 `summary` / `detail` 称为“建议”，分别用于简短与完整展示。小屏优先使用简短建议，详情界面显示说明、解读及完整建议。不要在运行时截断长段落来制作短文案。
 
-温度与 PMV 使用不同 ID：`temperature` 只有读数说明，`pmv` 才有七点冷热感评级。TVOC（`tvoc`）没有评级。花粉的 `unknown` 表示无法评级，`absent` 表示已测得零值。所有有效评级均有 `unknown` 文案。
+温度与 PMV 使用不同 ID：`temperature` 只有读数说明，`pmv` 才有七点冷热感评级。TVOC（`tvoc`）没有评级。所有有效评级均有 `unknown` 文案。
 
 ## 更新和生成
 
@@ -48,7 +48,7 @@ env_co2_rating_moderate_detail
 
 ## 评级标准说明
 
-四个语言源文件的 `standards` 节点提供 16 套标准的 `name`（名称）、`description`（简介）、`organization`（发布组织）。稳定 ID 与出处、组织官网链接见 `manifest.json` 的 `standards`。
+四个语言源文件的 `standards` 节点提供 14 套标准的 `name`（名称）、`description`（简介）、`organization`（发布组织）。稳定 ID 与出处、组织官网链接见 `manifest.json` 的 `standards`。
 
 各平台的文本键为 `env_standard_who_uv_index_name`、`env_standard_who_uv_index_description`、`env_standard_who_uv_index_organization`。多组织标准还生成带序号的 `organization_1`、`organization_2`，便于分别展示官网链接。Web 可调用 `getStandard('zh-Hans', 'who_uv_index')` 取得三项文字；固件可用 `env_text_get()` 查询相同键。
 

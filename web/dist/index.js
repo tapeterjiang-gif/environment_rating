@@ -17,21 +17,6 @@ export const ConcentrationLevel = {
     high: "high",
     critical: "critical"
 };
-export const PollenStandard = {
-    nab: "nab",
-    meteoswiss: "meteoswiss"
-};
-export const PollenType = {
-    unknown: "unknown", total: "total", tree: "tree", grass: "grass",
-    weed: "weed", hazel: "hazel", alder: "alder", ash: "ash",
-    birch: "birch", hornbeam: "hornbeam", plane: "plane", oak: "oak",
-    beech: "beech", chestnut: "chestnut", sorrel: "sorrel",
-    plantain: "plantain", mugwort: "mugwort", ragweed: "ragweed"
-};
-export const PollenRating = {
-    unknown: "unknown", absent: "absent", low: "low",
-    moderate: "moderate", high: "high", veryHigh: "very-high"
-};
 export const UVIndexRating = {
     unknown: "unknown", low: "low", moderate: "moderate",
     high: "high", veryHigh: "very-high", extreme: "extreme"
@@ -112,7 +97,6 @@ export const EnvironmentParameter = {
     co: "co",
     so2: "so2",
     no2: "no2",
-    pollen: "pollen",
     uvIndex: "uv-index"
 };
 const materialIconNames = Object.freeze({
@@ -129,7 +113,6 @@ const materialIconNames = Object.freeze({
     [EnvironmentParameter.co]: "detector_smoke",
     [EnvironmentParameter.so2]: "foggy",
     [EnvironmentParameter.no2]: "directions_car",
-    [EnvironmentParameter.pollen]: "local_florist",
     [EnvironmentParameter.uvIndex]: "flare"
 });
 /** Material Symbols Rounded icon used by Web and other non-Apple UIs. */
@@ -157,18 +140,6 @@ const concentrationLevelValues = [
     ConcentrationLevel.medium,
     ConcentrationLevel.high,
     ConcentrationLevel.critical
-];
-const pollenStandardValues = [PollenStandard.nab, PollenStandard.meteoswiss];
-const pollenTypeValues = [
-    PollenType.unknown, PollenType.total, PollenType.tree, PollenType.grass,
-    PollenType.weed, PollenType.hazel, PollenType.alder, PollenType.ash,
-    PollenType.birch, PollenType.hornbeam, PollenType.plane, PollenType.oak,
-    PollenType.beech, PollenType.chestnut, PollenType.sorrel,
-    PollenType.plantain, PollenType.mugwort, PollenType.ragweed
-];
-const pollenRatingValues = [
-    PollenRating.unknown, PollenRating.absent, PollenRating.low,
-    PollenRating.moderate, PollenRating.high, PollenRating.veryHigh
 ];
 const uvIndexRatingValues = [
     UVIndexRating.unknown, UVIndexRating.low, UVIndexRating.moderate,
@@ -231,7 +202,6 @@ function environmentParameterValue(parameter) {
         case EnvironmentParameter.co: return 10;
         case EnvironmentParameter.so2: return 11;
         case EnvironmentParameter.no2: return 14;
-        case EnvironmentParameter.pollen: return 12;
         case EnvironmentParameter.uvIndex: return 13;
         default: return -1;
     }
@@ -337,11 +307,6 @@ function createSoundLightApi(native) {
         illuminance: (lux) => enumValue(illuminanceRatingValues, native._illuminance_rate(numeric(lux)))
     });
 }
-function createPollenApi(native) {
-    return Object.freeze({
-        rate: (concentration, type, standard) => enumValue(pollenRatingValues, native._pollen_rate(valueIndex(pollenStandardValues, standard), valueIndex(pollenTypeValues, type), numeric(concentration)))
-    });
-}
 function createUVIndexApi(native) {
     return Object.freeze({
         rate: (uvi) => enumValue(uvIndexRatingValues, native._uv_index_rate(numeric(uvi)))
@@ -417,7 +382,6 @@ export async function createEnvironmentRating(options = {}) {
         air: createAirApi(native),
         thermal: createThermalApi(native),
         soundLight: createSoundLightApi(native),
-        pollen: createPollenApi(native),
         uvIndex: createUVIndexApi(native),
         outdoorIndex: Object.freeze({
             rate: (value, standard) => enumValue(outdoorIndexGrades, native._outdoor_index_rate(valueIndex(outdoorIndexStandards, standard), numeric(value)))

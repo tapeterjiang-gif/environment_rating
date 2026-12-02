@@ -181,15 +181,6 @@ details > div { padding: 0 18px 18px; }
 .outdoor-pollutant .standard-switcher.four-option { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .outdoor-rule { margin: 12px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
 .outdoor-pollutant .metric-scale .unavailable { --bg:#F1F5F9; --label:#64748B; }
-.pollen-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 16px; }
-.pollen-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.88); }
-.pollen-table { width: 100%; min-width: 540px; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
-.pollen-table caption { padding: 15px 17px 4px; color: var(--ink); font-weight: 700; text-align: left; }
-.pollen-table th, .pollen-table td { padding: 10px 17px; border-bottom: 1px solid var(--line); }
-.pollen-table tbody tr:last-child th, .pollen-table tbody tr:last-child td { border-bottom: 0; }
-.pollen-table thead { color: var(--muted); background: #edf8f8; }
-.pollen-table tbody tr:hover { background: #f4fbfa; }
-.pollen-note { margin-top: 12px; color: var(--muted); font-size: .91rem; }
 .standard-group { margin-top: 30px; }
 .standard-group > h3 { margin: 0 0 12px; font-size: 1.28rem; }
 .standards.detailed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -311,7 +302,7 @@ details > div { padding: 0 18px 18px; }
 .metrics-page .pmv-scale, .metrics-page .humidity-scale, .metrics-page .metric-scale { gap: 7px; }
 .metrics-page .metric-scale > div, .metrics-page .pmv-scale > div, .metrics-page .humidity-scale > div { min-height: 70px; gap: 5px; font-variant-numeric: tabular-nums; }
 .metrics-page .note { font-size: .88rem; line-height: 1.75; background: #f5f9fa; }
-.metrics-page .outdoor-rule, .metrics-page .pollen-note { font-size: .83rem; }
+.metrics-page .outdoor-rule { font-size: .83rem; }
 .metrics-page .page-footer { margin-top: 24px; }
 @media (max-width: 850px) {
   .metrics-page .chapter { padding: 26px; }
@@ -332,8 +323,6 @@ details > div { padding: 0 18px 18px; }
   .metrics-page .metric-scale > div, .metrics-page .pmv-scale > div, .metrics-page .humidity-scale > div { padding: 10px; }
   .metrics-page .humidity-scale { grid-template-columns: 1fr; }
   .metrics-page .humidity-scale > div { min-height: 46px; flex-direction: row; align-items: center; justify-content: space-between; }
-  .metrics-page .pollen-table { min-width: 470px; }
-  .metrics-page .pollen-table th, .metrics-page .pollen-table td { padding: 9px 11px; }
 }
 .metrics-page .subsection[id] { scroll-margin-top: 170px; }
 @media (max-width: 620px) {
@@ -572,12 +561,6 @@ details > div { padding: 0 18px 18px; }
   .developer-chapter pre code { font-size: .73rem; }
 }
 
-.pollen-scale { margin: 18px 0; }
-.pollen-table thead th:nth-child(2), .pollen-table tbody td:nth-child(2) { background: #DCFCE7; color: #14532D; }
-.pollen-table thead th:nth-child(3), .pollen-table tbody td:nth-child(3) { background: #FEF9C3; color: #713F12; }
-.pollen-table thead th:nth-child(4), .pollen-table tbody td:nth-child(4) { background: #FFEDD5; color: #7C2D12; }
-.pollen-table thead th:nth-child(5), .pollen-table tbody td:nth-child(5) { background: #FEE2E2; color: #7F1D1D; }
-.pollen-table td + td, .pollen-table thead th + th { border-left: 2px solid #fff; }
 
 .download-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 20px; }
 .download-card { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: #f7fafb; text-decoration: none; transition: border-color .15s, background-color .15s; }

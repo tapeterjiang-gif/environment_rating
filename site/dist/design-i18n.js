@@ -1,4 +1,3 @@
-// Design page UI only. Metric copy is generated from content/*.json.
 window.ENV_DESIGN_I18N = {
   "en": {
     "查找环境参数的图标资源、颜色值与各评级的建议解读文案。": "Find icon assets, color values, and suggested explanatory copy for every rating.",
@@ -25,7 +24,6 @@ window.ENV_DESIGN_I18N = {
     "PMV 冷热感": "PMV thermal sensation",
     "照度": "Illuminance",
     "CO₂ 通风提示": "CO₂ ventilation guidance",
-    "花粉负荷": "Pollen load",
     "“未知”统一说明为“当前暂无可信读数”，不使用好坏等级色。空气污染物的六档文案可替换为具体指标名称；CO₂ 使用独立的三档通风提示。": "Use “No reliable reading is available” for Unknown, without a good or bad rating color. The six pollutant messages can name the specific metric; CO₂ uses its own three ventilation levels.",
     "查看各指标分档 →": "View metric rating bands →",
     "温暖橙": "Warm orange",
@@ -40,7 +38,6 @@ window.ENV_DESIGN_I18N = {
     "臭氧蓝": "Ozone blue",
     "石墨灰": "Graphite gray",
     "硫磺金": "Sulfur gold",
-    "花粉草绿": "Pollen green",
     "紫外紫": "UV purple",
     "未知": "Unknown",
     "六档 + 未知": "Six levels + Unknown",
@@ -84,7 +81,6 @@ window.ENV_DESIGN_I18N = {
     "PMV 冷热感": "PMVの温冷感",
     "照度": "照度",
     "CO₂ 通风提示": "CO₂換気案内",
-    "花粉负荷": "花粉量",
     "“未知”统一说明为“当前暂无可信读数”，不使用好坏等级色。空气污染物的六档文案可替换为具体指标名称；CO₂ 使用独立的三档通风提示。": "「不明」は「現在、信頼できる測定値がありません」と説明し、良否の状態色は使いません。汚染物質の6段階文言には具体的な指標名を入れられます。CO₂には独立した3段階の換気案内を使います。",
     "查看各指标分档 →": "各指標の評価区分を見る →",
     "温暖橙": "ウォームオレンジ",
@@ -99,7 +95,6 @@ window.ENV_DESIGN_I18N = {
     "臭氧蓝": "オゾンブルー",
     "石墨灰": "グラファイトグレー",
     "硫磺金": "サルファーゴールド",
-    "花粉草绿": "ポレングリーン",
     "紫外紫": "UVパープル",
     "未知": "不明",
     "六档 + 未知": "6段階＋不明",
@@ -143,7 +138,6 @@ window.ENV_DESIGN_I18N = {
     "PMV 冷热感": "PMV 冷熱感",
     "照度": "照度",
     "CO₂ 通风提示": "CO₂ 通風提示",
-    "花粉负荷": "花粉負荷",
     "“未知”统一说明为“当前暂无可信读数”，不使用好坏等级色。空气污染物的六档文案可替换为具体指标名称；CO₂ 使用独立的三档通风提示。": "「未知」統一說明為「目前沒有可信的讀數」，不使用好壞等級色。空氣污染物的六檔文字可代入具體指標名稱；CO₂ 使用獨立的三檔通風提示。",
     "查看各指标分档 →": "查看各指標分檔 →",
     "温暖橙": "溫暖橙",
@@ -158,7 +152,6 @@ window.ENV_DESIGN_I18N = {
     "臭氧蓝": "臭氧藍",
     "石墨灰": "石墨灰",
     "硫磺金": "硫磺金",
-    "花粉草绿": "花粉草綠",
     "紫外紫": "紫外紫",
     "未知": "未知",
     "六档 + 未知": "六檔＋未知",

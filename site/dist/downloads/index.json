@@ -1,14 +1,13 @@
 {
   "all": {
     "file": "environment-copy-all.zip",
-    "bytes": 1868740,
-    "sha256": "408e00af5984903d58c8f6187ecf49eace627f763ddb85414731f05e859c5aa5",
+    "bytes": 1734976,
+    "sha256": "af2bc1aef5ee088c301a725a8208e7f60bd71ab9fa6f26dd87258e94f18ea142",
     "files": [
       "c/air_quality_rating.h",
       "c/environment_text.c",
       "c/environment_text.h",
       "c/outdoor_index_rating.h",
-      "c/pollen_rating.h",
       "c/sound_light_rating.h",
       "c/thermal_comfort.h",
       "c/uv_index_rating.h",
@@ -42,16 +41,16 @@
   },
   "ios": {
     "file": "environment-copy-ios.zip",
-    "bytes": 414423,
-    "sha256": "a131f9e549b3c482f42070fdb199da4cc754f30d5b8220ded6e0233b07739df9",
+    "bytes": 385141,
+    "sha256": "493064f5fc2d3443b0f53e24659d47423edbd12fa0dc262438de8da0b9a6f26d",
     "files": [
       "EnvironmentCopy.xcstrings"
     ]
   },
   "android": {
     "file": "environment-copy-android.zip",
-    "bytes": 294096,
-    "sha256": "e676d315775f08849883ac60c48240bba806263e153b9fc4f5e354369d0ff8d7",
+    "bytes": 272822,
+    "sha256": "b283e294db12aa15b99d75294b3f6f79a4cadd14ed7b56e712f9d711dca928f1",
     "files": [
       "res/values-b+zh+Hans/environment_copy.xml",
       "res/values-b+zh+Hant/environment_copy.xml",
@@ -61,8 +60,8 @@
   },
   "web": {
     "file": "environment-copy-web.zip",
-    "bytes": 660751,
-    "sha256": "54aa9dcfeae3d516f19e56fa8cde36e08d6cf5b3aa8f7a9b1f5b407f68e0b65c",
+    "bytes": 612284,
+    "sha256": "8b6eb095dee53dfabb5064c90c219a664ffbb338f5b54d0b7b08265f843f6403",
     "files": [
       "en.json",
       "environment-copy.d.ts",
@@ -75,14 +74,13 @@
   },
   "lvgl": {
     "file": "environment-copy-lvgl.zip",
-    "bytes": 232460,
-    "sha256": "56d71909f0080f6788b3430f84499a4314a9ff4946c25c38a552d86c2e7ffe5a",
+    "bytes": 215100,
+    "sha256": "0bb76153412412f21ae629836568799a27192b9eefb148e2d0a70c66415df53f",
     "files": [
       "c/air_quality_rating.h",
       "c/environment_text.c",
       "c/environment_text.h",
       "c/outdoor_index_rating.h",
-      "c/pollen_rating.h",
       "c/sound_light_rating.h",
       "c/thermal_comfort.h",
       "c/uv_index_rating.h",

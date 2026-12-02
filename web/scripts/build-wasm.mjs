@@ -25,7 +25,6 @@ const iconFiles = [
   "detector_smoke.svg",
   "foggy.svg",
   "directions_car.svg",
-  "local_florist.svg",
   "flare.svg",
   "LICENSE"
 ];
@@ -57,7 +56,6 @@ const exportedFunctions = [
   "_air_rate_so2_hj_hourly",
   "_air_rate_so2_hj_daily",
   "_air_rate_so2_epa",
-  "_pollen_rate",
   "_uv_index_rate",
   "_outdoor_index_rate",
   "_air_rate_all",
@@ -90,7 +88,6 @@ const args = [
   join(projectDirectory, "c", "thermal_comfort.c"),
   join(projectDirectory, "c", "sound_light_rating.c"),
   join(projectDirectory, "c", "environment_color.c"),
-  join(projectDirectory, "c", "pollen_rating.c"),
   join(projectDirectory, "c", "uv_index_rating.c"),
   join(projectDirectory, "c", "outdoor_index_rating.c"),
   "-O3",

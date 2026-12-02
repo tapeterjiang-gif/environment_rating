@@ -37,7 +37,7 @@ if (guide.includes('href="#standards">评级依据</a>')) {
   throw new Error("The guide navigation still links to standards");
 }
 const navigation = (page) => [...page.matchAll(/<div class="nav-links">([\s\S]*?)<\/div>/g)][0]?.[1].replace(/ aria-current="page"/g, "");
-if ((guide.match(/class="standard-metrics"/g) ?? []).length !== 16) throw new Error("A standard lacks metric associations");
+if ((guide.match(/class="standard-metrics"/g) ?? []).length !== 14) throw new Error("A standard lacks metric associations");
 const sharedNavigation = '<a href="index.html">评级方法</a><a href="indicators.html">指标解读</a><a href="design.html">设计参考</a><a href="developer.html">开发参考</a>';
 for (const [name, page] of [["guide", guide], ["detail", detail], ["design", design], ["developer", developer]]) {
   if (navigation(page) !== sharedNavigation) throw new Error(`${name} does not use shared navigation`);
@@ -45,7 +45,7 @@ for (const [name, page] of [["guide", guide], ["detail", detail], ["design", des
 if (guide.includes("id=\"color-principles\"") || guide.includes("identity-grid") || guide.includes("metric-scale")) {
   throw new Error("The guide still contains metric interpretation content");
 }
-if ((guide.match(/class="material-icon"/g) ?? []).length !== 10) throw new Error("Guide category icons are missing");
+if ((guide.match(/class="material-icon"/g) ?? []).length !== 9) throw new Error("Guide category icons are missing");
 if ([...guide.matchAll(/<span class="standard-org">([\s\S]*?)<\/span>/g)].some(([, content]) => !content.includes("<a href="))) {
   throw new Error("A standards body is missing its official website link");
 }
@@ -54,7 +54,7 @@ includesAll(detail, "indicators.html", [
   "环境指标解读", "id=\"thermal\"", "id=\"air\"", "id=\"sound-light\"", "id=\"outdoor\"",
   "PMV 七点冷热感", "相对湿度三档提示", "CO₂ 三档通风提示", "照度六档活动提示",
   "WHO 紫外线指数五档图示",
-  "id=\"uv-index\"", "id=\"pollen\""
+  "id=\"uv-index\""
 ]);
 if (detail.includes('identity-card') || detail.includes('scale-colors') || detail.includes('class="material-icon"')) throw new Error("Duplicate design resources remain in metric interpretation");
 if (detail.includes('class="icon-source"') || detail.includes('id="icon-sources"')) {
@@ -64,7 +64,7 @@ includesAll(design, "design.html", ["id=\"icon-resources\"", "id=\"color-resourc
 if (design.includes("<dt>Apple SF</dt>") || design.includes("developer.apple.com/sf-symbols")) {
   throw new Error("The design reference must use Material for non-custom icons on every platform");
 }
-if ((design.match(/<dt>Material<\/dt>/g) ?? []).length !== 12) throw new Error("Material icon references are incomplete");
+if ((design.match(/<dt>Material<\/dt>/g) ?? []).length !== 11) throw new Error("Material icon references are incomplete");
 const customCards = [...design.matchAll(/<article class="resource-card" data-icon-resource="custom"[\s\S]*?<\/article>/g)];
 if (customCards.length !== 3 || customCards.some(([card]) => /<dt>|PNG|Apple SF|<dt>Material<|device_thermostat|humidity_percentage|thermometer.medium|humidity.fill/.test(card))) {
   throw new Error("Custom metric icons must provide SVG previews and downloads only");
@@ -79,15 +79,15 @@ for (const [metric, folder] of [["temperature", "dany2"], ["humidity", "dany2"],
     throw new Error(`Custom SVG download missing: ${metric}`);
   }
 }
-if ((design.match(/class="resource-card"/g) ?? []).length !== 15) throw new Error("Design icon assets are incomplete");
-if ((design.match(/class="color-resource"/g) ?? []).length !== 15) throw new Error("Design identity colors are incomplete");
-if ((design.match(/class="metric-description"/g) ?? []).length !== 17) throw new Error("Design rating copy is incomplete");
+if ((design.match(/class="resource-card"/g) ?? []).length !== 14) throw new Error("Design icon assets are incomplete");
+if ((design.match(/class="color-resource"/g) ?? []).length !== 14) throw new Error("Design identity colors are incomplete");
+if ((design.match(/class="metric-description"/g) ?? []).length !== 16) throw new Error("Design rating copy is incomplete");
 for (const [group, options] of Object.entries({
   "outdoor-index": ["hj", "epa"],
   pm: ["eea", "hj", "epa"], hcho: ["who", "gbt", "oehha"],
   o3: ["eea", "hj", "epa"], co: ["hj", "epa"],
   no2: ["eea", "hj-hourly", "hj-daily", "epa"],
-  so2: ["eea", "hj-hourly", "hj-daily", "epa"], pollen: ["nab", "meteoswiss"]
+  so2: ["eea", "hj-hourly", "hj-daily", "epa"]
 })) {
   includesAll(detail, `${group} switcher`, [`data-standard-switcher="${group}"`, ...options.flatMap((option) => [
     `aria-controls="${group === "outdoor-index" ? "index" : group}-${option}-panel"`, `id="${group === "outdoor-index" ? "index" : group}-${option}-panel"`,

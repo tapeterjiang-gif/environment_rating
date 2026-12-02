@@ -3,7 +3,6 @@
 #include "air_quality_rating.h"
 #include "thermal_comfort.h"
 #include "sound_light_rating.h"
-#include "pollen_rating.h"
 #include "outdoor_index_rating.h"
 #include "uv_index_rating.h"
 #include <stddef.h>
@@ -42,25 +41,19 @@ typedef char env_copy_enum_28[(ILLUMINANCE_DAILY_ACTIVITY == 3) ? 1 : -1];
 typedef char env_copy_enum_29[(ILLUMINANCE_READING == 4) ? 1 : -1];
 typedef char env_copy_enum_30[(ILLUMINANCE_FOCUSED_ACTIVITY == 5) ? 1 : -1];
 typedef char env_copy_enum_31[(ILLUMINANCE_DETAIL_WORK == 6) ? 1 : -1];
-typedef char env_copy_enum_32[(POLLEN_UNKNOWN == 0) ? 1 : -1];
-typedef char env_copy_enum_33[(POLLEN_ABSENT == 1) ? 1 : -1];
-typedef char env_copy_enum_34[(POLLEN_LOW == 2) ? 1 : -1];
-typedef char env_copy_enum_35[(POLLEN_MODERATE == 3) ? 1 : -1];
-typedef char env_copy_enum_36[(POLLEN_HIGH == 4) ? 1 : -1];
-typedef char env_copy_enum_37[(POLLEN_VERY_HIGH == 5) ? 1 : -1];
-typedef char env_copy_enum_38[(UV_INDEX_UNKNOWN == 0) ? 1 : -1];
-typedef char env_copy_enum_39[(UV_INDEX_LOW == 1) ? 1 : -1];
-typedef char env_copy_enum_40[(UV_INDEX_MODERATE == 2) ? 1 : -1];
-typedef char env_copy_enum_41[(UV_INDEX_HIGH == 3) ? 1 : -1];
-typedef char env_copy_enum_42[(UV_INDEX_VERY_HIGH == 4) ? 1 : -1];
-typedef char env_copy_enum_43[(UV_INDEX_EXTREME == 5) ? 1 : -1];
-typedef char env_copy_enum_44[(OUTDOOR_INDEX_UNKNOWN == 0) ? 1 : -1];
-typedef char env_copy_enum_45[(OUTDOOR_INDEX_GRADE_1 == 1) ? 1 : -1];
-typedef char env_copy_enum_46[(OUTDOOR_INDEX_GRADE_2 == 2) ? 1 : -1];
-typedef char env_copy_enum_47[(OUTDOOR_INDEX_GRADE_3 == 3) ? 1 : -1];
-typedef char env_copy_enum_48[(OUTDOOR_INDEX_GRADE_4 == 4) ? 1 : -1];
-typedef char env_copy_enum_49[(OUTDOOR_INDEX_GRADE_5 == 5) ? 1 : -1];
-typedef char env_copy_enum_50[(OUTDOOR_INDEX_GRADE_6 == 6) ? 1 : -1];
+typedef char env_copy_enum_32[(UV_INDEX_UNKNOWN == 0) ? 1 : -1];
+typedef char env_copy_enum_33[(UV_INDEX_LOW == 1) ? 1 : -1];
+typedef char env_copy_enum_34[(UV_INDEX_MODERATE == 2) ? 1 : -1];
+typedef char env_copy_enum_35[(UV_INDEX_HIGH == 3) ? 1 : -1];
+typedef char env_copy_enum_36[(UV_INDEX_VERY_HIGH == 4) ? 1 : -1];
+typedef char env_copy_enum_37[(UV_INDEX_EXTREME == 5) ? 1 : -1];
+typedef char env_copy_enum_38[(OUTDOOR_INDEX_UNKNOWN == 0) ? 1 : -1];
+typedef char env_copy_enum_39[(OUTDOOR_INDEX_GRADE_1 == 1) ? 1 : -1];
+typedef char env_copy_enum_40[(OUTDOOR_INDEX_GRADE_2 == 2) ? 1 : -1];
+typedef char env_copy_enum_41[(OUTDOOR_INDEX_GRADE_3 == 3) ? 1 : -1];
+typedef char env_copy_enum_42[(OUTDOOR_INDEX_GRADE_4 == 4) ? 1 : -1];
+typedef char env_copy_enum_43[(OUTDOOR_INDEX_GRADE_5 == 5) ? 1 : -1];
+typedef char env_copy_enum_44[(OUTDOOR_INDEX_GRADE_6 == 6) ? 1 : -1];
 static const struct { const char *key; const char *text[4]; } texts[] = {
     { "env_aqi_epa_advice", { "请结合数据来源、地点和更新时间理解当前结果，并遵循当地发布的活动建议；不要将不同体系的相同数值视为相同空气状况。", "請參考資料來源、地點與更新時間理解目前結果，並遵循當地發布的活動建議；不同體系的相同數值不代表相同空氣狀況。", "Check the source, location and update time, and follow local activity advisories. Equal numbers across schemes do not indicate equal air conditions.", "情報源、場所、更新時刻を確認し、地域の活動案内を参考にしてください。異なる体系の同じ数値は同じ大気の状態を意味しません。" } },
     { "env_aqi_epa_description", { "接收外部按 US EPA 体系发布的 AQI 数值，保留美国原生六档。查看时应区分当前、日报或预报数据。", "接收外部依 US EPA 體系發布的 AQI 數值，保留美國原生六檔。查看時應區分目前、日報或預報資料。", "Accepts an external US EPA AQI with its six native categories. Distinguish current, daily and forecast data when reading it.", "外部のUS EPA AQIを受け取り、米国の6区分を保ちます。現在値、日報、予報の違いを確認してください。" } },
@@ -356,27 +349,6 @@ static const struct { const char *key; const char *text[4]; } texts[] = {
     { "env_pmv_rating_warm_detail", { "当前估计的冷热感偏暖，可减少保暖、使用风扇或适当降温；通风前先确认室外空气与温度是否合适。", "目前估計的冷熱感偏暖，可減少保暖、使用風扇或適當降溫；通風前先確認室外空氣與溫度是否合適。", "The current estimate is warm. Use lighter clothing, a fan, or cooling as needed; check outdoor air and temperature before ventilating.", "現在の推定では暖かめです。衣服、扇風機、冷房で調整し、換気する前に屋外の空気や温度を確認しましょう。" } },
     { "env_pmv_rating_warm_label", { "暖", "暖", "Warm", "暖かい" } },
     { "env_pmv_rating_warm_summary", { "当前估计的冷热感偏暖，可减少保暖、使用风扇或适当降温；通风前先确认室外空气与温度是否合适。", "目前估計的冷熱感偏暖，可減少保暖、使用風扇或適當降溫；通風前先確認室外空氣與溫度是否合適。", "The current estimate is warm. Use lighter clothing, a fan, or cooling as needed; check outdoor air and temperature before ventilating.", "現在の推定では暖かめです。衣服、扇風機、冷房で調整し、換気する前に屋外の空気や温度を確認しましょう。" } },
-    { "env_pollen_advice", { "对花粉敏感的话，可以把这项读数和自己的反应一起看。花粉较多时，减少长时间开窗，外出后更换外衣；同样的浓度，不同花粉类型带来的感受可能不同。", "對花粉敏感的話，可以把這項讀數與自己的反應一起看。花粉較多時，減少長時間開窗，外出後更換外衣；同樣的濃度，不同花粉類型帶來的感受可能不同。", "If you are sensitive to pollen, read the count alongside your own reactions. When pollen is abundant, avoid leaving windows open for long and change outer clothing after going out. Different pollen types can affect you differently at the same count.", "花粉に敏感な方は、値とご自身の反応を合わせて見ましょう。花粉が多いときは窓を長く開けず、外出後に上着を替えるなどの工夫ができます。同じ数でも花粉の種類で感じ方は変わります。" } },
-    { "env_pollen_description", { "花粉读数表示单位体积空气中的花粉数量，不同种类的致敏潜力不同，分档也随类型和标准变化。敏感者可结合个人反应安排出行；只有总数而没有类型时，不应推断具体负荷等级。", "花粉讀數表示單位體積空氣中的花粉數量，不同種類的致敏潛力不同，分檔也隨類型與標準變化。敏感者可結合個人反應安排出行；只有總數而沒有類型時，不應推斷具體負荷等級。", "Pollen readings count grains per volume of air. Allergenic potential and rating thresholds differ by type and reference. Sensitive people can plan activities based on their own response. A total count without a type does not establish a load rating.", "花粉値は空気の単位体積中の花粉数です。種類によってアレルゲン性と評価境界が異なります。敏感な方は自身の反応を踏まえて外出を計画できます。種類のない総数だけでは負荷段階を判断できません。" } },
-    { "env_pollen_name", { "花粉", "花粉", "Pollen", "花粉" } },
-    { "env_pollen_rating_absent_detail", { "本次测得花粉数为零。这仅代表本次采样结果，不表示周边一直没有花粉，出行时仍可结合当地预报。", "本次測得花粉數為零。這僅代表本次採樣結果，不表示周邊一直沒有花粉，出行時仍可參考當地預報。", "At this reading, the measured pollen count is zero. This reflects this sample, not a lasting absence nearby; check local forecasts when planning trips.", "今回の花粉測定数はゼロです。今回の試料の結果であり、周辺に常に花粉がないとは限りません。外出時は地域の予報も確認しましょう。" } },
-    { "env_pollen_rating_absent_label", { "未检出", "未檢出", "Not detected", "未検出" } },
-    { "env_pollen_rating_absent_summary", { "本次测得花粉数为零。这仅代表本次采样结果，不表示周边一直没有花粉，出行时仍可结合当地预报。", "本次測得花粉數為零。這僅代表本次採樣結果，不表示周邊一直沒有花粉，出行時仍可參考當地預報。", "At this reading, the measured pollen count is zero. This reflects this sample, not a lasting absence nearby; check local forecasts when planning trips.", "今回の花粉測定数はゼロです。今回の試料の結果であり、周辺に常に花粉がないとは限りません。外出時は地域の予報も確認しましょう。" } },
-    { "env_pollen_rating_high_detail", { "当前读数提示：花粉负荷较高，敏感者宜留意出行安排。对该类型花粉敏感时，可减少长时间户外活动和开窗，外出后更换外衣。", "目前讀數顯示：花粉負荷較高，敏感者宜留意出行安排。對該類型花粉敏感時，可減少長時間戶外活動與開窗，外出後更換外衣。", "At this reading, pollen load is high. Sensitive people may wish to plan outdoor activities. If sensitive to this pollen type, shorten outdoor activities and window-opening time, and change outer clothing after outings.", "現在の測定値では、花粉量が高い状態です。敏感な方は外出予定に注意してください。この種類に敏感な場合は長い屋外活動や窓開けを控え、帰宅後に上着を替えるなど工夫しましょう。" } },
-    { "env_pollen_rating_high_label", { "高", "高", "High", "高い" } },
-    { "env_pollen_rating_high_summary", { "当前读数提示：花粉负荷较高，敏感者宜留意出行安排。对该类型花粉敏感时，可减少长时间户外活动和开窗，外出后更换外衣。", "目前讀數顯示：花粉負荷較高，敏感者宜留意出行安排。對該類型花粉敏感時，可減少長時間戶外活動與開窗，外出後更換外衣。", "At this reading, pollen load is high. If sensitive to this pollen type, shorten outdoor activities and window-opening time, and change outer clothing after outings.", "現在の測定値では、花粉量が高い状態です。この種類に敏感な場合は長い屋外活動や窓開けを控え、帰宅後に上着を替えるなど工夫しましょう。" } },
-    { "env_pollen_rating_low_detail", { "当前读数提示：该类型花粉负荷较低。可结合自己的敏感程度安排活动；负荷较低也不代表每个人都不会有反应。", "目前讀數顯示：該類型花粉負荷較低。可依自己的敏感程度安排活動；負荷較低也不代表每個人都不會有反應。", "At this reading, the load of this pollen type is low. Plan activities around your sensitivity; a low load does not rule out individual reactions.", "現在の測定値では、この種類の花粉量は低い状態です。自身の敏感さに合わせて活動を決めましょう。少ない場合でも反応には個人差があります。" } },
-    { "env_pollen_rating_low_label", { "低", "低", "Low", "低い" } },
-    { "env_pollen_rating_low_summary", { "当前读数提示：该类型花粉负荷较低。可结合自己的敏感程度安排活动；负荷较低也不代表每个人都不会有反应。", "目前讀數顯示：該類型花粉負荷較低。可依自己的敏感程度安排活動；負荷較低也不代表每個人都不會有反應。", "At this reading, the load of this pollen type is low. Plan activities around your sensitivity; a low load does not rule out individual reactions.", "現在の測定値では、この種類の花粉量は低い状態です。自身の敏感さに合わせて活動を決めましょう。少ない場合でも反応には個人差があります。" } },
-    { "env_pollen_rating_moderate_detail", { "当前读数提示：花粉负荷处于中等区间，敏感者可留意个人反应。外出前可查看当地预报，并结合自身反应调整在户外停留的时间。", "目前讀數顯示：花粉負荷處於中等區間，敏感者可留意個人反應。外出前可查看當地預報，並依自身反應調整戶外停留時間。", "At this reading, pollen load is moderate. Sensitive people can watch their symptoms. Check local forecasts before going out and adjust time outdoors to your own response.", "現在の測定値では、花粉量は中程度です。敏感な方は体調の変化に注意してください。外出前に地域の予報を確認し、自身の反応に合わせて屋外で過ごす時間を調整しましょう。" } },
-    { "env_pollen_rating_moderate_label", { "中", "中", "Moderate", "中程度" } },
-    { "env_pollen_rating_moderate_summary", { "当前读数提示：花粉负荷处于中等区间，敏感者可留意个人反应。外出前可查看当地预报，并结合自身反应调整在户外停留的时间。", "目前讀數顯示：花粉負荷處於中等區間，敏感者可留意個人反應。外出前可查看當地預報，並依自身反應調整戶外停留時間。", "At this reading, pollen load is moderate. Check local forecasts before going out and adjust time outdoors to your own response.", "現在の測定値では、花粉量は中程度です。外出前に地域の予報を確認し、自身の反応に合わせて屋外で過ごす時間を調整しましょう。" } },
-    { "env_pollen_rating_unknown_detail", { "当前暂无可信读数。", "目前沒有可信的讀數。", "No reliable reading is available.", "現在、信頼できる測定値がありません。" } },
-    { "env_pollen_rating_unknown_label", { "未知", "未知", "Unknown", "不明" } },
-    { "env_pollen_rating_unknown_summary", { "当前暂无可信读数。", "目前沒有可信的讀數。", "No reliable reading is available.", "現在、信頼できる測定値がありません。" } },
-    { "env_pollen_rating_very_high_detail", { "当前读数提示：花粉负荷极高，敏感者应留意防护。对该类型花粉敏感时，尽量减少不必要的接触，结合当地预报调整出行与开窗安排。", "目前讀數顯示：花粉負荷極高，敏感者應留意防護。對該類型花粉敏感時，盡量減少不必要的接觸，依當地預報調整出行與開窗安排。", "At this reading, pollen load is extreme. Sensitive people should consider protection. If sensitive to this pollen type, reduce unnecessary exposure and use local forecasts to plan outings and ventilation.", "現在の測定値では、花粉量が極めて高い状態です。敏感な方は対策に注意してください。この種類に敏感な場合は不要な接触を減らし、地域の予報に合わせて外出や換気を調整しましょう。" } },
-    { "env_pollen_rating_very_high_label", { "极高", "極高", "Extreme", "極めて高い" } },
-    { "env_pollen_rating_very_high_summary", { "当前读数提示：花粉负荷极高，敏感者应留意防护。对该类型花粉敏感时，尽量减少不必要的接触，结合当地预报调整出行与开窗安排。", "目前讀數顯示：花粉負荷極高，敏感者應留意防護。對該類型花粉敏感時，盡量減少不必要的接觸，依當地預報調整出行與開窗安排。", "At this reading, pollen load is extreme. If sensitive to this pollen type, reduce unnecessary exposure and use local forecasts to plan outings and ventilation.", "現在の測定値では、花粉量が極めて高い状態です。この種類に敏感な場合は不要な接触を減らし、地域の予報に合わせて外出や換気を調整しましょう。" } },
     { "env_so2_advice", { "室外 SO₂ 偏高时，可以少在污染较重的地方停留，把户外活动改到空气较好的时段。是否通风也要结合室外读数，浓度高时不要盲目开窗。", "室外 SO₂ 偏高時，可以少在污染較重的地方停留，把戶外活動改到空氣較好的時段。是否通風也要結合室外讀數，濃度高時不要盲目開窗。", "When outdoor SO₂ is high, spend less time in affected places and move outdoor activities to a cleaner-air period. Consider outdoor readings before ventilating; opening windows may not help when levels are high.", "屋外のSO₂が高いときは、汚染の多い場所での滞在を減らし、空気の良い時間に活動しましょう。換気も屋外の値を踏まえ、高濃度のときはむやみに窓を開けないでください。" } },
     { "env_so2_description", { "二氧化硫主要与含硫燃料燃烧及部分工业排放有关，也可能影响呼吸道。读数应按所选标准的平均时间理解；浓度较高时，可结合当地提示减少相关暴露。", "二氧化硫主要與含硫燃料燃燒及部分工業排放有關，也可能影響呼吸道。讀數應依所選標準的平均時間理解；濃度較高時，可結合當地提示減少相關暴露。", "Sulfur dioxide is mainly associated with sulfur-containing fuel combustion and some industrial emissions, and can affect breathing. Interpret readings over the selected reference’s averaging period. At elevated levels, follow local guidance to reduce exposure.", "二酸化硫黄は主に硫黄を含む燃料の燃焼や一部の工業排出に関係し、呼吸に影響することがあります。基準の平均時間に沿って読み取り、高い場合は地域の案内に応じて曝露を減らします。" } },
     { "env_so2_name", { "二氧化硫 SO₂", "二氧化硫 SO₂", "Sulfur dioxide SO₂", "二酸化硫黄 SO₂" } },
@@ -435,14 +407,6 @@ static const struct { const char *key; const char *text[4]; } texts[] = {
     { "env_standard_iso_7730_2025_name", { "ISO 7730:2025", "ISO 7730:2025", "ISO 7730:2025", "ISO 7730:2025" } },
     { "env_standard_iso_7730_2025_organization", { "国际标准化组织（ISO）", "國際標準化組織（ISO）", "International Organization for Standardization (ISO)", "国際標準化機構（ISO）" } },
     { "env_standard_iso_7730_2025_organization_1", { "国际标准化组织（ISO）", "國際標準化組織（ISO）", "International Organization for Standardization (ISO)", "国際標準化機構（ISO）" } },
-    { "env_standard_meteoswiss_pollen_description", { "瑞士 MeteoSwiss 按桦树、禾草、豚草等类型及致敏潜力，设置不同的花粉浓度边界。本项目采用表中类型，展示日平均负荷等级；它不是欧盟统一标准，也不能仅凭等级预测个人的过敏反应。", "瑞士 MeteoSwiss 依樺樹、禾草、豚草等類型與致敏潛力，設定不同的花粉濃度邊界。本專案採用表中類型，展示日平均負荷等級；它不是歐盟統一標準，也不能僅憑等級預測個人的過敏反應。", "MeteoSwiss distinguishes pollen types such as birch, grasses, and ragweed, with concentration boundaries reflecting allergenic potential. The project shows daily-average load classes for supported types. These are not a common EU standard or predictions of an individual’s allergic reaction.", "MeteoSwissはカバノキ、イネ科、ブタクサなどの種類とアレルゲン性に応じて濃度境界を設けます。本製品は対応する種類の日平均負荷を示します。EU統一基準ではなく、個人のアレルギー反応を予測するものでもありません。" } },
-    { "env_standard_meteoswiss_pollen_name", { "MeteoSwiss 花粉负荷等级", "MeteoSwiss 花粉負荷等級", "MeteoSwiss pollen load classes", "MeteoSwiss 花粉量区分" } },
-    { "env_standard_meteoswiss_pollen_organization", { "瑞士联邦气象与气候局", "瑞士聯邦氣象與氣候局", "Swiss Federal Office of Meteorology and Climatology", "スイス連邦気象・気候局" } },
-    { "env_standard_meteoswiss_pollen_organization_1", { "瑞士联邦气象与气候局", "瑞士聯邦氣象與氣候局", "Swiss Federal Office of Meteorology and Climatology", "スイス連邦気象・気候局" } },
-    { "env_standard_nab_pollen_description", { "美国国家过敏局按树木、禾草和杂草等类别监测花粉浓度。本项目采用各类别的日平均浓度边界，提供低、中、高、极高四档提示，帮助安排日常活动；未分类的总花粉数不能直接套用某一类的分档。", "美國國家過敏局依樹木、禾草與雜草等類別監測花粉濃度。本專案採用各類別的日平均濃度邊界，提供低、中、高、極高四檔提示，協助安排日常活動；未分類的總花粉數不能直接套用某一類的分檔。", "The US National Allergy Bureau monitors pollen concentrations by category, including trees, grasses, and weeds. The project uses daily-average boundaries for Low, Moderate, High, and Very High messages to help daily planning. Unclassified total counts cannot use a single category’s thresholds.", "米国National Allergy Bureauは樹木、イネ科、雑草などの分類別に花粉濃度を監視します。本製品は日平均の境界から低い・中程度・高い・非常に高いの4段階を示します。未分類の総数に特定分類の境界は適用できません。" } },
-    { "env_standard_nab_pollen_name", { "NAB 花粉等级", "NAB 花粉等級", "NAB pollen levels", "NAB 花粉レベル" } },
-    { "env_standard_nab_pollen_organization", { "美国国家过敏局（NAB）", "美國國家過敏局（NAB）", "U.S. National Allergy Bureau (NAB)", "米国 National Allergy Bureau（NAB）" } },
-    { "env_standard_nab_pollen_organization_1", { "美国国家过敏局（NAB）", "美國國家過敏局（NAB）", "U.S. National Allergy Bureau (NAB)", "米国 National Allergy Bureau（NAB）" } },
     { "env_standard_oehha_hcho_2008_description", { "加州 OEHHA 的参考暴露水平用于评估空气污染物的健康风险，甲醛的 1 小时急性参考值为 0.055 mg/m³。本项目提供这套可选依据；它不是全美通用的法规限值，六档提示也属于产品映射。", "加州 OEHHA 的參考暴露水平用於評估空氣污染物的健康風險，甲醛的 1 小時急性參考值為 0.055 mg/m³。本專案提供此可選依據；它並非全美通用的法規限值，六檔提示也屬於產品映射。", "California OEHHA’s reference exposure levels support health risk assessment. Its one-hour acute formaldehyde reference is 0.055 mg/m³. The project offers this option with six product-defined bands. It is a California health reference, not a nationwide US legal limit.", "カリフォルニア州OEHHAの参考曝露レベルは健康リスク評価に用いられ、ホルムアルデヒドの1時間急性参考値は0.055 mg/m³です。本製品は選択肢として提供します。米国全体の法的限度値ではなく、6段階も製品の対応付けです。" } },
     { "env_standard_oehha_hcho_2008_name", { "加州 OEHHA 2008", "加州 OEHHA 2008", "California OEHHA 2008", "カリフォルニア OEHHA 2008" } },
     { "env_standard_oehha_hcho_2008_organization", { "加利福尼亚州环境健康危害评估办公室（OEHHA）", "加利福尼亞州環境健康危害評估辦公室（OEHHA）", "California Office of Environmental Health Hazard Assessment (OEHHA)", "カリフォルニア州環境健康有害性評価局（OEHHA）" } },
@@ -567,12 +531,6 @@ static const struct { const char *metric; int value; const char *id; } ratings[]
     { "so2", AIR_POOR, "poor" },
     { "so2", AIR_VERY_POOR, "very_poor" },
     { "so2", AIR_EXTREMELY_POOR, "extremely_poor" },
-    { "pollen", POLLEN_UNKNOWN, "unknown" },
-    { "pollen", POLLEN_ABSENT, "absent" },
-    { "pollen", POLLEN_LOW, "low" },
-    { "pollen", POLLEN_MODERATE, "moderate" },
-    { "pollen", POLLEN_HIGH, "high" },
-    { "pollen", POLLEN_VERY_HIGH, "very_high" },
     { "uv_index", UV_INDEX_UNKNOWN, "unknown" },
     { "uv_index", UV_INDEX_LOW, "low" },
     { "uv_index", UV_INDEX_MODERATE, "moderate" },

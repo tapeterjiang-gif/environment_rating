@@ -445,43 +445,6 @@
         }
       }
     },
-    "pollen": {
-      "name": "Pollen",
-      "description": "Pollen readings count grains per volume of air. Allergenic potential and rating thresholds differ by type and reference. Sensitive people can plan activities based on their own response. A total count without a type does not establish a load rating.",
-      "advice": "If you are sensitive to pollen, read the count alongside your own reactions. When pollen is abundant, avoid leaving windows open for long and change outer clothing after going out. Different pollen types can affect you differently at the same count.",
-      "ratings": {
-        "unknown": {
-          "label": "Unknown",
-          "summary": "No reliable reading is available.",
-          "detail": "No reliable reading is available."
-        },
-        "absent": {
-          "label": "Not detected",
-          "summary": "At this reading, the measured pollen count is zero. This reflects this sample, not a lasting absence nearby; check local forecasts when planning trips.",
-          "detail": "At this reading, the measured pollen count is zero. This reflects this sample, not a lasting absence nearby; check local forecasts when planning trips."
-        },
-        "low": {
-          "label": "Low",
-          "summary": "At this reading, the load of this pollen type is low. Plan activities around your sensitivity; a low load does not rule out individual reactions.",
-          "detail": "At this reading, the load of this pollen type is low. Plan activities around your sensitivity; a low load does not rule out individual reactions."
-        },
-        "moderate": {
-          "label": "Moderate",
-          "summary": "At this reading, pollen load is moderate. Check local forecasts before going out and adjust time outdoors to your own response.",
-          "detail": "At this reading, pollen load is moderate. Sensitive people can watch their symptoms. Check local forecasts before going out and adjust time outdoors to your own response."
-        },
-        "high": {
-          "label": "High",
-          "summary": "At this reading, pollen load is high. If sensitive to this pollen type, shorten outdoor activities and window-opening time, and change outer clothing after outings.",
-          "detail": "At this reading, pollen load is high. Sensitive people may wish to plan outdoor activities. If sensitive to this pollen type, shorten outdoor activities and window-opening time, and change outer clothing after outings."
-        },
-        "very_high": {
-          "label": "Extreme",
-          "summary": "At this reading, pollen load is extreme. If sensitive to this pollen type, reduce unnecessary exposure and use local forecasts to plan outings and ventilation.",
-          "detail": "At this reading, pollen load is extreme. Sensitive people should consider protection. If sensitive to this pollen type, reduce unnecessary exposure and use local forecasts to plan outings and ventilation."
-        }
-      }
-    },
     "uv_index": {
       "name": "UV Index",
       "description": "The UV Index describes the potential strength of solar UV damage to skin and eyes, not visible illuminance. Higher values call for greater attention to sun protection and shade. Distinguish a current reading from the daily maximum.",
@@ -711,16 +674,6 @@
       "name": "ANSI/IES/ALA RP-11-26",
       "description": "ANSI/IES/ALA RP-11-26 recommends residential lighting by space, activity, and task surface. The project uses selected illuminance levels for messages from ambient lighting to detail work. A reading at one device location does not represent lighting across a desk or an entire room.",
       "organization": "Illuminating Engineering Society (IES) / American Lighting Association (ALA)"
-    },
-    "nab_pollen": {
-      "name": "NAB pollen levels",
-      "description": "The US National Allergy Bureau monitors pollen concentrations by category, including trees, grasses, and weeds. The project uses daily-average boundaries for Low, Moderate, High, and Very High messages to help daily planning. Unclassified total counts cannot use a single category’s thresholds.",
-      "organization": "U.S. National Allergy Bureau (NAB)"
-    },
-    "meteoswiss_pollen": {
-      "name": "MeteoSwiss pollen load classes",
-      "description": "MeteoSwiss distinguishes pollen types such as birch, grasses, and ragweed, with concentration boundaries reflecting allergenic potential. The project shows daily-average load classes for supported types. These are not a common EU standard or predictions of an individual’s allergic reaction.",
-      "organization": "Swiss Federal Office of Meteorology and Climatology"
     },
     "who_uv_index": {
       "name": "WHO Global Solar UV Index",

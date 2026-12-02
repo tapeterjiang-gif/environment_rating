@@ -167,10 +167,8 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 | 一氧化碳 CO | ![一氧化碳](../assets/icons/material/detector_smoke.svg) | `smoke.fill` | `detector_smoke` | ![#56616D](../assets/colors/56616D.svg) | 石墨灰 | `#56616D` | `#EDF0F3` |
 | 二氧化硫 SO₂ | ![二氧化硫](../assets/icons/material/foggy.svg) | `cloud.fog.fill` | `foggy` | ![#9A6B0A](../assets/colors/9A6B0A.svg) | 硫磺金 | `#9A6B0A` | `#FAF1D8` |
 | 二氧化氮 NO₂ | ![二氧化氮](../assets/icons/material/directions_car.svg) | `car.side.fill` | `directions_car` | ![#B4533C](../assets/colors/B4533C.svg) | 尾气赭红 | `#B4533C` | `#F8EAE5` |
-| 花粉 | ![花粉](../assets/icons/material/local_florist.svg) | `leaf.fill` | `local_florist` | ![#3E8B5B](../assets/colors/3E8B5B.svg) | 花粉草绿 | `#3E8B5B` | `#E5F4E7` |
 | 紫外线指数 | ![紫外线指数](../assets/icons/material/flare.svg) | `sun.max.fill` | `flare` | ![#6853BE](../assets/colors/6853BE.svg) | 紫外紫 | `#6853BE` | `#EEEAFB` |
 
-O₃、CO 和 SO₂ 使用不同图形与颜色，始终配合化学式文字，避免把图标误读为污染物分子结构或来源。紫外线指数的固定识别色为紫色，与 WHO 五档暴露等级的绿、黄、橙、红、紫状态提示用途不同。评级状态色不由本表的识别色推导；花粉分级配色见下表。
 
 室外 PM2.5、PM10 沿用第 3 节的颗粒物图标和识别色，不另设室外版本。
 
@@ -179,21 +177,6 @@ O₃、CO 和 SO₂ 使用不同图形与颜色，始终配合化学式文字，
 NO₂ 识别色为尾气赭红 `#B4533C`，浅背景 `#F8EAE5`；Apple 使用 `car.side.fill`，Material Symbols Rounded 使用 `directions_car`。汽车图形提示常见交通排放来源，不表示所有 NO₂ 都来自汽车。图标需与 NO₂ 名称同时呈现。
 
 复用现有污染物六档产品配色，不是 EEA、HJ 或 EPA 指定色。C 使用 `env_color_parameter(ENV_PARAM_NO2, role)` 和 `env_color_air(ENV_PARAM_NO2, quality, role)`；Web 使用 `colors.parameter(EnvironmentParameter.no2)` 和 `colors.air(EnvironmentParameter.no2, quality)`。该色表不用于外部 AQI 原生档序号。
-
-### 花粉等级状态色
-
-NAB 与 MeteoSwiss 的浓度边界按类型各自确定，相同等级使用同一配色。绿色、黄色、橙色、红色依次表示低、中、高、极高；青色“未检出”仅用于测得零值，灰色“未知”用于缺失、无效或无法评级的数据。配色是产品规则，不是标准机构指定的官方颜色。
-
-| 等级 | 状态色 | 标签背景 | 图示色 | 标签文字 |
-| --- | --- | --- | --- | --- |
-| Unknown 未知 | `#64748B` | `#F1F5F9` | `#94A3B8` | `#334155` |
-| Absent 未检出 | `#0D9488` | `#CCFBF1` | `#2DD4BF` | `#134E4A` |
-| Low 低 | `#16A34A` | `#DCFCE7` | `#4ADE80` | `#14532D` |
-| Moderate 中 | `#CA8A04` | `#FEF9C3` | `#FACC15` | `#713F12` |
-| High 高 | `#EA580C` | `#FFEDD5` | `#FB923C` | `#7C2D12` |
-| VeryHigh 极高 | `#DC2626` | `#FEE2E2` | `#F87171` | `#7F1D1D` |
-
-网页图示与分档表使用本配色；目前尚未提供独立的花粉颜色查询函数。
 
 ### 紫外线指数等级状态色
 

@@ -9,7 +9,7 @@
 
 構造は `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail` です。`description` は指標名の下の「説明」、`advice` は区分別案内内の総説カードの「解説」、各区分の `summary` / `detail` は「アドバイス」と呼びます。後者は短い版と詳しい版に対応し、小さい画面向けの短い版は独立して編集します。長文を実行時に切り詰めて短文にしないでください。
 
-温度とPMVは別のIDです。`temperature` は測定値の説明のみ、`pmv` は7段階の温冷感を持ちます。`tvoc` には評価区分がありません。花粉の `unknown` は評価不能、`absent` はゼロを測定した状態です。評価するすべての指標に不明の文言があります。
+温度とPMVは別のIDです。`temperature` は測定値の説明のみ、`pmv` は7段階の温冷感を持ちます。`tvoc` には評価区分がありません。評価するすべての指標に不明の文言があります。
 
 ## 更新と生成
 
