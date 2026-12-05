@@ -133,24 +133,24 @@
   <string name="env_illuminance_advice" formatted="false">読書、筆記、手作業では実際の作業位置に照明を足し、手の影やまぶしい反射を避けるよう調整しましょう。機器の位置と机上の照度は異なるため、数値を上げることだけを目標にする必要はありません。</string>
   <string name="env_illuminance_description" formatted="false">照度は面に届く可視光の量をルクスで表します。活動により必要な明るさは異なり、明るいほど良いわけではありません。機器の一点の値は場面の目安です。読書や作業では実際の作業面を確認します。</string>
   <string name="env_illuminance_name" formatted="false">光 / 照度</string>
-  <string name="env_illuminance_rating_ambient_detail" formatted="false">現在の測定値は雰囲気照明の照度段階に近い値です。落ち着いた雰囲気の目安です。読書や手作業には作業場所で照明を補いましょう。</string>
+  <string name="env_illuminance_rating_ambient_detail" formatted="false">今の明るさは、くつろぐときの照明の目安です。読書や手芸には手元の明かりを足しましょう。</string>
   <string name="env_illuminance_rating_ambient_label" formatted="false">雰囲気照明</string>
-  <string name="env_illuminance_rating_ambient_summary" formatted="false">現在の測定値は雰囲気照明の照度段階に近い値です。落ち着いた雰囲気の目安です。読書や手作業には作業場所で照明を補いましょう。</string>
-  <string name="env_illuminance_rating_daily_activity_detail" formatted="false">現在の測定値は日常活動の照度段階に近い値です。日常活動の目安とし、読み書きでは机上の明るさを別途確認しましょう。</string>
+  <string name="env_illuminance_rating_ambient_summary" formatted="false">今の明るさは、くつろぐときの照明の目安です。読書や手芸には手元の明かりを足しましょう。</string>
+  <string name="env_illuminance_rating_daily_activity_detail" formatted="false">今の明るさは日常生活の目安に近い値です。読み書きの前には、机の上も十分明るいか確かめましょう。</string>
   <string name="env_illuminance_rating_daily_activity_label" formatted="false">日常活動</string>
-  <string name="env_illuminance_rating_daily_activity_summary" formatted="false">現在の測定値は日常活動の照度段階に近い値です。日常活動の目安とし、読み書きでは机上の明るさを別途確認しましょう。</string>
-  <string name="env_illuminance_rating_detail_work_detail" formatted="false">現在の測定値は精密作業向けの照度段階に近い値です。精密作業では作業面の照度、均一さ、反射を確認し、明るさだけを増やさないようにしましょう。</string>
+  <string name="env_illuminance_rating_daily_activity_summary" formatted="false">今の明るさは日常生活の目安に近い値です。読み書きの前には、机の上も十分明るいか確かめましょう。</string>
+  <string name="env_illuminance_rating_detail_work_detail" formatted="false">今の明るさは細かい作業の目安に近い値です。照明を足す前に、細部が見えるか、作業面にまぶしい反射がないかを確かめましょう。</string>
   <string name="env_illuminance_rating_detail_work_label" formatted="false">精密作業</string>
-  <string name="env_illuminance_rating_detail_work_summary" formatted="false">現在の測定値は精密作業向けの照度段階に近い値です。精密作業では作業面の照度、均一さ、反射を確認し、明るさだけを増やさないようにしましょう。</string>
-  <string name="env_illuminance_rating_focused_activity_detail" formatted="false">現在の測定値は集中作業の照度段階に近い値です。集中する作業では照明の位置を調整し、暗い部分やまぶしさを避けましょう。</string>
+  <string name="env_illuminance_rating_detail_work_summary" formatted="false">今の明るさは細かい作業の目安に近い値です。照明を足す前に、細部が見えるか、作業面にまぶしい反射がないかを確かめましょう。</string>
+  <string name="env_illuminance_rating_focused_activity_detail" formatted="false">今の明るさは集中して行う作業の目安に近い値です。手元に暗い部分やまぶしさがあれば、照明の位置を調整しましょう。</string>
   <string name="env_illuminance_rating_focused_activity_label" formatted="false">集中作業</string>
-  <string name="env_illuminance_rating_focused_activity_summary" formatted="false">現在の測定値は集中作業の照度段階に近い値です。集中する作業では照明の位置を調整し、暗い部分やまぶしさを避けましょう。</string>
-  <string name="env_illuminance_rating_low_light_detail" formatted="false">現在の測定値は低めです。活動する場所で照度を確認してください。移動や物探しには照明を補い、読書前に机上の明るさを確認しましょう。</string>
+  <string name="env_illuminance_rating_focused_activity_summary" formatted="false">今の明るさは集中して行う作業の目安に近い値です。手元に暗い部分やまぶしさがあれば、照明の位置を調整しましょう。</string>
+  <string name="env_illuminance_rating_low_light_detail" formatted="false">今は暗めです。移動するときや物を探すときは明かりをつけましょう。読書の前には手元の明るさも確認してください。</string>
   <string name="env_illuminance_rating_low_light_label" formatted="false">低照度</string>
-  <string name="env_illuminance_rating_low_light_summary" formatted="false">現在の測定値は低めです。移動や物探しには照明を補い、読書前に机上の明るさを確認しましょう。</string>
-  <string name="env_illuminance_rating_reading_detail" formatted="false">現在の測定値は読書・学習の照度段階に近い値です。読み書きでは机上の明るさのむら、手の影、まぶしい反射も確認しましょう。</string>
+  <string name="env_illuminance_rating_low_light_summary" formatted="false">今は暗めです。移動するときや物を探すときは明かりをつけましょう。読書の前には手元の明るさも確認してください。</string>
+  <string name="env_illuminance_rating_reading_detail" formatted="false">今の明るさは読み書きの目安に近い値です。紙面に明るさのむらや手の影、まぶしい反射があれば、照明の位置を調整しましょう。</string>
   <string name="env_illuminance_rating_reading_label" formatted="false">読書・学習</string>
-  <string name="env_illuminance_rating_reading_summary" formatted="false">現在の測定値は読書・学習の照度段階に近い値です。読み書きでは机上の明るさのむら、手の影、まぶしい反射も確認しましょう。</string>
+  <string name="env_illuminance_rating_reading_summary" formatted="false">今の明るさは読み書きの目安に近い値です。紙面に明るさのむらや手の影、まぶしい反射があれば、照明の位置を調整しましょう。</string>
   <string name="env_illuminance_rating_unknown_detail" formatted="false">現在、信頼できる測定値がありません。</string>
   <string name="env_illuminance_rating_unknown_label" formatted="false">不明</string>
   <string name="env_illuminance_rating_unknown_summary" formatted="false">現在、信頼できる測定値がありません。</string>
@@ -386,22 +386,22 @@
   <string name="env_uv_index_advice" formatted="false">外出前に紫外線指数を確認し、帽子、肌を覆う服、日焼け止めを準備しましょう。高いときは日陰を選び、正午前後の直射日光を避けてください。涼しい日や曇りでも、紫外線が低いとは限りません。</string>
   <string name="env_uv_index_description" formatted="false">紫外線指数は太陽紫外線による皮膚や目への潜在的な影響の強さを表し、可視光の照度とは異なります。高いほど日焼け対策や日陰に注意し、現在値と日最大値を区別します。</string>
   <string name="env_uv_index_name" formatted="false">紫外線指数</string>
-  <string name="env_uv_index_rating_extreme_detail" formatted="false">現在の測定値では、紫外線が極めて強い状態です。不要な屋外での曝露を避けてください。不要な屋外での曝露を減らし、外出が必要な場合は日差しを避け、十分な対策をしましょう。</string>
+  <string name="env_uv_index_rating_extreme_detail" formatted="false">現在、紫外線が極めて強い状態です。屋外で過ごす時間を短くし、外出が必要なときは日陰を歩き、衣服と日焼け止めで肌を守りましょう。</string>
   <string name="env_uv_index_rating_extreme_label" formatted="false">極めて高い</string>
-  <string name="env_uv_index_rating_extreme_summary" formatted="false">現在の測定値では、紫外線が極めて強い状態です。不要な屋外での曝露を減らし、外出が必要な場合は日差しを避け、十分な対策をしましょう。</string>
-  <string name="env_uv_index_rating_high_detail" formatted="false">現在の測定値では、紫外線が強めです。屋外では日焼け対策をしてください。屋外では日陰や日焼け対策を利用し、正午前後に長く日差しを浴びることを避けましょう。</string>
+  <string name="env_uv_index_rating_extreme_summary" formatted="false">現在、紫外線が極めて強い状態です。屋外で過ごす時間を短くし、外出が必要なときは日陰を歩き、衣服と日焼け止めで肌を守りましょう。</string>
+  <string name="env_uv_index_rating_high_detail" formatted="false">現在、紫外線が強くなっています。外では日焼け対策をして日陰を選び、特に正午ごろの長時間の直射日光を避けましょう。</string>
   <string name="env_uv_index_rating_high_label" formatted="false">高い</string>
-  <string name="env_uv_index_rating_high_summary" formatted="false">現在の測定値では、紫外線が強めです。屋外では日陰や日焼け対策を利用し、正午前後に長く日差しを浴びることを避けましょう。</string>
-  <string name="env_uv_index_rating_low_detail" formatted="false">現在の測定値では、紫外線の強さは低い状態です。活動に合わせて対策し、長く屋外にいる場合は日陰や指数の変化にも注意しましょう。</string>
+  <string name="env_uv_index_rating_high_summary" formatted="false">現在、紫外線が強くなっています。外では日焼け対策をして日陰を選び、特に正午ごろの長時間の直射日光を避けましょう。</string>
+  <string name="env_uv_index_rating_low_detail" formatted="false">現在、紫外線は弱めです。屋外に長くいるときは、その後の指数の変化にも気を配りましょう。</string>
   <string name="env_uv_index_rating_low_label" formatted="false">低い</string>
-  <string name="env_uv_index_rating_low_summary" formatted="false">現在の測定値では、紫外線の強さは低い状態です。活動に合わせて対策し、長く屋外にいる場合は日陰や指数の変化にも注意しましょう。</string>
-  <string name="env_uv_index_rating_moderate_detail" formatted="false">現在の測定値では、紫外線は中程度です。曝露時間に注意してください。帽子、衣服、日焼け止めを用意し、長く屋外にいるときは日陰を選びましょう。</string>
+  <string name="env_uv_index_rating_low_summary" formatted="false">現在、紫外線は弱めです。屋外に長くいるときは、その後の指数の変化にも気を配りましょう。</string>
+  <string name="env_uv_index_rating_moderate_detail" formatted="false">現在、紫外線の強さは中程度です。外出には帽子や肌を覆う服、日焼け止めを用意し、長く過ごすときは日陰を選びましょう。</string>
   <string name="env_uv_index_rating_moderate_label" formatted="false">中程度</string>
-  <string name="env_uv_index_rating_moderate_summary" formatted="false">現在の測定値では、紫外線は中程度です。帽子、衣服、日焼け止めを用意し、長く屋外にいるときは日陰を選びましょう。</string>
+  <string name="env_uv_index_rating_moderate_summary" formatted="false">現在、紫外線の強さは中程度です。外出には帽子や肌を覆う服、日焼け止めを用意し、長く過ごすときは日陰を選びましょう。</string>
   <string name="env_uv_index_rating_unknown_detail" formatted="false">現在、信頼できる測定値がありません。</string>
   <string name="env_uv_index_rating_unknown_label" formatted="false">不明</string>
   <string name="env_uv_index_rating_unknown_summary" formatted="false">現在、信頼できる測定値がありません。</string>
-  <string name="env_uv_index_rating_very_high_detail" formatted="false">現在の測定値では、紫外線が非常に強い状態です。正午前後の曝露を減らしてください。可能なら正午前後を避けて活動し、肌を覆う衣服と日焼け止めを組み合わせましょう。</string>
+  <string name="env_uv_index_rating_very_high_detail" formatted="false">現在、紫外線が非常に強くなっています。できれば正午前後を避けて外出し、衣服と日焼け止めで肌を守りましょう。</string>
   <string name="env_uv_index_rating_very_high_label" formatted="false">非常に高い</string>
-  <string name="env_uv_index_rating_very_high_summary" formatted="false">現在の測定値では、紫外線が非常に強い状態です。可能なら正午前後を避けて活動し、肌を覆う衣服と日焼け止めを組み合わせましょう。</string>
+  <string name="env_uv_index_rating_very_high_summary" formatted="false">現在、紫外線が非常に強くなっています。できれば正午前後を避けて外出し、衣服と日焼け止めで肌を守りましょう。</string>
 </resources>

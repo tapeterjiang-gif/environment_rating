@@ -133,24 +133,24 @@
   <string name="env_illuminance_advice" formatted="false">閱讀、寫字或做手工時，可以在實際使用的位置補一盞燈，再調整燈的位置，避免手影與刺眼反光。裝置處的照度與桌面可能不同，不必單純追求更高的數字。</string>
   <string name="env_illuminance_description" formatted="false">照度表示落在單位面積上的可見光多少，單位為 lx。不同活動需要的照度不同，並非越亮越好。裝置單點讀數僅作場景提示，閱讀或作業時還應確認實際工作面的光照。</string>
   <string name="env_illuminance_name" formatted="false">光照 / 照度</string>
-  <string name="env_illuminance_rating_ambient_detail" formatted="false">目前讀數接近氛圍照明的照度層級。可營造柔和氛圍；若要閱讀或做手工，請在實際使用位置補光。</string>
+  <string name="env_illuminance_rating_ambient_detail" formatted="false">目前的光線適合作為背景照明。閱讀或做手工時，可以在手邊加一盞燈。</string>
   <string name="env_illuminance_rating_ambient_label" formatted="false">氛圍照明</string>
-  <string name="env_illuminance_rating_ambient_summary" formatted="false">目前讀數接近氛圍照明的照度層級。可營造柔和氛圍；若要閱讀或做手工，請在實際使用位置補光。</string>
-  <string name="env_illuminance_rating_daily_activity_detail" formatted="false">目前讀數接近日常活動的照度層級。可作為一般活動的參考，閱讀寫字時仍應確認桌面是否足夠明亮。</string>
+  <string name="env_illuminance_rating_ambient_summary" formatted="false">目前的光線適合作為背景照明。閱讀或做手工時，可以在手邊加一盞燈。</string>
+  <string name="env_illuminance_rating_daily_activity_detail" formatted="false">目前亮度接近日常活動的參考值。閱讀或寫字前，再看看桌面是否夠亮。</string>
   <string name="env_illuminance_rating_daily_activity_label" formatted="false">日常活動</string>
-  <string name="env_illuminance_rating_daily_activity_summary" formatted="false">目前讀數接近日常活動的照度層級。可作為一般活動的參考，閱讀寫字時仍應確認桌面是否足夠明亮。</string>
-  <string name="env_illuminance_rating_detail_work_detail" formatted="false">目前讀數顯示：該讀數接近精細作業的照度層級。精細工作仍需確認實際工作面的照度、均勻度與反光，不必一味增加亮度。</string>
+  <string name="env_illuminance_rating_daily_activity_summary" formatted="false">目前亮度接近日常活動的參考值。閱讀或寫字前，再看看桌面是否夠亮。</string>
+  <string name="env_illuminance_rating_detail_work_detail" formatted="false">目前亮度已接近精細作業的參考值。先看看細節是否清楚、工作面有沒有反光，再決定是否需要補光。</string>
   <string name="env_illuminance_rating_detail_work_label" formatted="false">精細作業</string>
-  <string name="env_illuminance_rating_detail_work_summary" formatted="false">目前讀數顯示：該讀數接近精細作業的照度層級。精細工作仍需確認實際工作面的照度、均勻度與反光，不必一味增加亮度。</string>
-  <string name="env_illuminance_rating_focused_activity_detail" formatted="false">目前讀數接近專注活動的照度層級。進行需要專注的活動時，可調整燈的位置，避免局部過暗或眩光。</string>
+  <string name="env_illuminance_rating_detail_work_summary" formatted="false">目前亮度已接近精細作業的參考值。先看看細節是否清楚、工作面有沒有反光，再決定是否需要補光。</string>
+  <string name="env_illuminance_rating_focused_activity_detail" formatted="false">目前亮度接近專注作業的參考值。若操作位置有暗處或眩光，可以調整燈的位置。</string>
   <string name="env_illuminance_rating_focused_activity_label" formatted="false">專注活動</string>
-  <string name="env_illuminance_rating_focused_activity_summary" formatted="false">目前讀數接近專注活動的照度層級。進行需要專注的活動時，可調整燈的位置，避免局部過暗或眩光。</string>
-  <string name="env_illuminance_rating_low_light_detail" formatted="false">目前讀數較低，需在活動位置確認照度。走動或尋找物品時可補充照明，閱讀前請確認桌面光線。</string>
+  <string name="env_illuminance_rating_focused_activity_summary" formatted="false">目前亮度接近專注作業的參考值。若操作位置有暗處或眩光，可以調整燈的位置。</string>
+  <string name="env_illuminance_rating_low_light_detail" formatted="false">目前光線較暗。起身走動或找東西時，可以先開燈。閱讀前，看看書頁上的光線是否足夠。</string>
   <string name="env_illuminance_rating_low_light_label" formatted="false">低照環境</string>
-  <string name="env_illuminance_rating_low_light_summary" formatted="false">目前讀數較低，需在活動位置確認照度。走動或尋找物品時可補充照明，閱讀前請確認桌面光線。</string>
-  <string name="env_illuminance_rating_reading_detail" formatted="false">目前讀數接近閱讀學習的照度層級。閱讀寫字時，也請檢查桌面照明是否均勻，並避開手影與刺眼反光。</string>
+  <string name="env_illuminance_rating_low_light_summary" formatted="false">目前光線較暗。起身走動或找東西時，可以先開燈。閱讀前，看看書頁上的光線是否足夠。</string>
+  <string name="env_illuminance_rating_reading_detail" formatted="false">目前亮度接近讀寫所需的參考值。看看紙面光線是否均勻，必要時移動檯燈，避開手影與反光。</string>
   <string name="env_illuminance_rating_reading_label" formatted="false">閱讀學習</string>
-  <string name="env_illuminance_rating_reading_summary" formatted="false">目前讀數接近閱讀學習的照度層級。閱讀寫字時，也請檢查桌面照明是否均勻，並避開手影與刺眼反光。</string>
+  <string name="env_illuminance_rating_reading_summary" formatted="false">目前亮度接近讀寫所需的參考值。看看紙面光線是否均勻，必要時移動檯燈，避開手影與反光。</string>
   <string name="env_illuminance_rating_unknown_detail" formatted="false">目前沒有可信的讀數。</string>
   <string name="env_illuminance_rating_unknown_label" formatted="false">未知</string>
   <string name="env_illuminance_rating_unknown_summary" formatted="false">目前沒有可信的讀數。</string>
@@ -386,22 +386,22 @@
   <string name="env_uv_index_advice" formatted="false">出門前看看紫外線指數，準備遮陽帽、衣物或防曬用品；指數較高時，可以多走陰涼處，減少正午曝曬。天氣涼爽或有雲，也不一定代表紫外線很低。</string>
   <string name="env_uv_index_description" formatted="false">紫外線指數反映太陽紫外線對皮膚與眼睛產生損傷的潛在強度，與可見光照度不同。指數越高，越應留意防曬與遮蔽；查看時應區分目前值與當日最大值。</string>
   <string name="env_uv_index_name" formatted="false">紫外線指數</string>
-  <string name="env_uv_index_rating_extreme_detail" formatted="false">目前讀數顯示：紫外線極強，盡量減少不必要的戶外暴露。優先減少不必要的戶外曝曬；必須外出時，盡量在遮蔽處活動並做好完整防曬。</string>
+  <string name="env_uv_index_rating_extreme_detail" formatted="false">目前紫外線極強。盡量減少在戶外停留，必須外出時選擇有遮蔭的路線，並用衣物和防曬乳保護皮膚。</string>
   <string name="env_uv_index_rating_extreme_label" formatted="false">極高</string>
-  <string name="env_uv_index_rating_extreme_summary" formatted="false">目前讀數顯示：紫外線極強，盡量減少不必要的戶外暴露。優先減少不必要的戶外曝曬；必須外出時，盡量在遮蔽處活動並做好完整防曬。</string>
-  <string name="env_uv_index_rating_high_detail" formatted="false">目前讀數顯示：紫外線較強，戶外活動需做好防曬。戶外活動請做好遮陽與防曬，盡量避免正午長時間曝曬。</string>
+  <string name="env_uv_index_rating_extreme_summary" formatted="false">目前紫外線極強。盡量減少在戶外停留，必須外出時選擇有遮蔭的路線，並用衣物和防曬乳保護皮膚。</string>
+  <string name="env_uv_index_rating_high_detail" formatted="false">目前紫外線較強。外出時做好防曬，盡量在陰涼處活動，尤其要避免在中午長時間曝曬。</string>
   <string name="env_uv_index_rating_high_label" formatted="false">高</string>
-  <string name="env_uv_index_rating_high_summary" formatted="false">目前讀數顯示：紫外線較強，戶外活動需做好防曬。戶外活動請做好遮陽與防曬，盡量避免正午長時間曝曬。</string>
-  <string name="env_uv_index_rating_low_detail" formatted="false">目前讀數顯示：紫外線強度較低。短時間外出可依需要防曬；長時間在戶外時，仍應留意遮陽與指數變化。</string>
+  <string name="env_uv_index_rating_high_summary" formatted="false">目前紫外線較強。外出時做好防曬，盡量在陰涼處活動，尤其要避免在中午長時間曝曬。</string>
+  <string name="env_uv_index_rating_low_detail" formatted="false">目前紫外線較弱。如果會在戶外停留較久，請留意稍後指數的變化。</string>
   <string name="env_uv_index_rating_low_label" formatted="false">低</string>
-  <string name="env_uv_index_rating_low_summary" formatted="false">目前讀數顯示：紫外線強度較低。短時間外出可依需要防曬；長時間在戶外時，仍應留意遮陽與指數變化。</string>
-  <string name="env_uv_index_rating_moderate_detail" formatted="false">目前讀數顯示：紫外線處於中等級別，請留意暴露時間。外出可準備遮陽帽、衣物與防曬用品，停留較久時盡量選擇陰涼處。</string>
+  <string name="env_uv_index_rating_low_summary" formatted="false">目前紫外線較弱。如果會在戶外停留較久，請留意稍後指數的變化。</string>
+  <string name="env_uv_index_rating_moderate_detail" formatted="false">目前紫外線強度中等。外出時帶好帽子和防曬用品，停留較久時盡量選擇陰涼處。</string>
   <string name="env_uv_index_rating_moderate_label" formatted="false">中</string>
-  <string name="env_uv_index_rating_moderate_summary" formatted="false">目前讀數顯示：紫外線處於中等級別，請留意暴露時間。外出可準備遮陽帽、衣物與防曬用品，停留較久時盡量選擇陰涼處。</string>
+  <string name="env_uv_index_rating_moderate_summary" formatted="false">目前紫外線強度中等。外出時帶好帽子和防曬用品，停留較久時盡量選擇陰涼處。</string>
   <string name="env_uv_index_rating_unknown_detail" formatted="false">目前沒有可信的讀數。</string>
   <string name="env_uv_index_rating_unknown_label" formatted="false">未知</string>
   <string name="env_uv_index_rating_unknown_summary" formatted="false">目前沒有可信的讀數。</string>
-  <string name="env_uv_index_rating_very_high_detail" formatted="false">目前讀數顯示：紫外線很強，盡量減少正午暴露。盡量調整戶外活動時間，避開正午，並同時使用遮陽衣物與防曬用品。</string>
+  <string name="env_uv_index_rating_very_high_detail" formatted="false">目前紫外線很強。盡量避開正午安排戶外活動，外出時用衣物遮蔽並擦防曬乳。</string>
   <string name="env_uv_index_rating_very_high_label" formatted="false">很高</string>
-  <string name="env_uv_index_rating_very_high_summary" formatted="false">目前讀數顯示：紫外線很強，盡量減少正午暴露。盡量調整戶外活動時間，避開正午，並同時使用遮陽衣物與防曬用品。</string>
+  <string name="env_uv_index_rating_very_high_summary" formatted="false">目前紫外線很強。盡量避開正午安排戶外活動，外出時用衣物遮蔽並擦防曬乳。</string>
 </resources>

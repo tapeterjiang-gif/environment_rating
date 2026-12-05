@@ -146,6 +146,15 @@ const renderTargets = [
   ["indicators.html", ["环境指标解读", "PMV 七点冷热感"]],
   ["design.html", ["设计参考", "图标资源", "评级解读文案"]],
   ["developer.html", ["开发参考", "统一文案源", "EnvironmentCopy.xcstrings"]],
+  ...Object.entries({
+    index: ["Die eigene Umgebung verstehen", "Узнайте больше об окружающей среде"],
+    indicators: ["Beleuchtungsstärke", "Освещённость"],
+    design: ["Mäßige Luftverschmutzung", "Умеренное загрязнение воздуха"],
+    developer: ["Gemeinsame Textressourcen", "Общие текстовые ресурсы"]
+  }).flatMap(([page, [de, ru]]) => [
+    [`${page}.html?lang=de`, ['<html lang="de"', "Bewertungsmethode", de, "design.html?lang=de"]],
+    [`${page}.html?lang=ru`, ['<html lang="ru"', "Методика оценки", ru, "design.html?lang=ru"]]
+  ]),
   ["developer.html?lang=zh-Hant", ["<html lang=\"zh-Hant\"", "開發參考", "韌體 / LVGL"]],
   ["developer.html?lang=en", ["<html lang=\"en\"", "Developer Guide", "One source for copy", "design.html?lang=en"]],
   ["developer.html?lang=ja", ["<html lang=\"ja\"", "開発者ガイド", "ファームウェア / LVGL"]],

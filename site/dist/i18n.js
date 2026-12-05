@@ -1,5 +1,15 @@
 (() => {
   const EN = {
+  "设计资源": "Design resources",
+  "环境指标": "Environmental metrics",
+  "环境评级": "Environmental rating guide",
+  "1 小时平均 · ppb": "1-hour average · ppb",
+  "略湿": "Slightly humid",
+  "照度": "Illuminance",
+  "美国照明协会（ALA）": "American Lighting Association (ALA)",
+  "美国照明工程学会（IES）": "Illuminating Engineering Society (IES)",
+  "国家标准化管理委员会": "Standardization Administration of China",
+  "国家市场监督管理总局": "State Administration for Market Regulation",
   "环境评级指南": "Environmental Rating Guide",
   "跳到主要内容": "Skip to main content",
   "主导航": "Main navigation",
@@ -224,7 +234,7 @@
   "指标解读": "Metric Guide",
   "评级指南": "Rating Guide",
   "评级方法": "Rating Method",
-  "传感器给出数字，环境评级把数字转成容易理解的提示。本页介绍评级方法与依据；每项指标的图标、颜色和分档解读可在“环境指标解读”中查看。": "Sensors provide readings. Environmental ratings turn them into clear guidance. This page explains the methods and their sources; the Metric Guide shows each metric's icons, colors, and rating bands.",
+  "每项环境指标都有自己的评级方法。在这里查看评级依据，到「指标解读」了解读数的含义，到「设计参考」查找图标和配色。": "Sensors provide readings. This guide explains how each reading is rated and which standards apply. See the Metric Guide to interpret a reading and the Design Reference for icons and colors.",
   "本页介绍评级方法与依据；每项指标的图标、颜色和分档解读可在“环境指标解读”中查看。": "This page explains the rating method and its sources. Open Environmental Metrics Explained for each metric's icons, colors, and rating bands.",
   "查看指标解读": "Explore metrics",
   "每项指标，怎样读懂？": "How do you read each metric?",
@@ -339,6 +349,17 @@
 });
 
   const JA = {
+  "设计资源": "デザインリソース",
+  "环境指标": "環境指標",
+  "环境评级": "環境評価",
+  "紫外线 · 室外污染物": "紫外線・屋外の大気汚染物質",
+  "1 小时平均 · ppb": "1時間平均 · ppb",
+  "略湿": "やや多湿",
+  "照度": "照度",
+  "美国照明协会（ALA）": "米国照明協会（ALA）",
+  "美国照明工程学会（IES）": "米国照明学会（IES）",
+  "国家标准化管理委员会": "国家標準化管理委員会",
+  "国家市场监督管理总局": "国家市場監督管理総局",
   "环境评级指南": "環境評価ガイド",
   "跳到主要内容": "メインコンテンツへ移動",
   "主导航": "メインナビゲーション",
@@ -563,7 +584,7 @@
   "指标解读": "指標の読み解き",
   "评级指南": "評価ガイド",
   "评级方法": "評価方法",
-  "传感器给出数字，环境评级把数字转成容易理解的提示。本页介绍评级方法与依据；每项指标的图标、颜色和分档解读可在“环境指标解读”中查看。": "センサーの数値を、環境評価がわかりやすい案内に変換します。このページでは評価方法とその根拠を説明します。各指標のアイコン、色、評価区分は「環境指標の読み解き」で確認できます。",
+  "每项环境指标都有自己的评级方法。在这里查看评级依据，到「指标解读」了解读数的含义，到「设计参考」查找图标和配色。": "このページでは、環境指標ごとの評価方法と基準を紹介します。測定値の意味は「指標の読み解き」、アイコンと配色は「デザイン資料」で確認できます。",
   "本页介绍评级方法与依据；每项指标的图标、颜色和分档解读可在“环境指标解读”中查看。": "このページでは評価方法と根拠を説明します。各指標のアイコン、色、評価区分は「環境指標の読み解き」で確認できます。",
   "查看指标解读": "指標の読み解きを見る",
   "每项指标，怎样读懂？": "各指標をどう読み解く？",
@@ -837,7 +858,10 @@
 });
   const localeAliases = { "zh-cn": "zh-Hans", "zh-sg": "zh-Hans", "zh-tw": "zh-Hant", "zh-hk": "zh-Hant", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans", en: "en", ja: "ja", "ja-jp": "ja" };
   const requested = new URLSearchParams(window.location.search).get("lang");
-  const locale = localeAliases[(requested || "zh-Hans").toLowerCase()] || "zh-Hans";
+  const languageTag = (requested || "zh-Hans").toLowerCase();
+  const language = localeAliases[languageTag] || ({de: "de", ru: "ru"})[languageTag.split("-")[0]] || "zh-Hans";
+  const localizedCopy = window.ENV_GUIDE_EUROPEAN?.[language];
+  const locale = localizedCopy ? "en" : language;
   const dictionaries = { "zh-Hant": window.ENV_GUIDE_ZH_HANT || {}, en: EN, ja: JA };
   const dictionary = dictionaries[locale] || {};
 
@@ -848,6 +872,8 @@
     const core = match?.[2] || value;
     const suffix = match?.[3] || "";
     let translated = dictionary[core];
+    const colorTitle = core.match(/^(浅色背景|状态色) (#[0-9a-f]{6})$/i);
+    if (colorTitle) translated = (dictionary[colorTitle[1]] ?? colorTitle[1]) + " " + colorTitle[2];
     if (translated == null && locale === "en" && core.startsWith("状态色 ")) translated = core.replace("状态色 ", "Status color ");
     if (translated == null && locale === "ja" && core.startsWith("状态色 ")) translated = core.replace("状态色 ", "状態色 ");
     if (translated == null && locale === "en" && core.includes(" 至 ")) translated = core.replace(" 至 ", " to ");
@@ -873,11 +899,11 @@
   }
 
   const developerContent = document.querySelector('[data-developer-content]');
-  if (developerContent && window.ENV_DEVELOPER_CONTENT?.[locale]) {
-    developerContent.innerHTML = window.ENV_DEVELOPER_CONTENT[locale];
+  if (developerContent && window.ENV_DEVELOPER_CONTENT?.[language]) {
+    developerContent.innerHTML = window.ENV_DEVELOPER_CONTENT[language];
     const title = locale === 'en' ? 'Developer Guide' : locale === 'ja' ? '開発者ガイド' : locale === 'zh-Hant' ? '開發參考' : '开发参考';
     document.title = title;
-    const metadata = window.ENV_DEVELOPER_META?.[locale];
+    const metadata = window.ENV_DEVELOPER_META?.[language];
     if (metadata) {
       document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description);
       document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', metadata.title);
@@ -906,22 +932,41 @@
     const copy = window.ENV_METRIC_COPY?.[locale]?.[element.dataset.copyKey];
     if (copy != null) element.textContent = copy;
   });
+  // These website catalogs use the rendered English copy as their source.
+  if (localizedCopy) {
+    const localize = text => text.replace(/^(\s*)(.*?)(\s*)$/s, (_, start, core, end) =>
+      start + (localizedCopy[core] ?? core.replace(/^(Light background|Status color)( #[0-9a-f]{6})$/i, (_, label, hex) => (localizedCopy[label] ?? label) + hex)) + end);
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.parentElement.closest('script, style, pre, code, [data-language], [data-developer-content]')) {
+        node.nodeValue = localize(node.nodeValue);
+      }
+    }
+    document.title = localize(document.title);
+    document.documentElement.lang = language;
+    for (const node of document.querySelectorAll('[aria-label], [title], meta[name="description"], meta[name="apple-mobile-web-app-title"]')) {
+      for (const attr of ['aria-label', 'title', 'content']) {
+        if (node.hasAttribute(attr)) node.setAttribute(attr, localize(node.getAttribute(attr)));
+      }
+    }
+  }
   document.querySelectorAll('a[href^="index.html"], a[href^="indicators.html"], a[href^="design.html"], a[href^="developer.html"]').forEach((link) => {
     const destination = new URL(link.getAttribute("href"), window.location.href);
-    if (locale === "zh-Hans") destination.searchParams.delete("lang");
-    else destination.searchParams.set("lang", locale);
+    if (language === "zh-Hans") destination.searchParams.delete("lang");
+    else destination.searchParams.set("lang", language);
     link.href = `${destination.pathname.split("/").pop()}${destination.search}${destination.hash}`;
   });
   const scrollKey = "environment-language-scroll";
   document.querySelectorAll("[data-language]").forEach((link) => {
-    const language = link.dataset.language;
+    const targetLanguage = link.dataset.language;
     const destination = new URL(window.location.href);
-    if (language === "zh-Hans") destination.searchParams.delete("lang");
-    else destination.searchParams.set("lang", language);
+    if (targetLanguage === "zh-Hans") destination.searchParams.delete("lang");
+    else destination.searchParams.set("lang", targetLanguage);
     link.href = `${destination.pathname}${destination.search}${destination.hash}`;
-    if (language === locale) link.setAttribute("aria-current", "true");
+    if (targetLanguage === language) link.setAttribute("aria-current", "true");
     link.addEventListener("click", (event) => {
-      if (language === locale) { event.preventDefault(); return; }
+      if (targetLanguage === language) { event.preventDefault(); return; }
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       try { sessionStorage.setItem(scrollKey, JSON.stringify({ path: destination.pathname, bottom: document.documentElement.scrollHeight - window.innerHeight - window.scrollY })); } catch {}
     });

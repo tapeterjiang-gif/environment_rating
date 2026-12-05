@@ -42,13 +42,13 @@ env_co2_rating_moderate_summary
 env_co2_rating_moderate_detail
 ```
 
-アルゴリズムの結果で文言を取得します。Matter `LevelValue` は使いません。例えばCO₂の `AIR_MODERATE`（3）は `moderate` に対応し、CO₂にない `AIR_FAIR`（2）は `unknown` になります。PM、HCHO、O₃、CO、SO₂には6段階のAirQualityを使い、他の指標にはそれぞれの列挙型を使います。詳細は `manifest.json` を参照し、翻訳済みラベルの解析やテキスト側での閾値判定は行わないでください。
+アルゴリズムの結果で文言を取得します。Matter `LevelValue` は使いません。例えばCO₂の `AIR_MODERATE`（3）は `moderate` に対応し、CO₂にない `AIR_FAIR`（2）は `unknown` になります。PM、HCHO、O₃、CO、SO₂、NO₂には6段階のAirQualityを使い、他の指標にはそれぞれの列挙型を使います。詳細は `manifest.json` を参照し、翻訳済みラベルの解析やテキスト側での閾値判定は行わないでください。
 
 付属のWebとCの取得関数は未対応の言語を英語にフォールバックします。`zh-CN`、`zh_CN`、`zh-TW`、`zh-HK`、`en-US`、`ja-JP` などに対応します。存在しないキーは空の結果を返し、正常な評価を代わりに使いません。
 
 ## 評価基準の説明文
 
-各言語カタログの `standards` には16の基準の `name`（名称）、`description`（概要）、`organization`（発行機関）があります。固定ID、出典URL、機関の公式サイトは `manifest.json` の `standards` を参照してください。
+各言語カタログの `standards` には14件の基準の `name`（名称）、`description`（概要）、`organization`（発行機関）があります。固定ID、出典URL、機関の公式サイトは `manifest.json` の `standards` を参照してください。
 
 キーの例は `env_standard_who_uv_index_name`、`env_standard_who_uv_index_description`、`env_standard_who_uv_index_organization` です。複数機関の場合は `organization_1`、`organization_2` も生成し、個別リンクに使えます。Webは `getStandard('ja', 'who_uv_index')`、ファームウェアは同じキーを `env_text_get()` で取得できます。
 

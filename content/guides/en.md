@@ -42,13 +42,13 @@ env_co2_rating_moderate_summary
 env_co2_rating_moderate_detail
 ```
 
-Look up copy using an algorithm result, not Matter `LevelValue`. For example, CO₂ `AIR_MODERATE` (3) maps to `moderate`. `AIR_FAIR` (2) does not apply to CO₂ and resolves to `unknown`. PM, HCHO, O₃, CO, and SO₂ use the six AirQuality grades; other metrics use their own enums. Consult `manifest.json` instead of parsing translated labels or implementing thresholds in copy code.
+Look up copy using an algorithm result, not Matter `LevelValue`. For example, CO₂ `AIR_MODERATE` (3) maps to `moderate`. `AIR_FAIR` (2) does not apply to CO₂ and resolves to `unknown`. PM, HCHO, O₃, CO, SO₂, and NO₂ use the six AirQuality grades; other metrics use their own enums. Consult `manifest.json` instead of parsing translated labels or implementing thresholds in copy code.
 
 The supplied Web and C helpers fall back to English for unsupported languages. They accept common aliases such as `zh-CN`, `zh_CN`, `zh-TW`, `zh-HK`, `en-US`, and `ja-JP`. Missing text keys return an empty result; a normal rating is never the fallback.
 
 ## Rating reference copy
 
-The `standards` node in each locale catalog provides `name`, `description`, and `organization` for 16 references. Stable IDs, source URLs, and organization websites are listed under `standards` in `manifest.json`.
+The `standards` node in each locale catalog provides `name`, `description`, and `organization` for 14 references. Stable IDs, source URLs, and organization websites are listed under `standards` in `manifest.json`.
 
 Keys include `env_standard_who_uv_index_name`, `env_standard_who_uv_index_description`, and `env_standard_who_uv_index_organization`. Numbered `organization_1` and `organization_2` keys support separate links for references with multiple organizations. Web can use `getStandard('en', 'who_uv_index')`; firmware can use `env_text_get()` with the same keys.
 

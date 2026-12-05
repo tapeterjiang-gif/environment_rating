@@ -37,6 +37,9 @@ function render(markdown,firstHeading){
   section();return sections.join('\n');
 }
 const locales={
+  de: {"source": "site/guides/de.md", "title": "Entwicklerhandbuch", "first": "Gemeinsame Textressourcen", "lead": "So binden Sie Beschreibungen, Bewertungsstufen und Empfehlungen in iOS, Android, Qingping Web und LVGL ein."},
+  ru: {"source": "site/guides/ru.md", "title": "Руководство разработчика", "first": "Общие текстовые ресурсы", "lead": "Как использовать описания показателей, названия градаций и рекомендации в iOS, Android, Qingping Web и прошивках на LVGL."},
+
   'zh-Hans':{source:'content/README.md',title:'开发参考',first:'统一文案源',lead:'将同一份环境指标文案接入 iOS、Android、青萍 Web 与 LVGL 固件。这里说明资源结构、评级映射、生成流程和各平台的使用方式。'},
   'zh-Hant':{source:'content/guides/zh-Hant.md',title:'開發參考',first:'統一文字來源',lead:'將同一份環境指標文字接入 iOS、Android、青萍 Web 與 LVGL 韌體。這裡介紹資源結構、評級對應、產生流程與各平台的使用方式。'},
   en:{source:'content/guides/en.md',title:'Developer Guide',first:'One source for copy',lead:'Use the same environmental copy in iOS, Android, Qingping Web, and LVGL firmware. Learn the resource structure, rating mapping, generation workflow, and platform integration steps.'},
@@ -45,6 +48,9 @@ const locales={
 const content={};
 const downloads=JSON.parse(await read('site/dist/downloads/index.json'));
 const downloadText={
+  de: {"title": "Textressourcen herunterladen", "lead": "Die Pakete enthalten Texte auf Chinesisch (vereinfacht und traditionell), Englisch und Japanisch. Wählen Sie das Gesamtpaket oder die Ressourcen für Ihre Plattform.", "labels": ["Gesamtpaket", "iOS", "Android", "Qingping Web", "LVGL-Firmware"], "descriptions": ["Sprachdateien, erzeugte Ressourcen und Anleitungen", "String-Katalog EnvironmentCopy.xcstrings", "Android-Textressourcen für vier Sprachen", "JSON, JavaScript-Modul und TypeScript-Deklarationen", "C-Funktionen, Header und Zeichenlisten"], "action": "ZIP herunterladen"},
+  ru: {"title": "Скачать текстовые ресурсы", "lead": "Пакеты содержат тексты на упрощённом и традиционном китайском, английском и японском языках. Можно скачать полный комплект или ресурсы для одной платформы.", "labels": ["Полный комплект", "iOS", "Android", "Qingping Web", "Прошивка LVGL"], "descriptions": ["Исходные тексты, ресурсы для всех платформ и инструкции", "Каталог строк EnvironmentCopy.xcstrings", "Строковые ресурсы Android для четырёх языков", "JSON, модуль JavaScript и типы TypeScript", "Функции C, заголовки и наборы символов"], "action": "Скачать ZIP"},
+
   'zh-Hans':{title:'下载文案资源',lead:'每个包均包含简体中文、繁体中文、英文和日语。完整包包含文案源、评级映射、各端资源与接入说明；也可以只下载所需平台。',labels:['完整资源包','iOS','Android','青萍 Web','LVGL 固件'],descriptions:['文案源、全部生成资源与说明文档','EnvironmentCopy.xcstrings 字符串目录','四语言 res 字符串资源','JSON、查询模块与 TypeScript 声明','C 查询接口、枚举头文件与字库字符集'],action:'下载 ZIP'},
   'zh-Hant':{title:'下載文字資源',lead:'每個包都包含簡體中文、繁體中文、英文與日語。完整包包含文字來源、評級對應、各平台資源與接入說明；也可以只下載需要的平台。',labels:['完整資源包','iOS','Android','青萍 Web','LVGL 韌體'],descriptions:['文字來源、全部產生資源與說明文件','EnvironmentCopy.xcstrings 字串目錄','四語言 res 字串資源','JSON、查詢模組與 TypeScript 宣告','C 查詢介面、列舉標頭與字庫字元集'],action:'下載 ZIP'},
   en:{title:'Download copy resources',lead:'Every package includes Simplified Chinese, Traditional Chinese, English, and Japanese. The complete package contains source catalogs, rating mappings, platform resources, and integration guides. You can also download one platform.',labels:['Complete resource package','iOS','Android','Qingping Web','LVGL firmware'],descriptions:['Source catalogs, all generated resources, and guides','EnvironmentCopy.xcstrings string catalog','Localized res strings for four languages','JSON, lookup module, and TypeScript declarations','C lookup API, enum headers, and font character lists'],action:'Download ZIP'},
@@ -56,7 +62,7 @@ function downloadSection(locale){
 }
 for(const [locale,meta]of Object.entries(locales)){
   const markdown=await read(meta.source);
-  content[locale]=`<section class="interpret-hero"><div class="container interpret-hero-inner"><span class="eyebrow">Environment developer guide</span><h1>${meta.title}</h1><p class="lead">${meta.lead}</p></div></section>\n`+downloadSection(locale)+render(markdown,meta.first);
+  content[locale]=`<section class="interpret-hero"><div class="container interpret-hero-inner"><span class="eyebrow">${({ 'zh-Hans':'开发接入', 'zh-Hant':'開發整合', en:'Platform integration', ja:'プラットフォームへの組み込み', de:'Plattformintegration', ru:'Интеграция' })[locale]}</span><h1>${meta.title}</h1><p class="lead">${meta.lead}</p></div></section>\n`+downloadSection(locale)+render(markdown,meta.first);
 }
 const base=await read('site/dist/index.html');
 let head=base.match(/<head>([\s\S]*?)<\/head>/)[1];
@@ -78,4 +84,4 @@ for(const [path,data]of Object.entries(outputs)){
   await writeFile(resolve(root,path),data);
 }
 if(check&&changed)process.exitCode=1;
-console.log(`${check?'Checked':'Generated'} developer guide in four languages; ${changed} outputs changed.`);
+console.log(`${check?'Checked':'Generated'} developer guide in ${Object.keys(locales).length} languages; ${changed} outputs changed.`);

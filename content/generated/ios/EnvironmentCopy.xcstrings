@@ -942,7 +942,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Light pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "The current external data indicate “Mild air pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
           }
         },
         "ja": {
@@ -970,7 +970,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Light pollution"
+            "value": "Mild air pollution"
           }
         },
         "ja": {
@@ -998,7 +998,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Light pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "The current external data indicate “Mild air pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
           }
         },
         "ja": {
@@ -3702,25 +3702,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数接近氛围照明的照度层级。可营造柔和氛围；若要阅读或做手工，请在实际使用位置补光。"
+            "value": "当前光线适合作为背景照明。阅读或做手工时，可以在手边添一盏灯。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數接近氛圍照明的照度層級。可營造柔和氛圍；若要閱讀或做手工，請在實際使用位置補光。"
+            "value": "目前的光線適合作為背景照明。閱讀或做手工時，可以在手邊加一盞燈。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading is near the illuminance level for ambient lighting. This can support a soft atmosphere; add task lighting for reading or crafts."
+            "value": "The current light level is typical of ambient lighting. Add a lamp near your work if you want to read or do crafts."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は雰囲気照明の照度段階に近い値です。落ち着いた雰囲気の目安です。読書や手作業には作業場所で照明を補いましょう。"
+            "value": "今の明るさは、くつろぐときの照明の目安です。読書や手芸には手元の明かりを足しましょう。"
           }
         }
       }
@@ -3758,25 +3758,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数接近氛围照明的照度层级。可营造柔和氛围；若要阅读或做手工，请在实际使用位置补光。"
+            "value": "当前光线适合作为背景照明。阅读或做手工时，可以在手边添一盏灯。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數接近氛圍照明的照度層級。可營造柔和氛圍；若要閱讀或做手工，請在實際使用位置補光。"
+            "value": "目前的光線適合作為背景照明。閱讀或做手工時，可以在手邊加一盞燈。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading is near the illuminance level for ambient lighting. This can support a soft atmosphere; add task lighting for reading or crafts."
+            "value": "The current light level is typical of ambient lighting. Add a lamp near your work if you want to read or do crafts."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は雰囲気照明の照度段階に近い値です。落ち着いた雰囲気の目安です。読書や手作業には作業場所で照明を補いましょう。"
+            "value": "今の明るさは、くつろぐときの照明の目安です。読書や手芸には手元の明かりを足しましょう。"
           }
         }
       }
@@ -3786,25 +3786,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数接近日常活动的照度层级。可作为一般活动的参考，阅读写字时仍应确认桌面是否足够明亮。"
+            "value": "当前亮度接近日常活动的参考水平。阅读或写字前，再看看桌面是否足够明亮。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數接近日常活動的照度層級。可作為一般活動的參考，閱讀寫字時仍應確認桌面是否足夠明亮。"
+            "value": "目前亮度接近日常活動的參考值。閱讀或寫字前，再看看桌面是否夠亮。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading is near the illuminance level for general activity. Use this as a reference for everyday activities; check desk lighting separately for reading or writing."
+            "value": "The current light level is in the range for everyday activities. Before reading or writing, check the light at your desk."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は日常活動の照度段階に近い値です。日常活動の目安とし、読み書きでは机上の明るさを別途確認しましょう。"
+            "value": "今の明るさは日常生活の目安に近い値です。読み書きの前には、机の上も十分明るいか確かめましょう。"
           }
         }
       }
@@ -3842,25 +3842,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数接近日常活动的照度层级。可作为一般活动的参考，阅读写字时仍应确认桌面是否足够明亮。"
+            "value": "当前亮度接近日常活动的参考水平。阅读或写字前，再看看桌面是否足够明亮。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數接近日常活動的照度層級。可作為一般活動的參考，閱讀寫字時仍應確認桌面是否足夠明亮。"
+            "value": "目前亮度接近日常活動的參考值。閱讀或寫字前，再看看桌面是否夠亮。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading is near the illuminance level for general activity. Use this as a reference for everyday activities; check desk lighting separately for reading or writing."
+            "value": "The current light level is in the range for everyday activities. Before reading or writing, check the light at your desk."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は日常活動の照度段階に近い値です。日常活動の目安とし、読み書きでは机上の明るさを別途確認しましょう。"
+            "value": "今の明るさは日常生活の目安に近い値です。読み書きの前には、机の上も十分明るいか確かめましょう。"
           }
         }
       }
@@ -3870,25 +3870,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：该读数接近精细作业的照度层级。精细工作还需确认实际任务面的照度、均匀度与反光，不必一味增加亮度。"
+            "value": "当前亮度已接近精细作业的参考水平。先看看细节是否清晰、工作面有无反光，再决定是否需要补光。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：該讀數接近精細作業的照度層級。精細工作仍需確認實際工作面的照度、均勻度與反光，不必一味增加亮度。"
+            "value": "目前亮度已接近精細作業的參考值。先看看細節是否清楚、工作面有沒有反光，再決定是否需要補光。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading approaches the illuminance level for detail work. For detail work, check light on the task surface, evenness, and reflections rather than simply increasing brightness."
+            "value": "The current light level is near the reference range for detailed work. Check whether you can see fine details and whether the surface reflects glare before adding more light."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は精密作業向けの照度段階に近い値です。精密作業では作業面の照度、均一さ、反射を確認し、明るさだけを増やさないようにしましょう。"
+            "value": "今の明るさは細かい作業の目安に近い値です。照明を足す前に、細部が見えるか、作業面にまぶしい反射がないかを確かめましょう。"
           }
         }
       }
@@ -3926,25 +3926,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：该读数接近精细作业的照度层级。精细工作还需确认实际任务面的照度、均匀度与反光，不必一味增加亮度。"
+            "value": "当前亮度已接近精细作业的参考水平。先看看细节是否清晰、工作面有无反光，再决定是否需要补光。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：該讀數接近精細作業的照度層級。精細工作仍需確認實際工作面的照度、均勻度與反光，不必一味增加亮度。"
+            "value": "目前亮度已接近精細作業的參考值。先看看細節是否清楚、工作面有沒有反光，再決定是否需要補光。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading approaches the illuminance level for detail work. For detail work, check light on the task surface, evenness, and reflections rather than simply increasing brightness."
+            "value": "The current light level is near the reference range for detailed work. Check whether you can see fine details and whether the surface reflects glare before adding more light."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は精密作業向けの照度段階に近い値です。精密作業では作業面の照度、均一さ、反射を確認し、明るさだけを増やさないようにしましょう。"
+            "value": "今の明るさは細かい作業の目安に近い値です。照明を足す前に、細部が見えるか、作業面にまぶしい反射がないかを確かめましょう。"
           }
         }
       }
@@ -3954,25 +3954,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数接近专注活动的照度层级。进行需要专注的活动时，可调整灯的位置，避免局部过暗或眩光。"
+            "value": "当前亮度接近专注作业的参考水平。检查操作位置，有暗处或眩光时，可以调整灯的位置。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數接近專注活動的照度層級。進行需要專注的活動時，可調整燈的位置，避免局部過暗或眩光。"
+            "value": "目前亮度接近專注作業的參考值。若操作位置有暗處或眩光，可以調整燈的位置。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading is near the illuminance level for focused activity. For focused tasks, adjust the light position to avoid dark patches and glare."
+            "value": "The current light level is near the reference range for focused tasks. Adjust the lamp if parts of the work area are dark or glare makes it hard to see."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は集中作業の照度段階に近い値です。集中する作業では照明の位置を調整し、暗い部分やまぶしさを避けましょう。"
+            "value": "今の明るさは集中して行う作業の目安に近い値です。手元に暗い部分やまぶしさがあれば、照明の位置を調整しましょう。"
           }
         }
       }
@@ -4010,25 +4010,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数接近专注活动的照度层级。进行需要专注的活动时，可调整灯的位置，避免局部过暗或眩光。"
+            "value": "当前亮度接近专注作业的参考水平。检查操作位置，有暗处或眩光时，可以调整灯的位置。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數接近專注活動的照度層級。進行需要專注的活動時，可調整燈的位置，避免局部過暗或眩光。"
+            "value": "目前亮度接近專注作業的參考值。若操作位置有暗處或眩光，可以調整燈的位置。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading is near the illuminance level for focused activity. For focused tasks, adjust the light position to avoid dark patches and glare."
+            "value": "The current light level is near the reference range for focused tasks. Adjust the lamp if parts of the work area are dark or glare makes it hard to see."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は集中作業の照度段階に近い値です。集中する作業では照明の位置を調整し、暗い部分やまぶしさを避けましょう。"
+            "value": "今の明るさは集中して行う作業の目安に近い値です。手元に暗い部分やまぶしさがあれば、照明の位置を調整しましょう。"
           }
         }
       }
@@ -4038,25 +4038,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数较低，需在活动位置确认照度。走动或寻找物品时可补充照明，阅读前请确认桌面光线。"
+            "value": "当前光线较暗。起身走动或寻找物品时，可以先开灯。阅读前，看看书页上是否有足够的光。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數較低，需在活動位置確認照度。走動或尋找物品時可補充照明，閱讀前請確認桌面光線。"
+            "value": "目前光線較暗。起身走動或找東西時，可以先開燈。閱讀前，看看書頁上的光線是否足夠。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading is low. Check illuminance at the activity location. Add light for moving around or finding things, and check the desk surface before reading."
+            "value": "The light is dim here right now. Turn on a light before moving around or looking for something. For reading, check the light on the page."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は低めです。活動する場所で照度を確認してください。移動や物探しには照明を補い、読書前に机上の明るさを確認しましょう。"
+            "value": "今は暗めです。移動するときや物を探すときは明かりをつけましょう。読書の前には手元の明るさも確認してください。"
           }
         }
       }
@@ -4094,25 +4094,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数较低，需在活动位置确认照度。走动或寻找物品时可补充照明，阅读前请确认桌面光线。"
+            "value": "当前光线较暗。起身走动或寻找物品时，可以先开灯。阅读前，看看书页上是否有足够的光。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數較低，需在活動位置確認照度。走動或尋找物品時可補充照明，閱讀前請確認桌面光線。"
+            "value": "目前光線較暗。起身走動或找東西時，可以先開燈。閱讀前，看看書頁上的光線是否足夠。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading is low. Add light for moving around or finding things, and check the desk surface before reading."
+            "value": "The light is dim here right now. Turn on a light before moving around or looking for something. For reading, check the light on the page."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は低めです。移動や物探しには照明を補い、読書前に机上の明るさを確認しましょう。"
+            "value": "今は暗めです。移動するときや物を探すときは明かりをつけましょう。読書の前には手元の明るさも確認してください。"
           }
         }
       }
@@ -4122,25 +4122,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数接近阅读学习的照度层级。阅读写字时，也请检查桌面照明是否均匀，并避开手影与刺眼反光。"
+            "value": "当前亮度接近读写所需的参考水平。看看纸面光线是否均匀，必要时移动台灯，避开手影和反光。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數接近閱讀學習的照度層級。閱讀寫字時，也請檢查桌面照明是否均勻，並避開手影與刺眼反光。"
+            "value": "目前亮度接近讀寫所需的參考值。看看紙面光線是否均勻，必要時移動檯燈，避開手影與反光。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading is near the illuminance level for reading and study. For reading or writing, check even lighting at the desk and avoid hand shadows or glare."
+            "value": "The current light level is near the reference range for reading and writing. Check that the page is evenly lit. Move the lamp if your hand casts a shadow or the page reflects glare."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は読書・学習の照度段階に近い値です。読み書きでは机上の明るさのむら、手の影、まぶしい反射も確認しましょう。"
+            "value": "今の明るさは読み書きの目安に近い値です。紙面に明るさのむらや手の影、まぶしい反射があれば、照明の位置を調整しましょう。"
           }
         }
       }
@@ -4178,25 +4178,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数接近阅读学习的照度层级。阅读写字时，也请检查桌面照明是否均匀，并避开手影与刺眼反光。"
+            "value": "当前亮度接近读写所需的参考水平。看看纸面光线是否均匀，必要时移动台灯，避开手影和反光。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數接近閱讀學習的照度層級。閱讀寫字時，也請檢查桌面照明是否均勻，並避開手影與刺眼反光。"
+            "value": "目前亮度接近讀寫所需的參考值。看看紙面光線是否均勻，必要時移動檯燈，避開手影與反光。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, this reading is near the illuminance level for reading and study. For reading or writing, check even lighting at the desk and avoid hand shadows or glare."
+            "value": "The current light level is near the reference range for reading and writing. Check that the page is evenly lit. Move the lamp if your hand casts a shadow or the page reflects glare."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値は読書・学習の照度段階に近い値です。読み書きでは机上の明るさのむら、手の影、まぶしい反射も確認しましょう。"
+            "value": "今の明るさは読み書きの目安に近い値です。紙面に明るさのむらや手の影、まぶしい反射があれば、照明の位置を調整しましょう。"
           }
         }
       }
@@ -10786,25 +10786,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：紫外线极强，尽量减少不必要的户外暴露。优先减少不必要的户外暴露；必须外出时，尽量在遮蔽处活动并做好全面防晒。"
+            "value": "当前紫外线极强。尽量减少户外停留，必须外出时选择有遮蔽的路线，并用衣物和防晒霜保护皮肤。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：紫外線極強，盡量減少不必要的戶外暴露。優先減少不必要的戶外曝曬；必須外出時，盡量在遮蔽處活動並做好完整防曬。"
+            "value": "目前紫外線極強。盡量減少在戶外停留，必須外出時選擇有遮蔭的路線，並用衣物和防曬乳保護皮膚。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, uV is extreme. Avoid unnecessary outdoor exposure. Reduce unnecessary outdoor exposure; when going out is essential, seek shelter and use comprehensive sun protection."
+            "value": "UV levels are currently extreme. Limit time outdoors. If you need to go out, stay in the shade and protect your skin with clothing and sunscreen."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値では、紫外線が極めて強い状態です。不要な屋外での曝露を避けてください。不要な屋外での曝露を減らし、外出が必要な場合は日差しを避け、十分な対策をしましょう。"
+            "value": "現在、紫外線が極めて強い状態です。屋外で過ごす時間を短くし、外出が必要なときは日陰を歩き、衣服と日焼け止めで肌を守りましょう。"
           }
         }
       }
@@ -10842,25 +10842,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：紫外线极强，尽量减少不必要的户外暴露。优先减少不必要的户外暴露；必须外出时，尽量在遮蔽处活动并做好全面防晒。"
+            "value": "当前紫外线极强。尽量减少户外停留，必须外出时选择有遮蔽的路线，并用衣物和防晒霜保护皮肤。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：紫外線極強，盡量減少不必要的戶外暴露。優先減少不必要的戶外曝曬；必須外出時，盡量在遮蔽處活動並做好完整防曬。"
+            "value": "目前紫外線極強。盡量減少在戶外停留，必須外出時選擇有遮蔭的路線，並用衣物和防曬乳保護皮膚。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, uV is extreme. Reduce unnecessary outdoor exposure; when going out is essential, seek shelter and use comprehensive sun protection."
+            "value": "UV levels are currently extreme. Limit time outdoors. If you need to go out, stay in the shade and protect your skin with clothing and sunscreen."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値では、紫外線が極めて強い状態です。不要な屋外での曝露を減らし、外出が必要な場合は日差しを避け、十分な対策をしましょう。"
+            "value": "現在、紫外線が極めて強い状態です。屋外で過ごす時間を短くし、外出が必要なときは日陰を歩き、衣服と日焼け止めで肌を守りましょう。"
           }
         }
       }
@@ -10870,25 +10870,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：紫外线较强，户外活动需做好防晒。户外活动请做好遮阳与防晒，尽量避开正午长时间暴晒。"
+            "value": "当前紫外线较强。外出时做好防晒，尽量在阴凉处活动，尤其要避免在正午长时间暴晒。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：紫外線較強，戶外活動需做好防曬。戶外活動請做好遮陽與防曬，盡量避免正午長時間曝曬。"
+            "value": "目前紫外線較強。外出時做好防曬，盡量在陰涼處活動，尤其要避免在中午長時間曝曬。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, uV is high. Use sun protection outdoors. Use shade and sun protection outdoors, and avoid prolonged exposure around midday."
+            "value": "UV levels are currently high. Use sun protection and seek shade outdoors, especially around midday."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値では、紫外線が強めです。屋外では日焼け対策をしてください。屋外では日陰や日焼け対策を利用し、正午前後に長く日差しを浴びることを避けましょう。"
+            "value": "現在、紫外線が強くなっています。外では日焼け対策をして日陰を選び、特に正午ごろの長時間の直射日光を避けましょう。"
           }
         }
       }
@@ -10926,25 +10926,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：紫外线较强，户外活动需做好防晒。户外活动请做好遮阳与防晒，尽量避开正午长时间暴晒。"
+            "value": "当前紫外线较强。外出时做好防晒，尽量在阴凉处活动，尤其要避免在正午长时间暴晒。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：紫外線較強，戶外活動需做好防曬。戶外活動請做好遮陽與防曬，盡量避免正午長時間曝曬。"
+            "value": "目前紫外線較強。外出時做好防曬，盡量在陰涼處活動，尤其要避免在中午長時間曝曬。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, uV is high. Use shade and sun protection outdoors, and avoid prolonged exposure around midday."
+            "value": "UV levels are currently high. Use sun protection and seek shade outdoors, especially around midday."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値では、紫外線が強めです。屋外では日陰や日焼け対策を利用し、正午前後に長く日差しを浴びることを避けましょう。"
+            "value": "現在、紫外線が強くなっています。外では日焼け対策をして日陰を選び、特に正午ごろの長時間の直射日光を避けましょう。"
           }
         }
       }
@@ -10954,25 +10954,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：紫外线强度较低。短时外出可按需要防晒；长时间停留在户外时，仍应留意遮阳和指数变化。"
+            "value": "当前紫外线较弱。如果要在户外停留较久，留意稍后指数的变化。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：紫外線強度較低。短時間外出可依需要防曬；長時間在戶外時，仍應留意遮陽與指數變化。"
+            "value": "目前紫外線較弱。如果會在戶外停留較久，請留意稍後指數的變化。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, uV intensity is low. Consider protection for your activity; on longer outings, keep shade and changing index values in mind."
+            "value": "UV levels are currently low. If you plan to stay outside for a while, check how the index changes later in the day."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値では、紫外線の強さは低い状態です。活動に合わせて対策し、長く屋外にいる場合は日陰や指数の変化にも注意しましょう。"
+            "value": "現在、紫外線は弱めです。屋外に長くいるときは、その後の指数の変化にも気を配りましょう。"
           }
         }
       }
@@ -11010,25 +11010,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：紫外线强度较低。短时外出可按需要防晒；长时间停留在户外时，仍应留意遮阳和指数变化。"
+            "value": "当前紫外线较弱。如果要在户外停留较久，留意稍后指数的变化。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：紫外線強度較低。短時間外出可依需要防曬；長時間在戶外時，仍應留意遮陽與指數變化。"
+            "value": "目前紫外線較弱。如果會在戶外停留較久，請留意稍後指數的變化。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, uV intensity is low. Consider protection for your activity; on longer outings, keep shade and changing index values in mind."
+            "value": "UV levels are currently low. If you plan to stay outside for a while, check how the index changes later in the day."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値では、紫外線の強さは低い状態です。活動に合わせて対策し、長く屋外にいる場合は日陰や指数の変化にも注意しましょう。"
+            "value": "現在、紫外線は弱めです。屋外に長くいるときは、その後の指数の変化にも気を配りましょう。"
           }
         }
       }
@@ -11038,25 +11038,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：紫外线处于中等级别，留意暴露时间。外出可准备遮阳帽、衣物和防晒用品，停留较久时尽量选择阴凉处。"
+            "value": "当前紫外线为中等强度。外出时带好帽子和防晒用品，停留较久时尽量选择阴凉处。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：紫外線處於中等級別，請留意暴露時間。外出可準備遮陽帽、衣物與防曬用品，停留較久時盡量選擇陰涼處。"
+            "value": "目前紫外線強度中等。外出時帶好帽子和防曬用品，停留較久時盡量選擇陰涼處。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, uV is moderate. Keep exposure time in mind. Bring a hat, covering clothing, and sunscreen; seek shade during longer stays outdoors."
+            "value": "UV levels are currently moderate. Take a hat, covering clothing and sunscreen when going out. Choose shade if you stay outdoors for a while."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値では、紫外線は中程度です。曝露時間に注意してください。帽子、衣服、日焼け止めを用意し、長く屋外にいるときは日陰を選びましょう。"
+            "value": "現在、紫外線の強さは中程度です。外出には帽子や肌を覆う服、日焼け止めを用意し、長く過ごすときは日陰を選びましょう。"
           }
         }
       }
@@ -11094,25 +11094,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：紫外线处于中等级别，留意暴露时间。外出可准备遮阳帽、衣物和防晒用品，停留较久时尽量选择阴凉处。"
+            "value": "当前紫外线为中等强度。外出时带好帽子和防晒用品，停留较久时尽量选择阴凉处。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：紫外線處於中等級別，請留意暴露時間。外出可準備遮陽帽、衣物與防曬用品，停留較久時盡量選擇陰涼處。"
+            "value": "目前紫外線強度中等。外出時帶好帽子和防曬用品，停留較久時盡量選擇陰涼處。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, uV is moderate. Bring a hat, covering clothing, and sunscreen; seek shade during longer stays outdoors."
+            "value": "UV levels are currently moderate. Take a hat, covering clothing and sunscreen when going out. Choose shade if you stay outdoors for a while."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値では、紫外線は中程度です。帽子、衣服、日焼け止めを用意し、長く屋外にいるときは日陰を選びましょう。"
+            "value": "現在、紫外線の強さは中程度です。外出には帽子や肌を覆う服、日焼け止めを用意し、長く過ごすときは日陰を選びましょう。"
           }
         }
       }
@@ -11206,25 +11206,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：紫外线很强，尽量减少正午暴露。尽量调整户外活动时间，避开正午，并同时使用遮阳衣物和防晒用品。"
+            "value": "当前紫外线很强。尽量把户外活动安排在正午以外的时段，外出时用衣物遮挡并涂抹防晒霜。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：紫外線很強，盡量減少正午暴露。盡量調整戶外活動時間，避開正午，並同時使用遮陽衣物與防曬用品。"
+            "value": "目前紫外線很強。盡量避開正午安排戶外活動，外出時用衣物遮蔽並擦防曬乳。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, uV is very high. Limit midday exposure. Reschedule outdoor activities away from midday where possible, and combine covering clothing with sunscreen."
+            "value": "UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値では、紫外線が非常に強い状態です。正午前後の曝露を減らしてください。可能なら正午前後を避けて活動し、肌を覆う衣服と日焼け止めを組み合わせましょう。"
+            "value": "現在、紫外線が非常に強くなっています。できれば正午前後を避けて外出し、衣服と日焼け止めで肌を守りましょう。"
           }
         }
       }
@@ -11262,25 +11262,25 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前读数提示：紫外线很强，尽量减少正午暴露。尽量调整户外活动时间，避开正午，并同时使用遮阳衣物和防晒用品。"
+            "value": "当前紫外线很强。尽量把户外活动安排在正午以外的时段，外出时用衣物遮挡并涂抹防晒霜。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前讀數顯示：紫外線很強，盡量減少正午暴露。盡量調整戶外活動時間，避開正午，並同時使用遮陽衣物與防曬用品。"
+            "value": "目前紫外線很強。盡量避開正午安排戶外活動，外出時用衣物遮蔽並擦防曬乳。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At this reading, uV is very high. Reschedule outdoor activities away from midday where possible, and combine covering clothing with sunscreen."
+            "value": "UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の測定値では、紫外線が非常に強い状態です。可能なら正午前後を避けて活動し、肌を覆う衣服と日焼け止めを組み合わせましょう。"
+            "value": "現在、紫外線が非常に強くなっています。できれば正午前後を避けて外出し、衣服と日焼け止めで肌を守りましょう。"
           }
         }
       }

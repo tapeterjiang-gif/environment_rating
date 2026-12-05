@@ -42,13 +42,13 @@ env_co2_rating_moderate_summary
 env_co2_rating_moderate_detail
 ```
 
-依演算法結果查找文字，並非使用 Matter `LevelValue`。例如 CO₂ 的 `AIR_MODERATE`（3）對應 `moderate`；`AIR_FAIR`（2）不適用於 CO₂，會回退為 `unknown`。PM、甲醛、O₃、CO、SO₂ 使用六檔 AirQuality 對應，其餘指標使用各自列舉。完整對應見 `manifest.json`，不要解析翻譯標籤或在文字程式碼中重新分檔。
+依演算法結果查找文字，並非使用 Matter `LevelValue`。例如 CO₂ 的 `AIR_MODERATE`（3）對應 `moderate`；`AIR_FAIR`（2）不適用於 CO₂，會回退為 `unknown`。PM、甲醛、O₃、CO、SO₂、NO₂ 使用六檔 AirQuality 對應，其餘指標使用各自列舉。完整對應見 `manifest.json`，不要解析翻譯標籤或在文字程式碼中重新分檔。
 
 提供的 Web 與 C 查詢介面會在語言不支援時使用英文，接受 `zh-CN`、`zh_CN`、`zh-TW`、`zh-HK`、`en-US`、`ja-JP` 等別名。找不到文字鍵時傳回空結果，不以正常評級作為預設結果。
 
 ## 評級標準說明
 
-四個語言來源檔案的 `standards` 節點提供16套標準的 `name`（名稱）、`description`（簡介）、`organization`（發布組織）。固定ID、出處與組織官網連結見 `manifest.json` 的 `standards`。
+四個語言來源檔案的 `standards` 節點提供14 套標準的 `name`（名稱）、`description`（簡介）、`organization`（發布組織）。固定ID、出處與組織官網連結見 `manifest.json` 的 `standards`。
 
 文字鍵包括 `env_standard_who_uv_index_name`、`env_standard_who_uv_index_description`、`env_standard_who_uv_index_organization`。多組織標準另產生 `organization_1`、`organization_2`，方便分別連結官網。Web 可用 `getStandard('zh-Hant', 'who_uv_index')` 取得文字；韌體可用 `env_text_get()` 查詢相同鍵。
 

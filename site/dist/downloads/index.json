@@ -1,8 +1,8 @@
 {
   "all": {
     "file": "environment-copy-all.zip",
-    "bytes": 1734976,
-    "sha256": "af2bc1aef5ee088c301a725a8208e7f60bd71ab9fa6f26dd87258e94f18ea142",
+    "bytes": 1717411,
+    "sha256": "24e041469bf511b34c40a3c8e88cbe3b893e259d6f54f288ab03f97d675cf3ff",
     "files": [
       "c/air_quality_rating.h",
       "c/environment_text.c",
@@ -41,16 +41,16 @@
   },
   "ios": {
     "file": "environment-copy-ios.zip",
-    "bytes": 385141,
-    "sha256": "493064f5fc2d3443b0f53e24659d47423edbd12fa0dc262438de8da0b9a6f26d",
+    "bytes": 382613,
+    "sha256": "b24c8aabe1cf8ff3f69f7332ea49fdf0a3b261e20e33cad390d78a2f84bc5c5d",
     "files": [
       "EnvironmentCopy.xcstrings"
     ]
   },
   "android": {
     "file": "environment-copy-android.zip",
-    "bytes": 272822,
-    "sha256": "b283e294db12aa15b99d75294b3f6f79a4cadd14ed7b56e712f9d711dca928f1",
+    "bytes": 270294,
+    "sha256": "0b9e11596317b5fd533bb8707c2822ecde5a483665672e4b8301e2ceb4f0dbde",
     "files": [
       "res/values-b+zh+Hans/environment_copy.xml",
       "res/values-b+zh+Hant/environment_copy.xml",
@@ -60,8 +60,8 @@
   },
   "web": {
     "file": "environment-copy-web.zip",
-    "bytes": 612284,
-    "sha256": "8b6eb095dee53dfabb5064c90c219a664ffbb338f5b54d0b7b08265f843f6403",
+    "bytes": 604700,
+    "sha256": "43149eb7dd1c1cf66ba74f5e406bc34d49eb616341293116068fab9c908aa9ab",
     "files": [
       "en.json",
       "environment-copy.d.ts",
@@ -74,8 +74,8 @@
   },
   "lvgl": {
     "file": "environment-copy-lvgl.zip",
-    "bytes": 215100,
-    "sha256": "0bb76153412412f21ae629836568799a27192b9eefb148e2d0a70c66415df53f",
+    "bytes": 212668,
+    "sha256": "c064262dc1c743a016fa64032200ef7e22544abc90ef7d59dff215b4f4d8e3b5",
     "files": [
       "c/air_quality_rating.h",
       "c/environment_text.c",

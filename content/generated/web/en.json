@@ -289,33 +289,33 @@
         },
         "low_light": {
           "label": "Low light",
-          "summary": "At this reading, this reading is low. Add light for moving around or finding things, and check the desk surface before reading.",
-          "detail": "At this reading, this reading is low. Check illuminance at the activity location. Add light for moving around or finding things, and check the desk surface before reading."
+          "summary": "The light is dim here right now. Turn on a light before moving around or looking for something. For reading, check the light on the page.",
+          "detail": "The light is dim here right now. Turn on a light before moving around or looking for something. For reading, check the light on the page."
         },
         "ambient": {
           "label": "Ambient lighting",
-          "summary": "At this reading, this reading is near the illuminance level for ambient lighting. This can support a soft atmosphere; add task lighting for reading or crafts.",
-          "detail": "At this reading, this reading is near the illuminance level for ambient lighting. This can support a soft atmosphere; add task lighting for reading or crafts."
+          "summary": "The current light level is typical of ambient lighting. Add a lamp near your work if you want to read or do crafts.",
+          "detail": "The current light level is typical of ambient lighting. Add a lamp near your work if you want to read or do crafts."
         },
         "daily_activity": {
           "label": "Daily activity",
-          "summary": "At this reading, this reading is near the illuminance level for general activity. Use this as a reference for everyday activities; check desk lighting separately for reading or writing.",
-          "detail": "At this reading, this reading is near the illuminance level for general activity. Use this as a reference for everyday activities; check desk lighting separately for reading or writing."
+          "summary": "The current light level is in the range for everyday activities. Before reading or writing, check the light at your desk.",
+          "detail": "The current light level is in the range for everyday activities. Before reading or writing, check the light at your desk."
         },
         "reading": {
           "label": "Reading and study",
-          "summary": "At this reading, this reading is near the illuminance level for reading and study. For reading or writing, check even lighting at the desk and avoid hand shadows or glare.",
-          "detail": "At this reading, this reading is near the illuminance level for reading and study. For reading or writing, check even lighting at the desk and avoid hand shadows or glare."
+          "summary": "The current light level is near the reference range for reading and writing. Check that the page is evenly lit. Move the lamp if your hand casts a shadow or the page reflects glare.",
+          "detail": "The current light level is near the reference range for reading and writing. Check that the page is evenly lit. Move the lamp if your hand casts a shadow or the page reflects glare."
         },
         "focused_activity": {
           "label": "Focused activity",
-          "summary": "At this reading, this reading is near the illuminance level for focused activity. For focused tasks, adjust the light position to avoid dark patches and glare.",
-          "detail": "At this reading, this reading is near the illuminance level for focused activity. For focused tasks, adjust the light position to avoid dark patches and glare."
+          "summary": "The current light level is near the reference range for focused tasks. Adjust the lamp if parts of the work area are dark or glare makes it hard to see.",
+          "detail": "The current light level is near the reference range for focused tasks. Adjust the lamp if parts of the work area are dark or glare makes it hard to see."
         },
         "detail_work": {
           "label": "Detail work",
-          "summary": "At this reading, this reading approaches the illuminance level for detail work. For detail work, check light on the task surface, evenness, and reflections rather than simply increasing brightness.",
-          "detail": "At this reading, this reading approaches the illuminance level for detail work. For detail work, check light on the task surface, evenness, and reflections rather than simply increasing brightness."
+          "summary": "The current light level is near the reference range for detailed work. Check whether you can see fine details and whether the surface reflects glare before adding more light.",
+          "detail": "The current light level is near the reference range for detailed work. Check whether you can see fine details and whether the surface reflects glare before adding more light."
         }
       }
     },
@@ -457,28 +457,28 @@
         },
         "low": {
           "label": "Low",
-          "summary": "At this reading, uV intensity is low. Consider protection for your activity; on longer outings, keep shade and changing index values in mind.",
-          "detail": "At this reading, uV intensity is low. Consider protection for your activity; on longer outings, keep shade and changing index values in mind."
+          "summary": "UV levels are currently low. If you plan to stay outside for a while, check how the index changes later in the day.",
+          "detail": "UV levels are currently low. If you plan to stay outside for a while, check how the index changes later in the day."
         },
         "moderate": {
           "label": "Moderate",
-          "summary": "At this reading, uV is moderate. Bring a hat, covering clothing, and sunscreen; seek shade during longer stays outdoors.",
-          "detail": "At this reading, uV is moderate. Keep exposure time in mind. Bring a hat, covering clothing, and sunscreen; seek shade during longer stays outdoors."
+          "summary": "UV levels are currently moderate. Take a hat, covering clothing and sunscreen when going out. Choose shade if you stay outdoors for a while.",
+          "detail": "UV levels are currently moderate. Take a hat, covering clothing and sunscreen when going out. Choose shade if you stay outdoors for a while."
         },
         "high": {
           "label": "High",
-          "summary": "At this reading, uV is high. Use shade and sun protection outdoors, and avoid prolonged exposure around midday.",
-          "detail": "At this reading, uV is high. Use sun protection outdoors. Use shade and sun protection outdoors, and avoid prolonged exposure around midday."
+          "summary": "UV levels are currently high. Use sun protection and seek shade outdoors, especially around midday.",
+          "detail": "UV levels are currently high. Use sun protection and seek shade outdoors, especially around midday."
         },
         "very_high": {
           "label": "Very high",
-          "summary": "At this reading, uV is very high. Reschedule outdoor activities away from midday where possible, and combine covering clothing with sunscreen.",
-          "detail": "At this reading, uV is very high. Limit midday exposure. Reschedule outdoor activities away from midday where possible, and combine covering clothing with sunscreen."
+          "summary": "UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out.",
+          "detail": "UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out."
         },
         "extreme": {
           "label": "Extreme",
-          "summary": "At this reading, uV is extreme. Reduce unnecessary outdoor exposure; when going out is essential, seek shelter and use comprehensive sun protection.",
-          "detail": "At this reading, uV is extreme. Avoid unnecessary outdoor exposure. Reduce unnecessary outdoor exposure; when going out is essential, seek shelter and use comprehensive sun protection."
+          "summary": "UV levels are currently extreme. Limit time outdoors. If you need to go out, stay in the shade and protect your skin with clothing and sunscreen.",
+          "detail": "UV levels are currently extreme. Limit time outdoors. If you need to go out, stay in the shade and protect your skin with clothing and sunscreen."
         }
       }
     },
@@ -503,9 +503,9 @@
           "detail": "The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
         },
         "grade_3": {
-          "label": "Light pollution",
-          "summary": "The current external data indicate “Light pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Light pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "label": "Mild air pollution",
+          "summary": "The current external data indicate “Mild air pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
+          "detail": "The current external data indicate “Mild air pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
         },
         "grade_4": {
           "label": "Moderate pollution",

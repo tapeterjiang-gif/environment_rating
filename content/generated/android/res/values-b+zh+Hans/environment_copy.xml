@@ -133,24 +133,24 @@
   <string name="env_illuminance_advice" formatted="false">阅读、写字或做手工时，可以在实际使用的位置补一盏灯，再调整灯的位置，避免手影和刺眼反光。设备处的照度与桌面可能不同，不必单纯追求更高的数字。</string>
   <string name="env_illuminance_description" formatted="false">照度表示落在单位面积上的可见光多少，单位为 lx。不同活动需要的照度不同，并非越亮越好。设备单点读数只作场景提示，阅读或作业时还应确认实际任务面的光照。</string>
   <string name="env_illuminance_name" formatted="false">光照 / 照度</string>
-  <string name="env_illuminance_rating_ambient_detail" formatted="false">当前读数接近氛围照明的照度层级。可营造柔和氛围；若要阅读或做手工，请在实际使用位置补光。</string>
+  <string name="env_illuminance_rating_ambient_detail" formatted="false">当前光线适合作为背景照明。阅读或做手工时，可以在手边添一盏灯。</string>
   <string name="env_illuminance_rating_ambient_label" formatted="false">氛围照明</string>
-  <string name="env_illuminance_rating_ambient_summary" formatted="false">当前读数接近氛围照明的照度层级。可营造柔和氛围；若要阅读或做手工，请在实际使用位置补光。</string>
-  <string name="env_illuminance_rating_daily_activity_detail" formatted="false">当前读数接近日常活动的照度层级。可作为一般活动的参考，阅读写字时仍应确认桌面是否足够明亮。</string>
+  <string name="env_illuminance_rating_ambient_summary" formatted="false">当前光线适合作为背景照明。阅读或做手工时，可以在手边添一盏灯。</string>
+  <string name="env_illuminance_rating_daily_activity_detail" formatted="false">当前亮度接近日常活动的参考水平。阅读或写字前，再看看桌面是否足够明亮。</string>
   <string name="env_illuminance_rating_daily_activity_label" formatted="false">日常活动</string>
-  <string name="env_illuminance_rating_daily_activity_summary" formatted="false">当前读数接近日常活动的照度层级。可作为一般活动的参考，阅读写字时仍应确认桌面是否足够明亮。</string>
-  <string name="env_illuminance_rating_detail_work_detail" formatted="false">当前读数提示：该读数接近精细作业的照度层级。精细工作还需确认实际任务面的照度、均匀度与反光，不必一味增加亮度。</string>
+  <string name="env_illuminance_rating_daily_activity_summary" formatted="false">当前亮度接近日常活动的参考水平。阅读或写字前，再看看桌面是否足够明亮。</string>
+  <string name="env_illuminance_rating_detail_work_detail" formatted="false">当前亮度已接近精细作业的参考水平。先看看细节是否清晰、工作面有无反光，再决定是否需要补光。</string>
   <string name="env_illuminance_rating_detail_work_label" formatted="false">精细作业</string>
-  <string name="env_illuminance_rating_detail_work_summary" formatted="false">当前读数提示：该读数接近精细作业的照度层级。精细工作还需确认实际任务面的照度、均匀度与反光，不必一味增加亮度。</string>
-  <string name="env_illuminance_rating_focused_activity_detail" formatted="false">当前读数接近专注活动的照度层级。进行需要专注的活动时，可调整灯的位置，避免局部过暗或眩光。</string>
+  <string name="env_illuminance_rating_detail_work_summary" formatted="false">当前亮度已接近精细作业的参考水平。先看看细节是否清晰、工作面有无反光，再决定是否需要补光。</string>
+  <string name="env_illuminance_rating_focused_activity_detail" formatted="false">当前亮度接近专注作业的参考水平。检查操作位置，有暗处或眩光时，可以调整灯的位置。</string>
   <string name="env_illuminance_rating_focused_activity_label" formatted="false">专注活动</string>
-  <string name="env_illuminance_rating_focused_activity_summary" formatted="false">当前读数接近专注活动的照度层级。进行需要专注的活动时，可调整灯的位置，避免局部过暗或眩光。</string>
-  <string name="env_illuminance_rating_low_light_detail" formatted="false">当前读数较低，需在活动位置确认照度。走动或寻找物品时可补充照明，阅读前请确认桌面光线。</string>
+  <string name="env_illuminance_rating_focused_activity_summary" formatted="false">当前亮度接近专注作业的参考水平。检查操作位置，有暗处或眩光时，可以调整灯的位置。</string>
+  <string name="env_illuminance_rating_low_light_detail" formatted="false">当前光线较暗。起身走动或寻找物品时，可以先开灯。阅读前，看看书页上是否有足够的光。</string>
   <string name="env_illuminance_rating_low_light_label" formatted="false">低照环境</string>
-  <string name="env_illuminance_rating_low_light_summary" formatted="false">当前读数较低，需在活动位置确认照度。走动或寻找物品时可补充照明，阅读前请确认桌面光线。</string>
-  <string name="env_illuminance_rating_reading_detail" formatted="false">当前读数接近阅读学习的照度层级。阅读写字时，也请检查桌面照明是否均匀，并避开手影与刺眼反光。</string>
+  <string name="env_illuminance_rating_low_light_summary" formatted="false">当前光线较暗。起身走动或寻找物品时，可以先开灯。阅读前，看看书页上是否有足够的光。</string>
+  <string name="env_illuminance_rating_reading_detail" formatted="false">当前亮度接近读写所需的参考水平。看看纸面光线是否均匀，必要时移动台灯，避开手影和反光。</string>
   <string name="env_illuminance_rating_reading_label" formatted="false">阅读学习</string>
-  <string name="env_illuminance_rating_reading_summary" formatted="false">当前读数接近阅读学习的照度层级。阅读写字时，也请检查桌面照明是否均匀，并避开手影与刺眼反光。</string>
+  <string name="env_illuminance_rating_reading_summary" formatted="false">当前亮度接近读写所需的参考水平。看看纸面光线是否均匀，必要时移动台灯，避开手影和反光。</string>
   <string name="env_illuminance_rating_unknown_detail" formatted="false">当前暂无可信读数。</string>
   <string name="env_illuminance_rating_unknown_label" formatted="false">未知</string>
   <string name="env_illuminance_rating_unknown_summary" formatted="false">当前暂无可信读数。</string>
@@ -386,22 +386,22 @@
   <string name="env_uv_index_advice" formatted="false">出门前看看紫外线指数，准备遮阳帽、衣物或防晒用品；指数较高时，可以多走阴凉处，减少正午暴晒。天气凉爽或有云，也不一定代表紫外线很低。</string>
   <string name="env_uv_index_description" formatted="false">紫外线指数反映太阳紫外线对皮肤和眼睛产生损伤的潜在强度，与可见光照度不同。指数越高，越应留意防晒与遮蔽；查看时应区分当前值和当日最大值。</string>
   <string name="env_uv_index_name" formatted="false">紫外线指数</string>
-  <string name="env_uv_index_rating_extreme_detail" formatted="false">当前读数提示：紫外线极强，尽量减少不必要的户外暴露。优先减少不必要的户外暴露；必须外出时，尽量在遮蔽处活动并做好全面防晒。</string>
+  <string name="env_uv_index_rating_extreme_detail" formatted="false">当前紫外线极强。尽量减少户外停留，必须外出时选择有遮蔽的路线，并用衣物和防晒霜保护皮肤。</string>
   <string name="env_uv_index_rating_extreme_label" formatted="false">极高</string>
-  <string name="env_uv_index_rating_extreme_summary" formatted="false">当前读数提示：紫外线极强，尽量减少不必要的户外暴露。优先减少不必要的户外暴露；必须外出时，尽量在遮蔽处活动并做好全面防晒。</string>
-  <string name="env_uv_index_rating_high_detail" formatted="false">当前读数提示：紫外线较强，户外活动需做好防晒。户外活动请做好遮阳与防晒，尽量避开正午长时间暴晒。</string>
+  <string name="env_uv_index_rating_extreme_summary" formatted="false">当前紫外线极强。尽量减少户外停留，必须外出时选择有遮蔽的路线，并用衣物和防晒霜保护皮肤。</string>
+  <string name="env_uv_index_rating_high_detail" formatted="false">当前紫外线较强。外出时做好防晒，尽量在阴凉处活动，尤其要避免在正午长时间暴晒。</string>
   <string name="env_uv_index_rating_high_label" formatted="false">高</string>
-  <string name="env_uv_index_rating_high_summary" formatted="false">当前读数提示：紫外线较强，户外活动需做好防晒。户外活动请做好遮阳与防晒，尽量避开正午长时间暴晒。</string>
-  <string name="env_uv_index_rating_low_detail" formatted="false">当前读数提示：紫外线强度较低。短时外出可按需要防晒；长时间停留在户外时，仍应留意遮阳和指数变化。</string>
+  <string name="env_uv_index_rating_high_summary" formatted="false">当前紫外线较强。外出时做好防晒，尽量在阴凉处活动，尤其要避免在正午长时间暴晒。</string>
+  <string name="env_uv_index_rating_low_detail" formatted="false">当前紫外线较弱。如果要在户外停留较久，留意稍后指数的变化。</string>
   <string name="env_uv_index_rating_low_label" formatted="false">低</string>
-  <string name="env_uv_index_rating_low_summary" formatted="false">当前读数提示：紫外线强度较低。短时外出可按需要防晒；长时间停留在户外时，仍应留意遮阳和指数变化。</string>
-  <string name="env_uv_index_rating_moderate_detail" formatted="false">当前读数提示：紫外线处于中等级别，留意暴露时间。外出可准备遮阳帽、衣物和防晒用品，停留较久时尽量选择阴凉处。</string>
+  <string name="env_uv_index_rating_low_summary" formatted="false">当前紫外线较弱。如果要在户外停留较久，留意稍后指数的变化。</string>
+  <string name="env_uv_index_rating_moderate_detail" formatted="false">当前紫外线为中等强度。外出时带好帽子和防晒用品，停留较久时尽量选择阴凉处。</string>
   <string name="env_uv_index_rating_moderate_label" formatted="false">中</string>
-  <string name="env_uv_index_rating_moderate_summary" formatted="false">当前读数提示：紫外线处于中等级别，留意暴露时间。外出可准备遮阳帽、衣物和防晒用品，停留较久时尽量选择阴凉处。</string>
+  <string name="env_uv_index_rating_moderate_summary" formatted="false">当前紫外线为中等强度。外出时带好帽子和防晒用品，停留较久时尽量选择阴凉处。</string>
   <string name="env_uv_index_rating_unknown_detail" formatted="false">当前暂无可信读数。</string>
   <string name="env_uv_index_rating_unknown_label" formatted="false">未知</string>
   <string name="env_uv_index_rating_unknown_summary" formatted="false">当前暂无可信读数。</string>
-  <string name="env_uv_index_rating_very_high_detail" formatted="false">当前读数提示：紫外线很强，尽量减少正午暴露。尽量调整户外活动时间，避开正午，并同时使用遮阳衣物和防晒用品。</string>
+  <string name="env_uv_index_rating_very_high_detail" formatted="false">当前紫外线很强。尽量把户外活动安排在正午以外的时段，外出时用衣物遮挡并涂抹防晒霜。</string>
   <string name="env_uv_index_rating_very_high_label" formatted="false">很高</string>
-  <string name="env_uv_index_rating_very_high_summary" formatted="false">当前读数提示：紫外线很强，尽量减少正午暴露。尽量调整户外活动时间，避开正午，并同时使用遮阳衣物和防晒用品。</string>
+  <string name="env_uv_index_rating_very_high_summary" formatted="false">当前紫外线很强。尽量把户外活动安排在正午以外的时段，外出时用衣物遮挡并涂抹防晒霜。</string>
 </resources>

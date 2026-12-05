@@ -42,7 +42,7 @@ env_co2_rating_moderate_summary
 env_co2_rating_moderate_detail
 ```
 
-评级查找基于算法返回值，**不是 Matter `LevelValue`**。例如 CO₂ 的 `AIR_MODERATE`（3）对应 `moderate`；`AIR_FAIR`（2）不用于 CO₂，会作为 `unknown` 处理。PM、甲醛、O₃、CO、SO₂ 使用六档 `AirQuality` 映射，其他指标使用各自枚举。完整映射见 `manifest.json`，不解析中文标签、不根据浓度在文案中重新分档。
+评级查找基于算法返回值，**不是 Matter `LevelValue`**。例如 CO₂ 的 `AIR_MODERATE`（3）对应 `moderate`；`AIR_FAIR`（2）不用于 CO₂，会作为 `unknown` 处理。PM、甲醛、O₃、CO、SO₂、NO₂ 使用六档 `AirQuality` 映射，其他指标使用各自枚举。完整映射见 `manifest.json`，不解析中文标签、不根据浓度在文案中重新分档。
 
 语言不存在时使用英文；支持 `zh-CN` / `zh_CN`、`zh-TW`、`zh-HK`、`en-US`、`ja-JP` 等常见别名。未找到文本键返回空结果，不把某个正常等级当作缺省结果。
 

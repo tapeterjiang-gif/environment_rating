@@ -34,9 +34,9 @@
   <string name="env_aqi_hj_rating_grade_2_detail" formatted="false">The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.</string>
   <string name="env_aqi_hj_rating_grade_2_label" formatted="false">Good</string>
   <string name="env_aqi_hj_rating_grade_2_summary" formatted="false">The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.</string>
-  <string name="env_aqi_hj_rating_grade_3_detail" formatted="false">The current external data indicate “Light pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.</string>
-  <string name="env_aqi_hj_rating_grade_3_label" formatted="false">Light pollution</string>
-  <string name="env_aqi_hj_rating_grade_3_summary" formatted="false">The current external data indicate “Light pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.</string>
+  <string name="env_aqi_hj_rating_grade_3_detail" formatted="false">The current external data indicate “Mild air pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.</string>
+  <string name="env_aqi_hj_rating_grade_3_label" formatted="false">Mild air pollution</string>
+  <string name="env_aqi_hj_rating_grade_3_summary" formatted="false">The current external data indicate “Mild air pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.</string>
   <string name="env_aqi_hj_rating_grade_4_detail" formatted="false">The current external data indicate “Moderate pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.</string>
   <string name="env_aqi_hj_rating_grade_4_label" formatted="false">Moderate pollution</string>
   <string name="env_aqi_hj_rating_grade_4_summary" formatted="false">The current external data indicate “Moderate pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.</string>
@@ -133,24 +133,24 @@
   <string name="env_illuminance_advice" formatted="false">For reading, writing, or crafts, add a light at the task location and adjust it to avoid hand shadows and glare. Light at the device may differ from the desk, so a higher number is not the goal by itself.</string>
   <string name="env_illuminance_description" formatted="false">Illuminance measures visible light falling on a surface, in lux. Different activities need different levels; brighter is not always better. A single device reading is a scene hint. Check the actual task surface for reading or work.</string>
   <string name="env_illuminance_name" formatted="false">Light / Illuminance</string>
-  <string name="env_illuminance_rating_ambient_detail" formatted="false">At this reading, this reading is near the illuminance level for ambient lighting. This can support a soft atmosphere; add task lighting for reading or crafts.</string>
+  <string name="env_illuminance_rating_ambient_detail" formatted="false">The current light level is typical of ambient lighting. Add a lamp near your work if you want to read or do crafts.</string>
   <string name="env_illuminance_rating_ambient_label" formatted="false">Ambient lighting</string>
-  <string name="env_illuminance_rating_ambient_summary" formatted="false">At this reading, this reading is near the illuminance level for ambient lighting. This can support a soft atmosphere; add task lighting for reading or crafts.</string>
-  <string name="env_illuminance_rating_daily_activity_detail" formatted="false">At this reading, this reading is near the illuminance level for general activity. Use this as a reference for everyday activities; check desk lighting separately for reading or writing.</string>
+  <string name="env_illuminance_rating_ambient_summary" formatted="false">The current light level is typical of ambient lighting. Add a lamp near your work if you want to read or do crafts.</string>
+  <string name="env_illuminance_rating_daily_activity_detail" formatted="false">The current light level is in the range for everyday activities. Before reading or writing, check the light at your desk.</string>
   <string name="env_illuminance_rating_daily_activity_label" formatted="false">Daily activity</string>
-  <string name="env_illuminance_rating_daily_activity_summary" formatted="false">At this reading, this reading is near the illuminance level for general activity. Use this as a reference for everyday activities; check desk lighting separately for reading or writing.</string>
-  <string name="env_illuminance_rating_detail_work_detail" formatted="false">At this reading, this reading approaches the illuminance level for detail work. For detail work, check light on the task surface, evenness, and reflections rather than simply increasing brightness.</string>
+  <string name="env_illuminance_rating_daily_activity_summary" formatted="false">The current light level is in the range for everyday activities. Before reading or writing, check the light at your desk.</string>
+  <string name="env_illuminance_rating_detail_work_detail" formatted="false">The current light level is near the reference range for detailed work. Check whether you can see fine details and whether the surface reflects glare before adding more light.</string>
   <string name="env_illuminance_rating_detail_work_label" formatted="false">Detail work</string>
-  <string name="env_illuminance_rating_detail_work_summary" formatted="false">At this reading, this reading approaches the illuminance level for detail work. For detail work, check light on the task surface, evenness, and reflections rather than simply increasing brightness.</string>
-  <string name="env_illuminance_rating_focused_activity_detail" formatted="false">At this reading, this reading is near the illuminance level for focused activity. For focused tasks, adjust the light position to avoid dark patches and glare.</string>
+  <string name="env_illuminance_rating_detail_work_summary" formatted="false">The current light level is near the reference range for detailed work. Check whether you can see fine details and whether the surface reflects glare before adding more light.</string>
+  <string name="env_illuminance_rating_focused_activity_detail" formatted="false">The current light level is near the reference range for focused tasks. Adjust the lamp if parts of the work area are dark or glare makes it hard to see.</string>
   <string name="env_illuminance_rating_focused_activity_label" formatted="false">Focused activity</string>
-  <string name="env_illuminance_rating_focused_activity_summary" formatted="false">At this reading, this reading is near the illuminance level for focused activity. For focused tasks, adjust the light position to avoid dark patches and glare.</string>
-  <string name="env_illuminance_rating_low_light_detail" formatted="false">At this reading, this reading is low. Check illuminance at the activity location. Add light for moving around or finding things, and check the desk surface before reading.</string>
+  <string name="env_illuminance_rating_focused_activity_summary" formatted="false">The current light level is near the reference range for focused tasks. Adjust the lamp if parts of the work area are dark or glare makes it hard to see.</string>
+  <string name="env_illuminance_rating_low_light_detail" formatted="false">The light is dim here right now. Turn on a light before moving around or looking for something. For reading, check the light on the page.</string>
   <string name="env_illuminance_rating_low_light_label" formatted="false">Low light</string>
-  <string name="env_illuminance_rating_low_light_summary" formatted="false">At this reading, this reading is low. Add light for moving around or finding things, and check the desk surface before reading.</string>
-  <string name="env_illuminance_rating_reading_detail" formatted="false">At this reading, this reading is near the illuminance level for reading and study. For reading or writing, check even lighting at the desk and avoid hand shadows or glare.</string>
+  <string name="env_illuminance_rating_low_light_summary" formatted="false">The light is dim here right now. Turn on a light before moving around or looking for something. For reading, check the light on the page.</string>
+  <string name="env_illuminance_rating_reading_detail" formatted="false">The current light level is near the reference range for reading and writing. Check that the page is evenly lit. Move the lamp if your hand casts a shadow or the page reflects glare.</string>
   <string name="env_illuminance_rating_reading_label" formatted="false">Reading and study</string>
-  <string name="env_illuminance_rating_reading_summary" formatted="false">At this reading, this reading is near the illuminance level for reading and study. For reading or writing, check even lighting at the desk and avoid hand shadows or glare.</string>
+  <string name="env_illuminance_rating_reading_summary" formatted="false">The current light level is near the reference range for reading and writing. Check that the page is evenly lit. Move the lamp if your hand casts a shadow or the page reflects glare.</string>
   <string name="env_illuminance_rating_unknown_detail" formatted="false">No reliable reading is available.</string>
   <string name="env_illuminance_rating_unknown_label" formatted="false">Unknown</string>
   <string name="env_illuminance_rating_unknown_summary" formatted="false">No reliable reading is available.</string>
@@ -386,22 +386,22 @@
   <string name="env_uv_index_advice" formatted="false">Check the UV Index before heading out and prepare a hat, covering clothing, or sunscreen. At higher levels, use shade and limit midday exposure. Cool or cloudy weather does not always mean low UV.</string>
   <string name="env_uv_index_description" formatted="false">The UV Index describes the potential strength of solar UV damage to skin and eyes, not visible illuminance. Higher values call for greater attention to sun protection and shade. Distinguish a current reading from the daily maximum.</string>
   <string name="env_uv_index_name" formatted="false">UV Index</string>
-  <string name="env_uv_index_rating_extreme_detail" formatted="false">At this reading, uV is extreme. Avoid unnecessary outdoor exposure. Reduce unnecessary outdoor exposure; when going out is essential, seek shelter and use comprehensive sun protection.</string>
+  <string name="env_uv_index_rating_extreme_detail" formatted="false">UV levels are currently extreme. Limit time outdoors. If you need to go out, stay in the shade and protect your skin with clothing and sunscreen.</string>
   <string name="env_uv_index_rating_extreme_label" formatted="false">Extreme</string>
-  <string name="env_uv_index_rating_extreme_summary" formatted="false">At this reading, uV is extreme. Reduce unnecessary outdoor exposure; when going out is essential, seek shelter and use comprehensive sun protection.</string>
-  <string name="env_uv_index_rating_high_detail" formatted="false">At this reading, uV is high. Use sun protection outdoors. Use shade and sun protection outdoors, and avoid prolonged exposure around midday.</string>
+  <string name="env_uv_index_rating_extreme_summary" formatted="false">UV levels are currently extreme. Limit time outdoors. If you need to go out, stay in the shade and protect your skin with clothing and sunscreen.</string>
+  <string name="env_uv_index_rating_high_detail" formatted="false">UV levels are currently high. Use sun protection and seek shade outdoors, especially around midday.</string>
   <string name="env_uv_index_rating_high_label" formatted="false">High</string>
-  <string name="env_uv_index_rating_high_summary" formatted="false">At this reading, uV is high. Use shade and sun protection outdoors, and avoid prolonged exposure around midday.</string>
-  <string name="env_uv_index_rating_low_detail" formatted="false">At this reading, uV intensity is low. Consider protection for your activity; on longer outings, keep shade and changing index values in mind.</string>
+  <string name="env_uv_index_rating_high_summary" formatted="false">UV levels are currently high. Use sun protection and seek shade outdoors, especially around midday.</string>
+  <string name="env_uv_index_rating_low_detail" formatted="false">UV levels are currently low. If you plan to stay outside for a while, check how the index changes later in the day.</string>
   <string name="env_uv_index_rating_low_label" formatted="false">Low</string>
-  <string name="env_uv_index_rating_low_summary" formatted="false">At this reading, uV intensity is low. Consider protection for your activity; on longer outings, keep shade and changing index values in mind.</string>
-  <string name="env_uv_index_rating_moderate_detail" formatted="false">At this reading, uV is moderate. Keep exposure time in mind. Bring a hat, covering clothing, and sunscreen; seek shade during longer stays outdoors.</string>
+  <string name="env_uv_index_rating_low_summary" formatted="false">UV levels are currently low. If you plan to stay outside for a while, check how the index changes later in the day.</string>
+  <string name="env_uv_index_rating_moderate_detail" formatted="false">UV levels are currently moderate. Take a hat, covering clothing and sunscreen when going out. Choose shade if you stay outdoors for a while.</string>
   <string name="env_uv_index_rating_moderate_label" formatted="false">Moderate</string>
-  <string name="env_uv_index_rating_moderate_summary" formatted="false">At this reading, uV is moderate. Bring a hat, covering clothing, and sunscreen; seek shade during longer stays outdoors.</string>
+  <string name="env_uv_index_rating_moderate_summary" formatted="false">UV levels are currently moderate. Take a hat, covering clothing and sunscreen when going out. Choose shade if you stay outdoors for a while.</string>
   <string name="env_uv_index_rating_unknown_detail" formatted="false">No reliable reading is available.</string>
   <string name="env_uv_index_rating_unknown_label" formatted="false">Unknown</string>
   <string name="env_uv_index_rating_unknown_summary" formatted="false">No reliable reading is available.</string>
-  <string name="env_uv_index_rating_very_high_detail" formatted="false">At this reading, uV is very high. Limit midday exposure. Reschedule outdoor activities away from midday where possible, and combine covering clothing with sunscreen.</string>
+  <string name="env_uv_index_rating_very_high_detail" formatted="false">UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out.</string>
   <string name="env_uv_index_rating_very_high_label" formatted="false">Very high</string>
-  <string name="env_uv_index_rating_very_high_summary" formatted="false">At this reading, uV is very high. Reschedule outdoor activities away from midday where possible, and combine covering clothing with sunscreen.</string>
+  <string name="env_uv_index_rating_very_high_summary" formatted="false">UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out.</string>
 </resources>
