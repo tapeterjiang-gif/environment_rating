@@ -2,7 +2,7 @@
 
 Im Verzeichnis `content/` liegen die Beschreibungen der Messgrößen und die Texte zu den Bewertungsstufen. Die vier Sprachdateien (`zh-Hans`, `zh-Hant`, `en`, `ja`) verwenden dieselben Schlüssel. Speichern Sie Texte als UTF-8 ohne HTML oder feste Zeilenumbrüche für das Layout.
 
-- `description` beschreibt die Messgröße. `advice` erklärt, wie Messwerte einzuordnen sind.
+- `description` beschreibt die Messgröße. `advice` erklärt, wie Messwerte einzuordnen sind. Beide Texte stehen direkt unter dem Namen der Messgröße als gleich formatierte Absätze. Ein leeres Feld entfällt.
 - Unter `ratings` steht für jede Stufe ein Name (`label`) sowie ein kurzer (`summary`) und ein ausführlicher Hinweis (`detail`). Formulieren Sie die Kurzfassung so, dass sie auf kleinen Displays für sich verständlich ist.
 - `manifest.json` ordnet Messgrößen und Stufen den C-Enumerationen zu. `temperature` beschreibt die Lufttemperatur, `pmv` die sieben Stufen des Wärmeempfindens. Der TVOC-Index hat keine Bewertungsstufen.
 

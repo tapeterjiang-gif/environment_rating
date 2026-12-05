@@ -7,7 +7,7 @@
 - `generated/`：自動產生的 iOS、Android、Web 與字庫資源。
 - `c/environment_text.h/.c`：韌體文字查詢介面。
 
-資料結構為 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。`description` 稱為「說明」，顯示於指標名稱下方；`advice` 稱為「解讀」，顯示於「分檔提示」內的總述卡片；各檔位的 `summary` / `detail` 稱為「建議」，分別提供簡短與完整版本。小螢幕優先使用獨立編寫的簡短建議。不要在執行時截斷長段落來製作短文字。
+資料結構為 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。指標名稱下先顯示說明（`description`），有解讀（`advice`）時接著顯示第二段。兩段均直接顯示，採用相同的內文樣式。各檔位的 `summary` / `detail` 稱為「建議」，分別提供簡短與完整版本。小螢幕優先使用獨立編寫的簡短建議。不要在執行時截斷長段落來製作短文字。
 
 溫度與 PMV 使用不同 ID：`temperature` 只有讀數說明，`pmv` 才有七點冷熱感評級。`tvoc` 沒有評級。所有已評級指標都有未知文字。
 
