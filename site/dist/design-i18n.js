@@ -52,7 +52,7 @@ window.ENV_DESIGN_I18N = {
     "名称、简介与发布组织": "Names, descriptions, and organizations",
     "按所引用的标准与指南整理，供标准选择和介绍页面使用；标准名称链接至出处，组织名称链接至官网。": "Copy for reference selection and introduction screens, organized by the cited standards and guides. Names link to the source; organizations link to their official websites.",
     "发布组织": "Publishing organization",
-    "温度、相对湿度和噪声使用本页提供的自定义 SVG。其余指标在所有平台统一使用 Material Symbols Rounded SVG，不区分 Apple、Android、Web 或设备屏幕；PM2.5 与 PM10 共用图形。": "Temperature, relative humidity and noise use the custom SVGs provided here. All other metrics use Material Symbols Rounded SVGs across Apple, Android, Web and device displays; PM2.5 and PM10 share a shape.",
+    "温度、相对湿度、噪声和紫外线指数使用本页提供的自定义 SVG。其余指标在所有平台统一使用 Material Symbols Rounded SVG，不区分 Apple、Android、Web 或设备屏幕；PM2.5 与 PM10 共用图形。": "Temperature, relative humidity, noise and UV index use the custom SVGs provided here. All other metrics use Material Symbols Rounded SVGs across Apple, Android, Web and device displays; PM2.5 and PM10 share a shape.",
     "Material 图标库：": "Material icon library:",
     "（随附 Material SVG 使用 Apache 2.0 许可）。": "(bundled Material SVGs use Apache 2.0)."
   },
@@ -109,7 +109,7 @@ window.ENV_DESIGN_I18N = {
     "名称、简介与发布组织": "名称・概要・発行機関",
     "按所引用的标准与指南整理，供标准选择和介绍页面使用；标准名称链接至出处，组织名称链接至官网。": "参照する基準とガイドの説明文を、基準選択や紹介画面向けにまとめました。名称は出典に、機関名は公式サイトにリンクします。",
     "发布组织": "発行機関",
-    "温度、相对湿度和噪声使用本页提供的自定义 SVG。其余指标在所有平台统一使用 Material Symbols Rounded SVG，不区分 Apple、Android、Web 或设备屏幕；PM2.5 与 PM10 共用图形。": "温度、相対湿度、騒音はここで提供するカスタムSVGを使います。その他の指標はApple、Android、Web、機器画面を問わずMaterial Symbols Rounded SVGに統一し、PM2.5とPM10は同じ図形を使います。",
+    "温度、相对湿度、噪声和紫外线指数使用本页提供的自定义 SVG。其余指标在所有平台统一使用 Material Symbols Rounded SVG，不区分 Apple、Android、Web 或设备屏幕；PM2.5 与 PM10 共用图形。": "温度、相対湿度、騒音、紫外線指数はここで提供するカスタムSVGを使います。その他の指標はApple、Android、Web、機器画面を問わずMaterial Symbols Rounded SVGに統一し、PM2.5とPM10は同じ図形を使います。",
     "Material 图标库：": "Materialアイコンライブラリ：",
     "（随附 Material SVG 使用 Apache 2.0 许可）。": "（同梱のMaterial SVGはApache 2.0ライセンス）。"
   },
@@ -166,7 +166,7 @@ window.ENV_DESIGN_I18N = {
     "名称、简介与发布组织": "名稱、簡介與發布組織",
     "按所引用的标准与指南整理，供标准选择和介绍页面使用；标准名称链接至出处，组织名称链接至官网。": "依引用的標準與指南整理，供標準選擇與介紹頁面使用；標準名稱連結至出處，組織名稱連結至官網。",
     "发布组织": "發布組織",
-    "温度、相对湿度和噪声使用本页提供的自定义 SVG。其余指标在所有平台统一使用 Material Symbols Rounded SVG，不区分 Apple、Android、Web 或设备屏幕；PM2.5 与 PM10 共用图形。": "溫度、相對濕度與噪聲使用本頁提供的自訂 SVG。其餘指標在所有平台統一使用 Material Symbols Rounded SVG，不區分 Apple、Android、Web 或裝置螢幕；PM2.5 與 PM10 共用圖形。",
+    "温度、相对湿度、噪声和紫外线指数使用本页提供的自定义 SVG。其余指标在所有平台统一使用 Material Symbols Rounded SVG，不区分 Apple、Android、Web 或设备屏幕；PM2.5 与 PM10 共用图形。": "溫度、相對濕度、噪聲與紫外線指數使用本頁提供的自訂 SVG。其餘指標在所有平台統一使用 Material Symbols Rounded SVG，不區分 Apple、Android、Web 或裝置螢幕；PM2.5 與 PM10 共用圖形。",
     "Material 图标库：": "Material 圖示庫：",
     "（随附 Material SVG 使用 Apache 2.0 许可）。": "（隨附 Material SVG 採用 Apache 2.0 授權）。"
   }

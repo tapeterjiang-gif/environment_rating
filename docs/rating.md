@@ -21,7 +21,7 @@ Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Mate
 | 室外环境 | 一氧化碳 CO | ![一氧化碳](../assets/icons/material/detector_smoke.svg) | `smoke.fill` | `detector_smoke` |
 | 室外环境 | 二氧化硫 SO₂ | ![二氧化硫](../assets/icons/material/foggy.svg) | `cloud.fog.fill` | `foggy` |
 | 室外环境 | 二氧化氮 NO₂ | ![二氧化氮](../assets/icons/material/directions_car.svg) | `car.side.fill` | `directions_car` |
-| 室外环境 | 紫外线指数 | ![紫外线指数](../assets/icons/material/flare.svg) | `sun.max.fill` | `flare` |
+| 室外环境 | 紫外线指数 | ![紫外线指数](../assets/icons/custom/uv-index.svg) | `sun.max.fill` | `flare` |
 
 ## 1. 热舒适度
 

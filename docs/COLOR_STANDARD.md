@@ -167,7 +167,7 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 | 一氧化碳 CO | ![一氧化碳](../assets/icons/material/detector_smoke.svg) | `smoke.fill` | `detector_smoke` | ![#56616D](../assets/colors/56616D.svg) | 石墨灰 | `#56616D` | `#EDF0F3` |
 | 二氧化硫 SO₂ | ![二氧化硫](../assets/icons/material/foggy.svg) | `cloud.fog.fill` | `foggy` | ![#9A6B0A](../assets/colors/9A6B0A.svg) | 硫磺金 | `#9A6B0A` | `#FAF1D8` |
 | 二氧化氮 NO₂ | ![二氧化氮](../assets/icons/material/directions_car.svg) | `car.side.fill` | `directions_car` | ![#B4533C](../assets/colors/B4533C.svg) | 尾气赭红 | `#B4533C` | `#F8EAE5` |
-| 紫外线指数 | ![紫外线指数](../assets/icons/material/flare.svg) | `sun.max.fill` | `flare` | ![#6853BE](../assets/colors/6853BE.svg) | 紫外紫 | `#6853BE` | `#EEEAFB` |
+| 紫外线指数 | ![紫外线指数](../assets/icons/custom/uv-index.svg) | `sun.max.fill` | `flare` | ![#6853BE](../assets/colors/6853BE.svg) | 紫外紫 | `#6853BE` | `#EEEAFB` |
 
 
 室外 PM2.5、PM10 沿用第 3 节的颗粒物图标和识别色，不另设室外版本。
