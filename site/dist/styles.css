@@ -90,7 +90,7 @@ main section { scroll-margin-top: 124px; }
 .resource-table th { font-size: .86rem; }
 .resource-table td { color: var(--muted); }
 .resource-table td i { display: inline-block; width: 15px; height: 15px; margin-right: 8px; border: 1px solid rgba(7,59,83,.12); border-radius: 5px; vertical-align: -2px; }
-.copy-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; align-items: start; }
+.copy-groups { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; align-items: start; }
 .copy-group { min-width: 0; border: 1px solid rgba(5,100,160,.11); border-radius: 22px; background: rgba(255,255,255,.82); overflow: hidden; }
 .copy-group h3 { margin: 0; padding: 18px 21px; border-bottom: 1px solid rgba(5,100,160,.1); font-size: 1.1rem; }
 .copy-row { display: grid; grid-template-columns: 94px minmax(0,1fr); gap: 13px; padding: 13px 21px; border-bottom: 1px solid rgba(5,100,160,.07); }
@@ -230,7 +230,7 @@ details > div { padding: 0 18px 18px; }
 
 @media (max-width: 850px) {
   .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .color-resource-grid, .copy-groups { grid-template-columns: 1fr; }
+  .color-resource-grid { grid-template-columns: 1fr; }
   .outdoor-pollutant .standard-switcher.four-option { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { padding-top: 58px; }
   .hero-grid { grid-template-columns: 1fr; gap: 25px; }
@@ -448,7 +448,7 @@ details > div { padding: 0 18px 18px; }
   .design-page .section-heading { padding-bottom: 18px; margin-bottom: 20px; }
   .design-page .section-heading h2 { font-size: 1.5rem; }
   .design-page .section-heading p { font-size: .88rem; }
-  .design-page .resource-grid, .design-page .color-resource-grid, .design-page .copy-groups { grid-template-columns: 1fr; }
+  .design-page .resource-grid, .design-page .color-resource-grid { grid-template-columns: 1fr; }
   .design-page .resource-card { padding: 12px; }
   .design-page .resource-card-copy code { font-size: .69rem; }
   .design-page .color-resource { grid-template-columns: 27px minmax(0,1fr) auto; }
@@ -519,7 +519,7 @@ details > div { padding: 0 18px 18px; }
 .copy-category > h3 { margin: 0 0 14px; font-size: 1.12rem; }
 .design-page .metric-explainer { padding: 18px; background: #fafcfc; }
 .metric-explainer h4 { margin: 0 0 10px; font-size: 1.02rem; }
-.metric-description { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.85; }
+.metric-description, .friendly-advice { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.85; }
 .copy-levels { margin-top: 16px; border: 0; border-top: 1px solid rgba(5,100,160,.12); border-radius: 0; background: transparent; }
 .copy-levels summary { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0 0; color: var(--brand-dark); font-size: .8rem; }
 .copy-levels[open] summary span { transform: rotate(45deg); }
@@ -528,10 +528,10 @@ details > div { padding: 0 18px 18px; }
 .copy-source { display: inline-block; margin-top: 12px; color: var(--muted); font-size: .72rem; text-underline-offset: 3px; }
 @media (max-width: 620px) {
   .design-page .metric-explainer { padding: 16px; }
-  .metric-description { font-size: .86rem; }
+  .metric-description, .friendly-advice { font-size: .86rem; }
   .design-page .copy-levels .copy-row { grid-template-columns: 68px minmax(0,1fr); }
 }
-.friendly-advice { margin: 12px 0 4px; padding: 12px 14px; border-radius: 10px; background: #edf6f7; color: #315f6b; font-size: .85rem; line-height: 1.85; }
+.metric-description + .friendly-advice { margin-top: 8px; }
 
 .metrics-page .interpret-hero-inner h1, .design-page .interpret-hero-inner h1 { max-width: none; }
 
