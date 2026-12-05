@@ -27,3 +27,5 @@
 设计参考的噪声图标位于 `assets/icons/custom/noise.svg`，采用七根等宽圆头短线，以高低交错表达声波波动，提供 SVG 预览与下载。
 
 设计参考页中，温度、相对湿度、噪声为自定义 SVG，其余图标统一采用 Material Symbols Rounded，所有平台使用同一 SVG 资源，不再列出 Apple SF Symbols 选项。
+
+评级方法页首屏的温度、相对湿度和噪声图形与设计参考使用同一套自定义 SVG；网页检查会校验首页内嵌图形与原文件一致。

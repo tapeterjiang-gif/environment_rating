@@ -65,6 +65,12 @@ if (design.includes("<dt>Apple SF</dt>") || design.includes("developer.apple.com
   throw new Error("The design reference must use Material for non-custom icons on every platform");
 }
 if ((design.match(/<dt>Material<\/dt>/g) ?? []).length !== 11) throw new Error("Material icon references are incomplete");
+for (const [metric, folder] of [["temperature", "dany2"], ["humidity", "dany2"], ["noise", "custom"]]) {
+  const source = (await readFile(resolve(root, "../../assets/icons", folder, `${metric}.svg`), "utf8")).trim();
+  const body = source.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  const heroIcon = guide.match(new RegExp(`<svg[^>]*data-icon-resource="${metric}"[^>]*>[\\s\\S]*?<\/svg>`))?.[0];
+  if (!heroIcon?.includes(body)) throw new Error(`Hero icon is out of date: ${metric}`);
+}
 const customCards = [...design.matchAll(/<article class="resource-card" data-icon-resource="custom"[\s\S]*?<\/article>/g)];
 if (customCards.length !== 3 || customCards.some(([card]) => /<dt>|PNG|Apple SF|<dt>Material<|device_thermostat|humidity_percentage|thermometer.medium|humidity.fill/.test(card))) {
   throw new Error("Custom metric icons must provide SVG previews and downloads only");
