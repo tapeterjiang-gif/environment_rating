@@ -1,6 +1,6 @@
 # Material environment icons
 
-These SVG files use Google **Material Symbols Rounded** at weight 400, unfilled. The five outdoor icons were copied from the Apache-2.0 [`@material-symbols/svg-400` rounded SVG package](https://github.com/marella/material-symbols/tree/main/svg/400) (version 0.49.0), which packages Google's symbols; their display size was set to 24 px without changing the paths.
+The line icons used in the guide use Google Material Symbols Rounded, unfilled, at weight 300 and optical size 24. The particulate symbol and the other bundled symbols use weight 400. The 300-weight masters are distributed by Google Fonts (for example, [air](https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/air/wght300/24px.svg)).
 
 | Environment parameter | Material Symbol | File |
 | --- | --- | --- |

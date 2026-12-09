@@ -96,10 +96,10 @@ Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Mate
 | 空气质量 | TVOC 指数 | ![TVOC 指数](assets/icons/material/speed.svg) | `speedometer` | `speed` |
 | 声光环境 | 噪声 | ![噪声](assets/icons/material/graphic_eq.svg) | `waveform` | `graphic_eq` |
 | 声光环境 | 光照 / 照度 | ![照度](assets/icons/material/light_mode.svg) | `sun.max` | `light_mode` |
-| 室外环境 | 臭氧 O₃ | ![臭氧](assets/icons/material/dehaze.svg) | `sun.haze.fill` | `dehaze` |
-| 室外环境 | 一氧化碳 CO | ![一氧化碳](assets/icons/material/detector_smoke.svg) | `smoke.fill` | `detector_smoke` |
-| 室外环境 | 二氧化硫 SO₂ | ![二氧化硫](assets/icons/material/foggy.svg) | `cloud.fog.fill` | `foggy` |
-| 室外环境 | 二氧化氮 NO₂ | ![二氧化氮](assets/icons/material/directions_car.svg) | `car.side.fill` | `directions_car` |
+| 室外环境 | 臭氧 O₃ | ![臭氧](assets/icons/custom/o3.svg) | `sun.haze.fill` | `dehaze` |
+| 室外环境 | 一氧化碳 CO | ![一氧化碳](assets/icons/custom/co.svg) | `smoke.fill` | `detector_smoke` |
+| 室外环境 | 二氧化硫 SO₂ | ![二氧化硫](assets/icons/custom/so2.svg) | `cloud.fog.fill` | `foggy` |
+| 室外环境 | 二氧化氮 NO₂ | ![二氧化氮](assets/icons/custom/no2.svg) | `car.side.fill` | `directions_car` |
 | 室外环境 | 紫外线指数 | ![紫外线指数](assets/icons/custom/uv-index.svg) | `sun.max.fill` | `flare` |
 
 C/C++ 使用 `env_icon_name()` 查询两套名称；Swift 使用 `EnvironmentParameter.sfSymbolName`；Android 使用 `EnvironmentParameter.materialSymbolName` 和 `iconResource`；Web 使用 `materialIcon()` 取得名称及随包发布的 SVG 地址。Material SVG 原文件位于 [`assets/icons/material`](assets/icons/material)，采用 Apache 2.0 许可。

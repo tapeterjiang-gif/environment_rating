@@ -163,10 +163,10 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 
 | 参数 | Material 图标 | Apple · SF Symbols | Material Symbols Rounded | 色样 | 识别色 | HEX | 浅色背景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 臭氧 O₃ | ![臭氧](../assets/icons/material/dehaze.svg) | `sun.haze.fill` | `dehaze` | ![#3A6EAA](../assets/colors/3A6EAA.svg) | 臭氧蓝 | `#3A6EAA` | `#E8F1FB` |
-| 一氧化碳 CO | ![一氧化碳](../assets/icons/material/detector_smoke.svg) | `smoke.fill` | `detector_smoke` | ![#56616D](../assets/colors/56616D.svg) | 石墨灰 | `#56616D` | `#EDF0F3` |
-| 二氧化硫 SO₂ | ![二氧化硫](../assets/icons/material/foggy.svg) | `cloud.fog.fill` | `foggy` | ![#9A6B0A](../assets/colors/9A6B0A.svg) | 硫磺金 | `#9A6B0A` | `#FAF1D8` |
-| 二氧化氮 NO₂ | ![二氧化氮](../assets/icons/material/directions_car.svg) | `car.side.fill` | `directions_car` | ![#B4533C](../assets/colors/B4533C.svg) | 尾气赭红 | `#B4533C` | `#F8EAE5` |
+| 臭氧 O₃ | ![臭氧](../assets/icons/custom/o3.svg) | `sun.haze.fill` | `dehaze` | ![#3A6EAA](../assets/colors/3A6EAA.svg) | 臭氧蓝 | `#3A6EAA` | `#E8F1FB` |
+| 一氧化碳 CO | ![一氧化碳](../assets/icons/custom/co.svg) | `smoke.fill` | `detector_smoke` | ![#56616D](../assets/colors/56616D.svg) | 石墨灰 | `#56616D` | `#EDF0F3` |
+| 二氧化硫 SO₂ | ![二氧化硫](../assets/icons/custom/so2.svg) | `cloud.fog.fill` | `foggy` | ![#9A6B0A](../assets/colors/9A6B0A.svg) | 硫磺金 | `#9A6B0A` | `#FAF1D8` |
+| 二氧化氮 NO₂ | ![二氧化氮](../assets/icons/custom/no2.svg) | `car.side.fill` | `directions_car` | ![#B4533C](../assets/colors/B4533C.svg) | 尾气赭红 | `#B4533C` | `#F8EAE5` |
 | 紫外线指数 | ![紫外线指数](../assets/icons/custom/uv-index.svg) | `sun.max.fill` | `flare` | ![#6853BE](../assets/colors/6853BE.svg) | 紫外紫 | `#6853BE` | `#EEEAFB` |
 
 
