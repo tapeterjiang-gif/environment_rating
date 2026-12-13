@@ -1,6 +1,6 @@
 # Texte für alle Plattformen
 
-Im Verzeichnis `content/` liegen die Beschreibungen der Messgrößen und die Texte zu den Bewertungsstufen. Die vier Sprachdateien (`zh-Hans`, `zh-Hant`, `en`, `ja`) verwenden dieselben Schlüssel. Speichern Sie Texte als UTF-8 ohne HTML oder feste Zeilenumbrüche für das Layout.
+Im Verzeichnis `content/` liegen die Beschreibungen der Messgrößen und die Texte zu den Bewertungsstufen. Die sechs Sprachdateien (`zh-Hans`, `zh-Hant`, `en`, `ja`, `de`, `ru`) verwenden dieselben Schlüssel. Speichern Sie Texte als UTF-8 ohne HTML oder feste Zeilenumbrüche für das Layout.
 
 - `description` beschreibt die Messgröße. `advice` erklärt, wie Messwerte einzuordnen sind. Beide Texte stehen direkt unter dem Namen der Messgröße als gleich formatierte Absätze. Ein leeres Feld entfällt.
 - Unter `ratings` steht für jede Stufe ein Name (`label`) sowie ein kurzer (`summary`) und ein ausführlicher Hinweis (`detail`). Formulieren Sie die Kurzfassung so, dass sie auf kleinen Displays für sich verständlich ist.
@@ -8,7 +8,7 @@ Im Verzeichnis `content/` liegen die Beschreibungen der Messgrößen und die Tex
 
 ## Texte aktualisieren
 
-Bearbeiten Sie die vier Sprachdateien. Bei neuen Messgrößen oder Stufen ergänzen Sie auch `manifest.json`. Führen Sie die folgenden Befehle mit Node.js ab Version 18 im Projektverzeichnis aus.
+Bearbeiten Sie die sechs Sprachdateien. Bei neuen Messgrößen oder Stufen ergänzen Sie auch `manifest.json`. Führen Sie die folgenden Befehle mit Node.js ab Version 18 im Projektverzeichnis aus.
 
 ```sh
 node scripts/generate-copy.mjs
@@ -56,7 +56,7 @@ let detail = String(localized: "env_co2_rating_moderate_detail",
 
 ## Android
 
-Übernehmen Sie die vier Ordner aus `content/generated/android/res/` in `src/main/res/` oder ergänzen Sie den Ressourcenpfad in Gradle. `values/` enthält die englischen Texte.
+Übernehmen Sie die sechs Ordner aus `content/generated/android/res/` in `src/main/res/` oder ergänzen Sie den Ressourcenpfad in Gradle. `values/` enthält die englischen Texte.
 
 ```kotlin
 val label = context.getString(R.string.env_co2_rating_moderate_label)
@@ -65,7 +65,7 @@ val detail = context.getString(R.string.env_co2_rating_moderate_detail)
 
 ## Qingping Web
 
-Laden Sie bei Bedarf einzelne Sprachdateien aus `content/generated/web/`. Alternativ enthält das JavaScript-Modul alle vier Sprachen und die zugehörigen TypeScript-Deklarationen.
+Laden Sie bei Bedarf einzelne Sprachdateien aus `content/generated/web/`. Alternativ enthält das JavaScript-Modul alle sechs Sprachen und die zugehörigen TypeScript-Deklarationen.
 
 ```js
 import { getMetric, getRating, getText } from './environment-copy.mjs';

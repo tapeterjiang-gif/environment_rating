@@ -3,7 +3,9 @@
     "zh-Hans",
     "zh-Hant",
     "en",
-    "ja"
+    "ja",
+    "de",
+    "ru"
   ],
   "defaultLocale": "en",
   "metrics": {

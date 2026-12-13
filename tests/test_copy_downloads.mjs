@@ -29,6 +29,16 @@ for(const [id,item] of Object.entries(index))test(`${id}: ZIP matches every curr
   const files=entries(zip);
   assert.deepEqual([...files.keys()],item.files);
   assert.ok(files.has(required[id]));
+  for(const locale of ['de','ru']){
+    if(id==='all'){
+      assert.ok(files.has(`content/${locale}.json`));
+      assert.ok(files.has(`content/guides/${locale}.md`));
+    }
+    if(id==='android')assert.ok(files.has(`res/values-${locale}/environment_copy.xml`));
+    if(id==='web')assert.ok(files.has(`${locale}.json`));
+    if(id==='lvgl')assert.ok(files.has(`fonts/${locale}.txt`));
+    if(id==='ios')assert.ok(JSON.parse(files.get(required.ios)).strings.env_humidity_name.localizations[locale]);
+  }
   for(const [name,bytes]of files){
     let path=name;
     if(['ios','android','web'].includes(id))path=`content/generated/${id}/${name}`;

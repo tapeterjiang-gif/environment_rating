@@ -13,6 +13,8 @@ int main(void)
     assert(name && strcmp(name, "CO₂") == 0);
     assert(strcmp(env_text_get("zh_TW", "env_humidity_name"), "相對濕度") == 0);
     assert(strcmp(env_text_get("ja-JP", "env_humidity_name"), "相対湿度") == 0);
+    assert(strcmp(env_text_get("de_AT", "env_humidity_name"), "Relative Luftfeuchtigkeit") == 0);
+    assert(strcmp(env_text_get("RU-ru", "env_humidity_name"), "Относительная влажность") == 0);
     assert(strcmp(env_text_get(NULL, "env_humidity_name"), "Relative humidity") == 0);
     assert(strcmp(env_text_get("fr", "env_humidity_name"), "Relative humidity") == 0);
     assert(strcmp(env_text_get("zh_CN", "env_humidity_name"), "相对湿度") == 0);

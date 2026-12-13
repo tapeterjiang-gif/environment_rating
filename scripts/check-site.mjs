@@ -188,6 +188,8 @@ try {
       child.stdout.on("data", (chunk) => { stdout += chunk; });
       child.on("close", (code) => done({ code, stdout }));
     });
+    if (url.startsWith("design.html?lang=de")) includesAll(output.stdout, url, ["Die Konzentration ist derzeit hoch.", "Stärker lüften"]);
+    if (url.startsWith("design.html?lang=ru")) includesAll(output.stdout, url, ["Сейчас концентрация высокая.", "Усилить вентиляцию"]);
     if (output.code !== 0 || expected.some((text) => !output.stdout.includes(text))) {
       throw new Error(`${url} did not render expected content`);
     }

@@ -1,8 +1,8 @@
 # Cross-platform environmental copy
 
-The `content/` directory is the single source for metric descriptions and rating explanations. The four languages share the same metric and rating IDs: `zh-Hans`, `zh-Hant`, `en`, and `ja`. Use UTF-8 plain text without HTML, color values, or line breaks added for layout.
+The `content/` directory is the single source for metric descriptions and rating explanations. The six languages share the same metric and rating IDs: `zh-Hans`, `zh-Hant`, `en`, `ja`, `de`, and `ru`. Use UTF-8 plain text without HTML, color values, or line breaks added for layout.
 
-- The four locale JSON files contain editable names, descriptions, interpretations, rating labels, short advice, and full advice.
+- The six locale JSON files contain editable names, descriptions, interpretations, rating labels, short advice, and full advice.
 - `manifest.json` defines categories, available ratings, and their C enum symbols and numeric values.
 - `generated/` contains generated iOS, Android, Web, and font character resources.
 - `c/environment_text.h/.c` provides generated firmware lookup functions.
@@ -25,7 +25,7 @@ node scripts/generate-developer-page.mjs
 node scripts/generate-developer-page.mjs --check
 ```
 
-Edit the four source catalogs and regenerate. Additions to metrics or ratings also require updating `manifest.json`. The generator checks matching locale keys, required fields, and plain text. Generated C code checks enum values at compile time.
+Edit the six source catalogs and regenerate. Additions to metrics or ratings also require updating `manifest.json`. The generator checks matching locale keys, required fields, and plain text. Generated C code checks enum values at compile time.
 
 The Design Reference page and `site/dist/rating-copy.js` are generated from the same source. Page navigation and UI labels retain their own translations. `--check` detects stale generated files without writing them.
 
@@ -67,14 +67,14 @@ System localization chooses the App language; enable the supported languages in 
 
 ## Android
 
-Merge the four directories in `content/generated/android/res/` into the App's `src/main/res/`, or add the generated directory to Gradle's resource paths:
+Merge the six directories in `content/generated/android/res/` into the App's `src/main/res/`, or add the generated directory to Gradle's resource paths:
 
 ```kotlin
 val label = context.getString(R.string.env_co2_rating_moderate_label)
 val detail = context.getString(R.string.env_co2_rating_moderate_detail)
 ```
 
-`values/` is the English default. The other directories are `values-b+zh+Hans`, `values-b+zh+Hant`, and `values-ja`. Strings use no formatting placeholders; XML quotes and special characters are already escaped.
+`values/` is the English default. The other directories are `values-b+zh+Hans`, `values-b+zh+Hant`, `values-ja`, `values-de`, and `values-ru`. Strings use no formatting placeholders; XML quotes and special characters are already escaped.
 
 ## Qingping Web
 
@@ -90,7 +90,7 @@ const copy = getRating('en', 'co2', 3); // or 'moderate'
 const name = getText('en', 'env_co2_name');
 ```
 
-The module includes `.d.ts` declarations and returns read-only data. Invalid metrics or keys return `null`; an invalid rating resolves to that metric's Unknown copy. Importing the module includes all four languages. For language-on-demand loading, use individual JSON files and `manifest.json`.
+The module includes `.d.ts` declarations and returns read-only data. Invalid metrics or keys return `null`; an invalid rating resolves to that metric's Unknown copy. Importing the module includes all six languages. For language-on-demand loading, use individual JSON files and `manifest.json`.
 
 ## Firmware / LVGL
 
@@ -114,7 +114,7 @@ Use `env_text_get("en", "env_co2_description")` for metric descriptions. Returne
 
 ## Release checks
 
-Deliver the four source catalogs, mapping, and generated resources together. Native resources have been generated and structurally checked; developers still need to add them to their App target and confirm layout and glyph rendering on actual devices.
+Deliver the six source catalogs, mapping, and generated resources together. Native resources have been generated and structurally checked; developers still need to add them to their App target and confirm layout and glyph rendering on actual devices.
 
 ## External index copy
 

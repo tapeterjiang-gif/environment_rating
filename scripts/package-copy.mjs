@@ -37,7 +37,7 @@ async function zip(files){
   const directory=Buffer.concat(central),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(files.length,8);end.writeUInt16LE(files.length,10);end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);
   return Buffer.concat([...locals,directory,end]);
 }
-const locales=['zh-Hans','zh-Hant','en','ja'];
+const {locales}=JSON.parse(await readFile(resolve(root,'content/manifest.json'),'utf8'));
 const enumHeaders=['air_quality_rating.h','thermal_comfort.h','sound_light_rating.h','uv_index_rating.h','outdoor_index_rating.h'].map(name => `c/${name}`);
 const firmware=['c/environment_text.c','c/environment_text.h',...enumHeaders];
 const generated=await tree('content/generated');

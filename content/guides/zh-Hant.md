@@ -1,8 +1,8 @@
 # 跨平台環境指標文字
 
-`content/` 是指標說明與評級解讀的統一維護來源。四種語言使用相同的指標 ID 與評級 ID：`zh-Hans`、`zh-Hant`、`en`、`ja`。使用 UTF-8 純文字，不寫 HTML、顏色值或用於排版的換行。
+`content/` 是指標說明與評級解讀的統一維護來源。六種語言使用相同的指標 ID 與評級 ID：`zh-Hans`、`zh-Hant`、`en`、`ja`、`de`、`ru`。使用 UTF-8 純文字，不寫 HTML、顏色值或用於排版的換行。
 
-- 四個語言 JSON：維護名稱、說明、解讀、分檔標籤、簡短建議與完整建議。
+- 六個語言 JSON：維護名稱、說明、解讀、分檔標籤、簡短建議與完整建議。
 - `manifest.json`：指標分類、適用評級及對應的 C 列舉符號與數值。
 - `generated/`：自動產生的 iOS、Android、Web 與字庫資源。
 - `c/environment_text.h/.c`：韌體文字查詢介面。
@@ -25,7 +25,7 @@ node scripts/generate-developer-page.mjs
 node scripts/generate-developer-page.mjs --check
 ```
 
-編輯四個語言來源檔案後重新產生資源。增加指標或評級時，也要更新 `manifest.json`。產生器會檢查語言鍵集合、必要欄位與純文字限制；產生的 C 程式碼會在編譯時核對列舉值。
+編輯六個語言來源檔案後重新產生資源。增加指標或評級時，也要更新 `manifest.json`。產生器會檢查語言鍵集合、必要欄位與純文字限制；產生的 C 程式碼會在編譯時核對列舉值。
 
 設計參考頁與 `site/dist/rating-copy.js` 也由同一來源產生。導覽、按鈕等介面文字由網頁本地化檔案維護。`--check` 只檢查資源是否過期，不寫入檔案。
 
@@ -48,7 +48,7 @@ env_co2_rating_moderate_detail
 
 ## 評級標準說明
 
-四個語言來源檔案的 `standards` 節點提供14 套標準的 `name`（名稱）、`description`（簡介）、`organization`（發布組織）。固定ID、出處與組織官網連結見 `manifest.json` 的 `standards`。
+六個語言來源檔案的 `standards` 節點提供14 套標準的 `name`（名稱）、`description`（簡介）、`organization`（發布組織）。固定ID、出處與組織官網連結見 `manifest.json` 的 `standards`。
 
 文字鍵包括 `env_standard_who_uv_index_name`、`env_standard_who_uv_index_description`、`env_standard_who_uv_index_organization`。多組織標準另產生 `organization_1`、`organization_2`，方便分別連結官網。Web 可用 `getStandard('zh-Hant', 'who_uv_index')` 取得文字；韌體可用 `env_text_get()` 查詢相同鍵。
 
@@ -67,14 +67,14 @@ App 語言由系統本地化處理，專案需啟用對應語言。若放入 Swi
 
 ## Android
 
-將 `content/generated/android/res/` 下的四個語言目錄合併至 App 的 `src/main/res/`，也可以在 Gradle 中將此目錄加入資源路徑：
+將 `content/generated/android/res/` 下的六個語言目錄合併至 App 的 `src/main/res/`，也可以在 Gradle 中將此目錄加入資源路徑：
 
 ```kotlin
 val label = context.getString(R.string.env_co2_rating_moderate_label)
 val detail = context.getString(R.string.env_co2_rating_moderate_detail)
 ```
 
-`values/` 是英文預設，其他目錄為 `values-b+zh+Hans`、`values-b+zh+Hant`、`values-ja`。字串不使用格式預留位置，XML 引號與特殊字元已完成跳脫。
+`values/` 是英文預設，其他目錄為 `values-b+zh+Hans`、`values-b+zh+Hant`、`values-ja`、`values-de`、`values-ru`。字串不使用格式預留位置，XML 引號與特殊字元已完成跳脫。
 
 ## 青萍 Web
 
@@ -90,7 +90,7 @@ const copy = getRating('zh-Hant', 'co2', 3); // 或 'moderate'
 const name = getText('zh-Hant', 'env_co2_name');
 ```
 
-模組包含 `.d.ts` 宣告，傳回唯讀資料。無效指標或鍵傳回 `null`，無效評級回退為該指標的未知文字。匯入模組會包含四種語言；需要依語言載入時，使用獨立 JSON 與 `manifest.json`。
+模組包含 `.d.ts` 宣告，傳回唯讀資料。無效指標或鍵傳回 `null`，無效評級回退為該指標的未知文字。匯入模組會包含六種語言；需要依語言載入時，使用獨立 JSON 與 `manifest.json`。
 
 ## 韌體 / LVGL
 
@@ -114,7 +114,7 @@ if (text != NULL) {
 
 ## 發布核對
 
-更新時一併交付四個來源檔案、對應與產生資源。原生資源已產生並通過結構檢查，開發者仍需將它們加入 App target，並在實際裝置確認排版與字型顯示。
+更新時一併交付六個來源檔案、對應與產生資源。原生資源已產生並通過結構檢查，開發者仍需將它們加入 App target，並在實際裝置確認排版與字型顯示。
 
 ## 外部指數文案
 

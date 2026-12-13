@@ -929,7 +929,7 @@
   document.querySelector('.brand')?.setAttribute('aria-label', locale === 'zh-Hans' ? `${siteName}首页` : homeLabel);
   document.documentElement.lang = locale === "zh-Hans" ? "zh-CN" : locale === "zh-Hant" ? "zh-Hant" : locale;
   document.querySelectorAll("[data-copy-key]").forEach((element) => {
-    const copy = window.ENV_METRIC_COPY?.[locale]?.[element.dataset.copyKey];
+    const copy = window.ENV_METRIC_COPY?.[language]?.[element.dataset.copyKey];
     if (copy != null) element.textContent = copy;
   });
   // These website catalogs use the rendered English copy as their source.
@@ -939,7 +939,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (!node.parentElement.closest('script, style, pre, code, [data-language], [data-developer-content]')) {
+      if (!node.parentElement.closest('script, style, pre, code, [data-language], [data-copy-key], [data-developer-content]')) {
         node.nodeValue = localize(node.nodeValue);
       }
     }

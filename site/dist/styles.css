@@ -527,6 +527,9 @@ details > div { padding: 0 18px 18px; }
 .developer-page .interpret-hero { padding: 52px 0 24px; }
 .developer-page h1 { max-width: none; font-size: clamp(2.3rem,4.2vw,3.6rem); }
 .developer-page .interpret-hero-inner .lead { max-width: none; margin-top: 18px; font-size: 1.06rem; line-height: 1.8; }
+.developer-source { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 8px; color: var(--brand); font-size: .94rem; font-weight: 600; text-decoration: none; }
+.developer-source:hover, .developer-source:focus-visible { color: var(--brand-dark); }
+.developer-source:hover span, .developer-source:focus-visible span { text-decoration: underline; text-underline-offset: 4px; }
 .developer-page .section { padding: 20px 0; }
 .developer-chapter { min-width: 0; padding: 30px 32px; border: 1px solid rgba(5,100,160,.1); border-radius: 24px; background: #fff; box-shadow: 0 9px 30px rgba(5,100,160,.055); }
 .developer-chapter h2 { margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 1.5rem; line-height: 1.3; }

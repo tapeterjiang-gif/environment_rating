@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 /* Unsupported/NULL locale falls back to English. Missing/NULL key returns NULL.
- * Supports zh-Hans, zh-Hant, en, ja and common region/underscore aliases.
+ * Supports zh-Hans, zh-Hant, en, ja, de, ru and common region/underscore aliases.
  * Returned UTF-8 pointers have static lifetime. No allocation or LVGL dependency. */
 const char *env_text_get(const char *locale, const char *key);
 /* Map an algorithm result to a stable rating ID (not a Matter LevelValue).

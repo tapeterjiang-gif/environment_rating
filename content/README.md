@@ -1,8 +1,8 @@
 # 跨平台环境指标文案
 
-项目根目录下的 `content/` 是指标说明与评级解读的唯一维护来源。四种语言使用相同的指标 ID 和评级 ID：`zh-Hans`、`zh-Hant`、`en`、`ja`。UTF-8、纯文本，不写 HTML、颜色值或用于排版的换行。
+项目根目录下的 `content/` 是指标说明与评级解读的唯一维护来源。六种语言使用相同的指标 ID 和评级 ID：`zh-Hans`、`zh-Hant`、`en`、`ja`、`de`、`ru`。UTF-8、纯文本，不写 HTML、颜色值或用于排版的换行。
 
-- `zh-Hans.json` 等四个 JSON：人工维护的名称、说明、解读、分档标签、简短建议与完整建议。
+- `zh-Hans.json` 等六个 JSON：人工维护的名称、说明、解读、分档标签、简短建议与完整建议。
 - `manifest.json`：指标分类、适用评级及对应的 **C 枚举符号和数值**。
 - `generated/`：自动生成的 iOS、Android、Web 和字库资源。
 - `c/environment_text.h/.c`：自动生成的固件文案查询接口。
@@ -25,7 +25,7 @@ node scripts/generate-developer-page.mjs
 node scripts/generate-developer-page.mjs --check
 ```
 
-修改文案时编辑四个语言源文件，然后重新生成；不要直接修改生成文件。增加指标或评级时同步编辑 `manifest.json`。生成器检查语言键集合、必需字段和纯文本约束；生成的 C 代码还在编译时核对枚举值。
+修改文案时编辑六个语言源文件，然后重新生成；不要直接修改生成文件。增加指标或评级时同步编辑 `manifest.json`。生成器检查语言键集合、必需字段和纯文本约束；生成的 C 代码还在编译时核对枚举值。
 
 设计参考网页的解读板块与 `site/dist/rating-copy.js` 也由此生成。网页 UI 的标题、导航、按钮仍由网页本地化文件维护。`--check` 只检查资源是否过期，不写文件。
 
@@ -48,7 +48,7 @@ env_co2_rating_moderate_detail
 
 ## 评级标准说明
 
-四个语言源文件的 `standards` 节点提供 14 套标准的 `name`（名称）、`description`（简介）、`organization`（发布组织）。稳定 ID 与出处、组织官网链接见 `manifest.json` 的 `standards`。
+六个语言源文件的 `standards` 节点提供 14 套标准的 `name`（名称）、`description`（简介）、`organization`（发布组织）。稳定 ID 与出处、组织官网链接见 `manifest.json` 的 `standards`。
 
 各平台的文本键为 `env_standard_who_uv_index_name`、`env_standard_who_uv_index_description`、`env_standard_who_uv_index_organization`。多组织标准还生成带序号的 `organization_1`、`organization_2`，便于分别展示官网链接。Web 可调用 `getStandard('zh-Hans', 'who_uv_index')` 取得三项文字；固件可用 `env_text_get()` 查询相同键。
 
@@ -67,14 +67,14 @@ App 语言由系统本地化处理；项目需启用相应语言。若把目录�
 
 ## Android
 
-将 `generated/android/res/` 下的四个语言目录合并到 App 的 `src/main/res/`，也可在 Gradle 中将该目录加入资源路径：
+将 `generated/android/res/` 下的六个语言目录合并到 App 的 `src/main/res/`，也可在 Gradle 中将该目录加入资源路径：
 
 ```kotlin
 val label = context.getString(R.string.env_co2_rating_moderate_label)
 val detail = context.getString(R.string.env_co2_rating_moderate_detail)
 ```
 
-`values/` 为英文缺省，另有 `values-b+zh+Hans`、`values-b+zh+Hant` 和 `values-ja`。字符串不使用格式占位符，XML 已完成引号和特殊字符转义。
+`values/` 为英文缺省，另有 `values-b+zh+Hans`、`values-b+zh+Hant`、`values-ja`、`values-de`、`values-ru`。字符串不使用格式占位符，XML 已完成引号和特殊字符转义。
 
 ## 青萍 Web
 
@@ -90,7 +90,7 @@ const copy = getRating('zh-Hans', 'co2', 3); // 或传入 'moderate'
 const name = getText('zh-Hans', 'env_co2_name');
 ```
 
-模块附带 `.d.ts`，返回只读数据；非法指标/键返回 `null`，非法评级回退到该指标的 `unknown`。直接导入模块会包含四种语言；需要按需加载时使用独立 JSON 和 `manifest.json`。
+模块附带 `.d.ts`，返回只读数据；非法指标/键返回 `null`，非法评级回退到该指标的 `unknown`。直接导入模块会包含六种语言；需要按需加载时使用独立 JSON 和 `manifest.json`。
 
 ## 固件 / LVGL
 
@@ -114,9 +114,9 @@ if (text != NULL) {
 
 ## 发布核对
 
-一次更新应同时交付四个源文件、映射与生成文件。原生资源已生成并通过结构检查，但仍需开发者加入具体 App target；最终排版和字库显示需在相应设备中确认。
+一次更新应同时交付六个源文件、映射与生成文件。原生资源已生成并通过结构检查，但仍需开发者加入具体 App target；最终排版和字库显示需在相应设备中确认。
 
-开发参考页提供完整资源包与 iOS、Android、Web、LVGL 独立 ZIP 下载，均包含四种语言。运行 `node scripts/package-copy.mjs` 可更新 `site/dist/downloads/` 下的文件及校验清单，然后重新生成开发参考页。下载包用于集成；维护文案并重新生成资源时，请在项目仓库中执行上述命令。
+开发参考页提供完整资源包与 iOS、Android、Web、LVGL 独立 ZIP 下载，均包含六种语言。运行 `node scripts/package-copy.mjs` 可更新 `site/dist/downloads/` 下的文件及校验清单，然后重新生成开发参考页。下载包用于集成；维护文案并重新生成资源时，请在项目仓库中执行上述命令。
 
 ## 外部指数文案
 

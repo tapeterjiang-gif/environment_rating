@@ -1,8 +1,8 @@
 {
   "all": {
     "file": "environment-copy-all.zip",
-    "bytes": 1717509,
-    "sha256": "5664784521880ff7947fd4cfb0e41aa2814707392fb23f81cc4b640fccff443b",
+    "bytes": 2779432,
+    "sha256": "f8a2f4143d3fd09b0c30b850fe38017833a3ee07264fd22e501d388a0beae2c8",
     "files": [
       "c/air_quality_rating.h",
       "c/environment_text.c",
@@ -12,70 +12,84 @@
       "c/thermal_comfort.h",
       "c/uv_index_rating.h",
       "content/README.md",
+      "content/de.json",
       "content/en.json",
       "content/generated/android/res/values-b+zh+Hans/environment_copy.xml",
       "content/generated/android/res/values-b+zh+Hant/environment_copy.xml",
+      "content/generated/android/res/values-de/environment_copy.xml",
       "content/generated/android/res/values-ja/environment_copy.xml",
+      "content/generated/android/res/values-ru/environment_copy.xml",
       "content/generated/android/res/values/environment_copy.xml",
       "content/generated/fonts/all.txt",
+      "content/generated/fonts/de.txt",
       "content/generated/fonts/en.txt",
       "content/generated/fonts/ja.txt",
+      "content/generated/fonts/ru.txt",
       "content/generated/fonts/zh-Hans.txt",
       "content/generated/fonts/zh-Hant.txt",
       "content/generated/ios/EnvironmentCopy.xcstrings",
+      "content/generated/web/de.json",
       "content/generated/web/en.json",
       "content/generated/web/environment-copy.d.ts",
       "content/generated/web/environment-copy.mjs",
       "content/generated/web/ja.json",
       "content/generated/web/manifest.json",
+      "content/generated/web/ru.json",
       "content/generated/web/zh-Hans.json",
       "content/generated/web/zh-Hant.json",
+      "content/guides/de.md",
       "content/guides/en.md",
       "content/guides/ja.md",
+      "content/guides/ru.md",
       "content/guides/zh-Hant.md",
       "content/ja.json",
       "content/manifest.json",
+      "content/ru.json",
       "content/zh-Hans.json",
       "content/zh-Hant.json"
     ]
   },
   "ios": {
     "file": "environment-copy-ios.zip",
-    "bytes": 382613,
-    "sha256": "b24c8aabe1cf8ff3f69f7332ea49fdf0a3b261e20e33cad390d78a2f84bc5c5d",
+    "bytes": 595645,
+    "sha256": "c844990769a602dd5418fe626be4167c21cb094d54249062b05a556dd4061fa8",
     "files": [
       "EnvironmentCopy.xcstrings"
     ]
   },
   "android": {
     "file": "environment-copy-android.zip",
-    "bytes": 270294,
-    "sha256": "0b9e11596317b5fd533bb8707c2822ecde5a483665672e4b8301e2ceb4f0dbde",
+    "bytes": 445196,
+    "sha256": "d41ea3a72a67912ae5fda515b099f52e825af0bb5f2229b50f78897394d58410",
     "files": [
       "res/values-b+zh+Hans/environment_copy.xml",
       "res/values-b+zh+Hant/environment_copy.xml",
+      "res/values-de/environment_copy.xml",
       "res/values-ja/environment_copy.xml",
+      "res/values-ru/environment_copy.xml",
       "res/values/environment_copy.xml"
     ]
   },
   "web": {
     "file": "environment-copy-web.zip",
-    "bytes": 604700,
-    "sha256": "43149eb7dd1c1cf66ba74f5e406bc34d49eb616341293116068fab9c908aa9ab",
+    "bytes": 1009177,
+    "sha256": "8a6c5798b9279600c314b019bef39160843aef6d7d9dd35d36744d931707c4e3",
     "files": [
+      "de.json",
       "en.json",
       "environment-copy.d.ts",
       "environment-copy.mjs",
       "ja.json",
       "manifest.json",
+      "ru.json",
       "zh-Hans.json",
       "zh-Hant.json"
     ]
   },
   "lvgl": {
     "file": "environment-copy-lvgl.zip",
-    "bytes": 212668,
-    "sha256": "c064262dc1c743a016fa64032200ef7e22544abc90ef7d59dff215b4f4d8e3b5",
+    "bytes": 329753,
+    "sha256": "ac9d514af4d88fff8da604d032b245ece57d6c1b0ff4af25d921bed537e4f512",
     "files": [
       "c/air_quality_rating.h",
       "c/environment_text.c",
@@ -85,8 +99,10 @@
       "c/thermal_comfort.h",
       "c/uv_index_rating.h",
       "fonts/all.txt",
+      "fonts/de.txt",
       "fonts/en.txt",
       "fonts/ja.txt",
+      "fonts/ru.txt",
       "fonts/zh-Hans.txt",
       "fonts/zh-Hant.txt"
     ]

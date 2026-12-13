@@ -24,7 +24,7 @@
 | `c/`、根目录 `CMakeLists.txt` | 公共 C 算法、颜色与文案接口；根目录保留 CMake 构建入口 |
 | `docs/` | 评级标准表和颜色说明；项目入口与接入说明在本 README |
 | `assets/` | 图标与文档色样原文件，包含来源及许可证 |
-| `content/` | 四语言文案源、评级映射和文案接入说明 |
+| `content/` | 六语言文案源、评级映射和文案接入说明 |
 | `content/generated/` | 从文案源生成的各平台资源，勿直接编辑 |
 | `scripts/` | 文案生成、下载打包、网页生成、资源版本和网页检查 |
 | `tests/` | 公共 C/C++ 与跨平台资源测试 |
@@ -51,10 +51,10 @@ node scripts/version-site-assets.mjs
 | 文档 | 内容 |
 | --- | --- |
 | [环境评级指南网页](site/dist/index.html) | 面向普通用户说明评级方法和依据；发布地址见 [GitHub Pages](https://tapeterjiang-gif.github.io/environment_rating/) |
-| [环境指标解读网页](site/dist/indicators.html) | 集中查看各参数分档、标准选项与解读；支持简体中文、繁體中文、English 和日本語 |
+| [环境指标解读网页](site/dist/indicators.html) | 集中查看各参数分档、标准选项与解读；支持简体中文、繁體中文、English、日本語、Deutsch 和 Русский |
 | [设计参考网页](site/dist/design.html) | 图标资源、颜色值和各等级的建议说明文案 |
 | [开发参考网页](site/dist/developer.html) | 文案资源结构、生成流程与 iOS / Android / Web / LVGL 接入说明 |
-| [跨平台文案资源](content/README.md) | 四语言 JSON 文案源、iOS / Android / Web / LVGL 资源与接入示例 |
+| [跨平台文案资源](content/README.md) | 六语言 JSON 文案源、iOS / Android / Web / LVGL 资源与接入示例 |
 | [环境评级标准](docs/rating.md) | 热舒适度、空气质量、声光和室外环境的评级依据与分级表 |
 | [环境指标颜色说明](docs/COLOR_STANDARD.md) | 参数识别色、等级状态色、实际色样和可访问性规则 |
 | [Android 使用指南](android/README.md) | Android AAR、Kotlin/Java、JNI 与 NDK/CMake 接入方法 |
@@ -767,7 +767,7 @@ const char *label = env_text_get_rating("zh-Hans", "aqi_epa", grade, "label");
 
 调用方负责平均时间。EEA 连续比较、上限包含；HJ 先修约为整数，恰好半整数按偶数修约，例如日平均 565.5 修约为 566，进入最后一档；EPA 截断为整数 ppb，日报使用当日最大一小时浓度。负值、NaN、无穷大返回 Unknown。不要将 μg/m³ 与 ppb 混用，库不进行单位换算。
 
-Web 使用 `rating.air.no2Eea()`、`no2HjHourly()`、`no2HjDaily()`、`no2Epa()`，规则与 C 相同。四语言文案 ID 为 `no2`，评级映射沿用单项六档，状态色可复用污染物六档色表。
+Web 使用 `rating.air.no2Eea()`、`no2HjHourly()`、`no2HjDaily()`、`no2Epa()`，规则与 C 相同。六语言文案 ID 为 `no2`，评级映射沿用单项六档，状态色可复用污染物六档色表。
 
 来源：[EEA 指数](https://airindex.eea.europa.eu/AQI/)、[HJ 633—2026 表 3](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/W020260225366493492011.pdf)、[EPA AQI 分界](https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html)。
 

@@ -1,6 +1,6 @@
 # 環境指標テキストの共通リソース
 
-`content/` が指標の概要と評価説明文の共通ソースです。`zh-Hans`、`zh-Hant`、`en`、`ja` の4言語で、同じ指標IDと評価IDを使います。UTF-8のプレーンテキストとし、HTML、色の値、レイアウト用の改行は入れません。
+`content/` が指標の概要と評価説明文の共通ソースです。`zh-Hans`、`zh-Hant`、`en`、`ja`、`de`、`ru` の6言語で、同じ指標IDと評価IDを使います。UTF-8のプレーンテキストとし、HTML、色の値、レイアウト用の改行は入れません。
 
 - 各言語のJSON：名称、説明、解説、評価ラベル、短いアドバイスと詳しいアドバイスを編集します。
 - `manifest.json`：分類、利用できる評価、対応するCの列挙定数と数値を定義します。
@@ -25,7 +25,7 @@ node scripts/generate-developer-page.mjs
 node scripts/generate-developer-page.mjs --check
 ```
 
-4言語のソースを編集してから再生成します。指標や評価の追加時には `manifest.json` も更新してください。生成処理は言語間のキー、必須項目、プレーンテキストを確認し、生成されたCコードはコンパイル時に列挙値を確認します。
+6言語のソースを編集してから再生成します。指標や評価の追加時には `manifest.json` も更新してください。生成処理は言語間のキー、必須項目、プレーンテキストを確認し、生成されたCコードはコンパイル時に列挙値を確認します。
 
 デザイン資料ページと `site/dist/rating-copy.js` も同じソースから生成します。ナビゲーションやボタンの翻訳はWeb側で管理します。`--check` は古い生成結果を検出し、ファイルは書き換えません。
 
@@ -67,14 +67,14 @@ Appの言語はシステムのローカライズに従います。プロジェ�
 
 ## Android
 
-`content/generated/android/res/` の4言語ディレクトリをAppの `src/main/res/` に統合するか、Gradleのリソースパスに追加します。
+`content/generated/android/res/` の6言語ディレクトリをAppの `src/main/res/` に統合するか、Gradleのリソースパスに追加します。
 
 ```kotlin
 val label = context.getString(R.string.env_co2_rating_moderate_label)
 val detail = context.getString(R.string.env_co2_rating_moderate_detail)
 ```
 
-`values/` は既定の英語で、他に `values-b+zh+Hans`、`values-b+zh+Hant`、`values-ja` があります。書式プレースホルダーは使わず、XMLの引用符と特殊文字はエスケープ済みです。
+`values/` は既定の英語で、他に `values-b+zh+Hans`、`values-b+zh+Hant`、`values-ja`、`values-de`、`values-ru` があります。書式プレースホルダーは使わず、XMLの引用符と特殊文字はエスケープ済みです。
 
 ## Qingping Web
 
@@ -90,7 +90,7 @@ const copy = getRating('ja', 'co2', 3); // または 'moderate'
 const name = getText('ja', 'env_co2_name');
 ```
 
-`.d.ts` 宣言を含み、読み取り専用データを返します。無効な指標やキーは `null`、無効な評価はその指標の不明の文言になります。モジュールには4言語すべてが含まれます。言語ごとに読み込む場合は個別JSONと `manifest.json` を使います。
+`.d.ts` 宣言を含み、読み取り専用データを返します。無効な指標やキーは `null`、無効な評価はその指標の不明の文言になります。モジュールには6言語すべてが含まれます。言語ごとに読み込む場合は個別JSONと `manifest.json` を使います。
 
 ## ファームウェア / LVGL
 
@@ -114,7 +114,7 @@ if (text != NULL) {
 
 ## リリース前の確認
 
-4言語のソース、対応表、生成結果を一緒に配布します。ネイティブリソースは生成と構造確認を済ませていますが、開発者がApp targetに追加し、実機でレイアウトと文字表示を確認する必要があります。
+6言語のソース、対応表、生成結果を一緒に配布します。ネイティブリソースは生成と構造確認を済ませていますが、開発者がApp targetに追加し、実機でレイアウトと文字表示を確認する必要があります。
 
 ## 外部指数のテキスト
 

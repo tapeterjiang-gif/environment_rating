@@ -7,7 +7,8 @@ import { getMetric, getStandard, getRating, getText, resolveLocale, manifest } f
 const root=fileURLToPath(new URL('../',import.meta.url));
 const load=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
 
-test('four source catalogs export identical copy in JSON, Web and Apple resources', async()=>{
+test('six source catalogs export identical copy in JSON, Web and Apple resources', async()=>{
+  assert.deepEqual(manifest.locales,['zh-Hans','zh-Hant','en','ja','de','ru']);
   const apple=await load('content/generated/ios/EnvironmentCopy.xcstrings');
   const expected=[];
   for(const locale of manifest.locales){
@@ -28,7 +29,7 @@ test('four source catalogs export identical copy in JSON, Web and Apple resource
     for(const [id,standard] of Object.entries(source.standards)){
       assert.deepEqual(getStandard(locale,id),standard);
       const pairs=Object.entries(standard).map(([field,value])=>[`env_standard_${id}_${field}`,value]);
-      (manifest.standards[id].organizations.length===1 ? [standard.organization] : standard.organization.split(locale==='en'?' / ':'、')).forEach((part,index)=>pairs.push([`env_standard_${id}_organization_${index+1}`,part]));
+      (manifest.standards[id].organizations.length===1 ? [standard.organization] : standard.organization.split(['en','de','ru'].includes(locale)?' / ':'、')).forEach((part,index)=>pairs.push([`env_standard_${id}_organization_${index+1}`,part]));
       for(const [key,value] of pairs){
         assert.equal(getText(locale,key),value);
         assert.equal(apple.strings[key].localizations[locale].stringUnit.value,value);
@@ -42,6 +43,8 @@ test('locale aliases, invalid input and algorithm enum mapping',()=>{
   assert.equal(resolveLocale('zh_HK'),'zh-Hant');
   assert.equal(resolveLocale('zh-Hans-CN'),'zh-Hans');
   assert.equal(resolveLocale('ja-JP'),'ja');
+  assert.equal(resolveLocale('DE_at'),'de');
+  assert.equal(resolveLocale('ru-RU'),'ru');
   assert.equal(resolveLocale('fr'),'en');
   assert.equal(getRating('en','co2',3).label,'Ventilate');
   assert.equal(getRating('en','co2',2).label,'Unknown');

@@ -1,0 +1,684 @@
+{
+  "locale": "de",
+  "metrics": {
+    "temperature": {
+      "name": "Temperatur",
+      "description": "Die Temperatur gibt an, wie warm oder kalt die Luft ist. Wie sie sich anfühlt, hängt auch von Luftfeuchtigkeit, Luftbewegung, Kleidung und Aktivität ab. Die sieben Stufen des Wärmeempfindens beruhen auf dem PMV und berücksichtigen diese Einflüsse.",
+      "advice": "Passen Sie bei Bedarf Ihre Kleidung, die Klimaanlage oder den Ventilator etwas an und warten Sie ab. Wenn Sie sich wohlfühlen, müssen Sie keinen bestimmten PMV erreichen.",
+      "ratings": {}
+    },
+    "pmv": {
+      "name": "PMV-Wärmeempfindung",
+      "description": "Der PMV schätzt das mittlere Wärmeempfinden einer Gruppe anhand von Luft- und Strahlungstemperatur, Luftfeuchte, Luftgeschwindigkeit, Aktivität und Kleidung. Negative Werte stehen für Kälte, positive für Wärme. Werte um null entsprechen einem neutralen Empfinden. Individuelle Eindrücke können abweichen.",
+      "advice": "Passen Sie bei Bedarf Ihre Kleidung, die Klimaanlage oder den Ventilator etwas an und warten Sie ab. Wenn Sie sich wohlfühlen, müssen Sie keinen bestimmten PMV erreichen.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "cold": {
+          "label": "Kalt",
+          "summary": "Derzeit fühlt es sich kalt an. Ziehen Sie etwas Wärmeres an oder stellen Sie die Heizung höher. Prüfen Sie nach einer Weile, ob es angenehmer ist.",
+          "detail": "Derzeit fühlt es sich kalt an. Ziehen Sie etwas Wärmeres an oder stellen Sie die Heizung höher. Prüfen Sie nach einer Weile, ob es angenehmer ist."
+        },
+        "cool": {
+          "label": "Kühl",
+          "summary": "Derzeit fühlt es sich eher kühl an. Eine zusätzliche Kleidungsschicht kann helfen, besonders wenn Sie längere Zeit sitzen.",
+          "detail": "Derzeit fühlt es sich eher kühl an. Eine zusätzliche Kleidungsschicht kann helfen, besonders wenn Sie längere Zeit sitzen."
+        },
+        "slightly_cool": {
+          "label": "Leicht kühl",
+          "summary": "Derzeit fühlt es sich leicht kühl an. Wenn Sie lange sitzen, probieren Sie zunächst eine leichte Jacke.",
+          "detail": "Derzeit fühlt es sich leicht kühl an. Wenn Sie lange sitzen, probieren Sie zunächst eine leichte Jacke."
+        },
+        "neutral": {
+          "label": "Neutral",
+          "summary": "Den meisten Menschen ist es derzeit weder zu warm noch zu kalt. Wenn Sie sich wohlfühlen, können Sie die Einstellungen beibehalten.",
+          "detail": "Den meisten Menschen ist es derzeit weder zu warm noch zu kalt. Wenn Sie sich wohlfühlen, können Sie die Einstellungen beibehalten."
+        },
+        "slightly_warm": {
+          "label": "Leicht warm",
+          "summary": "Derzeit fühlt es sich etwas warm an. Probieren Sie leichtere Kleidung oder etwas mehr Kühlung und warten Sie ab, bevor Sie weiter nachregeln.",
+          "detail": "Derzeit fühlt es sich etwas warm an. Probieren Sie leichtere Kleidung oder etwas mehr Kühlung und warten Sie ab, bevor Sie weiter nachregeln."
+        },
+        "warm": {
+          "label": "Warm",
+          "summary": "Derzeit fühlt es sich warm an. Leichtere Kleidung, ein Ventilator oder die Klimaanlage können helfen. Prüfen Sie vor dem Lüften die Temperatur und die Luftqualität draußen.",
+          "detail": "Derzeit fühlt es sich warm an. Leichtere Kleidung, ein Ventilator oder die Klimaanlage können helfen. Prüfen Sie vor dem Lüften die Temperatur und die Luftqualität draußen."
+        },
+        "hot": {
+          "label": "Heiß",
+          "summary": "Derzeit fühlt es sich heiß an. Ruhen Sie sich an einem kühleren Ort aus und sorgen Sie für Abkühlung.",
+          "detail": "Derzeit fühlt es sich heiß an. Ruhen Sie sich an einem kühleren Ort aus und sorgen Sie für Abkühlung."
+        }
+      }
+    },
+    "humidity": {
+      "name": "Relative Luftfeuchtigkeit",
+      "description": "Die relative Luftfeuchtigkeit ist der prozentuale Anteil an Wasserdampf in der Luft im Vergleich zur Sättigung bei gleicher Temperatur. Trockene Luft kann sich unangenehm anfühlen, während anhaltende Feuchtigkeit die Schimmelbildung begünstigt. Die Einhaltung des ausgewählten Referenzbereichs trägt dazu bei, Komfort und Feuchtigkeitsregulierung in Einklang zu bringen.",
+      "advice": "Befeuchten Sie trockene Luft bei Bedarf. Prüfen Sie bei hoher Luftfeuchtigkeit, ob etwa Duschen, trocknende Wäsche oder undichte Leitungen die Ursache sind. Abluft oder ein Luftentfeuchter können helfen, besonders wenn es draußen ebenfalls feucht ist.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "dry": {
+          "label": "Trocken",
+          "summary": "Die aktuelle Luftfeuchtigkeit ist niedrig. Wenn sich Ihre Haut oder Ihr Hals trocken anfühlen, denken Sie über eine Befeuchtung nach und beobachten Sie den Messwert, um zu vermeiden, dass zu viel Feuchtigkeit zugeführt wird.",
+          "detail": "Die aktuelle Luftfeuchtigkeit ist niedrig. Wenn sich Ihre Haut oder Ihr Hals trocken anfühlen, denken Sie über eine Befeuchtung nach und beobachten Sie den Messwert, um zu vermeiden, dass zu viel Feuchtigkeit zugeführt wird."
+        },
+        "suitable": {
+          "label": "Angenehm",
+          "summary": "Die aktuelle Luftfeuchtigkeit liegt innerhalb des von Ihnen gewählten Bereichs. Behalten Sie Ihre Routine bei und prüfen Sie, ob an den Fenstern oder Ecken Kondenswasser vorhanden ist.",
+          "detail": "Die aktuelle Luftfeuchtigkeit liegt innerhalb des von Ihnen gewählten Bereichs. Behalten Sie Ihre Routine bei und prüfen Sie, ob an den Fenstern oder Ecken Kondenswasser vorhanden ist."
+        },
+        "slightly_humid": {
+          "label": "Leicht erhöht",
+          "summary": "Die Luftfeuchtigkeit ist derzeit leicht erhöht. Achten Sie auf Kondenswasser an Fenstern und prüfen Sie, ob Sie lüften können.",
+          "detail": "Die Luftfeuchtigkeit ist derzeit leicht erhöht. Achten Sie auf Kondenswasser an Fenstern und prüfen Sie, ob Sie lüften können."
+        },
+        "humid": {
+          "label": "Feucht",
+          "summary": "Die aktuelle Luftfeuchtigkeit ist hoch. Überprüfen Sie die Feuchtigkeitsquellen und erwägen Sie eine Entfeuchtung. Das Öffnen von Fenstern hilft möglicherweise nicht, wenn die Außenluft ebenfalls feucht ist.",
+          "detail": "Die aktuelle Luftfeuchtigkeit ist hoch. Überprüfen Sie die Feuchtigkeitsquellen und erwägen Sie eine Entfeuchtung. Das Öffnen von Fenstern hilft möglicherweise nicht, wenn die Außenluft ebenfalls feucht ist."
+        }
+      }
+    },
+    "co2": {
+      "name": "CO₂",
+      "description": "CO₂ kann sich beim Atmen von Menschen in Innenräumen ansammeln und hilft dabei, die Belüftungsbedingungen anzuzeigen. Ein anhaltender Anstieg deutet auf einen Bedarf an mehr Frischluft hin. Es stellt nicht jeden Schadstoff dar und ersetzt nicht einen Kohlenmonoxidmelder.",
+      "advice": "Ein hoher CO₂-Gehalt deutet oft auf eine unzureichende Belüftung hin. Wenn die Außenluft geeignet ist, öffnen Sie ein Fenster oder lassen Sie Frischluft mechanisch herein. Das Öffnen einer Tür kann die Zirkulation fördern, es muss jedoch trotzdem frische Luft eindringen. Seien Sie aufmerksamer, wenn mehr Personen anwesend sind oder Fenster geschlossen bleiben.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "good": {
+          "label": "Normal",
+          "summary": "Die aktuelle CO₂-Konzentration ist niedrig. Behalten Sie Ihre Lüftungsroutine bei und achten Sie auf die Anzeige, wenn mehr Leute ankommen oder die Fenster geschlossen bleiben.",
+          "detail": "Die aktuelle CO₂-Konzentration ist niedrig. Behalten Sie Ihre Lüftungsroutine bei und achten Sie auf die Anzeige, wenn mehr Leute ankommen oder die Fenster geschlossen bleiben."
+        },
+        "moderate": {
+          "label": "Lüften",
+          "summary": "Der aktuelle CO₂-Wert deutet auf zu wenig Luftaustausch hin. Lüften Sie, wenn die Außenluft geeignet ist, oder erhöhen Sie die Frischluftzufuhr.",
+          "detail": "Der aktuelle CO₂-Wert deutet auf zu wenig Luftaustausch hin. Lüften Sie, wenn die Außenluft geeignet ist, oder erhöhen Sie die Frischluftzufuhr."
+        },
+        "poor": {
+          "label": "Stärker lüften",
+          "summary": "Der CO₂-Wert ist aktuell hoch. Sorgen Sie bald für mehr Frischluft und prüfen Sie anschließend, ob der Wert sinkt.",
+          "detail": "Der CO₂-Wert ist aktuell hoch. Sorgen Sie bald für mehr Frischluft und prüfen Sie anschließend, ob der Wert sinkt."
+        }
+      }
+    },
+    "pm25": {
+      "name": "PM2.5",
+      "description": "Bei PM2.5 handelt es sich um Feinstaub in der Luft, der im Allgemeinen einen aerodynamischen Durchmesser von nicht mehr als 2,5 Mikrometern hat. Zu den Quellen zählen Verbrennung, Kochen und Außenverschmutzung. Diese Partikel können in die Lunge gelangen; Berücksichtigen Sie Konzentration, Dauer und Außenbedingungen, wenn Sie Quellen reduzieren oder Luft filtern.",
+      "advice": "Wenn die Messwerte nach dem Kochen, Räuchern oder Räuchern ansteigen, reduzieren Sie die Rauchquelle, verwenden Sie einen Dunstabzug oder führen Sie eine Partikelfiltration durch. Überprüfen Sie die Außenluft, bevor Sie die Fenster öffnen. Verschmutzte Luft kann mehr Partikel ins Innere bringen.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "good": {
+          "label": "Gut",
+          "summary": "Die Konzentration ist derzeit niedrig.",
+          "detail": "Die Konzentration ist derzeit niedrig. Behalten Sie Ihre Gewohnheiten bei und achten Sie auf Veränderungen."
+        },
+        "fair": {
+          "label": "Akzeptabel",
+          "summary": "Die Konzentration liegt aktuell über der niedrigsten Stufe.",
+          "detail": "Die aktuelle Konzentration liegt über der niedrigsten Stufe. Überlegen Sie, welche Aktivitäten oder Quellen in der Nähe den Wert beeinflussen könnten, und beobachten Sie den Verlauf."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut.",
+          "detail": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut."
+        },
+        "poor": {
+          "label": "Schlecht",
+          "summary": "Die Konzentration ist derzeit hoch.",
+          "detail": "Die Konzentration ist derzeit hoch. Verringern Sie zunächst die Belastung und beachten Sie dann die Hinweise zu diesem Schadstoff."
+        },
+        "very_poor": {
+          "label": "Sehr schlecht",
+          "summary": "Die Konzentration ist derzeit sehr hoch.",
+          "detail": "Die Konzentration ist derzeit sehr hoch. Verkürzen Sie den Aufenthalt im betroffenen Bereich. Beachten Sie die örtlichen Hinweise oder prüfen Sie mögliche Quellen."
+        },
+        "extremely_poor": {
+          "label": "Äußerst schlecht",
+          "summary": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern.",
+          "detail": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern."
+        }
+      }
+    },
+    "pm10": {
+      "name": "PM10",
+      "description": "Bei PM10 handelt es sich um einatembare Partikel mit einem aerodynamischen Durchmesser von im Allgemeinen nicht mehr als 10 Mikrometern, einschließlich PM2.5. Staub, Straßen und Bauarbeiten können die Messwerte erhöhen. Berücksichtigen Sie die Außenbedingungen, wenn Sie Staub kontrollieren und die Filterung verbessern.",
+      "advice": "Reinigung, Bewegung oder staubiges Wetter können die PM10-Konzentration erhöhen. Feuchtes Wischen statt trockenes Kehren kann Staub reduzieren. Überprüfen Sie die Filterung und beschränken Sie das Öffnen von Fenstern, wenn im Freien viel Staub herrscht.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "good": {
+          "label": "Gut",
+          "summary": "Die Konzentration ist derzeit niedrig.",
+          "detail": "Die Konzentration ist derzeit niedrig. Behalten Sie Ihre Gewohnheiten bei und achten Sie auf Veränderungen."
+        },
+        "fair": {
+          "label": "Akzeptabel",
+          "summary": "Die Konzentration liegt aktuell über der niedrigsten Stufe.",
+          "detail": "Die aktuelle Konzentration liegt über der niedrigsten Stufe. Überlegen Sie, welche Aktivitäten oder Quellen in der Nähe den Wert beeinflussen könnten, und beobachten Sie den Verlauf."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut.",
+          "detail": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut."
+        },
+        "poor": {
+          "label": "Schlecht",
+          "summary": "Die Konzentration ist derzeit hoch.",
+          "detail": "Die Konzentration ist derzeit hoch. Verringern Sie zunächst die Belastung und beachten Sie dann die Hinweise zu diesem Schadstoff."
+        },
+        "very_poor": {
+          "label": "Sehr schlecht",
+          "summary": "Die Konzentration ist derzeit sehr hoch.",
+          "detail": "Die Konzentration ist derzeit sehr hoch. Verkürzen Sie den Aufenthalt im betroffenen Bereich. Beachten Sie die örtlichen Hinweise oder prüfen Sie mögliche Quellen."
+        },
+        "extremely_poor": {
+          "label": "Äußerst schlecht",
+          "summary": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern.",
+          "detail": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern."
+        }
+      }
+    },
+    "hcho": {
+      "name": "Formaldehyd (HCHO)",
+      "description": "Formaldehyd ist ein Gas, das von Platten, Möbeln und anderen Materialien freigesetzt werden kann. Lesen Sie die Konzentrationen über den für die ausgewählte Referenz erforderlichen Mittelungszeitraum ab. Bei erhöhter Höhe Emissionsquellen überprüfen und lüften, wenn die Außenbedingungen dies zulassen.",
+      "advice": "Neue Möbel oder Renovierungsmaterialien können weiterhin Formaldehyd freisetzen. Wenn es erhöht ist, suchen Sie nach Quellen und lüften Sie, wenn die Außenluft geeignet ist. Anhaltende Messwerte können einen professionellen Test rechtfertigen. Kein wahrnehmbarer Geruch bedeutet nicht, dass der Pegel gesunken ist.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "good": {
+          "label": "Gut",
+          "summary": "Die Konzentration ist derzeit niedrig.",
+          "detail": "Die Konzentration ist derzeit niedrig. Behalten Sie Ihre Gewohnheiten bei und achten Sie auf Veränderungen."
+        },
+        "fair": {
+          "label": "Akzeptabel",
+          "summary": "Die Konzentration liegt aktuell über der niedrigsten Stufe.",
+          "detail": "Die aktuelle Konzentration liegt über der niedrigsten Stufe. Überlegen Sie, welche Aktivitäten oder Quellen in der Nähe den Wert beeinflussen könnten, und beobachten Sie den Verlauf."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut.",
+          "detail": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut."
+        },
+        "poor": {
+          "label": "Schlecht",
+          "summary": "Die Konzentration ist derzeit hoch.",
+          "detail": "Die Konzentration ist derzeit hoch. Verringern Sie zunächst die Belastung und beachten Sie dann die Hinweise zu diesem Schadstoff."
+        },
+        "very_poor": {
+          "label": "Sehr schlecht",
+          "summary": "Die Konzentration ist derzeit sehr hoch.",
+          "detail": "Die Konzentration ist derzeit sehr hoch. Verkürzen Sie den Aufenthalt im betroffenen Bereich. Beachten Sie die örtlichen Hinweise oder prüfen Sie mögliche Quellen."
+        },
+        "extremely_poor": {
+          "label": "Äußerst schlecht",
+          "summary": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern.",
+          "detail": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern."
+        }
+      }
+    },
+    "tvoc": {
+      "name": "TVOC-Index",
+      "description": "Der TVOC-Index verfolgt Veränderungen in der kombinierten Reaktion eines Sensors auf flüchtige organische Verbindungen. Dabei handelt es sich nicht um die Konzentration eines Schadstoffs oder um ein direktes Maß für die Toxizität oder das Gesundheitsrisiko. Dieses Projekt zeigt derzeit Messwerte und Trends ohne Bewertungsbänder an.",
+      "advice": "",
+      "ratings": {}
+    },
+    "noise": {
+      "name": "Lärm",
+      "description": "Lärmwerte beschreiben den Schallpegel am Messort. Eine Gewichtung spiegelt die unterschiedliche Empfindlichkeit des Ohrs gegenüber Frequenzen wider. Auswirkungen auf die Ruhezeit hängen von der Dauer und dem Kontext ab; Die Schlafszene verwendet strengere Grenzen.",
+      "advice": "Wenn Geräusche die Konzentration oder Ruhe beeinträchtigen, verringern Sie die Lautstärke, stellen Sie laute Geräte an einen anderen Ort oder suchen Sie sich einen ruhigeren Ort. Nutzen Sie die Schlafszene als Orientierung beim Ausruhen, da Geräusche dann störender sein können.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "quiet": {
+          "label": "Ruhig",
+          "summary": "Derzeit ist es ruhig. Wenn Sie sich gut konzentrieren oder entspannen können, sind keine Änderungen nötig.",
+          "detail": "Derzeit ist es ruhig. Wenn Sie sich gut konzentrieren oder entspannen können, sind keine Änderungen nötig."
+        },
+        "noticeable": {
+          "label": "Auffällig",
+          "summary": "Der aktuelle Ton ist wahrnehmbar und kann die Konzentration oder Ruhe unterbrechen. Wenn es Sie stört, verringern Sie die Lautstärke der Quelle, schließen Sie eine Tür oder gehen Sie an einen ruhigeren Ort.",
+          "detail": "Der aktuelle Ton ist wahrnehmbar und kann die Konzentration oder Ruhe unterbrechen. Wenn es Sie stört, verringern Sie die Lautstärke der Quelle, schließen Sie eine Tür oder gehen Sie an einen ruhigeren Ort."
+        },
+        "loud": {
+          "label": "Laut",
+          "summary": "Derzeit ist es laut. Verringern Sie nach Möglichkeit die Lautstärke oder vergrößern Sie den Abstand zur Geräuschquelle.",
+          "detail": "Derzeit ist es laut. Verringern Sie nach Möglichkeit die Lautstärke oder vergrößern Sie den Abstand zur Geräuschquelle."
+        },
+        "very_loud": {
+          "label": "Sehr laut",
+          "summary": "Derzeit ist es sehr laut. Reduzieren Sie die Lautstärke oder suchen Sie einen ruhigeren Ort auf. Auch die Dauer der Lärmbelastung spielt eine Rolle.",
+          "detail": "Derzeit ist es sehr laut. Reduzieren Sie die Lautstärke oder suchen Sie einen ruhigeren Ort auf. Auch die Dauer der Lärmbelastung spielt eine Rolle."
+        }
+      }
+    },
+    "illuminance": {
+      "name": "Licht / Beleuchtungsstärke",
+      "description": "Die Beleuchtungsstärke misst das sichtbare Licht, das auf eine Oberfläche fällt, in Lux. Unterschiedliche Aktivitäten erfordern unterschiedliche Ebenen; heller ist nicht immer besser. Der Messwert eines einzelnen Geräts ist ein Szenenhinweis. Überprüfen Sie die tatsächliche Aufgabenoberfläche zum Lesen oder Arbeiten.",
+      "advice": "Wenn Sie lesen, schreiben oder basteln möchten, fügen Sie am Arbeitsplatz eine Lampe hinzu und richten Sie diese so aus, dass Handschatten und Blendung vermieden werden. Das Licht am Gerät kann vom Licht am Schreibtisch abweichen, daher ist eine höhere Zahl nicht das alleinige Ziel.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "low_light": {
+          "label": "Schwaches Licht",
+          "summary": "Hier ist es gerade recht dunkel. Schalten Sie Licht ein, bevor Sie umhergehen oder etwas suchen. Prüfen Sie zum Lesen die Helligkeit auf der Buchseite.",
+          "detail": "Hier ist es gerade recht dunkel. Schalten Sie Licht ein, bevor Sie umhergehen oder etwas suchen. Prüfen Sie zum Lesen die Helligkeit auf der Buchseite."
+        },
+        "ambient": {
+          "label": "Ambientebeleuchtung",
+          "summary": "Die aktuelle Helligkeit entspricht etwa einer Hintergrundbeleuchtung. Zum Lesen oder Basteln hilft eine zusätzliche Leuchte am Platz.",
+          "detail": "Die aktuelle Helligkeit entspricht etwa einer Hintergrundbeleuchtung. Zum Lesen oder Basteln hilft eine zusätzliche Leuchte am Platz."
+        },
+        "daily_activity": {
+          "label": "Alltagstätigkeiten",
+          "summary": "Die aktuelle Helligkeit liegt im Bereich für Alltagstätigkeiten. Prüfen Sie vor dem Lesen oder Schreiben auch das Licht am Schreibtisch.",
+          "detail": "Die aktuelle Helligkeit liegt im Bereich für Alltagstätigkeiten. Prüfen Sie vor dem Lesen oder Schreiben auch das Licht am Schreibtisch."
+        },
+        "reading": {
+          "label": "Lesen und Lernen",
+          "summary": "Die aktuelle Helligkeit liegt nahe dem Richtbereich für Lesen und Schreiben. Prüfen Sie, ob die Seite gleichmäßig beleuchtet ist. Versetzen Sie die Leuchte bei Handschatten oder störenden Reflexionen.",
+          "detail": "Die aktuelle Helligkeit liegt nahe dem Richtbereich für Lesen und Schreiben. Prüfen Sie, ob die Seite gleichmäßig beleuchtet ist. Versetzen Sie die Leuchte bei Handschatten oder störenden Reflexionen."
+        },
+        "focused_activity": {
+          "label": "Konzentriertes Arbeiten",
+          "summary": "Die aktuelle Helligkeit liegt nahe dem Richtbereich für konzentriertes Arbeiten. Richten Sie die Leuchte so aus, dass die Arbeitsfläche gleichmäßig und blendfrei beleuchtet ist.",
+          "detail": "Die aktuelle Helligkeit liegt nahe dem Richtbereich für konzentriertes Arbeiten. Richten Sie die Leuchte so aus, dass die Arbeitsfläche gleichmäßig und blendfrei beleuchtet ist."
+        },
+        "detail_work": {
+          "label": "Feinarbeit",
+          "summary": "Die aktuelle Helligkeit liegt nahe dem Richtbereich für Feinarbeiten. Prüfen Sie vor dem Zuschalten weiterer Leuchten, ob Details gut sichtbar sind oder die Arbeitsfläche spiegelt.",
+          "detail": "Die aktuelle Helligkeit liegt nahe dem Richtbereich für Feinarbeiten. Prüfen Sie vor dem Zuschalten weiterer Leuchten, ob Details gut sichtbar sind oder die Arbeitsfläche spiegelt."
+        }
+      }
+    },
+    "o3": {
+      "name": "Ozon O₃",
+      "description": "Dabei handelt es sich um bodennahes Ozon, nicht um die schützende Ozonschicht hoch über der Erde. Es kann entstehen, wenn andere Schadstoffe im Sonnenlicht reagieren. Konsultieren Sie bei erhöhten Pegeln die örtlichen Wettervorhersagen, um den Zeitpunkt und die Intensität von Aktivitäten im Freien anzupassen.",
+      "advice": "Verlegen Sie bei hohem Ozongehalt anstrengende Outdoor-Aktivitäten wie Laufen oder Radfahren auf einen niedrigeren Prognosezeitraum oder verkürzen Sie sie. Überprüfen Sie die Ozonwerte im Freien, bevor Sie die Fenster öffnen. Ein frischer Geruch ist kein verlässlicher Anhaltspunkt.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "good": {
+          "label": "Gut",
+          "summary": "Die Konzentration ist derzeit niedrig.",
+          "detail": "Die Konzentration ist derzeit niedrig. Behalten Sie Ihre Gewohnheiten bei und achten Sie auf Veränderungen."
+        },
+        "fair": {
+          "label": "Akzeptabel",
+          "summary": "Die Konzentration liegt aktuell über der niedrigsten Stufe.",
+          "detail": "Die aktuelle Konzentration liegt über der niedrigsten Stufe. Überlegen Sie, welche Aktivitäten oder Quellen in der Nähe den Wert beeinflussen könnten, und beobachten Sie den Verlauf."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut.",
+          "detail": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut."
+        },
+        "poor": {
+          "label": "Schlecht",
+          "summary": "Die Konzentration ist derzeit hoch.",
+          "detail": "Die Konzentration ist derzeit hoch. Verringern Sie zunächst die Belastung und beachten Sie dann die Hinweise zu diesem Schadstoff."
+        },
+        "very_poor": {
+          "label": "Sehr schlecht",
+          "summary": "Die Konzentration ist derzeit sehr hoch.",
+          "detail": "Die Konzentration ist derzeit sehr hoch. Verkürzen Sie den Aufenthalt im betroffenen Bereich. Beachten Sie die örtlichen Hinweise oder prüfen Sie mögliche Quellen."
+        },
+        "extremely_poor": {
+          "label": "Äußerst schlecht",
+          "summary": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern.",
+          "detail": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern."
+        }
+      }
+    },
+    "co": {
+      "name": "Kohlenmonoxid CO",
+      "description": "Kohlenmonoxid ist ein farb- und geruchloses Gas, das bei unvollständiger Verbrennung entsteht. Die Bewertung bezieht sich auf die Außenluft und die jeweiligen Mittelungszeiträume. Sie ersetzt keinen CO-Warnmelder.",
+      "advice": "Wenn ein CO-Warnmelder auslöst oder Sie einen Austritt von Kohlenmonoxid vermuten, verlassen Sie sofort den Bereich und rufen Sie den örtlichen Notdienst. Warten Sie nicht auf eine Änderung der Bewertung. Lüften allein reicht nicht aus.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "good": {
+          "label": "Gut",
+          "summary": "Die Konzentration ist derzeit niedrig.",
+          "detail": "Die Konzentration ist derzeit niedrig. Behalten Sie Ihre Gewohnheiten bei und achten Sie auf Veränderungen."
+        },
+        "fair": {
+          "label": "Akzeptabel",
+          "summary": "Die Konzentration liegt aktuell über der niedrigsten Stufe.",
+          "detail": "Die aktuelle Konzentration liegt über der niedrigsten Stufe. Überlegen Sie, welche Aktivitäten oder Quellen in der Nähe den Wert beeinflussen könnten, und beobachten Sie den Verlauf."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut.",
+          "detail": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut."
+        },
+        "poor": {
+          "label": "Schlecht",
+          "summary": "Die Konzentration ist derzeit hoch.",
+          "detail": "Die Konzentration ist derzeit hoch. Verringern Sie zunächst die Belastung und beachten Sie dann die Hinweise zu diesem Schadstoff."
+        },
+        "very_poor": {
+          "label": "Sehr schlecht",
+          "summary": "Die Konzentration ist derzeit sehr hoch.",
+          "detail": "Die Konzentration ist derzeit sehr hoch. Verkürzen Sie den Aufenthalt im betroffenen Bereich. Beachten Sie die örtlichen Hinweise oder prüfen Sie mögliche Quellen."
+        },
+        "extremely_poor": {
+          "label": "Äußerst schlecht",
+          "summary": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern.",
+          "detail": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern."
+        }
+      }
+    },
+    "so2": {
+      "name": "Schwefeldioxid SO₂",
+      "description": "Schwefeldioxid wird hauptsächlich mit der Verbrennung schwefelhaltiger Kraftstoffe und einigen Industrieemissionen in Verbindung gebracht und kann die Atmung beeinträchtigen. Interpretieren Sie die Messwerte über den Mittelungszeitraum der ausgewählten Referenz. Befolgen Sie bei erhöhten Konzentrationen die örtlichen Richtlinien, um die Exposition zu reduzieren.",
+      "advice": "Wenn der SO₂-Gehalt im Freien hoch ist, verbringen Sie weniger Zeit an betroffenen Orten und verlegen Sie Aktivitäten im Freien auf einen Zeitraum mit saubererer Luft. Berücksichtigen Sie vor dem Lüften die Messwerte im Freien. Das Öffnen von Fenstern hilft möglicherweise nicht, wenn der Pegel hoch ist.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "good": {
+          "label": "Gut",
+          "summary": "Die Konzentration ist derzeit niedrig.",
+          "detail": "Die Konzentration ist derzeit niedrig. Behalten Sie Ihre Gewohnheiten bei und achten Sie auf Veränderungen."
+        },
+        "fair": {
+          "label": "Akzeptabel",
+          "summary": "Die Konzentration liegt aktuell über der niedrigsten Stufe.",
+          "detail": "Die aktuelle Konzentration liegt über der niedrigsten Stufe. Überlegen Sie, welche Aktivitäten oder Quellen in der Nähe den Wert beeinflussen könnten, und beobachten Sie den Verlauf."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut.",
+          "detail": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut."
+        },
+        "poor": {
+          "label": "Schlecht",
+          "summary": "Die Konzentration ist derzeit hoch.",
+          "detail": "Die Konzentration ist derzeit hoch. Verringern Sie zunächst die Belastung und beachten Sie dann die Hinweise zu diesem Schadstoff."
+        },
+        "very_poor": {
+          "label": "Sehr schlecht",
+          "summary": "Die Konzentration ist derzeit sehr hoch.",
+          "detail": "Die Konzentration ist derzeit sehr hoch. Verkürzen Sie den Aufenthalt im betroffenen Bereich. Beachten Sie die örtlichen Hinweise oder prüfen Sie mögliche Quellen."
+        },
+        "extremely_poor": {
+          "label": "Äußerst schlecht",
+          "summary": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern.",
+          "detail": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern."
+        }
+      }
+    },
+    "uv_index": {
+      "name": "UV-Index",
+      "description": "Der UV-Index beschreibt die potenzielle Stärke solarer UV-Schäden an Haut und Augen, nicht jedoch die sichtbare Beleuchtungsstärke. Höhere Werte erfordern eine stärkere Beachtung von Sonnenschutz und Beschattung. Unterscheiden Sie einen aktuellen Messwert vom Tagesmaximum.",
+      "advice": "Überprüfen Sie den UV-Index, bevor Sie losfahren, und bereiten Sie einen Hut, bedeckende Kleidung oder Sonnenschutzmittel vor. Verwenden Sie bei höheren Lichtverhältnissen Schatten und begrenzen Sie die Mittagsbelastung. Kühles oder bewölktes Wetter bedeutet nicht immer niedrige UV-Strahlung.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "low": {
+          "label": "Niedrig",
+          "summary": "Die UV-Strahlung ist derzeit gering. Wenn Sie länger draußen bleiben, achten Sie auf den weiteren Verlauf des UV-Index.",
+          "detail": "Die UV-Strahlung ist derzeit gering. Wenn Sie länger draußen bleiben, achten Sie auf den weiteren Verlauf des UV-Index."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Die UV-Strahlung ist derzeit mäßig. Denken Sie draußen an Hut, schützende Kleidung und Sonnencreme. Suchen Sie bei längeren Aufenthalten Schatten.",
+          "detail": "Die UV-Strahlung ist derzeit mäßig. Denken Sie draußen an Hut, schützende Kleidung und Sonnencreme. Suchen Sie bei längeren Aufenthalten Schatten."
+        },
+        "high": {
+          "label": "Hoch",
+          "summary": "Die UV-Strahlung ist derzeit hoch. Nutzen Sie draußen Sonnenschutz und suchen Sie besonders um die Mittagszeit Schatten.",
+          "detail": "Die UV-Strahlung ist derzeit hoch. Nutzen Sie draußen Sonnenschutz und suchen Sie besonders um die Mittagszeit Schatten."
+        },
+        "very_high": {
+          "label": "Sehr hoch",
+          "summary": "Die UV-Strahlung ist derzeit sehr hoch. Planen Sie Aktivitäten im Freien möglichst außerhalb der Mittagszeit. Schützen Sie Ihre Haut mit Kleidung und Sonnencreme.",
+          "detail": "Die UV-Strahlung ist derzeit sehr hoch. Planen Sie Aktivitäten im Freien möglichst außerhalb der Mittagszeit. Schützen Sie Ihre Haut mit Kleidung und Sonnencreme."
+        },
+        "extreme": {
+          "label": "Extrem",
+          "summary": "Die UV-Strahlung ist derzeit extrem hoch. Halten Sie sich möglichst kurz im Freien auf. Wählen Sie bei notwendigen Wegen schattige Strecken und schützen Sie Ihre Haut mit Kleidung und Sonnencreme.",
+          "detail": "Die UV-Strahlung ist derzeit extrem hoch. Halten Sie sich möglichst kurz im Freien auf. Wählen Sie bei notwendigen Wegen schattige Strecken und schützen Sie Ihre Haut mit Kleidung und Sonnencreme."
+        }
+      }
+    },
+    "aqi_hj": {
+      "name": "Luftqualitätsindex · HJ 633—2026",
+      "description": "Der AQI stammt aus einer externen Quelle. Die Anzeige verwendet die sechs Stufen nach HJ 633—2026. Achten Sie darauf, ob es sich um aktuelle Werte, Tageswerte oder eine Vorhersage handelt.",
+      "advice": "Prüfen Sie Quelle, Ort und Zeitpunkt der Aktualisierung und beachten Sie die örtlichen Empfehlungen. Derselbe AQI-Wert kann je nach System eine andere Luftqualität bedeuten.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung.",
+          "detail": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung."
+        },
+        "grade_1": {
+          "label": "Ausgezeichnet",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Ausgezeichnet“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Ausgezeichnet“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        },
+        "grade_2": {
+          "label": "Gut",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        },
+        "grade_3": {
+          "label": "Leichte Luftverschmutzung",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Leichte Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Leichte Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        },
+        "grade_4": {
+          "label": "Mäßige Luftverschmutzung",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßige Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßige Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        },
+        "grade_5": {
+          "label": "Starke Luftverschmutzung",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        },
+        "grade_6": {
+          "label": "Sehr starke Luftverschmutzung",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        }
+      }
+    },
+    "aqi_epa": {
+      "name": "Luftqualitätsindex · US EPA",
+      "description": "Der AQI stammt aus einer externen Quelle. Die Anzeige verwendet die sechs Stufen nach US EPA. Achten Sie darauf, ob es sich um aktuelle Werte, Tageswerte oder eine Vorhersage handelt.",
+      "advice": "Prüfen Sie Quelle, Ort und Zeitpunkt der Aktualisierung und beachten Sie die örtlichen Empfehlungen. Derselbe AQI-Wert kann je nach System eine andere Luftqualität bedeuten.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung.",
+          "detail": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung."
+        },
+        "grade_1": {
+          "label": "Gut",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        },
+        "grade_2": {
+          "label": "Mäßig",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßig“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßig“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        },
+        "grade_3": {
+          "label": "Ungesund für sensible Gruppen",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund für sensible Gruppen“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund für sensible Gruppen“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        },
+        "grade_4": {
+          "label": "Ungesund",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        },
+        "grade_5": {
+          "label": "Sehr ungesund",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        },
+        "grade_6": {
+          "label": "Gefährlich",
+          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Gefährlich“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
+          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Gefährlich“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+        }
+      }
+    },
+    "no2": {
+      "name": "Stickstoffdioxid NO₂",
+      "description": "Stickstoffdioxid wird mit Verkehrs- und Verbrennungsemissionen in Verbindung gebracht. Interpretieren Sie die aktuelle Konzentration anhand des ausgewählten Mittelungszeitraums. Eine Konzentration ist kein AQI-Wert.",
+      "advice": "Wenn der aktuelle NO₂-Wert hoch ist, verbringen Sie weniger Zeit in der Nähe stark befahrener Straßen und nutzen Sie lokale Hinweise zur Planung von Outdoor-Aktivitäten. Überprüfen Sie vor dem Lüften die Außenluft.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "good": {
+          "label": "Gut",
+          "summary": "Die Konzentration ist derzeit niedrig.",
+          "detail": "Die Konzentration ist derzeit niedrig. Behalten Sie Ihre Gewohnheiten bei und achten Sie auf Veränderungen."
+        },
+        "fair": {
+          "label": "Akzeptabel",
+          "summary": "Die Konzentration liegt aktuell über der niedrigsten Stufe.",
+          "detail": "Die aktuelle Konzentration liegt über der niedrigsten Stufe. Überlegen Sie, welche Aktivitäten oder Quellen in der Nähe den Wert beeinflussen könnten, und beobachten Sie den Verlauf."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut.",
+          "detail": "Die aktuelle Konzentration liegt im moderaten Bereich. Berücksichtigen Sie die Quellen und Außenbedingungen dieses Schadstoffs, bevor Sie die Aktivitäten oder die Belüftung anpassen, und prüfen Sie dann erneut."
+        },
+        "poor": {
+          "label": "Schlecht",
+          "summary": "Die Konzentration ist derzeit hoch.",
+          "detail": "Die Konzentration ist derzeit hoch. Verringern Sie zunächst die Belastung und beachten Sie dann die Hinweise zu diesem Schadstoff."
+        },
+        "very_poor": {
+          "label": "Sehr schlecht",
+          "summary": "Die Konzentration ist derzeit sehr hoch.",
+          "detail": "Die Konzentration ist derzeit sehr hoch. Verkürzen Sie den Aufenthalt im betroffenen Bereich. Beachten Sie die örtlichen Hinweise oder prüfen Sie mögliche Quellen."
+        },
+        "extremely_poor": {
+          "label": "Äußerst schlecht",
+          "summary": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern.",
+          "detail": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern."
+        }
+      }
+    }
+  },
+  "standards": {
+    "iso_7730_2025": {
+      "name": "ISO 7730:2025",
+      "description": "ISO 7730 erklärt, wie Menschen die thermische Umgebung wahrnehmen, unter Berücksichtigung von Temperatur, Luftfeuchtigkeit, Luftgeschwindigkeit, Strahlungstemperatur, Kleidung und Aktivität. PMV und PPD schätzen das Wärmeempfinden und die wahrscheinliche Unzufriedenheit einer Gruppe. Das Projekt verwendet diese Methoden, um kühlere, wärmere oder nahezu neutrale Bedingungen zu beschreiben.",
+      "organization": "Internationale Organisation für Normung (ISO)"
+    },
+    "ashrae_55_scale": {
+      "name": "ASHRAE Standard 55 Sieben-Punkte-Skala",
+      "description": "Die siebenstufige Wärmeempfindungsskala des ASHRAE-Standards 55 beschreibt kalt über neutral bis heiß, von –3 bis +3. Das Projekt verwendet diese Namen, um PMV leichter verständlich zu machen. Seine durchgehenden Anzeigebänder sind Produktregeln; Ein Etikett allein stellt noch keine Konformität mit dem gesamten Standard dar.",
+      "organization": "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)"
+    },
+    "epa_humidity": {
+      "name": "US-EPA-Feuchtigkeitsleitfaden",
+      "description": "Die Luftfeuchtigkeitsrichtlinie der US-Umweltschutzbehörde EPA hilft Haushalten dabei, Feuchtigkeit und Schimmel zu reduzieren. Sie empfiehlt eine relative Luftfeuchtigkeit in Innenräumen von 30–50 % nach Möglichkeit und unter 60 %. Diese optionale Referenz verwendet die Meldungen „Trocken“, „Geeignet“, „Leicht feucht“ und „Feucht“, um die Befeuchtung, Belüftung oder Entfeuchtung zu steuern.",
+      "organization": "US-Umweltschutzbehörde (EPA)"
+    },
+    "uba_humidity": {
+      "name": "Deutscher UBA-Feuchteleitfaden",
+      "description": "Das Umweltbundesamt empfiehlt ganzjährig etwa 40–60 % relative Luftfeuchtigkeit, um die Belüftung und den Feuchtigkeitsschutz im Zuhause zu unterstützen. Dies ist die Standardfeuchtigkeitsreferenz des Projekts: Messwerte unterhalb des Bereichs sind „trocken“ und Werte darüber „feucht“, was Ihnen bei der Entscheidung hilft, ob Sie Feuchtigkeit hinzufügen oder entfernen möchten.",
+      "organization": "Umweltbundesamt (UBA)"
+    },
+    "eea_aqi": {
+      "name": "Europäischer Luftqualitätsindex der EEA",
+      "description": "Der Luftqualitätsindex der Europäischen Umweltagentur beschreibt die kurzfristige Verschmutzung in sechs Stufen. Dies ist die Standardeinstellung für PM2.5 und PM10, wobei auch Ozon- und Schwefeldioxidbänder verfügbar sind. Die Ergebnisse beschreiben einzelne Schadstoffe und keinen vollständigen offiziellen europäischen Gesamtindex.",
+      "organization": "Europäische Umweltagentur (EUA)"
+    },
+    "hj_633_2026": {
+      "name": "HJ 633—2026",
+      "description": "HJ 633–2026 definiert Chinas Regeln für die Berechnung des AQI, die Zuweisung von Verschmutzungskategorien und die Berichterstattung über Ergebnisse. Das Projekt nutzt seine Konzentrationsgrenzen für Feinstaub und unterstützte Außengase. Die Messwerte müssen mit dem erforderlichen Mittelungszeitraum übereinstimmen: Stunden- und Tagesmittelwerte sind nicht austauschbar.",
+      "organization": "Ministerium für Ökologie und Umwelt der Volksrepublik China"
+    },
+    "epa_aqi": {
+      "name": "US EPA AQI",
+      "description": "Das US EPA AQI meldet die Luftqualität in sechs Kategorien, um das Bewusstsein für Umweltverschmutzung und Outdoor-Aktivitäten zu lenken. Als alternative Referenz bietet das Projekt seine Konzentrationsgrenzen für unterstützte Schadstoffe an. Die Mittelungsperioden und die numerische Verarbeitung unterscheiden sich, sodass die Bewertungen je nach Referenz variieren können.",
+      "organization": "US-Umweltschutzbehörde (EPA)"
+    },
+    "uba_co2_2008": {
+      "name": "UBA-Leitfaden zu CO₂ in Innenräumen (2008)",
+      "description": "Das Umweltbundesamt unterscheidet anhand von 1.000 und 2.000 ppm drei Bereiche für CO₂ in Innenräumen. Dazu zeigt die Anwendung „Normal“, „Lüften“ oder „Stärker lüften“ an.",
+      "organization": "Umweltbundesamt (UBA)"
+    },
+    "who_hcho_2010": {
+      "name": "WHO-Leitlinien 2010 für die Luftqualität in Innenräumen",
+      "description": "Die WHO-Leitlinien zur Luftqualität in Innenräumen liefern gesundheitsbasierte Referenzwerte, darunter 0,10 mg/m³ über 30 Minuten für Formaldehyd. Dies ist die Standard-Formaldehyd-Referenz des Projekts. Die sechs Anzeigebereiche sind Produktregeln rund um diesen Wert und keine von der WHO vorgeschriebenen Kategorien.",
+      "organization": "Weltgesundheitsorganisation (WHO)"
+    },
+    "gbt_18883_2022": {
+      "name": "GB/T 18883—2022",
+      "description": "GB/T 18883–2022 ist Chinas Standard für die Luftqualität in Innenräumen und deckt Schadstoffgrenzwerte und Testmethoden ab. Sein Formaldehydgrenzwert liegt bei 0,08 mg/m³ über eine Stunde. Das Projekt bietet diese optionale Referenz mit sechs produktdefinierten Bändern; Dies stellt keinen vollständigen Konformitätstest dar.",
+      "organization": "Chinesische Behörde für Marktregulierung / Chinesische Normungsbehörde"
+    },
+    "oehha_hcho_2008": {
+      "name": "Kalifornien OEHHA 2008",
+      "description": "Die Referenzexpositionswerte der kalifornischen OEHHA unterstützen die Bewertung des Gesundheitsrisikos. Der einstündige akute Formaldehyd-Referenzwert beträgt 0,055 mg/m³. Das Projekt bietet diese Option mit sechs produktdefinierten Bändern. Es handelt sich um eine kalifornische Gesundheitsreferenz, nicht um einen landesweiten gesetzlichen Grenzwert in den USA.",
+      "organization": "California Office of Environmental Health Hazard Assessment (OEHHA)"
+    },
+    "who_noise_1999": {
+      "name": "WHO-Leitlinien für Umgebungslärm (1999)",
+      "description": "Die WHO betrachtet die Auswirkungen von Umgebungslärm auf Alltag, Erholung und Schlaf. Die vier Stufen für aktuelle Messwerte orientieren sich an den Richtwerten für Wohn- und Schlafräume. Sie ersetzen keine Langzeitmessung.",
+      "organization": "Weltgesundheitsorganisation (WHO)"
+    },
+    "ies_rp_11_26": {
+      "name": "ANSI/IES/ALA RP-11-26",
+      "description": "ANSI/IES/ALA RP-11-26 empfiehlt die Beleuchtung von Wohnräumen nach Raum, Aktivität und Arbeitsfläche. Das Projekt nutzt ausgewählte Beleuchtungsstärken für Botschaften von der Umgebungsbeleuchtung bis zur Detailarbeit. Ein Messwert an einem Gerätestandort stellt nicht die Beleuchtung eines Schreibtisches oder eines ganzen Raums dar.",
+      "organization": "Gesellschaft für Beleuchtungstechnik (IES) / American Lighting Association (ALA)"
+    },
+    "who_uv_index": {
+      "name": "Globaler solarer UV-Index der WHO",
+      "description": "Der WHO Global Solar UV Index-Leitfaden verwendet fünf Expositionsstufen, um mögliche Auswirkungen auf Haut und Augen zu erläutern und Hinweise zum Sonnenschutz zu geben. Das Projekt übernimmt diese Ebenen und die RGB-Farben der WHO. Überprüfen Sie, ob die Messwerte den aktuellen Index oder das Tagesmaximum anzeigen. Der UV-Index unterscheidet sich von der Beleuchtungsstärke.",
+      "organization": "Weltgesundheitsorganisation (WHO)"
+    }
+  }
+}
