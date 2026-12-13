@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -12,22 +12,8 @@ const outputFile = join(temporaryDirectory, "environment-rating-wasm.mjs");
 const iconSourceDirectory = join(projectDirectory, "assets", "icons", "material");
 const iconOutputDirectory = join(outputDirectory, "icons");
 const compiler = process.env.EMCC || "emcc";
-const iconFiles = [
-  "device_thermostat.svg",
-  "humidity_percentage.svg",
-  "air.svg",
-  "blur_on.svg",
-  "science.svg",
-  "speed.svg",
-  "graphic_eq.svg",
-  "light_mode.svg",
-  "dehaze.svg",
-  "detector_smoke.svg",
-  "foggy.svg",
-  "directions_car.svg",
-  "flare.svg",
-  "LICENSE"
-];
+const iconFiles = readdirSync(iconSourceDirectory).filter(file => file.endsWith(".svg"));
+iconFiles.push("LICENSE");
 
 const exportedFunctions = [
   "_air_level_co2",
@@ -74,12 +60,6 @@ const exportedFunctions = [
   "_env_color_illuminance"
 ];
 
-mkdirSync(outputDirectory, { recursive: true });
-rmSync(iconOutputDirectory, { recursive: true, force: true });
-mkdirSync(iconOutputDirectory, { recursive: true });
-for (const file of iconFiles) {
-  copyFileSync(join(iconSourceDirectory, file), join(iconOutputDirectory, file));
-}
 rmSync(temporaryDirectory, { recursive: true, force: true });
 mkdirSync(temporaryDirectory, { recursive: true });
 
@@ -125,6 +105,13 @@ if (result.status !== 0) {
   process.exit(result.status ?? 1);
 }
 
+// Keep the previous package intact if compilation fails.
+mkdirSync(outputDirectory, { recursive: true });
+rmSync(iconOutputDirectory, { recursive: true, force: true });
+mkdirSync(iconOutputDirectory, { recursive: true });
+for (const file of iconFiles) {
+  copyFileSync(join(iconSourceDirectory, file), join(iconOutputDirectory, file));
+}
 copyFileSync(outputFile, join(outputDirectory, "environment-rating-wasm.mjs"));
 copyFileSync(
   join(temporaryDirectory, "environment-rating-wasm.wasm"),

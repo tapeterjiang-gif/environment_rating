@@ -38,14 +38,15 @@ if (guide.includes('href="#standards">评级依据</a>')) {
 }
 const navigation = (page) => [...page.matchAll(/<div class="nav-links">([\s\S]*?)<\/div>/g)][0]?.[1].replace(/ aria-current="page"/g, "");
 if ((guide.match(/class="standard-metrics"/g) ?? []).length !== 14) throw new Error("A standard lacks metric associations");
+const footer = (page) => page.match(/<footer class="page-footer">[\s\S]*?<\/footer>/)?.[0];
 const sharedNavigation = '<a href="index.html">评级方法</a><a href="indicators.html">指标解读</a><a href="design.html">设计参考</a><a href="developer.html">开发参考</a>';
 for (const [name, page] of [["guide", guide], ["detail", detail], ["design", design], ["developer", developer]]) {
+  if (!footer(page) || footer(page) !== footer(guide)) throw new Error(`${name} does not use shared footer`);
   if (navigation(page) !== sharedNavigation) throw new Error(`${name} does not use shared navigation`);
 }
 if (guide.includes("id=\"color-principles\"") || guide.includes("identity-grid") || guide.includes("metric-scale")) {
   throw new Error("The guide still contains metric interpretation content");
 }
-if ((guide.match(/class="material-icon"/g) ?? []).length !== 9) throw new Error("Guide category icons are missing");
 if ([...guide.matchAll(/<span class="standard-org">([\s\S]*?)<\/span>/g)].some(([, content]) => !content.includes("<a href="))) {
   throw new Error("A standards body is missing its official website link");
 }
@@ -65,27 +66,34 @@ if (design.includes("<dt>Apple SF</dt>") || design.includes("developer.apple.com
   throw new Error("The design reference must use Material for non-custom icons on every platform");
 }
 if ((design.match(/<dt>Material<\/dt>/g) ?? []).length !== 6) throw new Error("Material icon references are incomplete");
-for (const [metric, folder] of [["temperature", "dany2"], ["humidity", "dany2"], ["noise", "custom"], ["uv-index", "custom"], ["so2", "custom"]]) {
-  const source = (await readFile(resolve(root, "../../assets/icons", folder, `${metric}.svg`), "utf8")).trim();
-  const body = source.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
-  const heroIcon = guide.match(new RegExp(`<svg[^>]*data-icon-resource="${metric}"[^>]*>[\\s\\S]*?<\/svg>`))?.[0];
-  if (!heroIcon?.includes(body)) throw new Error(`Hero icon is out of date: ${metric}`);
-}
 const customCards = [...design.matchAll(/<article class="resource-card" data-icon-resource="custom"[\s\S]*?<\/article>/g)];
 if (customCards.length !== 8 || customCards.some(([card]) => /<dt>|PNG|Apple SF|<dt>Material<|device_thermostat|humidity_percentage|thermometer.medium|humidity.fill/.test(card))) {
   throw new Error("Custom metric icons must provide SVG previews and downloads only");
 }
-for (const [metric, folder] of [["temperature", "dany2"], ["humidity", "dany2"], ["noise", "custom"], ["uv-index", "custom"], ["o3", "custom"], ["co", "custom"], ["so2", "custom"], ["no2", "custom"]]) {
-  const canonical = await readFile(resolve(root, "../../assets/icons", folder, `${metric}.svg`), "utf8");
-  const published = await readFile(resolve(root, "assets/icons", folder, `${metric}.svg`), "utf8");
-  if (canonical !== published || !/<(?:path|rect)\b/.test(canonical) || /<image|data:image|base64/.test(canonical)) {
-    throw new Error(`Custom icon must be a consistent vector SVG: ${metric}`);
+// Compare the actual download, inline preview and hero against the same master.
+const svgBody = (markup) => markup.match(/<svg\b[^>]*>([\s\S]*?)<\/svg>/)?.[1].trim();
+const cards = [...design.matchAll(/<article class="resource-card"[^>]*>[\s\S]*?<\/article>/g)];
+if (cards.length !== 14) throw new Error("Design icon assets are incomplete");
+const icons = new Map();
+for (const [card] of cards) {
+  const [, path, name] = card.match(/href="(assets\/icons\/(?:custom|dany2|material)\/([\w-]+)\.svg)"/) ?? [];
+  if (!path) throw new Error("Missing icon download");
+  const canonical = await readFile(resolve(root, "../..", path), "utf8");
+  if (canonical !== await read(path) || !/<(?:path|rect)\b/.test(canonical) || /<image|data:image|base64/.test(canonical)) {
+    throw new Error(`Invalid or outdated icon download: ${path}`);
   }
-  if (!customCards.some(([card]) => card.includes(`href="assets/icons/${folder}/${metric}.svg"`))) {
-    throw new Error(`Custom SVG download missing: ${metric}`);
+  const body = svgBody(canonical);
+  if (!body || svgBody(card) !== body) throw new Error(`Outdated design preview: ${name}`);
+  icons.set(name, body);
+}
+const heroNames = ["temperature", "humidity", "air", "blur_on", "science", "noise", "light_mode", "uv-index", "so2"];
+const heroIcons = [...guide.matchAll(/<svg class="material-icon"[^>]*>[\s\S]*?<\/svg>/g)];
+if (heroIcons.length !== heroNames.length) throw new Error("Guide category icons are missing");
+for (const [index, name] of heroNames.entries()) {
+  if (!icons.has(name) || svgBody(heroIcons[index][0]) !== icons.get(name)) {
+    throw new Error(`Outdated guide icon: ${name}`);
   }
 }
-if ((design.match(/class="resource-card"/g) ?? []).length !== 14) throw new Error("Design icon assets are incomplete");
 if ((design.match(/class="color-resource"/g) ?? []).length !== 14) throw new Error("Design identity colors are incomplete");
 if ((design.match(/class="metric-description"/g) ?? []).length !== 16) throw new Error("Design rating copy is incomplete");
 for (const [group, options] of Object.entries({

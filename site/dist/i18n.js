@@ -924,7 +924,7 @@
   const pageName = pageNames[window.location.pathname.split('/').pop()]?.[locale];
   document.title = pageName ? `${pageName}${locale === 'en' ? ' | ' : '｜'}${siteName}` : siteName;
   document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', siteName);
-  document.querySelectorAll('.brand > span, .footer-brand > span').forEach(node => { node.textContent = siteName; });
+  document.querySelectorAll('.brand > span').forEach(node => { node.textContent = siteName; });
   const homeLabel = locale === 'en' ? `${siteName} home` : locale === 'ja' ? `${siteName} ホーム` : `${siteName}首頁`;
   document.querySelector('.brand')?.setAttribute('aria-label', locale === 'zh-Hans' ? `${siteName}首页` : homeLabel);
   document.documentElement.lang = locale === "zh-Hans" ? "zh-CN" : locale === "zh-Hant" ? "zh-Hant" : locale;

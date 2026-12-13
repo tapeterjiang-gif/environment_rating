@@ -18,12 +18,12 @@
   <link rel="alternate" hreflang="de" href="https://tapeterjiang-gif.github.io/environment_rating/developer.html?lang=de">
   <link rel="alternate" hreflang="ru" href="https://tapeterjiang-gif.github.io/environment_rating/developer.html?lang=ru">
   <link rel="alternate" hreflang="x-default" href="https://tapeterjiang-gif.github.io/environment_rating/developer.html">
-  <link rel="stylesheet" href="styles.css?v=09e553d60f01">
+  <link rel="stylesheet" href="styles.css?v=05fa955271ad">
   <script src="rating-copy.js?v=a098b1779cbe" defer></script>
   <script src="i18n-zh-hant.js?v=b6dc25355ce6" defer></script>
   <script src="i18n-de-ru.js?v=c14dbe834c07" defer></script>
   <script src="developer-content.js?v=457c9837fba9" defer></script>
-  <script src="i18n.js?v=55616347debc" defer></script>
+  <script src="i18n.js?v=6752df36cd91" defer></script>
   <script src="site.js?v=10ca83a735b0" defer></script>
 </head>
 <body class="developer-page">
@@ -100,6 +100,14 @@ if (text != NULL) {
 <p>开发参考页提供完整资源包与 iOS、Android、Web、LVGL 独立 ZIP 下载，均包含四种语言。运行 <code>node scripts/package-copy.mjs</code> 可更新 <code>site/dist/downloads/</code> 下的文件及校验清单，然后重新生成开发参考页。下载包用于集成；维护文案并重新生成资源时，请在项目仓库中执行上述命令。</p></article></div></section>
 <section class="section"><div class="container"><article class="developer-chapter"><h2>外部指数文案</h2><p>外部 AQI 文案仅使用 <code>aqi_hj</code>（中国）和 <code>aqi_epa</code>（美国）。按 <code>outdoor_index_rate()</code> 返回的档序号查询，不跨体系复用名称。Web 的 <code>grade-3</code> 对应文案 ID <code>grade_3</code>。指数来自外部，不从现场浓度重新计算，也不映射 Matter。保留来源、地点、更新时间及当前值、日报或预报类型。</p>
 <p>完整资源包与 LVGL 下载包中的 C 文件位于 <code>c/</code>，将该目录加入头文件搜索路径。</p></article></div></section></main>
-<footer class="page-footer"><div class="container footer-inner"><div class="footer-top"><a class="footer-brand" href="index.html"><img src="qingping-wordmark-blue.svg?v=blue-073b53-20261029" alt="Qingping" width="80" height="20"><span>青萍环境评级指南</span></a><nav class="footer-languages" id="languages" aria-label="选择语言" translate="no"><a href="?lang=zh-Hans" data-language="zh-Hans" lang="zh-Hans" hreflang="zh-Hans">简体</a><a href="?lang=zh-Hant" data-language="zh-Hant" lang="zh-Hant" hreflang="zh-Hant">繁體</a><a href="?lang=en" data-language="en" lang="en" hreflang="en">English</a><a href="?lang=ja" data-language="ja" lang="ja" hreflang="ja">日本語</a><a href="?lang=de" data-language="de" lang="de" hreflang="de">Deutsch</a><a href="?lang=ru" data-language="ru" lang="ru" hreflang="ru">Русский</a></nav></div><div class="footer-bottom"><small>© <span data-year></span> Qingping</small><small>environment_rating</small></div></div></footer>
+<footer class="page-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="qingping-wordmark-blue.svg?v=blue-073b53-20261029" alt="Qingping" width="80" height="20">
+        <small>© <span data-year></span></small>
+      </div>
+      <nav class="footer-languages" id="languages" aria-label="选择语言" translate="no"><a href="?lang=zh-Hans" data-language="zh-Hans" lang="zh-Hans" hreflang="zh-Hans">简体</a><a href="?lang=zh-Hant" data-language="zh-Hant" lang="zh-Hant" hreflang="zh-Hant">繁體</a><a href="?lang=en" data-language="en" lang="en" hreflang="en">English</a><a href="?lang=ja" data-language="ja" lang="ja" hreflang="ja">日本語</a><a href="?lang=de" data-language="de" lang="de" hreflang="de">Deutsch</a><a href="?lang=ru" data-language="ru" lang="ru" hreflang="ru">Русский</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

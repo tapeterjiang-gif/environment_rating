@@ -246,7 +246,14 @@ else {
   assert(start>=0&&end>start,'Cannot locate design page copy section');
   page=page.slice(0,start)+html+page.slice(end);
 }
-if(!page.includes('src="rating-copy.js"'))page=page.replace('<script src="i18n.js"','<script src="rating-copy.js" defer></script>\n  <script src="i18n.js"');
+// Asset versioning appends a content hash to both script URLs.
+const copyScripts = page.match(/<script src="rating-copy\.js(?:\?[^"]*)?"/g) ?? [];
+assert(copyScripts.length <= 1, 'Duplicate rating-copy.js on design page');
+if (!copyScripts.length) {
+  const anchor = /<script src="i18n\.js(?:\?[^"]*)?"/;
+  assert(anchor.test(page), 'Cannot locate i18n.js on design page');
+  page = page.replace(anchor, '<script src="rating-copy.js" defer></script>\n  $&');
+}
 output('site/dist/design.html',page);
 // Stable IDs are applied directly after the page's other translations.
 // Include descriptions and rating text not shown in the current static markup too.

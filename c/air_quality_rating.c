@@ -26,10 +26,42 @@ static int valid_value(double value)
     return isfinite(value) && value >= 0.0;
 }
 
-static int in_rounded_integer_band(double value, unsigned upper)
+/* Five boundaries separate the six ordered AirQuality grades. */
+static air_quality_t rate_by_upper(double value, const double upper[5])
 {
-    double boundary = (double)upper + 0.5;
-    return value < boundary || (value == boundary && upper % 2u == 0u);
+    size_t i;
+    if (!valid_value(value)) return AIR_UNKNOWN;
+    for (i = 0; i < 5; ++i) {
+        if (value <= upper[i]) return (air_quality_t)(i + 1);
+    }
+    return AIR_EXTREMELY_POOR;
+}
+
+/* Comparing directly to the next grade avoids rounding across a decimal
+ * breakpoint when truncating a scaled EPA measurement. */
+static air_quality_t rate_by_next(double value, const double next[5])
+{
+    size_t i;
+    if (!valid_value(value)) return AIR_UNKNOWN;
+    for (i = 0; i < 5; ++i) {
+        if (value < next[i]) return (air_quality_t)(i + 1);
+    }
+    return AIR_EXTREMELY_POOR;
+}
+
+/* HJ integer rounding uses ties to even. Hourly SO2 stops at Poor. */
+static air_quality_t rate_hj_integer(double value, const unsigned upper[],
+                                     air_quality_t last_grade)
+{
+    int grade;
+    if (!valid_value(value)) return AIR_UNKNOWN;
+    for (grade = AIR_GOOD; grade < (int)last_grade; ++grade) {
+        unsigned limit = upper[grade - AIR_GOOD];
+        double boundary = (double)limit + 0.5;
+        if (value < boundary || (value == boundary && limit % 2u == 0u))
+            return (air_quality_t)grade;
+    }
+    return last_grade;
 }
 
 /* Rows: PM2.5, PM10. China/Europe store upper bounds; USA stores the
@@ -61,35 +93,16 @@ static const double hcho_upper[3][5] = {
 static air_quality_t rate_pm(air_pm_std_t standard, double value,
                              size_t parameter)
 {
-    size_t i;
-    if (!valid_pm_standard(standard) || !valid_value(value)) {
+    switch (standard) {
+    case AIR_PM_HJ_633_2026:
+        return rate_hj_integer(value, china_upper[parameter], AIR_EXTREMELY_POOR);
+    case AIR_PM_EPA_AQI_2026:
+        return rate_by_next(value, usa_next[parameter]);
+    case AIR_PM_EEA_AQI_2024:
+        return rate_by_upper(value, europe_upper[parameter]);
+    default:
         return AIR_UNKNOWN;
     }
-    for (i = 0; i < 5; ++i) {
-        int in_grade;
-        if (standard == AIR_PM_HJ_633_2026) {
-            unsigned upper = china_upper[parameter][i];
-            double boundary = (double)upper + 0.5;
-            /* Integer round-to-nearest, ties-to-even: a half value stays
-             * below the transition only when the upper integer is even.
-             * Compare directly to avoid rounding-mode and overflow issues.
-             */
-            in_grade = value < boundary ||
-                       (value == boundary && upper % 2u == 0u);
-        } else if (standard == AIR_PM_EPA_AQI_2026) {
-            /* Equivalent grading after truncation, without multiplying
-             * by ten (which can round an adjacent double across a boundary).
-             * Decimal thresholds use their nearest double representation.
-             */
-            in_grade = value < usa_next[parameter][i];
-        } else {
-            in_grade = value <= europe_upper[parameter][i];
-        }
-        if (in_grade) {
-            return (air_quality_t)(i + 1);
-        }
-    }
-    return AIR_EXTREMELY_POOR;
 }
 
 air_quality_t air_rate_co2(double co2)
@@ -115,42 +128,20 @@ air_quality_t air_rate_pm10(air_pm_std_t standard, double pm10)
 
 air_quality_t air_rate_hcho(air_hcho_std_t standard, double hcho)
 {
-    size_t i;
-    if (!valid_hcho_standard(standard) || !valid_value(hcho)) {
-        return AIR_UNKNOWN;
-    }
-    for (i = 0; i < 5; ++i) {
-        if (hcho <= hcho_upper[standard][i]) {
-            return (air_quality_t)(i + 1);
-        }
-    }
-    return AIR_EXTREMELY_POOR;
+    if (!valid_hcho_standard(standard)) return AIR_UNKNOWN;
+    return rate_by_upper(hcho, hcho_upper[standard]);
 }
 
 air_quality_t air_rate_o3_eea(double one_hour)
 {
     static const double upper[] = {60, 100, 120, 160, 180};
-    size_t i;
-    if (!valid_value(one_hour)) return AIR_UNKNOWN;
-    for (i = 0; i < 5; ++i) {
-        if (one_hour <= upper[i]) return (air_quality_t)(i + 1);
-    }
-    return AIR_EXTREMELY_POOR;
+    return rate_by_upper(one_hour, upper);
 }
 
 air_quality_t air_rate_o3_hj(double one_hour)
 {
     static const unsigned upper[] = {160, 200, 300, 400, 800};
-    size_t i;
-    if (!valid_value(one_hour)) return AIR_UNKNOWN;
-    /* HJ 633-2026 rounds the hourly ug/m3 average to an integer.
-     * Every boundary here is even, so exact half values remain below it.
-     */
-    for (i = 0; i < 5; ++i) {
-        if (one_hour <= (double)upper[i] + 0.5)
-            return (air_quality_t)(i + 1);
-    }
-    return AIR_EXTREMELY_POOR;
+    return rate_hj_integer(one_hour, upper, AIR_EXTREMELY_POOR);
 }
 
 air_quality_t air_rate_o3_epa(double eight_hour, double one_hour)
@@ -202,51 +193,25 @@ air_quality_t air_rate_co_hj(double one_hour)
 air_quality_t air_rate_co_epa(double eight_hour)
 {
     static const double next[] = {4.5, 9.5, 12.5, 15.5, 30.5};
-    size_t i;
-    if (!valid_value(eight_hour)) return AIR_UNKNOWN;
-    /* Comparing to the next band's first value is equivalent to
-     * truncating non-negative ppm to one decimal before EPA lookup.
-     */
-    for (i = 0; i < 5; ++i) {
-        if (eight_hour < next[i]) return (air_quality_t)(i + 1);
-    }
-    return AIR_EXTREMELY_POOR;
+    return rate_by_next(eight_hour, next);
 }
 
 air_quality_t air_rate_so2_eea(double one_hour)
 {
-    static const unsigned upper[] = {20, 40, 125, 190, 275};
-    size_t i;
-    if (!valid_value(one_hour)) return AIR_UNKNOWN;
-    for (i = 0; i < 5; ++i) {
-        if (one_hour <= (double)upper[i]) return (air_quality_t)(i + 1);
-    }
-    return AIR_EXTREMELY_POOR;
+    static const double upper[] = {20, 40, 125, 190, 275};
+    return rate_by_upper(one_hour, upper);
 }
 
 air_quality_t air_rate_so2_hj_hourly(double one_hour)
 {
     static const unsigned upper[] = {150, 500, 650};
-    size_t i;
-    if (!valid_value(one_hour)) return AIR_UNKNOWN;
-    for (i = 0; i < 3; ++i) {
-        if (in_rounded_integer_band(one_hour, upper[i]))
-            return (air_quality_t)(i + 1);
-    }
-    /* HJ 633-2026 caps the 1-hour SO2 IAQI at 200 above 800 ug/m3. */
-    return AIR_POOR;
+    return rate_hj_integer(one_hour, upper, AIR_POOR);
 }
 
 air_quality_t air_rate_so2_hj_daily(double twenty_four_hour)
 {
     static const unsigned upper[] = {50, 150, 475, 800, 1600};
-    size_t i;
-    if (!valid_value(twenty_four_hour)) return AIR_UNKNOWN;
-    for (i = 0; i < 5; ++i) {
-        if (in_rounded_integer_band(twenty_four_hour, upper[i]))
-            return (air_quality_t)(i + 1);
-    }
-    return AIR_EXTREMELY_POOR;
+    return rate_hj_integer(twenty_four_hour, upper, AIR_EXTREMELY_POOR);
 }
 
 air_quality_t air_rate_so2_epa(double one_hour, double twenty_four_hour)
@@ -269,43 +234,25 @@ air_quality_t air_rate_so2_epa(double one_hour, double twenty_four_hour)
 air_quality_t air_rate_no2_eea(double one_hour)
 {
     static const double upper[] = {10, 25, 60, 100, 150};
-    size_t i;
-    if (!valid_value(one_hour)) return AIR_UNKNOWN;
-    for (i = 0; i < 5; ++i)
-        if (one_hour <= upper[i]) return (air_quality_t)(i + 1);
-    return AIR_EXTREMELY_POOR;
-}
-
-static air_quality_t rate_no2_hj(double value, const unsigned upper[5])
-{
-    size_t i;
-    if (!valid_value(value)) return AIR_UNKNOWN;
-    for (i = 0; i < 5; ++i)
-        if (in_rounded_integer_band(value, upper[i]))
-            return (air_quality_t)(i + 1);
-    return AIR_EXTREMELY_POOR;
+    return rate_by_upper(one_hour, upper);
 }
 
 air_quality_t air_rate_no2_hj_hourly(double one_hour)
 {
     static const unsigned upper[] = {100, 200, 700, 1200, 2340};
-    return rate_no2_hj(one_hour, upper);
+    return rate_hj_integer(one_hour, upper, AIR_EXTREMELY_POOR);
 }
 
 air_quality_t air_rate_no2_hj_daily(double twenty_four_hour)
 {
     static const unsigned upper[] = {40, 80, 180, 280, 565};
-    return rate_no2_hj(twenty_four_hour, upper);
+    return rate_hj_integer(twenty_four_hour, upper, AIR_EXTREMELY_POOR);
 }
 
 air_quality_t air_rate_no2_epa(double one_hour)
 {
     static const double next[] = {54, 101, 361, 650, 1250};
-    size_t i;
-    if (!valid_value(one_hour)) return AIR_UNKNOWN;
-    for (i = 0; i < 5; ++i)
-        if (one_hour < next[i]) return (air_quality_t)(i + 1);
-    return AIR_EXTREMELY_POOR;
+    return rate_by_next(one_hour, next);
 }
 
 /* Product mapping; Matter defines the enum, not these grade conversions. */

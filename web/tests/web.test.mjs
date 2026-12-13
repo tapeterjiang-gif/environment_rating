@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import {
   AirQuality,
@@ -31,6 +31,16 @@ test("UV index follows WHO five exposure categories", () => {
   assert.equal(rating.uvIndex.rate(Number.NaN), UVIndexRating.unknown);
 });
 
+
+test("packaged Material icons and license match source files", async () => {
+  const source = new URL("../../assets/icons/material/", import.meta.url);
+  const packaged = new URL("../dist/icons/", import.meta.url);
+  const files = (await readdir(source)).filter(name => name.endsWith(".svg") || name === "LICENSE");
+  assert.deepEqual((await readdir(packaged)).sort(), files.sort());
+  for (const file of files) {
+    assert.deepEqual(await readFile(new URL(file, packaged)), await readFile(new URL(file, source)), file);
+  }
+});
 
 test("Material icons expose packaged SVG assets", async () => {
   const temperature = materialIcon(EnvironmentParameter.temperature);
