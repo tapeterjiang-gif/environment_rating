@@ -1,0 +1,680 @@
+{
+  "identity": {
+    "temperature": {
+      "primary": "#F97316",
+      "background": "#FFEDD5"
+    },
+    "humidity": {
+      "primary": "#0891B2",
+      "background": "#CFFAFE"
+    },
+    "co2": {
+      "primary": "#15803D",
+      "background": "#DCFCE7"
+    },
+    "pm25": {
+      "primary": "#667A83",
+      "background": "#E8EEF0"
+    },
+    "pm10": {
+      "primary": "#9A7958",
+      "background": "#F1EBE4"
+    },
+    "hcho": {
+      "primary": "#DB2777",
+      "background": "#FCE7F3"
+    },
+    "tvoc": {
+      "primary": "#89941A",
+      "background": "#F1F5D5"
+    },
+    "noise": {
+      "primary": "#9333EA",
+      "background": "#F3E8FF"
+    },
+    "illuminance": {
+      "primary": "#F2C94C",
+      "background": "#FEF9C3"
+    },
+    "o3": {
+      "primary": "#3A6EAA",
+      "background": "#E8F1FB"
+    },
+    "co": {
+      "primary": "#56616D",
+      "background": "#EDF0F3"
+    },
+    "so2": {
+      "primary": "#9A6B0A",
+      "background": "#FAF1D8"
+    },
+    "no2": {
+      "primary": "#B4533C",
+      "background": "#F8EAE5"
+    },
+    "uv_index": {
+      "primary": "#6853BE",
+      "background": "#EEEAFB"
+    }
+  },
+  "ratings": {
+    "aqi_hj": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "grade_1": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "grade_2": {
+        "status": "#CA8A04",
+        "background": "#FEF9C3",
+        "graphic": "#FACC15",
+        "text": "#713F12"
+      },
+      "grade_3": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "grade_4": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "grade_5": {
+        "status": "#7E22CE",
+        "background": "#F3E8FF",
+        "graphic": "#C084FC",
+        "text": "#581C87"
+      },
+      "grade_6": {
+        "status": "#9F1239",
+        "background": "#FFE4E6",
+        "graphic": "#FB7185",
+        "text": "#881337"
+      }
+    },
+    "pmv": {
+      "cold": {
+        "status": "#1D4ED8",
+        "background": "#DBEAFE",
+        "graphic": "#60A5FA",
+        "text": "#1E3A8A"
+      },
+      "cool": {
+        "status": "#0284C7",
+        "background": "#E0F2FE",
+        "graphic": "#38BDF8",
+        "text": "#0C4A6E"
+      },
+      "slightly_cool": {
+        "status": "#0891B2",
+        "background": "#CFFAFE",
+        "graphic": "#22D3EE",
+        "text": "#155E75"
+      },
+      "neutral": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "slightly_warm": {
+        "status": "#CA8A04",
+        "background": "#FEF9C3",
+        "graphic": "#FACC15",
+        "text": "#713F12"
+      },
+      "warm": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "hot": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      }
+    },
+    "humidity": {
+      "dry": {
+        "status": "#D97706",
+        "background": "#FEF3C7",
+        "graphic": "#FBBF24",
+        "text": "#78350F"
+      },
+      "suitable": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "slightly_humid": {
+        "status": "#0284C7",
+        "background": "#E0F2FE",
+        "graphic": "#38BDF8",
+        "text": "#0C4A6E"
+      },
+      "humid": {
+        "status": "#1D4ED8",
+        "background": "#DBEAFE",
+        "graphic": "#60A5FA",
+        "text": "#1E3A8A"
+      },
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      }
+    },
+    "co2": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "good": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "moderate": {
+        "status": "#A59408",
+        "background": "#F7FBC6",
+        "graphic": "#DAD621",
+        "text": "#5B4713"
+      },
+      "poor": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      }
+    },
+    "pm25": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "good": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "fair": {
+        "status": "#65A30D",
+        "background": "#ECFCCB",
+        "graphic": "#A3E635",
+        "text": "#365314"
+      },
+      "moderate": {
+        "status": "#A59408",
+        "background": "#F7FBC6",
+        "graphic": "#DAD621",
+        "text": "#5B4713"
+      },
+      "poor": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "very_poor": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "extremely_poor": {
+        "status": "#7E22CE",
+        "background": "#F3E8FF",
+        "graphic": "#C084FC",
+        "text": "#581C87"
+      }
+    },
+    "noise": {
+      "quiet": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "noticeable": {
+        "status": "#CA8A04",
+        "background": "#FEF9C3",
+        "graphic": "#FACC15",
+        "text": "#713F12"
+      },
+      "loud": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "very_loud": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      }
+    },
+    "illuminance": {
+      "low_light": {
+        "status": "#475569",
+        "background": "#E2E8F0",
+        "graphic": "#94A3B8",
+        "text": "#1E293B"
+      },
+      "ambient": {
+        "status": "#6366F1",
+        "background": "#E0E7FF",
+        "graphic": "#818CF8",
+        "text": "#3730A3"
+      },
+      "daily_activity": {
+        "status": "#0284C7",
+        "background": "#E0F2FE",
+        "graphic": "#38BDF8",
+        "text": "#0C4A6E"
+      },
+      "reading": {
+        "status": "#0D9488",
+        "background": "#CCFBF1",
+        "graphic": "#2DD4BF",
+        "text": "#134E4A"
+      },
+      "focused_activity": {
+        "status": "#D97706",
+        "background": "#FEF3C7",
+        "graphic": "#FBBF24",
+        "text": "#78350F"
+      },
+      "detail_work": {
+        "status": "#CA8A04",
+        "background": "#FEF9C3",
+        "graphic": "#FACC15",
+        "text": "#713F12"
+      },
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      }
+    },
+    "uv_index": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "low": {
+        "status": "#289500",
+        "background": "#EAF7D9",
+        "graphic": "#289500",
+        "text": "#22543D"
+      },
+      "moderate": {
+        "status": "#F7E400",
+        "background": "#FFF8D1",
+        "graphic": "#F7E400",
+        "text": "#713F12"
+      },
+      "high": {
+        "status": "#F85900",
+        "background": "#FFEDD5",
+        "graphic": "#F85900",
+        "text": "#7C2D12"
+      },
+      "very_high": {
+        "status": "#D8001D",
+        "background": "#FEE2E2",
+        "graphic": "#D8001D",
+        "text": "#7F1D1D"
+      },
+      "extreme": {
+        "status": "#6B49C8",
+        "background": "#F3E8FF",
+        "graphic": "#6B49C8",
+        "text": "#581C87"
+      }
+    },
+    "pm10": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "good": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "fair": {
+        "status": "#65A30D",
+        "background": "#ECFCCB",
+        "graphic": "#A3E635",
+        "text": "#365314"
+      },
+      "moderate": {
+        "status": "#A59408",
+        "background": "#F7FBC6",
+        "graphic": "#DAD621",
+        "text": "#5B4713"
+      },
+      "poor": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "very_poor": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "extremely_poor": {
+        "status": "#7E22CE",
+        "background": "#F3E8FF",
+        "graphic": "#C084FC",
+        "text": "#581C87"
+      }
+    },
+    "hcho": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "good": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "fair": {
+        "status": "#65A30D",
+        "background": "#ECFCCB",
+        "graphic": "#A3E635",
+        "text": "#365314"
+      },
+      "moderate": {
+        "status": "#A59408",
+        "background": "#F7FBC6",
+        "graphic": "#DAD621",
+        "text": "#5B4713"
+      },
+      "poor": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "very_poor": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "extremely_poor": {
+        "status": "#7E22CE",
+        "background": "#F3E8FF",
+        "graphic": "#C084FC",
+        "text": "#581C87"
+      }
+    },
+    "o3": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "good": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "fair": {
+        "status": "#65A30D",
+        "background": "#ECFCCB",
+        "graphic": "#A3E635",
+        "text": "#365314"
+      },
+      "moderate": {
+        "status": "#A59408",
+        "background": "#F7FBC6",
+        "graphic": "#DAD621",
+        "text": "#5B4713"
+      },
+      "poor": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "very_poor": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "extremely_poor": {
+        "status": "#7E22CE",
+        "background": "#F3E8FF",
+        "graphic": "#C084FC",
+        "text": "#581C87"
+      }
+    },
+    "co": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "good": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "fair": {
+        "status": "#65A30D",
+        "background": "#ECFCCB",
+        "graphic": "#A3E635",
+        "text": "#365314"
+      },
+      "moderate": {
+        "status": "#A59408",
+        "background": "#F7FBC6",
+        "graphic": "#DAD621",
+        "text": "#5B4713"
+      },
+      "poor": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "very_poor": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "extremely_poor": {
+        "status": "#7E22CE",
+        "background": "#F3E8FF",
+        "graphic": "#C084FC",
+        "text": "#581C87"
+      }
+    },
+    "so2": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "good": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "fair": {
+        "status": "#65A30D",
+        "background": "#ECFCCB",
+        "graphic": "#A3E635",
+        "text": "#365314"
+      },
+      "moderate": {
+        "status": "#A59408",
+        "background": "#F7FBC6",
+        "graphic": "#DAD621",
+        "text": "#5B4713"
+      },
+      "poor": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "very_poor": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "extremely_poor": {
+        "status": "#7E22CE",
+        "background": "#F3E8FF",
+        "graphic": "#C084FC",
+        "text": "#581C87"
+      }
+    },
+    "no2": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "good": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "fair": {
+        "status": "#65A30D",
+        "background": "#ECFCCB",
+        "graphic": "#A3E635",
+        "text": "#365314"
+      },
+      "moderate": {
+        "status": "#A59408",
+        "background": "#F7FBC6",
+        "graphic": "#DAD621",
+        "text": "#5B4713"
+      },
+      "poor": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "very_poor": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "extremely_poor": {
+        "status": "#7E22CE",
+        "background": "#F3E8FF",
+        "graphic": "#C084FC",
+        "text": "#581C87"
+      }
+    },
+    "aqi_epa": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "grade_1": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "grade_2": {
+        "status": "#CA8A04",
+        "background": "#FEF9C3",
+        "graphic": "#FACC15",
+        "text": "#713F12"
+      },
+      "grade_3": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "grade_4": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "grade_5": {
+        "status": "#7E22CE",
+        "background": "#F3E8FF",
+        "graphic": "#C084FC",
+        "text": "#581C87"
+      },
+      "grade_6": {
+        "status": "#9F1239",
+        "background": "#FFE4E6",
+        "graphic": "#FB7185",
+        "text": "#881337"
+      }
+    }
+  }
+}

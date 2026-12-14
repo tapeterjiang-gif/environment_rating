@@ -1,0 +1,18 @@
+{
+  "colors.json": {
+    "bytes": 15806,
+    "sha256": "e9a1119c375e706f01e654eaba1666e7db93a36b1ec18e48700225c94c03dbc2"
+  },
+  "colors.css": {
+    "bytes": 16542,
+    "sha256": "ea783d6920396ddfe38202e5ac26fd852ff309822f8c8499fbdbd861904c20c8"
+  },
+  "icons.zip": {
+    "bytes": 37109,
+    "sha256": "dca934bca8fb7f4e9a79f419465110aabdbb0a9fc4efbd7e7128f253c3510274"
+  },
+  "design.zip": {
+    "bytes": 422846,
+    "sha256": "28470acf212ed2b0ab9765289cffeaf23c898ad5bf76abde4a90b833d069df6a"
+  }
+}

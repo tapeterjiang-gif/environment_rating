@@ -135,6 +135,49 @@ const chrome = candidates.find((candidate) => {
 });
 if (!chrome) throw new Error("Chrome or Chromium is required");
 
+// Exercise the actual controls in the browser before checking rendered text.
+function exerciseReferences(){
+  const select = document.querySelector('#demo-metric');
+  if (select) {
+    const grade = document.querySelector('#demo-grade');
+    const panel=document.querySelector('#metric-panel');
+    const choices=panel.querySelectorAll('button');
+    if(choices.length!==15 || grade.querySelector(':checked')?.value!=='moderate' || panel.querySelectorAll('[role=group]').length!==4) return;
+    select.click();
+    if(panel.hidden || document.activeElement.value!=='co2') return;
+    document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
+    if(document.activeElement.value!=='pm25') return;
+    document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+    if(!panel.hidden || document.activeElement!==select) return;
+    for (const metric of choices) {
+      select.click();
+      if(panel.hidden || panel.scrollWidth>panel.clientWidth+1) return;
+      metric.click();
+      if(!panel.hidden || metric.getAttribute('aria-pressed')!=='true') return;
+      const options=grade.querySelectorAll('input');
+      if(options.length<4 || document.querySelector('.metric-value b').textContent!==metric.querySelector("span:last-child").textContent) return;
+      for(const level of options) {
+        level.click();
+        const preview = document.querySelector('.demo-grid');
+        if (preview.textContent.includes('undefined') ||
+            preview.querySelector('.demo-label')?.textContent !== level.nextElementSibling.textContent ||
+            preview.querySelectorAll('.selected').length !== Number(level.value !== 'unknown')) return;
+      }
+    }
+    select.click();
+    panel.querySelector('[value="co2"]').click();
+  } else {
+    const tabs = document.querySelectorAll('[data-platform]');
+    if (tabs.length !== 4) return;
+    for (const tab of tabs) {
+      tab.click();
+      if(document.querySelectorAll('.sample:not([hidden])').length !== 1 ||
+         document.getElementById(tab.getAttribute('aria-controls')).hidden) return;
+    }
+    tabs[0].click();
+  }
+  document.body.dataset.controls = 'passed';
+}
 let missing = false;
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
 const server = createServer((request, response) => {
@@ -142,6 +185,10 @@ const server = createServer((request, response) => {
   const file = resolve(root, pathname === "/" ? "index.html" : `.${pathname}`);
   if (!file.startsWith(root)) return response.writeHead(403).end();
   response.setHeader("Content-Type", types[extname(file)] ?? "application/octet-stream");
+  if(pathname === '/reference.js') {
+    read('reference.js').then(script=>response.end(script+'\n('+exerciseReferences.toString()+')();'));
+    return;
+  }
   const stream = createReadStream(file);
   stream.on("error", () => { missing = true; response.writeHead(404).end(); });
   stream.pipe(response);
@@ -150,22 +197,22 @@ await new Promise((done) => server.listen(0, "127.0.0.1", done));
 const address = server.address();
 if (typeof address === "string" || address == null) throw new Error("Preview server failed");
 const renderTargets = [
-  ["index.html", ["看懂你身边的环境", "category-mosaic"]],
+  ["index.html", ["看懂你身边的环境", "环境科学从业者、研究人员和爱好者", "在 GitHub 上查看源码", "category-mosaic"]],
   ["indicators.html", ["环境指标解读", "PMV 七点冷热感"]],
   ["design.html", ["设计参考", "图标资源", "评级解读文案"]],
-  ["developer.html", ["开发参考", "统一文案源", "EnvironmentCopy.xcstrings"]],
+  ["developer.html", ["开发参考", "快速开始", "EnvironmentCopy.xcstrings"]],
   ...Object.entries({
     index: ["Die eigene Umgebung verstehen", "Узнайте больше об окружающей среде"],
     indicators: ["Beleuchtungsstärke", "Освещённость"],
     design: ["Mäßige Luftverschmutzung", "Умеренное загрязнение воздуха"],
-    developer: ["Gemeinsame Textressourcen", "Общие текстовые ресурсы"]
+    developer: ["Schnellstart", "Быстрый старт"]
   }).flatMap(([page, [de, ru]]) => [
     [`${page}.html?lang=de`, ['<html lang="de"', "Bewertungsmethode", de, "design.html?lang=de"]],
     [`${page}.html?lang=ru`, ['<html lang="ru"', "Методика оценки", ru, "design.html?lang=ru"]]
   ]),
-  ["developer.html?lang=zh-Hant", ["<html lang=\"zh-Hant\"", "開發參考", "韌體 / LVGL"]],
-  ["developer.html?lang=en", ["<html lang=\"en\"", "Developer Guide", "One source for copy", "design.html?lang=en"]],
-  ["developer.html?lang=ja", ["<html lang=\"ja\"", "開発者ガイド", "ファームウェア / LVGL"]],
+  ["developer.html?lang=zh-Hant", ["<html lang=\"zh-Hant\"", "開發參考", "LVGL 韌體"]],
+  ["developer.html?lang=en", ["<html lang=\"en\"", "Developer Guide", "Quick start", "design.html?lang=en"]],
+  ["developer.html?lang=ja", ["<html lang=\"ja\"", "開発者ガイド", "LVGLファームウェア"]],
   ["colors.html", ["设计参考", "id=\"color-resources\""]],
   ["index.html?lang=en#color-principles", ["Design Reference", "id=\"color-resources\""]],
   ["indicators.html?lang=en#icon-sources", ["Design Reference", "id=\"icon-resources\""]],
@@ -177,7 +224,7 @@ const renderTargets = [
   ["design.html?lang=en", ["<html lang=\"en\"", "Design Reference", "Icon assets", "Color resources", "Rating copy", "indicators.html?lang=en"]],
   ["design.html?lang=ja", ["<html lang=\"ja\"", "デザイン資料", "アイコン素材", "カラー資料"]],
   ["index.html?lang=zh-Hant", ["<html lang=\"zh-Hant\"", "環境評級指南"]],
-  ["index.html?lang=en", ["<html lang=\"en\"", "Environmental Rating Guide", "Sensors provide readings", "indicators.html?lang=en"]],
+  ["index.html?lang=en", ["<html lang=\"en\"", "Environmental Rating Guide", "environmental science professionals", "View source on GitHub", "indicators.html?lang=en"]],
   ["index.html?lang=ja", ["<html lang=\"ja\"", "環境評価ガイド"]]
 ];
 try {
@@ -190,6 +237,11 @@ try {
     });
     if (url.startsWith("design.html?lang=de")) includesAll(output.stdout, url, ["Die Konzentration ist derzeit hoch.", "Stärker lüften"]);
     if (url.startsWith("design.html?lang=ru")) includesAll(output.stdout, url, ["Сейчас концентрация высокая.", "Усилить вентиляцию"]);
+    if (/^(design|developer)\.html/.test(url)) includesAll(output.stdout,url,['data-controls="passed"']);
+    if (url.startsWith('index.html') && !url.includes('#')) {
+      const links = output.stdout.match(/<p class="project-links">(.*?)<\/p>/)?.[1] ?? '';
+      if (links.split('<a ').length !== 2 || !links.includes('GitHub') || !links.includes('Apache 2.0')) throw Error(url+' project link mismatch');
+    }
     if (output.code !== 0 || expected.some((text) => !output.stdout.includes(text))) {
       throw new Error(`${url} did not render expected content`);
     }

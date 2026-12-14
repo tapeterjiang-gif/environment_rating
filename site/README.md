@@ -1,11 +1,11 @@
 # 环境评级指南网页
 
-面向普通用户的静态网页，包含：
+面向用户、设计师和第三方开发者的静态网页，包含：
 
 - `dist/index.html`：评级方法、整体规则和评级依据
 - `dist/indicators.html`：环境指标解读，包含各参数分档图示与读数说明
-- `dist/design.html`：设计参考，提供图标资源、颜色值、14 套标准的名称/简介/组织，以及 16 项指标简介与分档建议
-- `dist/developer.html`：开发参考，展示文案格式、生成流程、评级映射及各平台接入示例
+- `dist/design.html`：设计参考，提供可切换的读数示例、SVG 下载、颜色值、14 套标准的名称/简介/组织，以及 16 项指标简介与分档建议
+- `dist/developer.html`：开发参考，提供平台选择、CO₂ 示例、评级输入、文案与配色映射、下载和许可说明
 - `dist/colors.html`：旧颜色说明链接的兼容跳转页，转至设计参考
 
 
@@ -14,7 +14,7 @@
 
 指标简介与分档文案来自根目录 `content/`。更新六种语言的源文件后，执行 `node scripts/generate-copy.mjs`；生成器会同步设计参考页的文案板块与 `dist/rating-copy.js`。详见[跨平台文案资源](../content/README.md)。
 
-开发参考页从 `content/README.md` 及 `content/guides/` 的五个翻译版本生成。更新文档后运行 `node scripts/generate-developer-page.mjs`；使用 `--check` 检查网页是否同步。
+两页共用的六语言说明位于 `site/reference.json`，顺序为简中、繁中、英、日、德、俄。平台代码示例由开发参考生成器维护。`content/README.md` 与 `content/guides/` 保留维护流程，随完整文案包发布。更新后运行 `node scripts/generate-developer-page.mjs`；使用 `--check` 检查网页是否同步。
 
 开发参考页的下载文件位于 `dist/downloads/`，随 GitHub Pages 一起静态发布。更新顺序：生成文案 → `node scripts/package-copy.mjs` → 生成开发参考页。打包脚本支持 `--check`，下载清单 `index.json` 记录文件大小、SHA-256 和包内文件列表。
 
@@ -26,6 +26,8 @@
 
 设计参考的噪声图标位于 `assets/icons/custom/noise.svg`，采用七根等宽圆头短线，以高低交错表达声波波动，提供 SVG 预览与下载。
 
-设计参考页中，温度、相对湿度、噪声为自定义 SVG，其余图标统一采用 Material Symbols Rounded，所有平台使用同一 SVG 资源，不再列出 Apple SF Symbols 选项。
+设计参考页中，温度、相对湿度、噪声、紫外线和四种气体分子式为自定义 SVG，其余图标统一采用 Material Symbols Rounded，所有平台使用同一 SVG 资源，不再列出 Apple SF Symbols 选项。
 
 评级方法页首屏的温度、相对湿度和噪声图形与设计参考使用同一套自定义 SVG；网页检查会校验首页内嵌图形与原文件一致。
+
+设计资源由 `scripts/design-assets.mjs` 读取设计参考的图标链接、配色表和 `content/manifest.json` 生成。修改表格顺序时同步核对指标和评级 ID。运行 `node scripts/package-copy.mjs` 更新 `icons.zip`、`design.zip`、`colors.json`、`colors.css` 和 `design-index.json`，再生成开发参考及资源版本号。

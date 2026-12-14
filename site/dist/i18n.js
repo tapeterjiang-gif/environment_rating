@@ -234,7 +234,6 @@
   "指标解读": "Metric Guide",
   "评级指南": "Rating Guide",
   "评级方法": "Rating Method",
-  "每项环境指标都有自己的评级方法。在这里查看评级依据，到「指标解读」了解读数的含义，到「设计参考」查找图标和配色。": "Sensors provide readings. This guide explains how each reading is rated and which standards apply. See the Metric Guide to interpret a reading and the Design Reference for icons and colors.",
   "本页介绍评级方法与依据；每项指标的图标、颜色和分档解读可在“环境指标解读”中查看。": "This page explains the rating method and its sources. Open Environmental Metrics Explained for each metric's icons, colors, and rating bands.",
   "查看指标解读": "Explore metrics",
   "每项指标，怎样读懂？": "How do you read each metric?",
@@ -584,7 +583,6 @@
   "指标解读": "指標の読み解き",
   "评级指南": "評価ガイド",
   "评级方法": "評価方法",
-  "每项环境指标都有自己的评级方法。在这里查看评级依据，到「指标解读」了解读数的含义，到「设计参考」查找图标和配色。": "このページでは、環境指標ごとの評価方法と基準を紹介します。測定値の意味は「指標の読み解き」、アイコンと配色は「デザイン資料」で確認できます。",
   "本页介绍评级方法与依据；每项指标的图标、颜色和分档解读可在“环境指标解读”中查看。": "このページでは評価方法と根拠を説明します。各指標のアイコン、色、評価区分は「環境指標の読み解き」で確認できます。",
   "查看指标解读": "指標の読み解きを見る",
   "每项指标，怎样读懂？": "各指標をどう読み解く？",
@@ -957,6 +955,22 @@
     else destination.searchParams.set("lang", language);
     link.href = `${destination.pathname.split("/").pop()}${destination.search}${destination.hash}`;
   });
+  // Keep the navigation labels and destinations while allowing different sentence structures.
+  const introduction = document.querySelector('.method-page .hero-grid > div:first-child');
+  if (introduction && language !== 'zh-Hans') {
+    const [lead, before, after, end, source] = {
+      'zh-Hant': ['青萍環境評級專案面向環境科學從業者、研究人員與愛好者，也幫助每一位關心周遭環境的人讀懂監測數據。', '使用者可在', '查看介面範例，在', '了解如何整合評級演算法。', '在 GitHub 上查看原始碼'],
+      en: ['Qingping’s environmental rating project helps environmental science professionals, researchers, enthusiasts and anyone curious about their surroundings make sense of sensor readings.', 'Users can explore interface examples in the ', ' and learn how to integrate the algorithms in the ', '.', 'View source on GitHub'],
+      ja: ['青萍の環境評価プロジェクトは、環境科学の実務者や研究者、愛好家をはじめ、身近な環境に関心のある方が測定値を読み解くためのものです。', 'ご利用の方は、画面例を「', '」、評価機能の組み込み方を「', '」でご覧ください。', 'GitHub でソースコードを見る'],
+      de: ['Das Qingping-Projekt zur Umweltbewertung hilft Fachleuten aus Umweltpraxis und Forschung, Hobbyforschenden und allen Umweltinteressierten, Messwerte einzuordnen.', 'Nutzerinnen und Nutzer finden Beispiele für Benutzeroberflächen im ', ' und Hinweise zur Integration der Algorithmen im ', '.', 'Quellcode auf GitHub ansehen'],
+      ru: ['Проект Qingping помогает специалистам в области экологии, исследователям, энтузиастам и всем, кто интересуется окружающей средой, разобраться в показаниях датчиков.', 'Пользователи найдут примеры интерфейсов в разделе «', '», а инструкции по интеграции алгоритмов — в разделе «', '».', 'Исходный код на GitHub']
+    }[language];
+    const audience = introduction.querySelector('.audience');
+    const [design, developer] = audience.querySelectorAll('a');
+    introduction.querySelector('.lead').textContent = lead;
+    audience.replaceChildren(before, design, after, developer, end);
+    introduction.querySelector('.project-source span').textContent = source;
+  }
   const scrollKey = "environment-language-scroll";
   document.querySelectorAll("[data-language]").forEach((link) => {
     const targetLanguage = link.dataset.language;

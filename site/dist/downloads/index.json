@@ -1,9 +1,11 @@
 {
   "all": {
     "file": "environment-copy-all.zip",
-    "bytes": 2779432,
-    "sha256": "f8a2f4143d3fd09b0c30b850fe38017833a3ee07264fd22e501d388a0beae2c8",
+    "bytes": 2792635,
+    "sha256": "f6f88bc73584eac30fa9831cd40b05a11ff96257b97d8f83e6c3a2e744c922d4",
     "files": [
+      "LICENSE",
+      "LICENSE-SCOPE.md",
       "c/air_quality_rating.h",
       "c/environment_text.c",
       "c/environment_text.h",
@@ -51,17 +53,21 @@
   },
   "ios": {
     "file": "environment-copy-ios.zip",
-    "bytes": 595645,
-    "sha256": "c844990769a602dd5418fe626be4167c21cb094d54249062b05a556dd4061fa8",
+    "bytes": 608848,
+    "sha256": "320dcf10b97112f5775c34c10e0ddf31f3c00818a19196c06a1909e7eea3a8d3",
     "files": [
-      "EnvironmentCopy.xcstrings"
+      "EnvironmentCopy.xcstrings",
+      "LICENSE",
+      "LICENSE-SCOPE.md"
     ]
   },
   "android": {
     "file": "environment-copy-android.zip",
-    "bytes": 445196,
-    "sha256": "d41ea3a72a67912ae5fda515b099f52e825af0bb5f2229b50f78897394d58410",
+    "bytes": 458399,
+    "sha256": "1325f999e3028002eda4edba9ac8474ea9b0a6e7942931cd133019d0f4814a15",
     "files": [
+      "LICENSE",
+      "LICENSE-SCOPE.md",
       "res/values-b+zh+Hans/environment_copy.xml",
       "res/values-b+zh+Hant/environment_copy.xml",
       "res/values-de/environment_copy.xml",
@@ -72,9 +78,11 @@
   },
   "web": {
     "file": "environment-copy-web.zip",
-    "bytes": 1009177,
-    "sha256": "8a6c5798b9279600c314b019bef39160843aef6d7d9dd35d36744d931707c4e3",
+    "bytes": 1022380,
+    "sha256": "f7c4a83a0b4d4ad27c48f30e25bcfabb8002c1f9c42afdb62ddbc5c28a132094",
     "files": [
+      "LICENSE",
+      "LICENSE-SCOPE.md",
       "de.json",
       "en.json",
       "environment-copy.d.ts",
@@ -88,9 +96,11 @@
   },
   "lvgl": {
     "file": "environment-copy-lvgl.zip",
-    "bytes": 329753,
-    "sha256": "ac9d514af4d88fff8da604d032b245ece57d6c1b0ff4af25d921bed537e4f512",
+    "bytes": 342956,
+    "sha256": "cf9c3f399957845e825de8918430c9b3878b3a1885a636129fb1e5464ec86aba",
     "files": [
+      "LICENSE",
+      "LICENSE-SCOPE.md",
       "c/air_quality_rating.h",
       "c/environment_text.c",
       "c/environment_text.h",

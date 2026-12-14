@@ -29,6 +29,7 @@ for(const [id,item] of Object.entries(index))test(`${id}: ZIP matches every curr
   const files=entries(zip);
   assert.deepEqual([...files.keys()],item.files);
   assert.ok(files.has(required[id]));
+  assert.ok(files.has('LICENSE') && files.has('LICENSE-SCOPE.md'));
   for(const locale of ['de','ru']){
     if(id==='all'){
       assert.ok(files.has(`content/${locale}.json`));
@@ -41,8 +42,47 @@ for(const [id,item] of Object.entries(index))test(`${id}: ZIP matches every curr
   }
   for(const [name,bytes]of files){
     let path=name;
-    if(['ios','android','web'].includes(id))path=`content/generated/${id}/${name}`;
+    if(['ios','android','web'].includes(id) && !name.startsWith('LICENSE'))path=`content/generated/${id}/${name}`;
     if(id==='lvgl'&&name.startsWith('fonts/'))path=`content/generated/${name}`;
     assert.deepEqual(bytes,await read(path),`Stale bundled file: ${id}/${name}`);
   }
+});
+
+test('design downloads match the SVG masters, six catalogs and published colors',async()=>{
+  const base='site/dist/downloads/';
+  const assets=JSON.parse(await read(base+'design-index.json'));
+  for(const [name,item] of Object.entries(assets)){
+    const bytes=await read(base+name);
+    assert.equal(bytes.length,item.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),item.sha256);
+  }
+  const design=entries(await read(base+'design.zip'));
+  const icons=entries(await read(base+'icons.zip'));
+  for(const archive of [icons,design]){
+    for(const name of ['LICENSE','LICENSE-SCOPE.md'])assert.deepEqual(archive.get(name),await read(name));
+  }
+  const mapping=JSON.parse(icons.get('icons.json'));
+  assert.equal(Object.keys(mapping).length,14);
+  for(const file of [...Object.values(mapping),'icons/material/LICENSE']){
+    assert.deepEqual(icons.get(file),await read('assets/'+file));
+    assert.deepEqual(design.get(file),icons.get(file));
+  }
+  const manifest=JSON.parse(await read('content/manifest.json'));
+  for(const locale of manifest.locales){
+    assert.deepEqual(design.get('copy/'+locale+'.json'),await read('content/'+locale+'.json'));
+  }
+  for(const name of ['colors.css','colors.json'])assert.deepEqual(design.get(name),await read(base+name));
+  const {identity,ratings}=JSON.parse(design.get('colors.json'));
+  assert.deepEqual(Object.keys(mapping),Object.keys(identity));
+  for(const [id,metric] of Object.entries(manifest.metrics)){
+    assert.deepEqual(Object.keys(ratings[id]??{}).sort(),metric.ratings.map(r=>r.id).sort());
+  }
+  assert.equal(ratings.co2.moderate.status,'#A59408');
+  assert.ok(design.get('colors.css').toString().includes('--env-co2-moderate-status: #A59408'));
+});
+
+test('Web and guide distribute the project license',async()=>{
+  const license=await read('LICENSE');
+  for(const path of ['web/LICENSE','site/dist/LICENSE.txt'])assert.deepEqual(await read(path),license);
+  assert.equal(JSON.parse(await read('web/package.json')).license,'Apache-2.0');
 });

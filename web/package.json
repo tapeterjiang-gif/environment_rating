@@ -39,7 +39,7 @@
     "url": "https://github.com/tapeterjiang-gif/environment_rating.git",
     "directory": "web"
   },
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "sideEffects": false,
   "devDependencies": {
     "typescript": "^5.9.3"

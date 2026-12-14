@@ -1,6 +1,16 @@
 # environment_rating
 
-环境评级库的需求、评级标准与使用指南。面向 ESP32（RTOS）、RK3506（Linux）、iOS、Android 和 Web，核心采用可重入 C99 实现，兼容 C++、Swift、Kotlin/Java 和 TypeScript。热舒适度、空气质量、声光与室外环境独立输出；颜色模块为已支持的指标提供界面配色。评级模块无需初始化、动态内存或历史状态。
+青萍环境评级是一个采用 [Apache License 2.0](LICENSE) 的开源项目，公开评级依据、分档规则和算法源码，供环境科学从业者、研究人员、爱好者和产品团队查阅。欢迎通过 [GitHub Issues](https://github.com/tapeterjiang-gif/environment_rating/issues) 提交标准更新、边界案例或改进建议。
+
+- **环境科学从业者、研究人员和爱好者**可对照[各指标分档表](docs/rating.md)与[算法源码](c/)，比较同一读数在不同标准下的评级，核对单位、平均时长与分档边界。
+
+- **设备用户**可查看[评级方法](https://tapeterjiang-gif.github.io/environment_rating/)和[指标解读](https://tapeterjiang-gif.github.io/environment_rating/indicators.html)，了解读数的含义和对应建议。
+- **产品经理与设计师**可在[设计参考](https://tapeterjiang-gif.github.io/environment_rating/design.html)预览不同等级的显示效果，查阅图标、配色和文案。
+- **开发者**可从[开发参考](https://tapeterjiang-gif.github.io/environment_rating/developer.html)选择平台，查看接入示例并下载资源。
+
+**使用与授权**　项目原创代码、文档、多语言文案及配色定义允许按 Apache 2.0 条款使用、修改和商业集成。再分发时请附上许可证，保留适用的声明，并在修改过的文件中注明变更。青萍品牌素材及自定义图标不在项目许可范围内。详见[授权范围](LICENSE-SCOPE.md)。
+
+评级库支持 ESP32（RTOS）、RK3506（Linux）、iOS、Android 和 Web，核心采用可重入 C99 实现，兼容 C++、Swift、Kotlin/Java 和 TypeScript。热舒适度、空气质量、声光与室外环境独立输出；颜色模块为已支持的指标提供界面配色。评级模块无需初始化、动态内存或历史状态。
 
 版本：v0.58。空气质量评级标准核对日期：2026-09-12；传感器规格核对日期：2026-09-23。
 
@@ -53,7 +63,7 @@ node scripts/version-site-assets.mjs
 | [环境评级指南网页](site/dist/index.html) | 面向普通用户说明评级方法和依据；发布地址见 [GitHub Pages](https://tapeterjiang-gif.github.io/environment_rating/) |
 | [环境指标解读网页](site/dist/indicators.html) | 集中查看各参数分档、标准选项与解读；支持简体中文、繁體中文、English、日本語、Deutsch 和 Русский |
 | [设计参考网页](site/dist/design.html) | 图标资源、颜色值和各等级的建议说明文案 |
-| [开发参考网页](site/dist/developer.html) | 文案资源结构、生成流程与 iOS / Android / Web / LVGL 接入说明 |
+| [开发参考网页](site/dist/developer.html) | 各平台接入示例、评级与文案映射和资源下载 |
 | [跨平台文案资源](content/README.md) | 六语言 JSON 文案源、iOS / Android / Web / LVGL 资源与接入示例 |
 | [环境评级标准](docs/rating.md) | 热舒适度、空气质量、声光和室外环境的评级依据与分级表 |
 | [环境指标颜色说明](docs/COLOR_STANDARD.md) | 参数识别色、等级状态色、实际色样和可访问性规则 |

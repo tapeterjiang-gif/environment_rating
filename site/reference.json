@@ -1,0 +1,298 @@
+{
+  "design": [
+    "用图标识别指标，用标签说明当前状态。切换示例，看看同一笔读数在设备、列表和详情页中如何呈现。",
+    "用圖示辨識指標，用標籤說明目前狀態。切換範例，看看同一筆讀數在裝置、列表與詳細頁中的呈現方式。",
+    "Use icons to identify metrics and labels to explain their current state. Compare a single reading on a device, in a list and in a detail view.",
+    "アイコンで項目を、ラベルで現在の状態を伝えます。同じ測定値を機器、一覧、詳細画面で見比べてみましょう。",
+    "Symbole kennzeichnen Messgrößen, Beschriftungen erklären den aktuellen Zustand. Vergleichen Sie denselben Wert auf dem Gerät, in der Liste und in der Detailansicht.",
+    "Значок обозначает показатель, а подпись поясняет его состояние. Сравните одно измерение на экране устройства, в списке и на странице подробностей."
+  ],
+  "preview": [
+    "读数展示示例",
+    "讀數顯示範例",
+    "Reading preview",
+    "表示例",
+    "Anzeigebeispiele",
+    "Примеры отображения"
+  ],
+  "metric": [
+    "指标",
+    "指標",
+    "Metric",
+    "項目",
+    "Messgröße",
+    "Показатель"
+  ],
+  "grade": [
+    "示例等级",
+    "範例等級",
+    "Example rating",
+    "評価の例",
+    "Beispielstufe",
+    "Пример оценки"
+  ],
+  "compact": [
+    "紧凑 · 设备",
+    "精簡 · 裝置",
+    "Compact · Device",
+    "コンパクト · 機器",
+    "Kompakt · Gerät",
+    "Кратко · Устройство"
+  ],
+  "standard": [
+    "标准 · 列表",
+    "標準 · 列表",
+    "Standard · List",
+    "標準 · 一覧",
+    "Standard · Liste",
+    "Обычно · Список"
+  ],
+  "detail": [
+    "详细 · 指标页",
+    "詳細 · 指標頁",
+    "Detailed · Metric page",
+    "詳細 · 項目ページ",
+    "Details · Messgröße",
+    "Подробно · Показатель"
+  ],
+  "rule": [
+    "图标搭配名称或单位，识别色保持固定。等级变化时，更新标签、分档图示和建议。始终用文字说明状态，缺少可信读数时显示“未知”。",
+    "圖示搭配名稱或單位，識別色保持固定。等級變化時，更新標籤、分級圖示與建議。用文字說明狀態，缺乏可信讀數時顯示「未知」。",
+    "Pair each icon with a name or unit. Keep its color constant and update the label, scale and advice together. Include a text label even when using color. Show “Unknown” without a reliable reading.",
+    "アイコンには名称や単位を添え、識別色は固定します。評価に合わせてラベル、目盛り、アドバイスを更新し、色だけに頼らず文字でも伝えます。信頼できる値がない場合は「不明」と表示します。",
+    "Kombinieren Sie Symbole mit Namen oder Einheiten. Die Kennfarbe bleibt gleich. Aktualisieren Sie Text, Skala und Hinweis gemeinsam. Fehlt ein verlässlicher Wert, zeigen Sie „Unbekannt“ an.",
+    "Дополняйте значок названием или единицей измерения. Сохраняйте цвет показателя, меняйте подпись, шкалу и совет вместе. Не полагайтесь только на цвет. Без достоверных данных показывайте «Неизвестно»."
+  ],
+  "icons": [
+    "图标包",
+    "圖示套件",
+    "Icon pack",
+    "アイコン集",
+    "Symbolpaket",
+    "Значки"
+  ],
+  "bundle": [
+    "完整设计资源",
+    "完整設計資源",
+    "Design bundle",
+    "デザイン一式",
+    "Designpaket",
+    "Все ресурсы дизайна"
+  ],
+  "colors": [
+    "配色",
+    "配色",
+    "Colors",
+    "配色",
+    "Farben",
+    "Цвета"
+  ],
+  "copy": [
+    "复制",
+    "複製",
+    "Copy",
+    "コピー",
+    "Kopieren",
+    "Копировать"
+  ],
+  "done": [
+    "已复制",
+    "已複製",
+    "Copied",
+    "コピーしました",
+    "Kopiert",
+    "Скопировано"
+  ],
+  "manual": [
+    "请手动复制所选文字",
+    "請手動複製所選文字",
+    "Copy the selected text manually",
+    "選択した文字をコピーしてください",
+    "Markierten Text bitte manuell kopieren",
+    "Скопируйте выделенный текст вручную"
+  ],
+  "usage": [
+    "使用与授权",
+    "使用與授權",
+    "Usage and licensing",
+    "利用とライセンス",
+    "Nutzung und Lizenzen",
+    "Использование и лицензии"
+  ],
+  "rights": [
+    "项目原创代码、文档、文案和配色定义采用 Apache 2.0，允许商业集成。再分发时请附上许可证，保留适用声明并注明修改。Material 图标沿用 Apache 2.0。青萍品牌素材与自定义图标不在项目许可范围内。",
+    "專案原創程式碼、文件、文案及配色定義採用 Apache 2.0，允許商業整合。再散布時請附上授權條款、保留適用聲明並註明修改。Material 圖示沿用 Apache 2.0。青萍品牌素材與自訂圖示不在專案授權範圍內。",
+    "Original code, documentation, copy and color definitions are available under Apache 2.0, including for commercial use. When redistributing, include the license, retain applicable notices and mark modified files. Material icons retain their Apache 2.0 license. Qingping branding and custom icons are excluded.",
+    "独自のコード、文書、文案、配色定義は Apache 2.0 で商用利用できます。再配布時はライセンスを添付し、該当する表示を保持して変更したファイルに明記してください。Material アイコンには元の Apache 2.0 が適用されます。青萍のブランド素材と独自アイコンは対象外です。",
+    "Für eigenen Code, Dokumentation, Texte und Farbdefinitionen gilt Apache 2.0. Kommerzielle Nutzung ist möglich. Bei Weitergabe Lizenz beilegen, geltende Hinweise erhalten und geänderte Dateien kennzeichnen. Material-Symbole behalten ihre Apache-2.0-Lizenz. Qingping-Markenmaterial und eigene Symbole sind ausgenommen.",
+    "Оригинальный код, документация, тексты и определения цветов доступны по Apache 2.0, в том числе для коммерческого использования. При распространении приложите лицензию, сохраните применимые уведомления и отметьте изменённые файлы. Значки Material сохраняют лицензию Apache 2.0. Фирменные материалы Qingping и авторские значки исключены из лицензии проекта."
+  ],
+  "assets": [
+    "在浅色背景上使用识别色图标。用状态色标记等级，图示色绘制分档，标签背景与文字色配对使用。点击色值即可复制。",
+    "在淺色背景上使用識別色圖示。用狀態色標記等級，圖示色繪製分級，標籤背景與文字色配對使用。點選色值即可複製。",
+    "Place identity icons on light backgrounds. Use status colors for levels, graphic colors for scales, and pair each label background with its text color. Select a hex value to copy it.",
+    "明るい背景に識別色のアイコンを配置します。評価には状態色、目盛りには図示色を使い、ラベルの背景と文字色はペアで使用します。色コードを押すとコピーできます。",
+    "Nutzen Sie Kennfarben auf hellem Grund, Statusfarben für Stufen und Grafikfarben für Skalen. Kombinieren Sie Hintergrund und Schriftfarbe eines Labels. Hexwerte lassen sich anklicken und kopieren.",
+    "На светлом фоне используйте цвет показателя. Для уровня берите цвет состояния, для шкалы — цвет графика. Фон и текст метки берите парой. Нажмите HEX-код, чтобы скопировать."
+  ],
+  "dev": [
+    "将传感器读数转换为等级、颜色和本地化建议。先选平台，再按需接入评级库和六种语言的文案。",
+    "將感測器讀數轉為等級、顏色與在地化建議。先選平台，再依需求整合評級庫與六種語言的文案。",
+    "Turn sensor readings into ratings, colors and localized advice. Choose a platform, then add the rating library and the six-language copy you need.",
+    "測定値を評価、色、各言語のアドバイスに変換します。プラットフォームを選び、評価ライブラリと6言語の文案を必要に応じて組み込みます。",
+    "Wandeln Sie Messwerte in Stufen, Farben und lokalisierte Hinweise um. Wählen Sie eine Plattform und binden Sie die Bibliothek und Texte in sechs Sprachen nach Bedarf ein.",
+    "Преобразуйте показания в оценки, цвета и советы на языке пользователя. Выберите платформу и подключите библиотеку расчёта и тексты на шести языках."
+  ],
+  "start": [
+    "快速开始",
+    "快速開始",
+    "Quick start",
+    "クイックスタート",
+    "Schnellstart",
+    "Быстрый старт"
+  ],
+  "setup": [
+    "算法和文案分开提供。选择平台查看 CO₂ 示例，先接入对应源码，再解压本页的平台文案包。",
+    "演算法與文案分開提供。選擇平台查看 CO₂ 範例，先整合對應原始碼，再解壓縮本頁的平台文案套件。",
+    "The library and copy are separate. Choose a platform for a CO₂ example. Integrate the linked source and unpack the matching text bundle below.",
+    "評価ライブラリと文案は別配布です。環境を選んで CO₂ の例を確認し、リンク先のソースと下の言語パックを組み込んでください。",
+    "Bibliothek und Texte sind getrennt verfügbar. Wählen Sie eine Plattform für das CO₂-Beispiel. Binden Sie den verlinkten Code ein und entpacken Sie das passende Textpaket.",
+    "Библиотека и тексты поставляются отдельно. Выберите платформу для примера с CO₂, подключите исходный код и распакуйте соответствующий архив текстов."
+  ],
+  "source": [
+    "平台源码与说明",
+    "平台原始碼與說明",
+    "Platform source and guide",
+    "ソースと手順",
+    "Quellcode und Anleitung",
+    "Исходный код и инструкции"
+  ],
+  "downloads": [
+    "下载文案资源",
+    "下載文字資源",
+    "Download copy resources",
+    "テキストリソースのダウンロード",
+    "Textressourcen herunterladen",
+    "Скачать текстовые ресурсы"
+  ],
+  "scope": [
+    "C 和 Web 支持四类评级。Swift 和 Kotlin 封装支持热舒适度、室内空气质量和声光环境，室外评级请用 C 或 Web。",
+    "C 與 Web 支援四類評級。Swift 與 Kotlin 封裝支援熱舒適度、室內空氣品質和聲光環境，室外評級請用 C 或 Web。",
+    "C and Web cover all four groups. Swift and Kotlin support thermal comfort, indoor air quality, sound and light. Use C or Web for outdoor ratings.",
+    "C と Web は全4分野に対応。Swift と Kotlin は温熱快適性、室内空気質、音と光に対応します。屋外の評価には C または Web を使います。",
+    "C und Web unterstützen alle vier Bereiche. Swift und Kotlin decken thermischen Komfort, Raumluft, Schall und Licht ab. Nutzen Sie C oder Web für Außenwerte.",
+    "C и Web поддерживают все четыре группы. Swift и Kotlin охватывают тепловой комфорт, воздух в помещении, звук и свет. Для улицы используйте C или Web."
+  ],
+  "c": [
+    "将 c/ 中的评级、颜色和文案模块加入工程，按需链接 libm。LVGL 可直接显示 UTF-8 返回值。",
+    "將 c/ 中的評級、顏色與文案模組加入專案，依需要連結 libm。LVGL 可直接顯示 UTF-8 回傳值。",
+    "Build the rating, color and text modules in c/. Link libm if needed. Pass the UTF-8 strings to LVGL.",
+    "c/ の評価、色、文案モジュールを組み込み、必要に応じて libm をリンクします。LVGL では UTF-8 の戻り値を使います。",
+    "Module für Bewertung, Farben und Texte aus c/ einbinden. Bei Bedarf libm verlinken. LVGL verwendet die UTF-8-Texte direkt.",
+    "Подключите модули оценки, цветов и текстов из c/ и при необходимости libm. Передайте строки UTF-8 в LVGL."
+  ],
+  "swift": [
+    "在 Xcode 中通过仓库地址添加 Swift 包，选择 EnvironmentRating，将 EnvironmentCopy.xcstrings 加入 App 目标。",
+    "在 Xcode 透過儲存庫網址加入 Swift 套件，選取 EnvironmentRating，將 EnvironmentCopy.xcstrings 加入 App 目標。",
+    "Add the repository as a Swift package in Xcode. Select EnvironmentRating and add EnvironmentCopy.xcstrings to your app target.",
+    "Xcode でリポジトリを Swift パッケージとして追加し、EnvironmentRating を選択。EnvironmentCopy.xcstrings をアプリのターゲットに追加します。",
+    "Repository in Xcode als Swift-Paket einbinden, EnvironmentRating wählen und EnvironmentCopy.xcstrings dem App-Target hinzufügen.",
+    "Добавьте репозиторий как Swift Package в Xcode. Выберите EnvironmentRating и добавьте EnvironmentCopy.xcstrings в целевой модуль приложения."
+  ],
+  "kotlin": [
+    "用 Gradle 构建并引入 environment-rating AAR。合并 res/ 到应用的 src/main/res/，在有 Context 的位置调用。",
+    "用 Gradle 建置並匯入 environment-rating AAR。合併 res/ 至應用程式的 src/main/res/，在有 Context 的位置呼叫。",
+    "Build and add the environment-rating AAR with Gradle. Merge res/ into src/main/res/ and run the example with an Android Context.",
+    "Gradle で environment-rating の AAR をビルドして追加。res/ を src/main/res/ に統合し、Context を使って実行します。",
+    "AAR mit Gradle bauen und einbinden. res/ in src/main/res/ integrieren und das Beispiel mit einem Android-Context aufrufen.",
+    "Соберите и подключите AAR через Gradle. Объедините res/ с src/main/res/ приложения. Для примера нужен Android Context."
+  ],
+  "web": [
+    "保留 web/dist 中的 JS 和 Wasm 文件结构。将解压的文案模块与示例放在同一目录，通过 HTTP 加载，初始化一次后复用。",
+    "保留 web/dist 的 JS 與 Wasm 檔案結構。將文案模組與範例放在同一目錄，以 HTTP 載入，初始化一次後重複使用。",
+    "Keep JS and Wasm together in web/dist. Put the extracted text module beside the example. Serve over HTTP and reuse the initialized instance.",
+    "web/dist の JS と Wasm は同じ構成で配置。文案モジュールはサンプルと同じ階層に置き、HTTP で読み込んで初期化したインスタンスを再利用します。",
+    "JS und Wasm in web/dist zusammenlassen. Textmodul neben dem Beispiel ablegen, über HTTP laden und die initialisierte Instanz wiederverwenden.",
+    "Сохраните структуру JS и Wasm в web/dist. Поместите модуль текстов рядом с примером. Загружайте через HTTP и используйте один экземпляр."
+  ],
+  "inputs": [
+    "输入与评级",
+    "輸入與評級",
+    "Inputs and ratings",
+    "入力と評価",
+    "Eingaben und Bewertung",
+    "Данные и оценка"
+  ],
+  "basis": [
+    "先确认单位与标准要求的平均时长。调用方负责校准、有效性检查和时间平均。缺失项不参与室内汇总，无可用值时显示未知。点击分类查看分档和标准。",
+    "先確認單位與標準要求的平均時間。呼叫端負責校正、有效性檢查與時間平均。缺少的項目不參與室內彙總，無可用值時顯示未知。點選分類查看分級與標準。",
+    "Check units and averaging periods first. Calibrate, validate and average readings before calling the library. Omit missing indoor inputs and show Unknown if none remain. Select a group for thresholds and standards.",
+    "単位と平均時間を確認し、呼び出し側で校正、検証、平均処理を行います。室内の総合評価では欠測項目を除外し、すべて欠測なら不明とします。各項目で基準と境界値を確認できます。",
+    "Einheiten und Mittelungszeiten prüfen. Messwerte vor dem Aufruf kalibrieren, prüfen und mitteln. Fehlende Innenwerte auslassen. Fehlen alle Werte, „Unbekannt“ anzeigen. Gruppen führen zu Grenzwerten und Normen.",
+    "Проверьте единицы и период усреднения. До вызова библиотеки откалибруйте, проверьте и усредните данные. Пропускайте отсутствующие значения в помещении. Если нет ни одного, покажите «Неизвестно». Пороги и стандарты доступны по ссылкам."
+  ],
+  "mapping": [
+    "颜色与多语言文案",
+    "顏色與多語言文案",
+    "Colors and localized text",
+    "色と多言語テキスト",
+    "Farben und Übersetzungen",
+    "Цвета и локализация"
+  ],
+  "keys": [
+    "用指标 ID 取名称和说明，用评级 ID 取标签及建议。示例中的 moderate 仅对应这笔读数。实际使用时按 manifest.json 映射等级。C 和 Web 文案模块遇到不支持的语言回退到英文。",
+    "用指標 ID 取得名稱與說明，用評級 ID 取得標籤及建議。範例中的 moderate 僅對應此讀數。請依 manifest.json 對應等級。C 與 Web 文案模組遇到不支援的語言會回退至英文。",
+    "Use the metric ID for its name and description, and the rating ID for labels and advice. The moderate example applies to this reading only. Map grades with manifest.json. C and Web text helpers fall back to English for unsupported locales.",
+    "項目 ID で名称と概要、評価 ID でラベルと助言を取得します。moderate はこの例の値です。実際の評価は manifest.json に従って対応付けます。C と Web の未対応言語は英語になります。",
+    "Die Messgrößen-ID liefert Name und Beschreibung, die Stufen-ID Beschriftung und Empfehlung. moderate gilt nur für dieses Beispiel. Stufen mit manifest.json zuordnen. C und Web verwenden bei unbekannter Sprache Englisch.",
+    "По ID показателя получите название и описание, по ID оценки — метку и совет. moderate относится только к этому примеру. Для сопоставления используйте manifest.json. В C и Web для неподдерживаемых языков используется английский."
+  ],
+  "version": [
+    "版本与反馈",
+    "版本與回饋",
+    "Versions and feedback",
+    "バージョンとフィードバック",
+    "Versionen und Feedback",
+    "Версии и обратная связь"
+  ],
+  "spec": [
+    "设计参考",
+    "設計參考",
+    "Design reference",
+    "デザイン資料",
+    "Designreferenz",
+    "Дизайн"
+  ],
+  "link": [
+    "接入示例",
+    "整合範例",
+    "Integration examples",
+    "組み込み例",
+    "Integrationsbeispiele",
+    "Примеры интеграции"
+  ],
+  "groups": [
+    "热舒适度 / 空气质量 / 声光环境 / 室外环境",
+    "熱舒適度 / 空氣品質 / 聲光環境 / 室外環境",
+    "Thermal comfort / Air quality / Sound and light / Outdoors",
+    "温熱快適性 / 空気質 / 音と光 / 屋外環境",
+    "Thermischer Komfort / Luftqualität / Schall und Licht / Außenbereich",
+    "Тепловой комфорт / Воздух / Звук и свет / На улице"
+  ],
+  "rank": [
+    "默认建议",
+    "預設建議",
+    "Suggested defaults",
+    "推奨設定",
+    "Empfohlene Vorgaben",
+    "Рекомендуемые настройки"
+  ],
+  "iconTip": [
+    "小尺寸下建议从 24 px 开始，保留 SVG 比例。要与本页一致，请使用下载的图标，原生库的内置图标可能不同。",
+    "小尺寸建議從 24 px 開始，保留 SVG 比例。若要與本頁一致，請用下載的圖示，原生庫內建圖示可能不同。",
+    "Start at 24 px and preserve the SVG aspect ratio. Use the downloads to match this page. Built-in platform icons can differ.",
+    "24 px を目安に縦横比を保ちます。内蔵アイコンは異なる場合があるため、このページと統一するには配布 SVG を使います。",
+    "Mit 24 px beginnen und das Seitenverhältnis beibehalten. Für dieselbe Darstellung die SVGs herunterladen. Integrierte Symbole können abweichen.",
+    "Начните с 24 px и сохраняйте пропорции SVG. Встроенные значки могут отличаться. Чтобы повторить вид страницы, используйте файлы из архива."
+  ]
+}

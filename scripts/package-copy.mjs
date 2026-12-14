@@ -1,3 +1,4 @@
+import { designAssets } from './design-assets.mjs';
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +26,7 @@ async function zip(files){
   const locals=[],central=[];let offset=0;
   for(const [name,path]of files.sort(([a],[b])=>a<b?-1:a>b?1:0)){
     if(name.startsWith('/')||name.split('/').includes('..'))throw Error(`Unsafe archive path: ${name}`);
-    const bytes=await readFile(resolve(root,path)),filename=Buffer.from(encoder.encode(name));
+    const bytes=Buffer.isBuffer(path)?path:await readFile(resolve(root,path)),filename=Buffer.from(encoder.encode(name));
     const compressed=bytes,crc=crc32(bytes);
     const header=Buffer.alloc(30);header.writeUInt32LE(0x04034b50);header.writeUInt16LE(20,4);header.writeUInt16LE(0x800,6);header.writeUInt16LE(0,8);header.writeUInt16LE(0x21,12);
     header.writeUInt32LE(crc,14);header.writeUInt32LE(compressed.length,18);header.writeUInt32LE(bytes.length,22);header.writeUInt16LE(filename.length,26);
@@ -52,6 +53,7 @@ const items={
 const index={};let changed=0;
 if(!check)await mkdir(resolve(root,'site/dist/downloads'),{recursive:true});
 for(const [id,files]of Object.entries(items)){
+  files.push(['LICENSE','LICENSE'],['LICENSE-SCOPE.md','LICENSE-SCOPE.md']);
   const data=await zip(files),filename=`environment-copy-${id}.zip`;
   index[id]={file:filename,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex'),files:files.map(([name])=>name)};
   let old;try{old=await readFile(resolve(root,'site/dist/downloads',filename));}catch{}
@@ -62,5 +64,14 @@ for(const [id,files]of Object.entries(items)){
 const serialized=JSON.stringify(index,null,2)+'\n';let oldIndex;
 try{oldIndex=await readFile(resolve(root,'site/dist/downloads/index.json'),'utf8');}catch{}
 if(oldIndex!==serialized){changed++;if(check)console.error('Outdated download index');else await writeFile(resolve(root,'site/dist/downloads/index.json'),serialized);}
+const assets=await designAssets(path=>readFile(resolve(root,path),'utf8'),zip);
+for(const [name,data] of assets) {
+  const path=resolve(root,'site/dist/downloads',name);
+  const old=await readFile(path).catch(()=>null);
+  if(old?.equals(data))continue;
+  changed++;
+  if(check) console.error('Outdated design asset: '+name);
+  else await writeFile(path,data);
+}
 if(check&&changed)process.exitCode=1;
-console.log(`${check?'Checked':'Packaged'} five resource downloads; ${changed} outputs changed.`);
+console.log(`${check?'Checked':'Packaged'} copy and design downloads; ${changed} outputs changed.`);
