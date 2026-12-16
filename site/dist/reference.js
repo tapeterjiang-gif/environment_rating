@@ -46,7 +46,7 @@
   const local = path => path.replace('.html', '.html'+location.search);
   const link = (file,label)=>`<a href="downloads/${file}" download>${label} ↓</a>`;
   $('.design-hero .lead').textContent=t.design;
-  $('#icon-resources .section-heading').insertAdjacentHTML('beforeend',`<p>${t.iconTip}</p><div class="ref-links">${link('icons.zip',t.icons+' · SVG')}${link('design.zip',t.bundle+' · ZIP')}</div>`);
+  $('#icon-resources .section-heading').insertAdjacentHTML('beforeend',`<div class="ref-links">${link('icons.zip',t.downloadIcons)}</div>`);
   $('#color-resources .section-heading').insertAdjacentHTML('beforeend',`<p>${t.assets}</p><div class="ref-links">${link('colors.json','JSON')}${link('colors.css','CSS')}</div>`);
   $('#rating-copy .section-heading').insertAdjacentHTML('beforeend',`<div class="ref-links"><a href="${local('developer.html#downloads')}">${t.downloads} ↗</a></div>`);
   $('#standard-copy').insertAdjacentHTML('afterend',`<section class="section"><div class="container design-chapter"><h2>${t.usage}</h2><p>${t.rights}</p><div class="ref-links"><a href="LICENSE.txt">Apache License 2.0</a><a href="https://github.com/tapeterjiang-gif/environment_rating/blob/main/LICENSE-SCOPE.md" target="_blank" rel="noopener noreferrer">LICENSE-SCOPE.md ↗</a><a href="${local('developer.html#quick-start')}">${t.link} ↗</a></div></div></section>`);

@@ -61,11 +61,11 @@ if (detail.includes('identity-card') || detail.includes('scale-colors') || detai
 if (detail.includes('class="icon-source"') || detail.includes('id="icon-sources"')) {
   throw new Error("Icon source information still appears in metric interpretation");
 }
-includesAll(design, "design.html", ["id=\"icon-resources\"", "id=\"color-resources\"", "id=\"rating-copy\"", "design-i18n.js", "Material Symbols Rounded", "Apache 2.0"]);
+includesAll(design, "design.html", ["id=\"icon-resources\"", "id=\"color-resources\"", "id=\"rating-copy\"", "design-i18n.js"]);
 if (design.includes("<dt>Apple SF</dt>") || design.includes("developer.apple.com/sf-symbols")) {
   throw new Error("The design reference must use Material for non-custom icons on every platform");
 }
-if ((design.match(/<dt>Material<\/dt>/g) ?? []).length !== 6) throw new Error("Material icon references are incomplete");
+if ((design.match(/data-icon-src="assets\/icons\/material\//g) ?? []).length !== 6) throw new Error("Material icon references are incomplete");
 const customCards = [...design.matchAll(/<article class="resource-card" data-icon-resource="custom"[\s\S]*?<\/article>/g)];
 if (customCards.length !== 8 || customCards.some(([card]) => /<dt>|PNG|Apple SF|<dt>Material<|device_thermostat|humidity_percentage|thermometer.medium|humidity.fill/.test(card))) {
   throw new Error("Custom metric icons must provide SVG previews and downloads only");
@@ -76,8 +76,8 @@ const cards = [...design.matchAll(/<article class="resource-card"[^>]*>[\s\S]*?<
 if (cards.length !== 14) throw new Error("Design icon assets are incomplete");
 const icons = new Map();
 for (const [card] of cards) {
-  const [, path, name] = card.match(/href="(assets\/icons\/(?:custom|dany2|material)\/([\w-]+)\.svg)"/) ?? [];
-  if (!path) throw new Error("Missing icon download");
+  const [, path, name] = card.match(/data-icon-src="(assets\/icons\/(?:custom|dany2|material)\/([\w-]+)\.svg)"/) ?? [];
+  if (!path) throw new Error("Missing icon source");
   const canonical = await readFile(resolve(root, "../..", path), "utf8");
   if (canonical !== await read(path) || !/<(?:path|rect)\b/.test(canonical) || /<image|data:image|base64/.test(canonical)) {
     throw new Error(`Invalid or outdated icon download: ${path}`);
@@ -238,6 +238,10 @@ try {
     if (url.startsWith("design.html?lang=de")) includesAll(output.stdout, url, ["Die Konzentration ist derzeit hoch.", "Stärker lüften"]);
     if (url.startsWith("design.html?lang=ru")) includesAll(output.stdout, url, ["Сейчас концентрация высокая.", "Усилить вентиляцию"]);
     if (/^(design|developer)\.html/.test(url)) includesAll(output.stdout,url,['data-controls="passed"']);
+    if (url.startsWith('design.html')) {
+      const section = output.stdout.match(/id="icon-resources"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+      if ((section.match(/<a /g) ?? []).length !== 1 || !section.includes('href="downloads/icons.zip"') || section.includes('<dl>')) throw Error(url+' icon gallery mismatch');
+    }
     if (url.startsWith('index.html') && !url.includes('#')) {
       const links = output.stdout.match(/<p class="project-links">(.*?)<\/p>/)?.[1] ?? '';
       if (links.split('<a ').length !== 2 || !links.includes('GitHub') || !links.includes('Apache 2.0')) throw Error(url+' project link mismatch');

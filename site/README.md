@@ -22,7 +22,7 @@
 
 网页检查入口统一在项目根目录 `scripts/check-site.mjs`，运行 `node scripts/check-site.mjs`。评级标准和颜色说明原文位于 `docs/`。
 
-设计参考页的温度、相对湿度仅提供可缩放的 SVG 图标预览与下载，文件位于 `assets/icons/dany2/`，网站副本位于 `site/dist/assets/icons/dany2/`（路径均相对于项目根目录）。SVG 使用真实路径与 currentColor，不内嵌 PNG。
+设计参考页的温度、相对湿度支持 SVG 预览，所有图标在图标资源区顶部统一打包下载，文件位于 `assets/icons/dany2/`，网站副本位于 `site/dist/assets/icons/dany2/`（路径均相对于项目根目录）。SVG 使用真实路径与 currentColor，不内嵌 PNG。
 
 设计参考的噪声图标位于 `assets/icons/custom/noise.svg`，采用七根等宽圆头短线，以高低交错表达声波波动，提供 SVG 预览与下载。
 
@@ -30,4 +30,4 @@
 
 评级方法页首屏的温度、相对湿度和噪声图形与设计参考使用同一套自定义 SVG；网页检查会校验首页内嵌图形与原文件一致。
 
-设计资源由 `scripts/design-assets.mjs` 读取设计参考的图标链接、配色表和 `content/manifest.json` 生成。修改表格顺序时同步核对指标和评级 ID。运行 `node scripts/package-copy.mjs` 更新 `icons.zip`、`design.zip`、`colors.json`、`colors.css` 和 `design-index.json`，再生成开发参考及资源版本号。
+设计资源由 `scripts/design-assets.mjs` 读取设计参考的图标路径（data-icon-src）、配色表和 `content/manifest.json` 生成。修改表格顺序时同步核对指标和评级 ID。运行 `node scripts/package-copy.mjs` 更新 `icons.zip`、`design.zip`、`colors.json`、`colors.css` 和 `design-index.json`，再生成开发参考及资源版本号。

@@ -63,6 +63,14 @@
     "Kombinieren Sie Symbole mit Namen oder Einheiten. Die Kennfarbe bleibt gleich. Aktualisieren Sie Text, Skala und Hinweis gemeinsam. Fehlt ein verlässlicher Wert, zeigen Sie „Unbekannt“ an.",
     "Дополняйте значок названием или единицей измерения. Сохраняйте цвет показателя, меняйте подпись, шкалу и совет вместе. Не полагайтесь только на цвет. Без достоверных данных показывайте «Неизвестно»."
   ],
+  "downloadIcons": [
+    "下载全部图标（SVG）",
+    "下載全部圖示（SVG）",
+    "Download all icons (SVG)",
+    "すべてのアイコンをダウンロード（SVG）",
+    "Alle Symbole herunterladen (SVG)",
+    "Скачать все значки (SVG)"
+  ],
   "icons": [
     "图标包",
     "圖示套件",

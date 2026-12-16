@@ -4,7 +4,7 @@ export async function designAssets(read, zip) {
   const page = await read('site/dist/design.html');
   const manifest = JSON.parse(await read('content/manifest.json'));
   const names = ['temperature','humidity','co2','pm25','pm10','hcho','tvoc','noise','illuminance','o3','co','so2','no2','uv_index'];
-  const files = [...page.matchAll(/href="(assets\/icons\/[^"]+\.svg)"/g)].map(m=>m[1]);
+  const files = [...page.matchAll(/data-icon-src="(assets\/icons\/[^"]+\.svg)"/g)].map(m=>m[1]);
   const tones = [...page.matchAll(/class="color-resource" style="--tone:(#\w+);--soft-tone:(#\w+)"/g)];
   if (files.length !== names.length || tones.length !== 14) throw Error('Check design asset mapping');
   const identity = {}, ratings = {}, iconMap = {};
