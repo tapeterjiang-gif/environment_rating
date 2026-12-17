@@ -18,11 +18,11 @@
   <link rel="alternate" hreflang="de" href="https://tapeterjiang-gif.github.io/environment_rating/indicators.html?lang=de">
   <link rel="alternate" hreflang="ru" href="https://tapeterjiang-gif.github.io/environment_rating/indicators.html?lang=ru">
   <link rel="alternate" hreflang="x-default" href="https://tapeterjiang-gif.github.io/environment_rating/indicators.html">
-  <link rel="stylesheet" href="styles.css?v=f1b0f439640f">
-  <script src="rating-copy.js?v=2cde936ece40" defer></script>
-  <script src="i18n-zh-hant.js?v=a3d1139b8ee0" defer></script>
-  <script src="i18n-de-ru.js?v=c6065c8056ac" defer></script>
-  <script src="i18n.js?v=b84d20af3104" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9fa12dbda775">
+  <script src="guide-copy.js?v=a0edb6dc598d" defer></script>
+  <script src="i18n-zh-hant.js?v=343927c4b0eb" defer></script>
+  <script src="i18n-de-ru.js?v=e55f10cd64cf" defer></script>
+  <script src="i18n.js?v=7a1a59aa1456" defer></script>
   <script src="site.js?v=10ca83a735b0" defer></script>
 </head>
 <body class="metrics-page">
@@ -76,25 +76,28 @@
 
           <div class="subsection">
             <h4>PM2.5 和 PM10：三个可选标准</h4>
-            <p>三套标准的统计口径和平均时间不同。设备按当前选择标准的要求完成测量和平均，再应用对应的浓度分界；选择哪套标准，取决于产品希望对应的市场表达。</p>
+            <p>实时数字的颜色跟随当前读数。各时段按各自的平均浓度评级。数据不足时显示“数据积累中”。</p>
             <div class="standard-switcher" role="tablist" aria-label="选择颗粒物评级标准" data-standard-switcher="pm">
               <button class="standard-option is-active" type="button" role="tab" aria-selected="true" aria-controls="pm-eea-panel" id="pm-eea-tab" tabindex="0" data-standard-option="eea"><b>欧洲 EEA · 默认</b><small>使用 European Air Quality Index 六档，保留读数小数。</small></button>
               <button class="standard-option" type="button" role="tab" aria-selected="false" aria-controls="pm-hj-panel" id="pm-hj-tab" tabindex="-1" data-standard-option="hj"><b>中国 HJ 633—2026</b><small>对应优、良和四级污染类别，浓度先修约为整数。</small></button>
               <button class="standard-option" type="button" role="tab" aria-selected="false" aria-controls="pm-epa-panel" id="pm-epa-tab" tabindex="-1" data-standard-option="epa"><b>美国 EPA AQI</b><small>对应美国 AQI 类别，PM2.5 截断至一位小数，PM10 截断至整数。</small></button>
             </div>
             <div class="standard-panel" id="pm-eea-panel" role="tabpanel" aria-labelledby="pm-eea-tab" data-standard-panel="eea" data-standard-group="pm">
+              <p class="period-note">每到整点更新上一小时的评级。昨日均值仅供对照，EEA 指数按小时评价。</p>
               <div class="scale-stack">
                 <div><h5>PM2.5 · EEA 默认分档（μg/m³）</h5><div class="metric-scale six" aria-label="PM2.5 EEA 六档图示"><div class="aq-good"><b>好</b><span>0–5</span></div><div class="aq-fair"><b>尚可</b><span>&gt;5–15</span></div><div class="aq-moderate"><b>中等</b><span>&gt;15–50</span></div><div class="aq-poor"><b>差</b><span>&gt;50–90</span></div><div class="aq-very-poor"><b>很差</b><span>&gt;90–140</span></div><div class="aq-extreme"><b>极差</b><span>&gt;140</span></div></div></div>
                 <div><h5>PM10 · EEA 默认分档（μg/m³）</h5><div class="metric-scale six" aria-label="PM10 EEA 六档图示"><div class="aq-good"><b>好</b><span>0–15</span></div><div class="aq-fair"><b>尚可</b><span>&gt;15–45</span></div><div class="aq-moderate"><b>中等</b><span>&gt;45–120</span></div><div class="aq-poor"><b>差</b><span>&gt;120–195</span></div><div class="aq-very-poor"><b>很差</b><span>&gt;195–270</span></div><div class="aq-extreme"><b>极差</b><span>&gt;270</span></div></div></div>
               </div>
             </div>
             <div class="standard-panel" id="pm-hj-panel" role="tabpanel" aria-labelledby="pm-hj-tab" data-standard-panel="hj" data-standard-group="pm" hidden>
+              <p class="period-note">每到整点显示上一小时的平均值和等级。午夜过后可查看昨天一整天的评级。</p>
               <div class="scale-stack">
                 <div><h5>PM2.5 · 中国 HJ 分档（μg/m³）</h5><div class="metric-scale six" aria-label="PM2.5 中国 HJ 六档图示"><div class="aq-good"><b>好</b><span>0–35</span></div><div class="aq-fair"><b>尚可</b><span>36–60</span></div><div class="aq-moderate"><b>中等</b><span>61–115</span></div><div class="aq-poor"><b>差</b><span>116–150</span></div><div class="aq-very-poor"><b>很差</b><span>151–250</span></div><div class="aq-extreme"><b>极差</b><span>≥251</span></div></div></div>
                 <div><h5>PM10 · 中国 HJ 分档（μg/m³）</h5><div class="metric-scale six" aria-label="PM10 中国 HJ 六档图示"><div class="aq-good"><b>好</b><span>0–50</span></div><div class="aq-fair"><b>尚可</b><span>51–120</span></div><div class="aq-moderate"><b>中等</b><span>121–250</span></div><div class="aq-poor"><b>差</b><span>251–350</span></div><div class="aq-very-poor"><b>很差</b><span>351–420</span></div><div class="aq-extreme"><b>极差</b><span>≥421</span></div></div></div>
               </div>
             </div>
             <div class="standard-panel" id="pm-epa-panel" role="tabpanel" aria-labelledby="pm-epa-tab" data-standard-panel="epa" data-standard-group="pm" hidden>
+              <p class="period-note">NowCast 每小时更新，综合最近 12 小时的数据。最近 3 小时至少有 2 个有效小时才显示。昨日评级按全天均值计算。</p>
               <div class="scale-stack">
                 <div><h5>PM2.5 · 美国 EPA 分档（μg/m³）</h5><div class="metric-scale six" aria-label="PM2.5 美国 EPA 六档图示"><div class="aq-good"><b>好</b><span>0.0–9.0</span></div><div class="aq-fair"><b>尚可</b><span>9.1–35.4</span></div><div class="aq-moderate"><b>中等</b><span>35.5–55.4</span></div><div class="aq-poor"><b>差</b><span>55.5–125.4</span></div><div class="aq-very-poor"><b>很差</b><span>125.5–225.4</span></div><div class="aq-extreme"><b>极差</b><span>≥225.5</span></div></div></div>
                 <div><h5>PM10 · 美国 EPA 分档（μg/m³）</h5><div class="metric-scale six" aria-label="PM10 美国 EPA 六档图示"><div class="aq-good"><b>好</b><span>0–54</span></div><div class="aq-fair"><b>尚可</b><span>55–154</span></div><div class="aq-moderate"><b>中等</b><span>155–254</span></div><div class="aq-poor"><b>差</b><span>255–354</span></div><div class="aq-very-poor"><b>很差</b><span>355–424</span></div><div class="aq-extreme"><b>极差</b><span>≥425</span></div></div></div>
@@ -111,12 +114,15 @@
               <button class="standard-option" type="button" role="tab" aria-selected="false" aria-controls="hcho-oehha-panel" id="hcho-oehha-tab" tabindex="-1" data-standard-option="oehha"><b>加州 OEHHA 2008</b><small>参考浓度 0.055 mg/m³ · 1 小时急性 REL</small></button>
             </div>
             <div class="standard-panel" id="hcho-who-panel" role="tabpanel" aria-labelledby="hcho-who-tab" data-standard-panel="who" data-standard-group="hcho">
+              <p class="period-note">连续测满 30 分钟后，每分钟更新最近 30 分钟的平均值和评级。</p>
               <div class="scale-stack"><div><h5>甲醛 · WHO 2010 默认分档（mg/m³）</h5><div class="metric-scale six" aria-label="甲醛 WHO 六档图示"><div class="aq-good"><b>好</b><span>0–0.025</span></div><div class="aq-fair"><b>尚可</b><span>&gt;0.025–0.050</span></div><div class="aq-moderate"><b>中等</b><span>&gt;0.050–0.100</span></div><div class="aq-poor"><b>差</b><span>&gt;0.100–0.200</span></div><div class="aq-very-poor"><b>很差</b><span>&gt;0.200–0.500</span></div><div class="aq-extreme"><b>极差</b><span>&gt;0.500</span></div></div></div></div>
             </div>
             <div class="standard-panel" id="hcho-gbt-panel" role="tabpanel" aria-labelledby="hcho-gbt-tab" data-standard-panel="gbt" data-standard-group="hcho" hidden>
+              <p class="period-note">连续测满 1 小时后，每分钟更新最近 1 小时的平均值和评级。</p>
               <div class="scale-stack"><div><h5>甲醛 · GB/T 18883—2022 分档（mg/m³）</h5><div class="metric-scale six" aria-label="甲醛 GB/T 六档图示"><div class="aq-good"><b>好</b><span>0–0.020</span></div><div class="aq-fair"><b>尚可</b><span>&gt;0.020–0.040</span></div><div class="aq-moderate"><b>中等</b><span>&gt;0.040–0.080</span></div><div class="aq-poor"><b>差</b><span>&gt;0.080–0.160</span></div><div class="aq-very-poor"><b>很差</b><span>&gt;0.160–0.400</span></div><div class="aq-extreme"><b>极差</b><span>&gt;0.400</span></div></div></div></div>
             </div>
             <div class="standard-panel" id="hcho-oehha-panel" role="tabpanel" aria-labelledby="hcho-oehha-tab" data-standard-panel="oehha" data-standard-group="hcho" hidden>
+              <p class="period-note">连续测满 1 小时后，每分钟更新最近 1 小时的平均值和评级。</p>
               <div class="scale-stack"><div><h5>甲醛 · 加州 OEHHA 2008 分档（mg/m³）</h5><div class="metric-scale six" aria-label="甲醛 OEHHA 六档图示"><div class="aq-good"><b>好</b><span>0–0.01375</span></div><div class="aq-fair"><b>尚可</b><span>&gt;0.01375–0.0275</span></div><div class="aq-moderate"><b>中等</b><span>&gt;0.0275–0.055</span></div><div class="aq-poor"><b>差</b><span>&gt;0.055–0.110</span></div><div class="aq-very-poor"><b>很差</b><span>&gt;0.110–0.275</span></div><div class="aq-extreme"><b>极差</b><span>&gt;0.275</span></div></div></div></div>
             </div>
           </div>

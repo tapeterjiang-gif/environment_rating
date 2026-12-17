@@ -15,15 +15,18 @@
 版本：v0.58。空气质量评级标准核对日期：2026-09-12；传感器规格核对日期：2026-09-23。
 
 - [1. 热舒适度](#1-热舒适度)：PMV、PPD、冷热与湿度提示。
-- [2. 空气质量](#2-空气质量)：室内 CO₂、PM、甲醛及整体评级。
+- [2. 空气质量](#2-空气质量)：室内 CO₂、PM、甲醛及整体评级，另含独立的 VOC 指数。
 - [3. 声光](#3-声光)：噪声提示与照度活动参考。
-- [4. 室外环境](#4-室外环境)：O₃、CO、SO₂与紫外线指数单项评级。
+- [4. 室外环境](#4-室外环境)：O₃、CO、SO₂、NO₂、紫外线指数和外部 AQI。
 
 | 模块 | 文件 |
 | --- | --- |
 | 热舒适度 | [thermal_comfort.h](c/thermal_comfort.h) / [thermal_comfort.c](c/thermal_comfort.c) |
 | 空气质量 | [air_quality_rating.h](c/air_quality_rating.h) / [air_quality_rating.c](c/air_quality_rating.c) |
+| PM、甲醛时段评级 | [air_period_rating.h](c/air_period_rating.h) / [air_period_rating.c](c/air_period_rating.c) |
 | 紫外线指数 | [uv_index_rating.h](c/uv_index_rating.h) / [uv_index_rating.c](c/uv_index_rating.c) |
+| 外部 AQI | [outdoor_index_rating.h](c/outdoor_index_rating.h) / [outdoor_index_rating.c](c/outdoor_index_rating.c) |
+| 多语言文案 | [environment_text.h](c/environment_text.h) / [environment_text.c](c/environment_text.c) |
 | 声光 | [sound_light_rating.h](c/sound_light_rating.h) / [sound_light_rating.c](c/sound_light_rating.c) |
 | 界面颜色 | [environment_color.h](c/environment_color.h) / [environment_color.c](c/environment_color.c) |
 
@@ -43,7 +46,7 @@
 | `site/` | 网站说明；`dist/` 是 GitHub Pages 静态发布目录 |
 | `.github/workflows/` | 构建、检查及网页部署 |
 
-`site/dist/downloads/` 是网页下载包，`content/generated/` 是可直接集成的文案资源，两者用途不同。图标原文件在 `assets/icons/material/`；网站和 Web 包内的副本用于独立发布，不应仅因内容相同而删除。
+`site/dist/downloads/` 是网页下载包，`content/generated/` 是可直接集成的文案资源，两者用途不同。图标原文件在 `assets/icons/`。网站只保留设计参考使用的图标，Web 包独立发布其接口所需的 Material 图标。
 
 文案更新后依次运行：
 
@@ -137,7 +140,7 @@ xcodebuild -scheme EnvironmentRating \
   CODE_SIGNING_ALLOWED=NO build
 ```
 
-Web 包的预编译文件位于 `web/dist`。维护者重新构建时需要 Emscripten 和 Node.js 18 或更新版本：
+Web 包的预编译文件位于 `web/dist`。维护者重新构建时需要 Emscripten 4.0.15（与 CI 保持一致）和 Node.js 18 或更新版本：
 
 ```sh
 cd web
@@ -160,7 +163,7 @@ cd android
 按需将上表中模块的 `.c` 文件加入工程，把 `c/` 加入头文件搜索路径，包含对应 `.h` 即可调用。接口和参数说明以头文件注释为准。
 
 - **ESP-IDF**：将项目放入 `components/environment_rating`，在调用组件中添加 `REQUIRES environment_rating`，会编译全部评级模块和颜色模块。
-- **Linux**：使用本项目 CMake，按需链接 `air_quality_rating`、`thermal_comfort`、`sound_light_rating`、`uv_index_rating`、`environment_color`；也可直接编译所需源文件，使用数学函数的模块需链接 `-lm`。只构建库可设置 `-DBUILD_TESTING=OFF`，无需 C++ 编译器。
+- **Linux**：使用本项目 CMake，按需链接 `air_quality_rating`、`air_period_rating`、`thermal_comfort`、`sound_light_rating`、`uv_index_rating`、`environment_color`；也可直接编译所需源文件，使用数学函数的模块需链接 `-lm`。只构建库可设置 `-DBUILD_TESTING=OFF`，无需 C++ 编译器。
 - **iOS / Swift**：支持 iOS 26 及以上。在 Xcode 的 Add Package Dependencies 中添加 `https://github.com/tapeterjiang-gif/environment_rating`，版本选择 0.58.0 或更新，产品选择 `EnvironmentRating`，然后在 Swift 文件中 `import EnvironmentRating`。
 - **Android / Kotlin/Java**：支持 Android 13（API 33）及以上。使用 `android/environment-rating` 构建 AAR，提供 `arm64-v8a`、`armeabi-v7a` 和 `x86_64`，Kotlin/Java 通过 JNI 调用同一套 C 源码；完整示例见 [Android 使用指南](android/README.md)。
 - **Web / TypeScript**：使用 `web/dist` 中的 ES Module 和 Wasm，先异步调用 `createEnvironmentRating()`，再复用返回的无状态 API。支持浏览器、Web Worker 和 Node.js 18 及以上，完整示例见 [Web 使用指南](web/README.md)。
@@ -412,14 +415,45 @@ Matter 1.6 的 Air Quality Sensor 设备类型允许在同一 Endpoint 上选配
 
 面向中国、美国和欧洲，对室内 CO₂、PM2.5、PM10、甲醛分别评级，并支持 Matter 1.6。室内整体取有效参数中最差等级；室外参数见第 4 章，目前仅提供 C 和 Web 接口。
 
-空气质量评级采用与所选标准时间口径一致的测量结果。标准要求 1 小时、24 小时、NowCast 或其他统计方式时，调用方须先完成采样与平均，再把结果传给评级函数；本库只执行数值处理和阈值查表，不保存历史样本。PM 按所选标准阈值评价，CO₂ 统一参考德国 UBA 通风提示。评级结果不等同于完整的标准 AQI 数值或地区标准认证。
+**实时数字的颜色跟随当前读数。** 界面按所选分档边界为当前有效读数取色，数字和颜色同步更新。若同时显示时段评级，须标明统计时段，并单独显示该时段的等级和颜色。示例见[环境指标颜色说明](docs/COLOR_STANDARD.md#6-组合展示示例)。
+
+已有平均浓度时可直接使用单值接口。手头只有分钟数据时，使用下方的时段接口。两种方式共用分档边界。CO₂ 统一参考德国 UBA 通风提示。单项评级不等同于完整的官方 AQI 或达标判定。
+
+#### 时段评级
+
+设备或应用保存每个指标的分钟均值，每分钟一个位置，从旧到新排列。只传入已结束的分钟，漏测、无效或离线期间用 `NAN` 占位，保留有效零值。库不保存历史，也不读取系统时钟。单位沿用 PM 的 μg/m³ 和甲醛的 mg/m³。
+
+| 详情页显示 | 传入方式 | 何时刷新 |
+| --- | --- | --- |
+| PM2.5、PM10 上一小时 | EEA、HJ 用 `AIR_PM_HOUR` | 每个整点 |
+| PM2.5、PM10 当前 NowCast | EPA 用 `AIR_PM_NOWCAST`，按小时加权 | 每个整点 |
+| PM2.5、PM10 昨日平均 | `AIR_PM_DAY`，HJ 和 EPA 用于日评级，EEA 仅供参考 | 跨过午夜后 |
+| 甲醛最近 30 分钟或 1 小时 | WHO 取 30 分钟，GB/T 和 OEHHA 取 60 分钟 | 每分钟滚动 |
+
+`end_minute` 表示历史结束时刻距当天零点的分钟数。以 10:15 为例，传入 615，最后一个样本对应 10:14 至 10:15，上一小时为 09:00 至 10:00。日评级取昨日零点至今日零点。接口按固定 24 小时的报告时钟计算，跨夏令时的 23 或 25 小时自然日需由上层按实际边界汇总后调用单值接口。建议分别保留最近 120 分钟、780 分钟、2880 分钟的数据用于小时、NowCast、昨日统计，甲醛最多只需 60 分钟。
+
+```c
+#include "air_period_rating.h"
+
+/* 示例在 10:15 调用，pm25 和 pm10 的历史可分别传入各自接口。 */
+air_period_rating_t hourly = air_rate_pm25_period(
+    AIR_PM_EEA_AQI_2024, AIR_PM_HOUR, pm25, pm25_count, 615);
+air_period_rating_t daily = air_rate_pm10_period(
+    AIR_PM_HJ_633_2026, AIR_PM_DAY, pm10, pm10_count, 615);
+air_period_rating_t rolling = air_rate_hcho_period(
+    AIR_HCHO_WHO_2010, hcho, hcho_count);
+```
+
+`value` 为未修约的时段浓度，`quality` 为按标准处理后的分档。数据不足时返回 `NAN` 和 `AIR_UNKNOWN`，界面显示“数据积累中”，不以实时值补齐。无效选项应作为配置错误处理。详见[数据有效性和缺测规则](docs/rating.md#时段评级)。
+
+Swift 使用 `AirPeriodRating.pm25(minutes, period: .hour, endMinute: 615)`、`.pm10` 或 `.formaldehyde`。缺测用 `Double.nan`。另见 [Web 示例](web/README.md#时段评级)和 [Android 示例](android/README.md#时段评级)。
 
 ### 2.2 输入有效性
 
 PM 默认标准为 EEA European Air Quality Index；甲醛默认标准为 WHO 2010。两者分别对应标准枚举的零值，接口仍要求显式传入标准参数，不根据地区自动选择。
 
 - 调用方负责单位、可信量程和新鲜度；缺失、异常或过期项清除有效位，并保留原因。
-- 调用方负责按所选标准规定的平均时间或统计方法生成输入值；切换标准时须同步切换测量窗口。
+- 切换标准时须按新标准从历史数据重算时段值，不能沿用旧窗口的平均值。
 - 未设置有效位的数值被忽略；有效零浓度须设置有效位，不能用零表示缺失。
 - 负值、NaN 和无穷大不可评价；单项返回 Unknown，整体计算排除该项。
 - 所有项均不可评价时，整体返回 Unknown；非法标准或未定义的有效位也使整体返回 Unknown。
@@ -461,7 +495,7 @@ Unknown 不参与优劣比较。Unknown、Good、Poor 为基础枚举；完整�
 
 例如 PM2.5=35.5 修约为 36，属于 Fair；60.5 修约为 60，仍为 Fair。有效零浓度归入 Good。
 
-原标准日报采用自然日均值，实时报告采用当前 1 小时均值。调用方应按所选报告模式提供相应平均浓度；本库不进行时间平均、IAQI 插值或指数取整。
+原标准日报采用自然日均值，实时报采用小时均值。时段接口计算平均浓度和分档，不进行 IAQI 插值或指数取整。
 
 来源：[生态环境部发布页](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/t20260225_1144441.shtml)、[正式全文 §4.2、表 1 和表 3](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/W020260225366493492011.pdf)。
 
@@ -480,7 +514,7 @@ Unknown 不参与优劣比较。Unknown、Good、Poor 为基础枚举；完整�
 
 例如 PM2.5=9.09 截断为 9.0，属于 Good。按严重程度映射，**EPA Moderate 对应 Matter Fair**；展示 EPA 类别时须保留其原名。
 
-原标准日 AQI 采用 24 小时均值，当前空气质量采用 PM NowCast。调用方应提供相应统计结果；本库不计算 24 小时均值、NowCast 或数值 AQI。
+原标准日 AQI 采用 24 小时均值，当前空气质量采用 PM NowCast。时段接口提供这两种统计值和分档，不计算数值 AQI。
 
 来源：[EPA AQI 技术文档，第 IV 节、表 6](https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf)、[2024 年 PM AQI 更新说明](https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf)。
 
@@ -497,7 +531,7 @@ Unknown 不参与优劣比较。Unknown、Good、Poor 为基础枚举；完整�
 | Very poor | 90 < C ≤ 140 | 195 < C ≤ 270 | 5 / VeryPoor |
 | Extremely poor | C > 140 | C > 270 | 6 / ExtremelyPoor |
 
-原方法使用小时浓度，因此调用方应先计算小时平均值。官方表给出整数区间，未明确测量小数的取整方法；上表采用已确认的产品连续区间规则：首档含零，其后下限不含、上限包含。例如 PM2.5=5 为 Good，5.1 为 Fair。此规则不标称为 EEA 官方取整规则。
+原方法使用小时浓度，可以使用时段接口计算上一小时的平均值。官方表给出整数区间，未明确测量小数的取整方法；上表采用已确认的产品连续区间规则：首档含零，其后下限不含、上限包含。例如 PM2.5=5 为 Good，5.1 为 Fair。此规则不标称为 EEA 官方取整规则。
 
 来源：[EEA 官方指数及分档](https://airindex.eea.europa.eu/AQI/)、[EEA 分档修订方法报告](https://www.eionet.europa.eu/etcs/etc-he/products/etc-he-products/etc-he-reports/etc-he-report-2024-17-eeas-revision-of-the-european-air-quality-index-bands)。
 

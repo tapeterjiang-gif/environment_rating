@@ -10,6 +10,20 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class EnvironmentRatingInstrumentedTest {
     @Test
+    fun ratesCompletePeriodsWithoutUsingTheLiveReading() {
+        val history = DoubleArray(1440) { 18.0 } + 120.0
+        assertEquals(AirQuality.MODERATE, AirPeriodRating.pm25(history, PMPeriod.HOUR, 1).quality)
+        assertEquals(AirQuality.GOOD, AirPeriodRating.pm10(history, PMPeriod.DAY, 1, PMStandard.HJ_633_2026).quality)
+        val gaps = DoubleArray(60) { 8.0 } + DoubleArray(60) { Double.NaN } + DoubleArray(60) { 18.0 }
+        assertEquals(16.0, AirPeriodRating.pm25(gaps, PMPeriod.NOWCAST, 0, PMStandard.EPA_AQI_2026).value)
+        assertNull(AirPeriodRating.pm10(gaps, PMPeriod.NOWCAST, 0).value)
+        assertNull(AirPeriodRating.pm25(doubleArrayOf(), PMPeriod.HOUR, 0).value)
+        val minutes = DoubleArray(30) { 0.1 }
+        assertEquals(AirQuality.MODERATE, AirPeriodRating.formaldehyde(minutes).quality)
+        assertEquals(AirQuality.UNKNOWN, AirPeriodRating.formaldehyde(minutes, FormaldehydeStandard.GBT_18883_2022).quality)
+    }
+
+    @Test
     fun ratesAirAndLevelValues() {
         assertEquals(AirQuality.GOOD, AirRating.co2(999.0))
         assertEquals(AirQuality.MODERATE, AirRating.co2(1_000.0))
@@ -65,10 +79,9 @@ class EnvironmentRatingInstrumentedTest {
         assertEquals("#A3E635", pm?.graphic?.hex)
         assertEquals("#365314", pm?.text?.hex)
 
-        assertEquals(
-            pm,
-            EnvironmentColors.air(EnvironmentParameter.CO2, AirQuality.MODERATE)
-        )
+        val moderate = EnvironmentColors.air(EnvironmentParameter.CO2, AirQuality.MODERATE)
+        assertEquals("#A59408", moderate?.primary?.hex)
+        assertEquals(EnvironmentColors.air(EnvironmentParameter.PM25, AirQuality.MODERATE), moderate)
         assertNull(EnvironmentColors.air(EnvironmentParameter.CO2, AirQuality.FAIR))
         assertNull(EnvironmentColors.air(EnvironmentParameter.TVOC, AirQuality.GOOD))
         assertEquals("#64748B", EnvironmentColors.thermal(ThermalSensation.UNKNOWN)?.primary?.hex)

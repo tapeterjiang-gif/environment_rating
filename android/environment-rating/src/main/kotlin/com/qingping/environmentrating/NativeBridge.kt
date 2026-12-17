@@ -5,6 +5,8 @@ internal object NativeBridge {
         System.loadLibrary("environment_rating")
     }
 
+    external fun pmPeriodValue(standard: Int, period: Int, minutes: DoubleArray, endMinute: Int): Double
+    external fun hchoPeriodValue(standard: Int, minutes: DoubleArray): Double
     external fun airRateCo2(value: Double): Int
     external fun airRatePm25(standard: Int, value: Double): Int
     external fun airRatePm10(standard: Int, value: Double): Int

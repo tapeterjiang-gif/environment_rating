@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { designAssets } from '../scripts/design-assets.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -90,4 +91,31 @@ test('Web and guide distribute the project license',async()=>{
   const license=await read('LICENSE');
   for(const path of ['web/LICENSE','site/dist/LICENSE.txt'])assert.deepEqual(await read(path),license);
   assert.equal(JSON.parse(await read('web/package.json')).license,'Apache-2.0');
+});
+
+test('reordering icons, swatches, tables or grades does not change exported resources', async () => {
+  const html = (await read('site/dist/design.html')).toString();
+  const render = page => designAssets(
+    async path => path.endsWith('design.html') ? page : (await read(path)).toString(),
+    async files => new Map(files).get('icons.json')
+  );
+  const reverse = (page, pattern) => {
+    const matches = page.match(pattern);
+    assert.ok(matches.length > 1);
+    return page.replace(pattern, () => matches.pop());
+  };
+  let page = reverse(html, /<article class="resource-card".*?<\/article>/gs);
+  page = reverse(page, /<div class="color-resource".*?<\/div>.*?<\/div>/gs);
+  page = reverse(page, /<table class="resource-table".*?<\/table>/gs);
+  page = page.replace(/<tbody>.*?<\/tbody>/gs, body =>
+    reverse(body, /<tr data-rating=".*?<\/tr>/gs));
+  const assets = await render(page.replaceAll('未知', 'Unknown'));
+  const icons = entries(await read('site/dist/downloads/icons.zip'));
+  assert.deepEqual(assets.get('icons.zip'), icons.get('icons.json'));
+  for (const file of ['colors.json', 'colors.css']) {
+    assert.deepEqual(assets.get(file), await read('site/dist/downloads/' + file));
+  }
+  await assert.rejects(render(html.replace('data-metric="humidity"', 'data-metric="temperature"')), /duplicate icon/);
+  await assert.rejects(render(html.replace('data-rating="cold"', 'data-rating="cool"')), /duplicate pmv rating/);
+  await assert.rejects(render(html.replace(/<tr data-rating="cold".*?<\/tr>/s, '')), /pmv\/cold/);
 });

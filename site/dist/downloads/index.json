@@ -1,8 +1,8 @@
 {
   "all": {
     "file": "environment-copy-all.zip",
-    "bytes": 2882528,
-    "sha256": "9302b9acb7b6ce07aeb28165f3c75c6c497e046adb25dac61920c205807158d5",
+    "bytes": 2525506,
+    "sha256": "fa76e5bd76e44b583d7fce3c6180a63e367bff53d495e03fe15c46f5d40433ff",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -78,8 +78,8 @@
   },
   "web": {
     "file": "environment-copy-web.zip",
-    "bytes": 1053628,
-    "sha256": "84d429d11edd29b11e8447d103f7b130b8d9ed3f83544e205e0bbcc52174e9e5",
+    "bytes": 696611,
+    "sha256": "71ddce32c31470f95f508502ab66e730926ddeb0eabc8543840a09a1d31ed347",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -96,8 +96,8 @@
   },
   "lvgl": {
     "file": "environment-copy-lvgl.zip",
-    "bytes": 352088,
-    "sha256": "c7dc7fdbd867a57491bee950b8108a640164e57f3c6a2230cfd823883dd297e6",
+    "bytes": 352083,
+    "sha256": "6ce394d07a0550e8b3ab9cb3877b5ef55ebcdac6326839197db1c81664e048bf",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",

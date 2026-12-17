@@ -2,7 +2,7 @@
 
 浏览器、Web Worker 和 Node.js 的 WebAssembly 封装。评级计算直接使用项目根目录的 C99 源码，与 ESP32、Linux 和 iOS 保持一致。
 
-环境参数图标使用随包发布的 Material Symbols Rounded SVG。调用 `materialIcon(parameter)` 可取得图标名称和相对于 Web 包的 SVG 地址；PM2.5 与 PM10 共用 `blur_on` 图标，并通过名称和参数识别色区分。O₃、CO、SO₂和紫外线指数也有各自的图标和固定识别色，可用 `rating.colors.parameter()` 获取。
+环境参数图标使用随包发布的 Material Symbols Rounded SVG。调用 `materialIcon(parameter)` 可取得图标名称和相对于 Web 包的 SVG 地址；PM2.5 与 PM10 共用 `blur_on` 图标，并通过名称和参数识别色区分。O₃、CO、SO₂、NO₂ 和紫外线指数也有各自的图标和固定识别色，可用 `rating.colors.parameter()` 获取。
 
 当前仓库已包含可发布的 npm 包结构和预编译文件，但尚未发布到 npm registry。在仓库内可直接导入 `web/dist/index.js`，也可以执行 `npm pack --ignore-scripts` 生成本地安装包；发布后使用下面的包名导入。
 
@@ -44,8 +44,8 @@ const euSO2 = rating.air.so2Eea(45); // 1 小时平均，μg/m³
 const chinaSO2 = rating.air.so2HjHourly(500); // 1 小时平均，μg/m³
 const usSO2 = rating.air.so2Epa(80, 100); // 1 小时与 24 小时，ppb
 const pmColors = rating.colors.air(EnvironmentParameter.pm25, pmQuality);
-// { primary: "#CA8A04", background: "#FEF9C3",
-//   graphic: "#FACC15", text: "#713F12" }
+// { primary: "#A59408", background: "#F7FBC6",
+//   graphic: "#DAD621", text: "#5B4713" }
 ```
 
 `createEnvironmentRating()` 异步加载 Wasm。应用启动时调用一次并复用返回对象即可；评级函数本身无状态。使用 CDN 或自定义静态资源目录时可传入 `wasmUrl`：
@@ -58,20 +58,45 @@ const rating = await createEnvironmentRating({
 
 缺失的空气质量参数使用 `undefined`、`null` 或直接省略。默认 PM 标准为 EEA AQI 2024，默认甲醛标准为 WHO 2010，默认湿度参考为 UBA；PMV 默认 `met=1.1`、`clo=0.7`。输入单位与完整规则见项目根目录 [README](../README.md)。
 
-室外 O₃ 另有 `o3Hj(oneHour)`（μg/m³）和各自的 `*Level` 方法；O₃ 不参与 `overall()`。EPA 可省略 1 小时值，8 小时值必须提供。O₃ 目前只提供评级和 Matter LevelValue 映射，尚未定义参数识别色。
+## 时段评级
 
-室外 CO 有 `coHj(oneHour)`、`coEpa(eightHour)` 及各自的 `*Level` 方法；也不参与 `overall()`。CO 目前只提供评级和 Matter LevelValue 映射，尚未定义参数识别色。输入的平均时间和单位见根目录 [README](../README.md#42-室外-co-单项评级)。
+`rating.period` 接收按时间从早到晚排列的分钟均值。每个位置代表已结束的一分钟，缺测用 `null` 或 `NaN` 占位。PM 用 μg/m³，甲醛用 mg/m³。`endMinute` 是当天零点至历史结束时刻的分钟数，取值 0～1439。
 
-室外 SO₂ 有 `so2Eea(oneHour)`、`so2HjHourly(oneHour)`、`so2HjDaily(twentyFourHour)`、`so2Epa(oneHour, twentyFourHour)`。EPA 的两个参数都必需；缺失或无效时返回 `unknown`。SO₂ 不参与 `overall()`，Matter 1.6 无 SO₂ 浓度测量 Cluster，本库不提供 SO₂ `LevelValue` 或颜色。分档见根目录 [README](../README.md#43-室外-so₂-单项评级)。
+```ts
+import { PMStandard, FormaldehydeStandard } from "@tapeterjiang-gif/environment-rating";
 
+// 01:15，昨天平均为 8，00:00 至 01:00 平均为 18，本小时的 15 分钟不计入已完成时段。
+const minutes = [...Array(1440).fill(8), ...Array(60).fill(18), ...Array(15).fill(120)];
+const hour = rating.period.pm25(minutes, {period: "hour", endMinute: 75});
+const day = rating.period.pm25(minutes, {period: "day", endMinute: 75});
+const nowcast = rating.period.pm25(minutes, {
+  period: "nowcast", standard: PMStandard.epaAQI2026, endMinute: 75
+});
+const hcho = rating.period.formaldehyde(Array(30).fill(0.04), FormaldehydeStandard.who2010);
+```
 
-紫外线指数独立使用 `rating.uvIndex.rate(uvi)`，输入为已测量或预报的非负 UVI，返回 `UVIndexRating`（`unknown`、`low`、`moderate`、`high`、`veryHigh`、`extreme`）。例如 `rating.uvIndex.rate(7.5)` 返回 `veryHigh`。等级按 WHO 五档，半整数向上归档；不参与 `overall()`。详见根目录 [README](../README.md#45-室外紫外线指数uvi)。
+`pm10` 与 `pm25` 的用法相同。结果为 `{value, quality}`，时段浓度保留原精度。数据不足时返回 `{value: null, quality: "unknown"}`。EEA 昨日均值仅作参考，EPA 当前评级选择 `nowcast`。甲醛默认 WHO 最近 30 分钟，GB/T 和 OEHHA 最近 60 分钟。详见[时段评级规则](../docs/rating.md#时段评级)。
 
-`rating.colors.parameter()` 返回参数的固定识别色和浅色背景；`air()`、`thermal()`、`humidity()`、`noise()`、`illuminance()` 根据对应评级结果返回状态色、标签背景、图示色和标签文字。所有颜色均为可直接用于 CSS 的大写 HEX 字符串；不支持的组合返回 `null`。完整配色见 [环境指标颜色说明](../docs/COLOR_STANDARD.md)。
+## 室外单项评级
+
+室外读数独立评级，均不参与 `rating.air.overall()`。请按[室外环境的输入要求](../README.md#4-室外环境)提供相应时间段的平均浓度。
+
+| 指标 | `rating.air` 方法 | 注意事项 |
+| --- | --- | --- |
+| O₃ | `o3Eea`、`o3Hj`、`o3Epa` | EPA 必须提供 8 小时均值，1 小时均值可选。各方法都有对应的 `*Level` 方法。 |
+| CO | `coHj`、`coEpa` | 分别使用 1 小时、8 小时均值，也提供 `*Level` 方法。 |
+| SO₂ | `so2Eea`、`so2HjHourly`、`so2HjDaily`、`so2Epa` | EPA 需要 1 小时和 24 小时均值，任一缺失或无效均返回 `unknown`。 |
+| NO₂ | `no2Eea`、`no2HjHourly`、`no2HjDaily`、`no2Epa` | EEA 和 HJ 使用 μg/m³，美国 EPA 使用 ppb。详见 [NO₂ 分档](../README.md#46-室外-no₂-单项评级)。 |
+
+紫外线指数使用 `rating.uvIndex.rate(uvi)`。输入为实测或预报的非负 UVI，按 WHO 五档评级，半整数向上取整。如 `rating.uvIndex.rate(7.5)` 返回 `UVIndexRating.veryHigh`。详见[紫外线指数](../README.md#44-室外紫外线指数uvi)。
+
+## 界面颜色
+
+`rating.colors.parameter()` 返回固定识别色和浅色背景。`air()` 支持室内和室外单项污染物，`voc()`、`thermal()`、`humidity()`、`noise()`、`illuminance()`、`index()` 分别接收对应评级，返回状态色、标签背景、图示色和标签文字色。颜色值为大写 HEX 字符串，组合不支持时返回 `null`。紫外线的分档颜色见[设计资源](../site/dist/downloads/colors.json)。完整配色见[环境指标颜色说明](../docs/COLOR_STANDARD.md)。
 
 ## 构建与测试
 
-维护者需要 Emscripten、Node.js 18 或更新版本：
+维护者需要 Emscripten 4.0.15（与 CI 保持一致）、Node.js 18 或更新版本：
 
 ```sh
 cd web
@@ -94,12 +119,6 @@ const grade = rating.outdoorIndex.rate(150, OutdoorIndexStandard.epaAQI2026);
 `outdoorIndex.rate(value, standard)` requires `hj6332026` or `epaAQI2026`. Both accept integer AQI 0–500 and return `OutdoorIndexGrade.unknown` or `grade1`…`grade6` (strings `grade-1`…`grade-6`). Fractional, malformed, nonfinite, negative, out-of-range inputs and unsupported schemes return unknown. No rounding, clamping, concentration-to-index calculation, Matter mapping or indoor aggregation occurs. Preserve any provider “Beyond AQI” status separately.
 
 Use matching copy metric IDs `aqi_hj` and `aqi_epa`. The Web value `grade-3` maps to copy ID `grade_3`; C uses ordinals 0–6. Retain source, location, update time and current/daily/forecast context. Existing EEA pollutant rating APIs are independent and remain available.
-
-## Outdoor nitrogen dioxide
-
-`rating.air.no2Eea(oneHour)` and `no2HjHourly(oneHour)` accept hourly μg/m³. `no2HjDaily(twentyFourHour)` accepts daily μg/m³. `no2Epa(oneHour)` accepts hourly ppb; daily reporting uses the daily maximum hour. EEA uses continuous upper-inclusive bands, HJ rounds to integer with ties to even, EPA truncates integer ppb. Invalid inputs return `AirQuality.unknown`. These are single-pollutant grades; they do not change indoor overall ratings or compute external AQI. Copy metric ID: `no2`. See the main README 4.6 for the full table.
-
-NO₂ design resources: `materialIcon(EnvironmentParameter.no2)` provides the bundled `directions_car` SVG. `colors.parameter(EnvironmentParameter.no2)` returns `#B4533C` with light background `#F8EAE5`. `colors.air(EnvironmentParameter.no2, quality)` returns the shared pollutant palette for all six ratings and Unknown, including status, background, graphic and label text. O₃, CO and SO₂ also use that palette. Do not pass external AQI ordinals as `AirQuality` values. Apple symbol name: `car.side.fill`.
 
 ## External AQI rating colors
 

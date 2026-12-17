@@ -1,14 +1,21 @@
 #include "air_quality_rating.h"
+#include "air_period_rating.h"
 #include "thermal_comfort.h"
 #include <cmath>
 #include "sound_light_rating.h"
 #include "environment_color.h"
+#include "environment_text.h"
 #include "uv_index_rating.h"
 #include "outdoor_index_rating.h"
 #include <cstring>
 
 int main()
 {
+    const double minutes[60] = {};
+    if (air_rate_pm25_period(AIR_PM_EEA_AQI_2024, AIR_PM_HOUR, minutes, 60, 0).quality != AIR_GOOD) return 1;
+    const char *name = env_text_get("en", "env_co2_name");
+    if (!name || std::strcmp(name, "CO₂") != 0) return 1;
+    if (air_rate_voc(100) != AIR_VOC_NORMAL) return 1;
     if (outdoor_index_rate(OUTDOOR_INDEX_EPA_AQI_2026, 150) != OUTDOOR_INDEX_GRADE_3) return 1;
     if (uv_index_rate(7.5) != UV_INDEX_VERY_HIGH) return 1;
     if (noise_rate(NOISE_SLEEP, 30) != NOISE_QUIET) return 1;

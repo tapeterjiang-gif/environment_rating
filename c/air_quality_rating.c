@@ -26,6 +26,12 @@ static int valid_value(double value)
     return isfinite(value) && value >= 0.0;
 }
 
+/* AIR_UNKNOWN is zero. Missing readings never override a valid grade. */
+static air_quality_t worse_quality(air_quality_t a, air_quality_t b)
+{
+    return a > b ? a : b;
+}
+
 /* Five boundaries separate the six ordered AirQuality grades. */
 static air_quality_t rate_by_upper(double value, const double upper[5])
 {
@@ -66,7 +72,7 @@ static air_quality_t rate_hj_integer(double value, const unsigned upper[],
 
 /* Rows: PM2.5, PM10. China/Europe store upper bounds; USA stores the
  * first concentration in each next grade after truncation.
- * Sources and product mapping: README.md (section 1.4).
+ * Sources and product mapping: README.md (section 2.4).
  */
 static const unsigned china_upper[2][5] = {
     {35, 60, 115, 150, 250},
@@ -82,7 +88,7 @@ static const double europe_upper[2][5] = {
 };
 
 /* Upper-inclusive product bands derived from 0.25, 0.5, 1, 2 and 5 times
- * each standard's reference concentration. See README.md section 1.6.
+ * each standard's reference concentration. See README.md section 2.6.
  */
 static const double hcho_upper[3][5] = {
     [AIR_HCHO_WHO_2010] = {0.025, 0.050, 0.100, 0.200, 0.500},
@@ -192,7 +198,7 @@ air_quality_t air_rate_o3_epa(double eight_hour, double one_hour)
         else if (one_hour < 0.405) one_grade = AIR_VERY_POOR;
         else one_grade = AIR_EXTREMELY_POOR;
     }
-    return eight_grade > one_grade ? eight_grade : one_grade;
+    return worse_quality(eight_grade, one_grade);
 }
 
 air_quality_t air_rate_co_hj(double one_hour)
@@ -340,7 +346,6 @@ air_quality_t air_rate_all(air_pm_std_t pm_std, air_hcho_std_t hcho_std,
                            air_param_mask_t valid_mask)
 {
     air_quality_t overall = AIR_UNKNOWN;
-    air_quality_t grade;
     if (!valid_pm_standard(pm_std) || !valid_hcho_standard(hcho_std) ||
         (valid_mask & ~AIR_MASK_ALL) != 0u) {
         return AIR_UNKNOWN;
@@ -349,22 +354,13 @@ air_quality_t air_rate_all(air_pm_std_t pm_std, air_hcho_std_t hcho_std,
         overall = air_rate_co2(co2);
     }
     if ((valid_mask & AIR_MASK_PM25) != 0u) {
-        grade = air_rate_pm25(pm_std, pm25);
-        if (grade > overall) {
-            overall = grade;
-        }
+        overall = worse_quality(overall, air_rate_pm25(pm_std, pm25));
     }
     if ((valid_mask & AIR_MASK_PM10) != 0u) {
-        grade = air_rate_pm10(pm_std, pm10);
-        if (grade > overall) {
-            overall = grade;
-        }
+        overall = worse_quality(overall, air_rate_pm10(pm_std, pm10));
     }
     if ((valid_mask & AIR_MASK_HCHO) != 0u) {
-        grade = air_rate_hcho(hcho_std, hcho);
-        if (grade > overall) {
-            overall = grade;
-        }
+        overall = worse_quality(overall, air_rate_hcho(hcho_std, hcho));
     }
     return overall;
 }

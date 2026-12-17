@@ -1,5 +1,5 @@
 import { accessSync, createReadStream } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { createServer } from "node:http";
 import { dirname, extname, resolve } from "node:path";
 import { spawn } from "node:child_process";
@@ -74,10 +74,12 @@ if (customCards.length !== 8 || customCards.some(([card]) => /<dt>|PNG|Apple SF|
 const svgBody = (markup) => markup.match(/<svg\b[^>]*>([\s\S]*?)<\/svg>/)?.[1].trim();
 const cards = [...design.matchAll(/<article class="resource-card"[^>]*>[\s\S]*?<\/article>/g)];
 if (cards.length !== 14) throw new Error("Design icon assets are incomplete");
+const publishedIcons = new Set(await readdir(resolve(root, "assets/icons"), { recursive: true }));
 const icons = new Map();
 for (const [card] of cards) {
   const [, path, name] = card.match(/data-icon-src="(assets\/icons\/(?:custom|dany2|material)\/([\w-]+)\.svg)"/) ?? [];
   if (!path) throw new Error("Missing icon source");
+  publishedIcons.delete(path.slice("assets/icons/".length));
   const canonical = await readFile(resolve(root, "../..", path), "utf8");
   if (canonical !== await read(path) || !/<(?:path|rect)\b/.test(canonical) || /<image|data:image|base64/.test(canonical)) {
     throw new Error(`Invalid or outdated icon download: ${path}`);
@@ -87,6 +89,9 @@ for (const [card] of cards) {
   icons.set(name, body);
 }
 const heroNames = ["temperature", "humidity", "air", "blur_on", "science", "noise", "light_mode", "uv-index", "so2"];
+for (const file of publishedIcons) {
+  if (file.endsWith(".svg")) throw new Error("Unreferenced guide icon: " + file);
+}
 const heroIcons = [...guide.matchAll(/<svg class="material-icon"[^>]*>[\s\S]*?<\/svg>/g)];
 if (heroIcons.length !== heroNames.length) throw new Error("Guide category icons are missing");
 for (const [index, name] of heroNames.entries()) {
@@ -122,6 +127,16 @@ for (const page of [guide, detail, design, developer, oldColors]) {
     accessSync(resolve(root, target.split(/[?#]/)[0]));
   }
 }
+// Only the design preview needs the full set of ratings.
+for (const [name, markup, expected] of [
+  ["index", guide, "guide-copy.js"], ["indicators", detail, "guide-copy.js"],
+  ["design", design, "rating-copy.js"], ["developer", developer, ""]
+]) {
+  const scripts = [...markup.matchAll(/<script src="((?:guide|rating)-copy\.js)/g)];
+  if (scripts.map(match => match[1]).join(",") !== expected) {
+    throw new Error("Unexpected copy scripts on " + name);
+  }
+}
 const manifest = JSON.parse(await read("site.webmanifest"));
 if (manifest.theme_color !== "#0564A0") throw new Error("Wrong Qingping theme color");
 for (const icon of manifest.icons ?? []) accessSync(resolve(root, icon.src));
@@ -139,6 +154,12 @@ if (!chrome) throw new Error("Chrome or Chromium is required");
 function exerciseReferences(){
   const select = document.querySelector('#demo-metric');
   if (select) {
+    const {identity} = window.ENV_PALETTE;
+    for (const swatch of document.querySelectorAll('.color-resource')) {
+      const palette = identity[swatch.dataset.metric];
+      if (!palette || swatch.querySelector('code')?.textContent !== palette.primary ||
+          swatch.querySelector('.soft-chip')?.textContent !== palette.background) return;
+    }
     const grade = document.querySelector('#demo-grade');
     const panel=document.querySelector('#metric-panel');
     const choices=panel.querySelectorAll('button');
@@ -155,14 +176,26 @@ function exerciseReferences(){
       metric.click();
       if(!panel.hidden || metric.getAttribute('aria-pressed')!=='true') return;
       const catalog = window.ENV_METRIC_COPY[document.documentElement.lang.replace('zh-CN','zh-Hans')];
+      const iconId = metric.value === 'pmv' ? 'temperature' : metric.value;
+      const source = document.querySelector('.resource-card[data-metric="' + iconId + '"] svg');
+      const current = select.querySelector('svg');
+      if (metric.value.startsWith('aqi_') ? current : !source?.isEqualNode(current)) return;
       const base = 'env_'+metric.value+'_';
       if (document.querySelector('.demo-description')?.textContent !== catalog[base+'description'] ||
           document.querySelector('.demo-interpretation')?.textContent !== catalog[base+'advice']) return;
       const options=grade.querySelectorAll('input');
       if(options.length<4 || document.querySelector('.metric-value b').textContent!==metric.querySelector("span:last-child").textContent) return;
+      const completed = document.querySelector('.demo-periods')?.textContent;
       for(const level of options) {
         level.click();
         const preview = document.querySelector('.demo-grid');
+        const periods = preview.querySelectorAll('.demo-periods > div');
+        const expectedPeriods = ['pm25','pm10'].includes(metric.value) ? 2 : metric.value === 'hcho' ? 1 : 0;
+        if (periods.length !== expectedPeriods) return;
+        if (preview.querySelector('.demo-periods')?.textContent !== completed) return;
+        for (const row of periods) {
+          if (!row.querySelector('b') || row.textContent.includes('undefined')) return;
+        }
         const bands = preview.querySelectorAll('.demo-scale i');
         if (level.value === 'unknown' ? bands.length !== 0 :
             bands.length !== options.length-1 || bands[0].offsetTop <= bands[1].offsetTop) return;
@@ -243,6 +276,14 @@ try {
       child.stdout.on("data", (chunk) => { stdout += chunk; });
       child.on("close", (code) => done({ code, stdout }));
     });
+    if (url.startsWith('indicators.html') && !url.includes('#')) {
+      const notes = [...output.stdout.matchAll(/<p class="period-note">([^<]+)<\/p>/g)].map(m => m[1]);
+      if (notes.length !== 6 || !notes[2].includes('NowCast') || !notes[3].includes('30') ||
+          notes[4] !== notes[5] || (url.includes('?lang=') && !url.includes('zh-Hant') &&
+          notes.some(note => note.includes('每到整点') || note.includes('连续测满')))) {
+        throw Error('Missing period guidance: ' + url);
+      }
+    }
     if (url.startsWith("design.html?lang=de")) includesAll(output.stdout, url, ["Die Konzentration ist derzeit hoch.", "Stärker lüften"]);
     if (url.startsWith("design.html?lang=ru")) includesAll(output.stdout, url, ["Сейчас концентрация высокая.", "Усилить вентиляцию"]);
     if (/^(design|developer)\.html/.test(url)) includesAll(output.stdout,url,['data-controls="passed"']);

@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -12,10 +12,20 @@ const outputFile = join(temporaryDirectory, "environment-rating-wasm.mjs");
 const iconSourceDirectory = join(projectDirectory, "assets", "icons", "material");
 const iconOutputDirectory = join(outputDirectory, "icons");
 const compiler = process.env.EMCC || "emcc";
+// Warn before overwriting the checked-in release with a different toolchain.
+const { emscriptenVersion } = JSON.parse(readFileSync(join(webDirectory, "package.json"), "utf8")).config;
+const version = spawnSync(compiler, ["--version"], { encoding: "utf8" }).stdout?.split("\n")[0];
+if (version && !version.split(/\s+/).includes(emscriptenVersion)) {
+  console.warn(`Web releases use Emscripten ${emscriptenVersion}. Found ${version}. Build output may differ from CI.`);
+}
 const iconFiles = readdirSync(iconSourceDirectory).filter(file => file.endsWith(".svg"));
 iconFiles.push("LICENSE");
 
 const exportedFunctions = [
+  "_malloc",
+  "_free",
+  "_air_pm_period_value",
+  "_air_hcho_period_value",
   "_air_rate_voc",
   "_air_level_voc",
   "_env_color_voc",
@@ -68,6 +78,7 @@ mkdirSync(temporaryDirectory, { recursive: true });
 
 const args = [
   join(projectDirectory, "c", "air_quality_rating.c"),
+  join(projectDirectory, "c", "air_period_rating.c"),
   join(projectDirectory, "c", "thermal_comfort.c"),
   join(projectDirectory, "c", "sound_light_rating.c"),
   join(projectDirectory, "c", "environment_color.c"),
@@ -85,7 +96,7 @@ const args = [
   "-sALLOW_MEMORY_GROWTH=0",
   "-sASSERTIONS=0",
   `-sEXPORTED_FUNCTIONS=${JSON.stringify(exportedFunctions)}`,
-  "-sEXPORTED_RUNTIME_METHODS=[]",
+  "-sEXPORTED_RUNTIME_METHODS=['HEAPF64']",
   "-sINCOMING_MODULE_JS_API=['locateFile','wasmBinary']",
   "-o",
   outputFile

@@ -9,21 +9,38 @@ const manifest = await readJSON('content/manifest.json');
 const catalogs = Object.fromEntries(await Promise.all(manifest.locales.map(async locale => [locale, await readJSON(`content/${locale}.json`)])));
 const fields = ['label', 'summary', 'detail'];
 const sameKeys = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+// Shared by the native generators and the standalone Web module.
+// Each Web locale gets a lookup table only when getText first needs it.
+function indexCopy(catalog, manifest) {
+  const result = Object.create(null);
+  for (const [id, metric] of Object.entries(catalog.metrics)) {
+    for (const field of ['name', 'description', 'advice']) result['env_' + id + '_' + field] = metric[field];
+    for (const {id: grade} of manifest.metrics[id].ratings) {
+      for (const [field, value] of Object.entries(metric.ratings[grade])) {
+        result['env_' + id + '_rating_' + grade + '_' + field] = value;
+      }
+    }
+  }
+  const separator = ['en', 'de', 'ru'].includes(catalog.locale) ? ' / ' : '、';
+  for (const [id, standard] of Object.entries(catalog.standards)) {
+    const prefix = 'env_standard_' + id + '_';
+    for (const [field, value] of Object.entries(standard)) result[prefix + field] = value;
+    const count = manifest.standards[id].organizations.length;
+    const parts = count === 1 ? [standard.organization] : standard.organization.split(separator);
+    if (parts.length !== count) throw Error('Organization mismatch: ' + catalog.locale + '/' + id);
+    parts.forEach((part, index) => { result[prefix + 'organization_' + (index + 1)] = part; });
+  }
+  return result;
+}
+
 const flat = {};
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 for (const [locale, catalog] of Object.entries(catalogs)) {
   assert(catalog.locale === locale, `Wrong locale: ${locale}`);
   assert(sameKeys(Object.keys(catalog.metrics), Object.keys(manifest.metrics)), `Incomplete metrics: ${locale}`);
-  flat[locale] = {};
   for (const [id, metric] of Object.entries(catalog.metrics)) {
     assert(/^[a-z][a-z0-9_]*$/.test(id), `Invalid metric ID: ${id}`);
     assert(sameKeys(Object.keys(metric), ['name','description','advice','ratings']), `Unexpected metric fields: ${locale}/${id}`);
-    const put = (key, value, allowEmpty = false) => {
-      assert(typeof value === 'string' && (allowEmpty || value.trim()), `Missing copy: ${locale}/${key}`);
-      assert(!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(value) && !/<\/?[a-z][^>]*>/i.test(value), `Copy must be plain text: ${key}`);
-      flat[locale][key] = value;
-    };
-    for (const field of ['name','description','advice']) put(`env_${id}_${field}`, metric[field], field === 'advice');
     const rules = manifest.metrics[id].ratings;
     assert(sameKeys(Object.keys(metric.ratings), rules.map(r => r.id)), `Incomplete ratings: ${locale}/${id}`);
     assert(new Set(rules.map(r=>r.value)).size === rules.length, `Duplicate enum values: ${id}`);
@@ -31,7 +48,6 @@ for (const [locale, catalog] of Object.entries(catalogs)) {
       assert(/^[a-z][a-z0-9_]*$/.test(rule.id), `Invalid rating ID: ${rule.id}`);
       const value = metric.ratings[rule.id];
       assert(sameKeys(Object.keys(value), fields), `Unexpected rating fields: ${id}/${rule.id}`);
-      for (const field of fields) put(`env_${id}_rating_${rule.id}_${field}`, value[field]);
     }
   }
   assert(sameKeys(Object.keys(catalog.standards || {}), Object.keys(manifest.standards || {})), `Incomplete standard copy: ${locale}`);
@@ -40,11 +56,12 @@ for (const [locale, catalog] of Object.entries(catalogs)) {
     for (const field of ['name','description','organization']) {
       const value=standard[field];
       assert(typeof value==='string' && value.trim() && !/[<>\u0000-\u001f]/u.test(value), `Invalid standard copy: ${locale}/${id}/${field}`);
-      flat[locale][`env_standard_${id}_${field}`]=value;
     }
-    const parts=manifest.standards[id].organizations.length===1 ? [standard.organization] : standard.organization.split(['en','de','ru'].includes(locale)?' / ':'、');
-    assert(parts.length===manifest.standards[id].organizations.length, `Organization mismatch: ${locale}/${id}`);
-    parts.forEach((part,index)=>{ flat[locale][`env_standard_${id}_organization_${index+1}`]=part; });
+  }
+  flat[locale] = indexCopy(catalog, manifest);
+  for (const [key, value] of Object.entries(flat[locale])) {
+    assert(typeof value === 'string' && (key.endsWith('_advice') || value.trim()), 'Missing copy: ' + locale + '/' + key);
+    assert(!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(value) && !/<\/?[a-z][^>]*>/i.test(value), 'Copy must be plain text: ' + key);
   }
 }
 const keys = Object.keys(flat.en).sort();
@@ -153,9 +170,10 @@ const data = JSON.stringify(catalogs);
 output('content/generated/web/environment-copy.mjs', `// Generated from content/*.json. No runtime dependencies.
 const catalogs = ${data};
 const manifest = ${JSON.stringify(manifest)};
-const textTable = ${JSON.stringify(flat)};
+${indexCopy.toString()}
+const textTable = new Map();
 function freeze(value) { if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); } return value; }
-freeze(catalogs); freeze(manifest); freeze(textTable);
+freeze(catalogs); freeze(manifest);
 export function resolveLocale(locale) {
   const tag=String(locale || '').replaceAll('_','-').toLowerCase();
   if (['zh','zh-cn','zh-sg','zh-hans'].includes(tag)||tag.startsWith('zh-hans-')) return 'zh-Hans';
@@ -174,7 +192,9 @@ export function getRating(locale, metric, rating) {
   return getMetric(locale,metric).ratings[found?.id ?? 'unknown'] ?? null;
 }
 export function getText(locale, key) {
-  const table=textTable[resolveLocale(locale)];
+  const language = resolveLocale(locale);
+  if (!textTable.has(language)) textTable.set(language, indexCopy(catalogs[language], manifest));
+  const table = textTable.get(language);
   return own(table,key) ? table[key] : null;
 }
 export { manifest };
@@ -257,10 +277,24 @@ if (!copyScripts.length) {
   page = page.replace(anchor, '<script src="rating-copy.js" defer></script>\n  $&');
 }
 output('site/dist/design.html',page);
-// Stable IDs are applied directly after the page's other translations.
-// Include descriptions and rating text not shown in the current static markup too.
-const copyByLocale=Object.fromEntries(manifest.locales.map(locale=>[locale,flat[locale]]));
-output('site/dist/rating-copy.js', '// Generated by scripts/generate-copy.mjs.\nwindow.ENV_METRIC_COPY = '+JSON.stringify(copyByLocale)+';\n');
+// The guide only needs text referenced by its markup. The design preview
+// also selects ratings at runtime. Full catalogs remain in platform exports.
+const guideKeys = new Set();
+for (const file of ['index.html', 'indicators.html']) {
+  const markup = await readFile(resolve(root, 'site/dist', file), 'utf8');
+  for (const [, key] of markup.matchAll(/data-copy-key="([^"]+)"/g)) {
+    assert(key in flat['zh-Hans'], 'Unknown guide copy key: ' + key);
+    guideKeys.add(key);
+  }
+}
+function siteCopy(file, include) {
+  const copy = Object.fromEntries(manifest.locales.map(locale => [
+    locale, Object.fromEntries(Object.entries(flat[locale]).filter(([key]) => include(key)))
+  ]));
+  output('site/dist/' + file, '// Generated by scripts/generate-copy.mjs.\nwindow.ENV_METRIC_COPY = ' + JSON.stringify(copy) + ';\n');
+}
+siteCopy('guide-copy.js', key => guideKeys.has(key));
+siteCopy('rating-copy.js', key => !key.endsWith('_summary'));
 
 let changed=0;
 for(const [path,value]of outputs){

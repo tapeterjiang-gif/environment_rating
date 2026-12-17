@@ -270,5 +270,61 @@
     "24 px を目安に縦横比を保ちます。内蔵アイコンは異なる場合があるため、このページと統一するには配布 SVG を使います。",
     "Mit 24 px beginnen und das Seitenverhältnis beibehalten. Für dieselbe Darstellung die SVGs herunterladen. Integrierte Symbole können abweichen.",
     "Начните с 24 px и сохраняйте пропорции SVG. Встроенные значки могут отличаться. Чтобы повторить вид страницы, используйте файлы из архива."
+  ],
+  "liveReading": [
+    "当前",
+    "目前",
+    "Now",
+    "現在",
+    "Aktuell",
+    "Сейчас"
+  ],
+  "lastHour": [
+    "上一小时",
+    "上一小時",
+    "Previous hour",
+    "前の1時間",
+    "Vorige Stunde",
+    "Прошлый час"
+  ],
+  "dayReference": [
+    "昨日均值（参考）",
+    "昨日平均（參考）",
+    "Yesterday (reference)",
+    "前日平均（参考）",
+    "Vortag (Vergleich)",
+    "Вчера (для сравнения)"
+  ],
+  "halfHour": [
+    "最近 30 分钟",
+    "最近 30 分鐘",
+    "Last 30 minutes",
+    "直近30分",
+    "Letzte 30 Minuten",
+    "Последние 30 минут"
+  ],
+  "collecting": [
+    "数据积累中",
+    "資料累積中",
+    "Collecting data",
+    "データ収集中",
+    "Daten werden gesammelt",
+    "Сбор данных"
+  ],
+  "periods": [
+    "时段评级",
+    "時段評級",
+    "Period ratings",
+    "期間別の評価",
+    "Bewertung nach Zeitraum",
+    "Оценки за период"
+  ],
+  "periodHelp": [
+    "每个指标独立传入已结束的每分钟均值，按时间从早到晚排列。缺测分钟用 NaN 占位。PM 按整点和自然日计算，EPA 可选 NowCast。甲醛按最近 30 或 60 分钟滚动计算。数据不足时显示“数据积累中”，实时数字始终按当前读数取色。",
+    "每個指標分別傳入已結束的每分鐘平均值，依時間由早到晚排列。缺測分鐘以 NaN 保留位置。PM 依整點和日曆日計算，EPA 可選 NowCast。甲醛採最近 30 或 60 分鐘的移動平均。資料不足時顯示「資料累積中」，即時數字的顏色依目前讀數決定。",
+    "Pass one average per completed minute for each metric, oldest first. Keep missing slots as NaN. PM uses completed clock hours and calendar days, with NowCast available for EPA. Formaldehyde uses the last 30 or 60 minutes. Show “Collecting data” when coverage is insufficient. Color the live reading using its own value.",
+    "各項目について、終了した1分ごとの平均値を古い順に渡し、欠測は NaN で残します。PM は正時区切りの1時間と暦日で評価し、EPA では NowCast も使えます。ホルムアルデヒドは直近30分または60分の移動平均です。データ不足時は「データ収集中」と表示し、現在値の色は現在の測定値で決めます。",
+    "Für jede Messgröße die Mittelwerte abgeschlossener Minuten in zeitlicher Reihenfolge übergeben. Fehlende Minuten als NaN belassen. Für PM zählen volle Stunden und Kalendertage, bei der EPA auch NowCast. Für Formaldehyd gelten die letzten 30 oder 60 Minuten. Bei zu wenigen Werten „Daten werden gesammelt“ anzeigen. Die Farbe des Live-Werts folgt dem aktuellen Messwert.",
+    "Передавайте средние значения за каждую полную минуту по порядку от старых к новым. Пропуски отмечайте NaN. Для PM используются полные часы и календарные сутки, для EPA также доступен NowCast. Для формальдегида берутся последние 30 или 60 минут. Если данных мало, показывайте «Сбор данных». Цвет текущего показания зависит от его значения."
   ]
 }

@@ -1,5 +1,7 @@
 #include <jni.h>
 #include <stdint.h>
+#include <math.h>
+#include "air_period_rating.h"
 
 #include "air_quality_rating.h"
 #include "environment_color.h"
@@ -25,6 +27,33 @@ static jintArray make_colors(JNIEnv *env, const env_rgb_t *colors,
     if (result == NULL) return NULL;
     (*env)->SetIntArrayRegion(env, result, 0, count, values);
     return (*env)->ExceptionCheck(env) ? NULL : result;
+}
+
+JNIEXPORT jdouble JNICALL JNI_METHOD(pmPeriodValue)(
+    JNIEnv *env, jobject object, jint standard, jint period, jdoubleArray minutes, jint end_minute)
+{
+    (void)object;
+    jsize count = (*env)->GetArrayLength(env, minutes);
+    if (count == 0) return NAN;
+    jdouble *data = (*env)->GetDoubleArrayElements(env, minutes, NULL);
+    if (!data) return NAN;
+    double value = air_pm_period_value((air_pm_std_t)standard, (air_pm_period_t)period,
+                                       data, (size_t)count, end_minute);
+    (*env)->ReleaseDoubleArrayElements(env, minutes, data, JNI_ABORT);
+    return value;
+}
+
+JNIEXPORT jdouble JNICALL JNI_METHOD(hchoPeriodValue)(
+    JNIEnv *env, jobject object, jint standard, jdoubleArray minutes)
+{
+    (void)object;
+    jsize count = (*env)->GetArrayLength(env, minutes);
+    if (count == 0) return NAN;
+    jdouble *data = (*env)->GetDoubleArrayElements(env, minutes, NULL);
+    if (!data) return NAN;
+    double value = air_hcho_period_value((air_hcho_std_t)standard, data, (size_t)count);
+    (*env)->ReleaseDoubleArrayElements(env, minutes, data, JNI_ABORT);
+    return value;
 }
 
 JNIEXPORT jint JNICALL JNI_METHOD(airRateCo2)(JNIEnv *env, jobject object,

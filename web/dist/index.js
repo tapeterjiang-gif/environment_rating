@@ -248,6 +248,43 @@ function noiseSceneValue(scene) {
         default: return -1;
     }
 }
+function createPeriodApi(native, air) {
+    const unavailable = Object.freeze({ value: null, quality: AirQuality.unknown });
+    function aggregate(minutes, limit, compute, rate) {
+        const length = minutes?.length;
+        if (!Number.isSafeInteger(length) || length <= 0)
+            return unavailable;
+        const count = Math.min(length, limit);
+        const pointer = native._malloc(count * Float64Array.BYTES_PER_ELEMENT);
+        if (!pointer)
+            return unavailable;
+        try {
+            const offset = pointer / Float64Array.BYTES_PER_ELEMENT;
+            for (let i = 0; i < count; ++i) {
+                native.HEAPF64[offset + i] = numeric(minutes[length - count + i]);
+            }
+            const value = compute(pointer, count);
+            return Number.isFinite(value) ? { value, quality: rate(value) } : unavailable;
+        }
+        finally {
+            native._free(pointer);
+        }
+    }
+    function pm(minutes, options, rate) {
+        if (!options)
+            return unavailable;
+        const { endMinute, period, standard = PMStandard.eeaAQI2024 } = options;
+        const index = ["hour", "day", "nowcast"].indexOf(period);
+        if (index < 0 || !Number.isInteger(endMinute) || endMinute < 0 || endMinute >= 1440)
+            return unavailable;
+        return aggregate(minutes, [120, 2880, 780][index], (data, count) => native._air_pm_period_value(pmStandardValue(standard), index, data, count, endMinute), value => rate(value, standard));
+    }
+    return Object.freeze({
+        pm25: (minutes, options) => pm(minutes, options, air.pm25),
+        pm10: (minutes, options) => pm(minutes, options, air.pm10),
+        formaldehyde: (minutes, standard = FormaldehydeStandard.who2010) => aggregate(minutes, 60, (data, count) => native._air_hcho_period_value(formaldehydeStandardValue(standard), data, count), value => air.formaldehyde(value, standard))
+    });
+}
 function createAirApi(native) {
     return Object.freeze({
         voc: (index) => enumValue(vocRatings, native._air_rate_voc(vocInput(index))),
@@ -393,8 +430,10 @@ export async function createEnvironmentRating(options = {}) {
             : new Uint8Array(options.wasmBinary);
     }
     const native = await createNativeModule(nativeOptions);
+    const air = createAirApi(native);
     return Object.freeze({
-        air: createAirApi(native),
+        air,
+        period: createPeriodApi(native, air),
         thermal: createThermalApi(native),
         soundLight: createSoundLightApi(native),
         uvIndex: createUVIndexApi(native),

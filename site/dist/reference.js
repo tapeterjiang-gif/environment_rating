@@ -41,8 +41,9 @@
   if(!$('#preview'))return;
   const copy=window.ENV_METRIC_COPY[lang];
   const {identity,ratings}=window.ENV_PALETTE;
-  const icons=$$('.resource-card svg');
-  const iconFor=Object.fromEntries(Object.keys(identity).map((id,i)=>[id,icons[i]]));
+  const iconFor = Object.fromEntries(
+    $$('.resource-card').map(card => [card.dataset.metric, card.querySelector('svg')])
+  );
   const local = path => path.replace('.html', '.html'+location.search);
   const link = (file,label)=>`<a href="downloads/${file}" download>${label} ↓</a>`;
   $('.design-hero .lead').textContent=t.design;
@@ -61,7 +62,7 @@
     humidity:['%RH','EPA',[20,45,55,70]],
     pm25:['μg/m³','EEA',[4,10,32,70,110,160]],
     pm10:['μg/m³','EEA',[10,30,70,150,230,300]],
-    hcho:['mg/m³','WHO · 30 min',[0.01,0.04,0.08,0.15,0.35,0.6]],
+    hcho:['mg/m³','WHO',[0.01,0.04,0.08,0.15,0.35,0.6]],
     noise:['dB(A)','WHO · 35 dB(A)',[30,40,50,60]],
     illuminance:['lx','RP-11-26',[20,80,150,300,450,600]],
     o3:['μg/m³','EEA · 1 h',[40,80,110,140,170,200]],
@@ -150,15 +151,32 @@
     const num=values[levels.indexOf(key)]?.toLocaleString(lang)??'—';
     const name=copy[base+'name'];
     const badge=`<b class="demo-label" style="background:${palette.background};color:${palette.text}">${copy[prefix+'label']}</b>`;
-    const value=`<div class="demo-number">${num} <small>${unit}</small></div>`;
+    const history = window.ENV_PERIOD_PREVIEWS[id];
+    const live = history ? `<small class="reading-time">${t.liveReading}</small>` : '';
+    const value=`<div class="demo-number"${history ? ` style="color:${palette.status}"` : ''}>${live}${num} <small>${unit}</small></div>`;
     const symbol=symbolFor(id);
     const scale=levels.map(k=>`<i class="${k===key?'selected':''}" style="background:${ratings[id][k].graphic}"></i>`).join('');
+    let periods = '';
+    if (history) {
+      const rows = Object.entries(history).map(([time, result]) => {
+        const grade = result.quality.replaceAll('-', '_');
+        const color = ratings[id][grade];
+        const label = copy[base+'rating_'+grade+'_label'];
+        const value = result.value?.toLocaleString(lang);
+        const body = result.value == null
+          ? `<span>${t.collecting}</span>`
+          : `<span>${value} ${unit}</span><b style="color:${color.text};background:${color.background}">${label}</b>`;
+        return `<div><span>${t[time]}</span>${body}</div>`;
+      });
+      periods = `<div class="demo-periods">${rows.join('')}</div>`;
+    }
     $('.demo-grid').innerHTML=`
         ${key==='unknown'?'':`<div class="demo-scale" aria-hidden="true">${scale}</div>`}
       <div class="demo-reading">
         <div class="demo-line">${symbol}<strong>${name}</strong><small>${source}</small></div>
         <div class="demo-line">${value}${badge}</div>
         <p class="demo-suggestion">${copy[prefix+'detail']}</p>
+        ${periods}
       </div>`;
   }
   function chooseMetric(id){

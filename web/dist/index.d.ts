@@ -166,6 +166,26 @@ export interface ThermalResult {
     ppd: number;
     sensation: ThermalSensation;
 }
+/** One completed minute per slot, oldest first. Retain missing slots as null or NaN. */
+export type MinuteHistory = ArrayLike<number | null | undefined>;
+export interface PMPeriodOptions {
+    /** Exclusive end of history in minutes after midnight, 0..1439 on a 24-hour clock. */
+    endMinute: number;
+    /** Previous clock hour, previous calendar day, or EPA NowCast. */
+    period: "hour" | "day" | "nowcast";
+    standard?: PMStandard;
+}
+export interface AirPeriodRating {
+    /** Unrounded concentration in the input unit. Insufficient history returns null and unknown. */
+    readonly value: number | null;
+    readonly quality: AirQuality;
+}
+export interface AirPeriodApi {
+    pm25(minutes: MinuteHistory, options: PMPeriodOptions): AirPeriodRating;
+    pm10(minutes: MinuteHistory, options: PMPeriodOptions): AirPeriodRating;
+    /** Rolling 30 minutes for WHO, 60 for GB/T or OEHHA. */
+    formaldehyde(minutes: MinuteHistory, standard?: FormaldehydeStandard): AirPeriodRating;
+}
 export interface AirRatingApi {
     voc(index: number): VocRating;
     vocLevel(index: number): ConcentrationLevel;
@@ -245,6 +265,7 @@ export interface EnvironmentColorsApi {
 }
 export interface EnvironmentRating {
     readonly air: AirRatingApi;
+    readonly period: AirPeriodApi;
     readonly thermal: ThermalComfortApi;
     readonly soundLight: SoundLightRatingApi;
     readonly uvIndex: UVIndexRatingApi;

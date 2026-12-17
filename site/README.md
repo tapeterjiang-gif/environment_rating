@@ -12,7 +12,9 @@
 
 页眉采用[青萍品牌规范](https://tapeterjiang-gif.github.io/qingping-brand/)的青萍蓝 SVG 字标（`#073B53`，宽 80 px、按原比例显示），浏览器图标采用同源约 20% 圆角的 SVG favicon。两项素材均随页面本地提供；ICO 保留为兼容回退。
 
-指标简介与分档文案来自根目录 `content/`。更新六种语言的源文件后，执行 `node scripts/generate-copy.mjs`；生成器会同步设计参考页的文案板块与 `dist/rating-copy.js`。详见[跨平台文案资源](../content/README.md)。
+指标简介与分档文案来自根目录 `content/`。更新六种语言的源文件后，执行 `node scripts/generate-copy.mjs`；生成器根据首页和指标解读页的 `data-copy-key` 生成 `dist/guide-copy.js`，同步生成设计参考页的文案板块和 `dist/rating-copy.js`。详见[跨平台文案资源](../content/README.md)。
+
+设计参考页的 PM 和甲醛时段示例在生成时调用 `web/dist` 中的实际评级接口。修改算法后先重新构建 Web 包，再生成网页。网页仍可离线打开。
 
 两页共用的六语言说明位于 `site/reference.json`，顺序为简中、繁中、英、日、德、俄。平台代码示例由开发参考生成器维护。`content/README.md` 与 `content/guides/` 保留维护流程，随完整文案包发布。更新后运行 `node scripts/generate-developer-page.mjs`；使用 `--check` 检查网页是否同步。
 
@@ -30,4 +32,4 @@
 
 评级方法页首屏的温度、相对湿度和噪声图形与设计参考使用同一套自定义 SVG；网页检查会校验首页内嵌图形与原文件一致。
 
-设计资源由 `scripts/design-assets.mjs` 读取设计参考的图标路径（data-icon-src）、配色表和 `content/manifest.json` 生成。修改表格顺序时同步核对指标和评级 ID。运行 `node scripts/package-copy.mjs` 更新 `icons.zip`、`design.zip`、`colors.json`、`colors.css` 和 `design-index.json`，再生成开发参考及资源版本号。
+设计资源由 `scripts/design-assets.mjs` 读取设计参考的图标路径（data-icon-src）、配色表和 `content/manifest.json` 生成。图标、识别色和色表用 `data-metric` 标记指标，分档行用 `data-rating` 标记等级。两者均使用清单中的 ID，调整展示顺序无需修改打包脚本。运行 `node scripts/package-copy.mjs` 更新 `icons.zip`、`design.zip`、`colors.json`、`colors.css` 和 `design-index.json`，再生成开发参考及资源版本号。

@@ -11,9 +11,6 @@ typedef struct {
 #define PALETTE(primary, background, graphic, text) \
     { RGB(primary), RGB(background), RGB(graphic), RGB(text) }
 
-static const palette_t unknown_palette =
-    PALETTE(64748B, F1F5F9, 94A3B8, 334155);
-
 static const palette_t air_palettes[] = {
     PALETTE(64748B, F1F5F9, 94A3B8, 334155), /* Unknown */
     PALETTE(16A34A, DCFCE7, 4ADE80, 14532D), /* Good */
@@ -74,80 +71,55 @@ static env_rgb_t palette_color(const palette_t *palette,
     }
 }
 
+typedef struct {
+    const char *sf_symbol;
+    const char *material_symbol;
+    env_rgb_t primary;
+    env_rgb_t background;
+} parameter_info_t;
+
+/* Public parameter IDs are stable. Unassigned and retired slots stay empty. */
+static const parameter_info_t parameters[] = {
+    [ENV_PARAM_TEMPERATURE] = { "thermometer.medium",  "device_thermostat",    RGB(F97316), RGB(FFEDD5) },
+    [ENV_PARAM_HUMIDITY]    = { "humidity.fill",       "humidity_percentage",  RGB(0891B2), RGB(CFFAFE) },
+    [ENV_PARAM_CO2]         = { "wind",                "air",                  RGB(15803D), RGB(DCFCE7) },
+    [ENV_PARAM_PM25]        = { "aqi.medium",          "blur_on",              RGB(667A83), RGB(E8EEF0) },
+    [ENV_PARAM_PM10]        = { "aqi.medium",          "blur_on",              RGB(9A7958), RGB(F1EBE4) },
+    [ENV_PARAM_HCHO]        = { "flask",               "science",              RGB(DB2777), RGB(FCE7F3) },
+    [ENV_PARAM_VOC_INDEX]   = { "speedometer",         "speed",                RGB(89941A), RGB(F1F5D5) },
+    [ENV_PARAM_NOISE]       = { "waveform",            "graphic_eq",           RGB(9333EA), RGB(F3E8FF) },
+    [ENV_PARAM_ILLUMINANCE] = { "sun.max",             "light_mode",           RGB(F2C94C), RGB(FEF9C3) },
+    [ENV_PARAM_O3]          = { "sun.haze.fill",       "dehaze",               RGB(3A6EAA), RGB(E8F1FB) },
+    [ENV_PARAM_CO]          = { "smoke.fill",          "detector_smoke",       RGB(56616D), RGB(EDF0F3) },
+    [ENV_PARAM_SO2]         = { "cloud.fog.fill",      "foggy",                RGB(9A6B0A), RGB(FAF1D8) },
+    [ENV_PARAM_UV_INDEX]    = { "sun.max.fill",        "flare",                RGB(6853BE), RGB(EEEAFB) },
+    [ENV_PARAM_NO2]         = { "car.side.fill",       "directions_car",       RGB(B4533C), RGB(F8EAE5) },
+};
+
+static const parameter_info_t *parameter_info(env_parameter_t parameter)
+{
+    if ((unsigned)parameter >= sizeof(parameters) / sizeof(parameters[0]))
+        return 0;
+    return parameters[parameter].material_symbol ? &parameters[parameter] : 0;
+}
+
 const char *env_icon_name(env_parameter_t parameter,
                           env_icon_set_t icon_set)
 {
-    static const char *const sf_symbols[] = {
-        "thermometer.medium",
-        "humidity.fill",
-        "wind",
-        "aqi.medium",
-        "aqi.medium",
-        "flask",
-        "speedometer",
-        "waveform",
-        "sun.max",
-        "sun.haze.fill",
-        "smoke.fill",
-        "cloud.fog.fill",
-        0, /* Retired parameter slot. */
-        "sun.max.fill",
-        "car.side.fill"
-    };
-    static const char *const material_symbols[] = {
-        "device_thermostat",
-        "humidity_percentage",
-        "air",
-        "blur_on",
-        "blur_on",
-        "science",
-        "speed",
-        "graphic_eq",
-        "light_mode",
-        "dehaze",
-        "detector_smoke",
-        "foggy",
-        0, /* Retired parameter slot. */
-        "flare",
-        "directions_car"
-    };
-
-    if ((int)parameter < (int)ENV_PARAM_TEMPERATURE ||
-        (int)parameter > (int)ENV_PARAM_NO2 || (int)parameter == 12)
-        return 0;
-    if (icon_set == ENV_ICON_SF_SYMBOLS)
-        return sf_symbols[(int)parameter];
-    if (icon_set == ENV_ICON_MATERIAL_SYMBOLS_ROUNDED)
-        return material_symbols[(int)parameter];
+    const parameter_info_t *info = parameter_info(parameter);
+    if (!info) return 0;
+    if (icon_set == ENV_ICON_SF_SYMBOLS) return info->sf_symbol;
+    if (icon_set == ENV_ICON_MATERIAL_SYMBOLS_ROUNDED) return info->material_symbol;
     return 0;
 }
 
 env_rgb_t env_color_parameter(env_parameter_t parameter,
                               env_color_role_t role)
 {
-    static const env_rgb_t colors[][2] = {
-        { RGB(F97316), RGB(FFEDD5) }, /* Temperature */
-        { RGB(0891B2), RGB(CFFAFE) }, /* Humidity */
-        { RGB(15803D), RGB(DCFCE7) }, /* CO2 */
-        { RGB(667A83), RGB(E8EEF0) }, /* PM2.5 */
-        { RGB(9A7958), RGB(F1EBE4) }, /* PM10 */
-        { RGB(DB2777), RGB(FCE7F3) }, /* HCHO */
-        { RGB(89941A), RGB(F1F5D5) }, /* VOC Index */
-        { RGB(9333EA), RGB(F3E8FF) }, /* Noise */
-        { RGB(F2C94C), RGB(FEF9C3) }, /* Illuminance */
-        { RGB(3A6EAA), RGB(E8F1FB) }, /* Outdoor O3 */
-        { RGB(56616D), RGB(EDF0F3) }, /* Outdoor CO */
-        { RGB(9A6B0A), RGB(FAF1D8) }, /* Outdoor SO2 */
-        { ENV_RGB_INVALID, ENV_RGB_INVALID }, /* Retired parameter slot. */
-        { RGB(6853BE), RGB(EEEAFB) }, /* UV index */
-        { RGB(B4533C), RGB(F8EAE5) } /* NO2 */
-    };
-
-    if ((int)parameter < (int)ENV_PARAM_TEMPERATURE ||
-        (int)parameter > (int)ENV_PARAM_NO2 || (int)parameter == 12)
-        return ENV_RGB_INVALID;
-    if (role == ENV_COLOR_PRIMARY || role == ENV_COLOR_BACKGROUND)
-        return colors[(int)parameter][(int)role];
+    const parameter_info_t *info = parameter_info(parameter);
+    if (!info) return ENV_RGB_INVALID;
+    if (role == ENV_COLOR_PRIMARY) return info->primary;
+    if (role == ENV_COLOR_BACKGROUND) return info->background;
     return ENV_RGB_INVALID;
 }
 
@@ -164,30 +136,26 @@ env_rgb_t env_color_air(env_parameter_t parameter,
                         air_quality_t quality,
                         env_color_role_t role)
 {
-    const palette_t *palette;
+    if ((unsigned)quality > AIR_EXTREMELY_POOR) return ENV_RGB_INVALID;
 
-    if ((int)quality < (int)AIR_UNKNOWN ||
-        (int)quality > (int)AIR_EXTREMELY_POOR)
-        return ENV_RGB_INVALID;
-
-    if (parameter == ENV_PARAM_CO2) {
-        switch (quality) {
-            case AIR_UNKNOWN: palette = &unknown_palette; break;
-            case AIR_GOOD: palette = &air_palettes[AIR_GOOD]; break;
-            case AIR_MODERATE: palette = &air_palettes[AIR_MODERATE]; break;
-            case AIR_POOR: palette = &air_palettes[AIR_POOR]; break;
-            default: return ENV_RGB_INVALID;
-        }
-    } else if (parameter == ENV_PARAM_PM25 ||
-               parameter == ENV_PARAM_PM10 ||
-               parameter == ENV_PARAM_HCHO ||
-               parameter == ENV_PARAM_O3 || parameter == ENV_PARAM_CO ||
-               parameter == ENV_PARAM_SO2 || parameter == ENV_PARAM_NO2) {
-        palette = &air_palettes[(int)quality];
-    } else {
-        return ENV_RGB_INVALID;
+    switch (parameter) {
+        case ENV_PARAM_CO2:
+            if (quality != AIR_UNKNOWN && quality != AIR_GOOD &&
+                quality != AIR_MODERATE && quality != AIR_POOR)
+                return ENV_RGB_INVALID;
+            break;
+        case ENV_PARAM_PM25:
+        case ENV_PARAM_PM10:
+        case ENV_PARAM_HCHO:
+        case ENV_PARAM_O3:
+        case ENV_PARAM_CO:
+        case ENV_PARAM_SO2:
+        case ENV_PARAM_NO2:
+            break;
+        default:
+            return ENV_RGB_INVALID;
     }
-    return palette_color(palette, role);
+    return palette_color(&air_palettes[quality], role);
 }
 
 env_rgb_t env_color_index(outdoor_index_std_t standard,
@@ -202,7 +170,7 @@ env_rgb_t env_color_index(outdoor_index_std_t standard,
         return ENV_RGB_INVALID;
     if ((int)grade < 0 || (int)grade > 6)
         return ENV_RGB_INVALID;
-    if (grade == OUTDOOR_INDEX_UNKNOWN) palette = &unknown_palette;
+    if (grade == OUTDOOR_INDEX_UNKNOWN) palette = &air_palettes[AIR_UNKNOWN];
     else if (grade == OUTDOOR_INDEX_GRADE_1) palette = &air_palettes[AIR_GOOD];
     else if (grade == OUTDOOR_INDEX_GRADE_2) palette = &aqi_yellow;
     else if (grade == OUTDOOR_INDEX_GRADE_3) palette = &air_palettes[AIR_POOR];

@@ -3,6 +3,10 @@
 #include "thermal_comfort.h"
 #include "sound_light_rating.h"
 #include "uv_index_rating.h"
+/* Keep the checks active in Release builds too. */
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include <assert.h>
 #include <stddef.h>
 #include <string.h>

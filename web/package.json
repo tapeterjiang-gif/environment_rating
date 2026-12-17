@@ -3,6 +3,9 @@
   "version": "0.58.0",
   "description": "Environment rating algorithms for browsers, Web Workers, and Node.js",
   "type": "module",
+  "config": {
+    "emscriptenVersion": "4.0.15"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

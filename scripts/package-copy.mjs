@@ -10,6 +10,7 @@ async function tree(path){
   const entries=await readdir(resolve(root,path),{withFileTypes:true});
   const files=[];
   for(const entry of entries.sort((a,b)=>a.name.localeCompare(b.name,'en'))){
+    if (entry.name.startsWith('.')) continue;
     const child=`${path}/${entry.name}`;
     if(entry.isDirectory())files.push(...await tree(child));else if(entry.isFile())files.push(child);
   }
@@ -23,6 +24,7 @@ function crc32(data){let n=0xffffffff;for(const byte of data)n=crcTable[(n^byte)
 // Standard ZIP with stored entries, fixed timestamps, sorted names and UTF-8 flags.
 // No external archiver dependency; --check produces identical bytes on CI.
 async function zip(files){
+  if (new Set(files.map(([name]) => name)).size !== files.length) throw Error('Duplicate archive entry');
   const locals=[],central=[];let offset=0;
   for(const [name,path]of files.sort(([a],[b])=>a<b?-1:a>b?1:0)){
     if(name.startsWith('/')||name.split('/').includes('..'))throw Error(`Unsafe archive path: ${name}`);

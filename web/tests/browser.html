@@ -30,7 +30,10 @@
     const indexPassed = rating.outdoorIndex.rate(150, OutdoorIndexStandard.epaAQI2026) === OutdoorIndexGrade.grade3
       && rating.outdoorIndex.rate(301, OutdoorIndexStandard.epaAQI2026) === OutdoorIndexGrade.grade6
       && rating.outdoorIndex.rate(50, OutdoorIndexStandard.hj6332026) === OutdoorIndexGrade.grade1;
-    const passed = indexPassed && rating.air.co2(1000) === AirQuality.moderate
+    const passed = indexPassed
+      && rating.period.pm25(Array(60).fill(18), {period:"hour", endMinute:60}).quality === AirQuality.moderate
+      && rating.period.formaldehyde(Array(30).fill(0.1)).value === 0.1
+      && rating.air.co2(1000) === AirQuality.moderate
       && rating.air.no2Eea(151) === AirQuality.extremelyPoor
       && rating.air.no2HjDaily(565.5) === AirQuality.extremelyPoor
       && rating.air.no2Epa(54) === AirQuality.fair

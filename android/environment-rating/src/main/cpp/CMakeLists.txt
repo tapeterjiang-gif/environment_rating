@@ -6,6 +6,7 @@ set(ENVIRONMENT_RATING_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../../../..")
 add_library(environment_rating SHARED
     environment_rating_jni.c
     "${ENVIRONMENT_RATING_ROOT}/c/air_quality_rating.c"
+    "${ENVIRONMENT_RATING_ROOT}/c/air_period_rating.c"
     "${ENVIRONMENT_RATING_ROOT}/c/thermal_comfort.c"
     "${ENVIRONMENT_RATING_ROOT}/c/sound_light_rating.c"
     "${ENVIRONMENT_RATING_ROOT}/c/environment_color.c"

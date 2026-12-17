@@ -259,6 +259,11 @@ const illuminanceRatingValues = [
 ] as const;
 
 interface NativeModule {
+  HEAPF64: Float64Array;
+  _malloc(bytes: number): number;
+  _free(pointer: number): void;
+  _air_pm_period_value(standard: number, period: number, data: number, length: number, endMinute: number): number;
+  _air_hcho_period_value(standard: number, data: number, length: number): number;
   _outdoor_index_rate(standard: number, value: number): number;
   _uv_index_rate(uvi: number): number;
   _air_rate_voc(index: number): number;
@@ -359,6 +364,30 @@ export interface ThermalResult {
   sensation: ThermalSensation;
 }
 
+/** One completed minute per slot, oldest first. Retain missing slots as null or NaN. */
+export type MinuteHistory = ArrayLike<number | null | undefined>;
+
+export interface PMPeriodOptions {
+  /** Exclusive end of history in minutes after midnight, 0..1439 on a 24-hour clock. */
+  endMinute: number;
+  /** Previous clock hour, previous calendar day, or EPA NowCast. */
+  period: "hour" | "day" | "nowcast";
+  standard?: PMStandard;
+}
+
+export interface AirPeriodRating {
+  /** Unrounded concentration in the input unit. Insufficient history returns null and unknown. */
+  readonly value: number | null;
+  readonly quality: AirQuality;
+}
+
+export interface AirPeriodApi {
+  pm25(minutes: MinuteHistory, options: PMPeriodOptions): AirPeriodRating;
+  pm10(minutes: MinuteHistory, options: PMPeriodOptions): AirPeriodRating;
+  /** Rolling 30 minutes for WHO, 60 for GB/T or OEHHA. */
+  formaldehyde(minutes: MinuteHistory, standard?: FormaldehydeStandard): AirPeriodRating;
+}
+
 export interface AirRatingApi {
   voc(index: number): VocRating;
   vocLevel(index: number): ConcentrationLevel;
@@ -451,6 +480,7 @@ export interface EnvironmentColorsApi {
 
 export interface EnvironmentRating {
   readonly air: AirRatingApi;
+  readonly period: AirPeriodApi;
   readonly thermal: ThermalComfortApi;
   readonly soundLight: SoundLightRatingApi;
   readonly uvIndex: UVIndexRatingApi;
@@ -523,6 +553,49 @@ function noiseSceneValue(scene: NoiseScene): number {
     case NoiseScene.sleep: return 1;
     default: return -1;
   }
+}
+
+function createPeriodApi(native: NativeModule, air: AirRatingApi): AirPeriodApi {
+  const unavailable = Object.freeze({ value: null, quality: AirQuality.unknown });
+
+  function aggregate(minutes: MinuteHistory, limit: number,
+                     compute: (pointer: number, count: number) => number,
+                     rate: (value: number) => AirQuality): AirPeriodRating {
+    const length = minutes?.length;
+    if (!Number.isSafeInteger(length) || length <= 0) return unavailable;
+    const count = Math.min(length, limit);
+    const pointer = native._malloc(count * Float64Array.BYTES_PER_ELEMENT);
+    if (!pointer) return unavailable;
+    try {
+      const offset = pointer / Float64Array.BYTES_PER_ELEMENT;
+      for (let i = 0; i < count; ++i) {
+        native.HEAPF64[offset + i] = numeric(minutes[length - count + i]);
+      }
+      const value = compute(pointer, count);
+      return Number.isFinite(value) ? { value, quality: rate(value) } : unavailable;
+    } finally {
+      native._free(pointer);
+    }
+  }
+
+  function pm(minutes: MinuteHistory, options: PMPeriodOptions, rate: AirRatingApi["pm25"]) {
+    if (!options) return unavailable;
+    const {endMinute, period, standard = PMStandard.eeaAQI2024} = options;
+    const index = ["hour", "day", "nowcast"].indexOf(period);
+    if (index < 0 || !Number.isInteger(endMinute) || endMinute < 0 || endMinute >= 1440) return unavailable;
+    return aggregate(minutes, [120, 2880, 780][index],
+      (data, count) => native._air_pm_period_value(pmStandardValue(standard), index, data, count, endMinute),
+      value => rate(value, standard));
+  }
+
+  return Object.freeze<AirPeriodApi>({
+    pm25: (minutes, options) => pm(minutes, options, air.pm25),
+    pm10: (minutes, options) => pm(minutes, options, air.pm10),
+    formaldehyde: (minutes, standard = FormaldehydeStandard.who2010) =>
+      aggregate(minutes, 60,
+        (data, count) => native._air_hcho_period_value(formaldehydeStandardValue(standard), data, count),
+        value => air.formaldehyde(value, standard))
+  });
 }
 
 function createAirApi(native: NativeModule): AirRatingApi {
@@ -774,8 +847,10 @@ export async function createEnvironmentRating(
   }
 
   const native = await (createNativeModule as NativeFactory)(nativeOptions);
+  const air = createAirApi(native);
   return Object.freeze({
-    air: createAirApi(native),
+    air,
+    period: createPeriodApi(native, air),
     thermal: createThermalApi(native),
     soundLight: createSoundLightApi(native),
     uvIndex: createUVIndexApi(native),

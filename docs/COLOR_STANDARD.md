@@ -11,6 +11,8 @@
 1. **参数识别色**表示“这是什么数据”，用于参数图标、名称、趋势线和图例，固定不随读数变化。
 2. **等级状态色**表示“当前处于什么区间”，用于等级标签、状态圆点、卡片边框和区间背景，随评级结果变化。
 
+**实时数字按当前有效读数取色。** 数字、相邻的等级标签和图示使用同一笔读数的分档结果，同步更新。若另有小时均值、日均值或 NowCast，分别标明统计方式并按各自的结果取色。实时读数缺失时显示未知，不沿用平均值的颜色。
+
 同一界面同时展示参数与等级时，参数名称或图标使用识别色。等级标签由状态色、标签背景和标签文字共同构成：状态色用于状态点、边框等强调位置，标签背景用于较大面积的浅色底，标签文字用于保证可读性。只有一个颜色位置时，优先显示等级状态色，并保留参数文字或图标。颜色不能作为唯一信息来源，必须同时显示文字、数值或图标。
 
 参数图标在 Apple 平台使用下表指定的 SF Symbols；Android、Web、Linux 和设备屏幕使用 Material Symbols Rounded。两套图标均着参数识别色，表示参数类型，不随评级改变。Material 图标以实际资源展示；Apple 端通过系统名称加载 SF Symbol。
@@ -205,6 +207,8 @@ WHO 同时规定基本颜色和具体 RGB 值；浅色背景、深色文字不�
 
 ## 6. 组合展示示例
 
+以 PM2.5 为例，采用 EEA 分档边界。当前读数为 120 μg/m³，实时数字显示为红色（很差，`#DC2626`）。同一时刻，若 1 小时均值为 18 μg/m³，则“1 小时平均”显示为中等（`#A59408`）。只有后者用于 EEA 小时评级。
+
 | 数据 | 参数识别部分 | 等级状态部分 | 图示色 |
 | --- | --- | --- | --- |
 | PM2.5，评级为 Fair | 图标和趋势线使用雾霾灰蓝 `#667A83` | 等级标签使用黄绿色 `#65A30D` | ![#A3E635](../assets/colors/A3E635.svg) `#A3E635` |
@@ -226,14 +230,14 @@ WHO 同时规定基本颜色和具体 RGB 值；浅色背景、深色文字不�
 `c/environment_color.h/.c` 是各平台共用的颜色数据源。颜色采用 `0x00RRGGBB`：`ENV_COLOR_PRIMARY` 表示参数识别色或状态色，`ENV_COLOR_BACKGROUND` 表示浅色背景，`ENV_COLOR_GRAPHIC` 表示图示色，`ENV_COLOR_TEXT` 表示标签文字。参数识别色只支持前两个角色；非法参数、非法角色或不支持的组合返回 `ENV_RGB_INVALID`。
 
 ```c
-air_quality_t quality = air_rate_pm25(AIR_PM_EEA_AQI_2024, pm25);
+/* 当前读数用于实时显示，小时均值用于 EEA 小时评级。 */
+air_quality_t live = air_rate_pm25(AIR_PM_EEA_AQI_2024, pm25_now);
+air_quality_t hourly = air_rate_pm25(AIR_PM_EEA_AQI_2024, pm25_hour_mean);
 
-env_rgb_t identity = env_color_parameter(ENV_PARAM_PM25,
-                                         ENV_COLOR_PRIMARY);
-env_rgb_t label = env_color_air(ENV_PARAM_PM25, quality,
-                                ENV_COLOR_PRIMARY);
-env_rgb_t graphic = env_color_air(ENV_PARAM_PM25, quality,
-                                  ENV_COLOR_GRAPHIC);
+env_rgb_t identity = env_color_parameter(ENV_PARAM_PM25, ENV_COLOR_PRIMARY);
+env_rgb_t live_color = env_color_air(ENV_PARAM_PM25, live, ENV_COLOR_PRIMARY);
+env_rgb_t live_graphic = env_color_air(ENV_PARAM_PM25, live, ENV_COLOR_GRAPHIC);
+env_rgb_t hourly_color = env_color_air(ENV_PARAM_PM25, hourly, ENV_COLOR_PRIMARY);
 ```
 
 各状态函数接收已经计算好的评级枚举，不接收原始测量值，也不重复评级阈值。`env_color_air()` 处理 CO₂、PM2.5、PM10、甲醛、O₃、CO、SO₂ 和 NO₂ 的单项 `air_quality_t`；VOC 指数使用 `env_color_voc()`；不处理整体空气质量或 Matter `LevelValue`。温度状态色应把 `thermal_rate()` 返回值传给 `env_color_thermal()`，相对湿度、噪声和照度同理。

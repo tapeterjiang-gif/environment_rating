@@ -19,9 +19,9 @@ typedef uint32_t air_param_mask_t;
  * The selection names the referenced standard, not a product region.
  * It applies only to PM; CO2 uses one common rule.
  * The caller supplies concentrations averaged using the selected standard's
- * required time basis. This library performs threshold lookup only; it does
- * not retain samples or calculate averages, NowCast, or a complete official
- * AQI. Thresholds and Matter mappings are documented in README.md section 2.4.
+ * required time basis. For clock hours, calendar days and EPA NowCast see
+ * air_period_rating.h. Neither API retains samples or computes official AQI.
+ * Thresholds and Matter mappings are documented in README.md section 2.4.
  */
 typedef enum {
     /* Europe: EEA European Air Quality Index (checked 2026-09-12).
@@ -40,7 +40,7 @@ typedef enum {
  * one reference concentration; the six Matter grades use the common product
  * multipliers 0.25, 0.5, 1, 2 and 5 documented in README.md section 2.6.
  * The caller supplies a concentration averaged over the selected standard's
- * stated time window; the library does not calculate that average.
+ * stated time window. See air_period_rating.h for rolling averages.
  */
 typedef enum {
     /* WHO Guidelines for Indoor Air Quality (2010):

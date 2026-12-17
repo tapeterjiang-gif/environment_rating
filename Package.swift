@@ -18,6 +18,7 @@ let package = Package(
             path: ".",
             sources: [
                 "c/air_quality_rating.c",
+                "c/air_period_rating.c",
                 "c/thermal_comfort.c",
                 "c/sound_light_rating.c",
                 "c/environment_color.c"

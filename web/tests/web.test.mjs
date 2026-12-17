@@ -12,6 +12,7 @@ import {
   IlluminanceRating,
   NoiseRating,
   NoiseScene,
+  OutdoorIndexStandard,
   PMStandard,
   UVIndexRating,
   ThermalSensation,
@@ -450,4 +451,74 @@ test("air Moderate uses a transition palette while native AQI retains yellow",()
   for(const parameter of [EnvironmentParameter.co2,EnvironmentParameter.pm25,EnvironmentParameter.pm10,EnvironmentParameter.formaldehyde,EnvironmentParameter.o3,EnvironmentParameter.co,EnvironmentParameter.so2,EnvironmentParameter.no2]) {
     assert.deepEqual(rating.colors.air(parameter,AirQuality.moderate),expected);
   }
+});
+
+test("WebAssembly colors agree with every published identity and supported grade", async () => {
+  const {identity, ratings} = JSON.parse(await readFile(
+    new URL("../../site/dist/downloads/colors.json", import.meta.url), "utf8"
+  ));
+  const {colors} = rating;
+  const parameter = id => ({hcho: EnvironmentParameter.formaldehyde, uv_index: EnvironmentParameter.uvIndex})[id] ?? id;
+  for (const [id, expected] of Object.entries(identity)) {
+    assert.deepEqual(colors.parameter(parameter(id)), expected, id);
+  }
+
+  const lookup = {
+    pmv: colors.thermal,
+    humidity: colors.humidity,
+    noise: colors.noise,
+    illuminance: colors.illuminance,
+    voc_index: colors.voc,
+    aqi_hj: grade => colors.index(OutdoorIndexStandard.hj6332026, grade),
+    aqi_epa: grade => colors.index(OutdoorIndexStandard.epaAQI2026, grade)
+  };
+  for (const [id, levels] of Object.entries(ratings)) {
+    if (id === "uv_index") continue; // UV colors are supplied by the design resource only.
+    const get = lookup[id] ?? (grade => colors.air(parameter(id), grade));
+    for (const [grade, {status, ...other}] of Object.entries(levels)) {
+      const key = id === "voc_index" ? grade : grade.replaceAll("_", "-");
+      assert.deepEqual(get(key), {primary: status, ...other}, id + "/" + grade);
+    }
+  }
+});
+
+test("period PM ratings use the previous clock hour and calendar day, independent of live color", () => {
+  const history = [...Array(1440).fill(8), ...Array(60).fill(18), ...Array(15).fill(120)];
+  const hour = {period: "hour", endMinute: 75};
+  assert.deepEqual(rating.period.pm25(history, hour), {value: 18, quality: AirQuality.moderate});
+  assert.deepEqual(rating.period.pm10(history, hour), {value: 18, quality: AirQuality.fair});
+  assert.deepEqual(rating.period.pm25(history, {...hour, period: "day"}), {value: 8, quality: AirQuality.fair});
+  assert.equal(rating.air.pm25(120), AirQuality.veryPoor);
+  assert.equal(rating.period.pm25(history, {...hour, standard: PMStandard.hj6332026}).quality, AirQuality.good);
+  assert.equal(rating.period.pm10(Array(60).fill(54.99), {period: "hour", endMinute: 0,
+    standard: PMStandard.epaAQI2026}).quality, AirQuality.good);
+  for (const endMinute of [-1, 1440, 0.1, 2**32, NaN, null]) {
+    assert.equal(rating.period.pm25(history, {...hour, endMinute}).value, null);
+  }
+  assert.equal(rating.period.pm25(history, {...hour, period: "nowcast"}).quality, AirQuality.unknown);
+  assert.equal(rating.period.pm10(history, {...hour, standard: "invalid"}).value, null);
+  assert.deepEqual(rating.period.pm25([120], hour), {value: null, quality: AirQuality.unknown});
+});
+
+test("EPA NowCast preserves missing hours and uses the last twelve slots only", () => {
+  const pm = values => rating.period.pm25(values.flatMap(value => Array(60).fill(value)),
+    {period: "nowcast", standard: PMStandard.epaAQI2026, endMinute: 0});
+  assert.deepEqual(pm([8, null, 18]), {value: 16, quality: AirQuality.fair});
+  assert.deepEqual(pm([8, null, NaN]), {value: null, quality: AirQuality.unknown});
+  assert.equal(pm([0, 0]).value, 0);
+  assert.equal(pm([8, 10]).value, (8 * 0.8 + 10) / 1.8);
+  assert.equal(pm([500, ...Array(12).fill(7)]).value, 7);
+});
+
+test("rolling HCHO follows the selected window and recovers when gaps leave it", () => {
+  const {formaldehyde} = rating.period;
+  const a = new Float64Array(30).fill(0.1);
+  assert.deepEqual(formaldehyde(a), {value: 0.1, quality: AirQuality.moderate});
+  assert.equal(formaldehyde(a, FormaldehydeStandard.gbt188832022).value, null);
+  assert.equal(formaldehyde([...a, ...a], FormaldehydeStandard.oehha2008).quality, AirQuality.poor);
+  for (const sample of [null, undefined, NaN, -1, "0", Infinity]) {
+    assert.equal(formaldehyde([...a, sample]).value, null);
+    assert.equal(formaldehyde([sample, ...a]).value, 0.1);
+  }
+  assert.equal(formaldehyde(Array(30).fill(0)).quality, AirQuality.good);
 });

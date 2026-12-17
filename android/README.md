@@ -37,6 +37,21 @@ val cssHex = colors?.graphic?.hex
 
 空气质量的默认标准、输入单位、无效值规则和颜色限制与根目录 [README](../README.md) 及 [环境指标颜色说明](../docs/COLOR_STANDARD.md) 一致。不支持的颜色组合返回 `null`。
 
+## 时段评级
+
+传入每个指标的分钟均值，从旧到新排列，每个位置为已结束的一分钟。缺测时保留 `Double.NaN`。`endMinute` 是报告时钟上当天零点至历史结束时刻的分钟数，范围 0～1439。
+
+```kotlin
+val pm25 = DoubleArray(60) { 18.0 }
+val hour = AirPeriodRating.pm25(pm25, PMPeriod.HOUR, endMinute = 600)
+val pm10 = DoubleArray(1440) { 35.0 }
+val day = AirPeriodRating.pm10(pm10, PMPeriod.DAY, 0, PMStandard.HJ_633_2026)
+val nowcast = AirPeriodRating.pm10(pm10, PMPeriod.NOWCAST, 0, PMStandard.EPA_AQI_2026)
+val hcho = AirPeriodRating.formaldehyde(DoubleArray(30) { 0.04 })
+```
+
+数据不足时 `value` 为 `null`，`quality` 为 `AirQuality.UNKNOWN`。PM 用 μg/m³，甲醛用 mg/m³。详见[时段评级规则](../docs/rating.md#时段评级)。
+
 ## 构建与测试
 
 构建需要 JDK 17、Android SDK 35、NDK `27.2.12479018` 和 CMake `3.22.1`。Gradle 会通过 Android SDK 使用固定版本的 NDK 和 CMake。
