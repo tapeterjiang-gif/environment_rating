@@ -65,9 +65,9 @@ EPA 与 UBA 的阈值不同，但相同提示使用相同颜色；UBA 不产生 
 | PM2.5 | ![PM2.5](../assets/icons/material/blur_on.svg) | `aqi.medium` | `blur_on` | ![#667A83](../assets/colors/667A83.svg) | 雾霾灰蓝 | `#667A83` | `#E8EEF0` |
 | PM10 | ![PM10](../assets/icons/material/blur_on.svg) | `aqi.medium` | `blur_on` | ![#9A7958](../assets/colors/9A7958.svg) | 沙尘灰棕 | `#9A7958` | `#F1EBE4` |
 | 甲醛 HCHO | ![甲醛](../assets/icons/material/science.svg) | `flask` | `science` | ![#DB2777](../assets/colors/DB2777.svg) | 警觉玫红 | `#DB2777` | `#FCE7F3` |
-| TVOC 指数 | ![TVOC 指数](../assets/icons/material/speed.svg) | `speedometer` | `speed` | ![#89941A](../assets/colors/89941A.svg) | 挥发黄绿 | `#89941A` | `#F1F5D5` |
+| VOC 指数 | ![VOC 指数](../assets/icons/material/speed.svg) | `speedometer` | `speed` | ![#89941A](../assets/colors/89941A.svg) | 挥发黄绿 | `#89941A` | `#F1F5D5` |
 
-PM2.5 与 PM10 在 Apple 端共用 `aqi.medium`，在其他平台共用 `blur_on`，通过名称和识别色区分；两种识别色采用相近的低饱和自然色系，分别联想到雾霾与沙尘。TVOC 当前只定义参数识别色，项目尚未为其定义评级状态色。
+PM2.5 与 PM10 在 Apple 端共用 `aqi.medium`，在其他平台共用 `blur_on`，通过名称和识别色区分；两种识别色采用相近的低饱和自然色系，分别联想到雾霾与沙尘。
 
 ### CO₂ 状态色
 
@@ -80,6 +80,16 @@ PM2.5 与 PM10 在 Apple 端共用 `aqi.medium`，在其他平台共用 `blur_on
 | 差 Poor | C > 2000 | ![#EA580C](../assets/colors/EA580C.svg) | `#EA580C` | `#FFEDD5` | ![#FB923C](../assets/colors/FB923C.svg) `#FB923C` | `#7C2D12` |
 
 CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景、图示色和标签文字色。
+
+### VOC 指数状态色
+
+| 状态 | 状态色 | 标签背景 | 图示色 | 标签文字 |
+| --- | --- | --- | --- | --- |
+| 正常 | `#16A34A` | `#DCFCE7` | `#4ADE80` | `#14532D` |
+| 偏高 | `#A59408` | `#F7FBC6` | `#DAD621` | `#5B4713` |
+| 高 | `#EA580C` | `#FFEDD5` | `#FB923C` | `#7C2D12` |
+| 很高 | `#DC2626` | `#FEE2E2` | `#F87171` | `#7F1D1D` |
+| 未知 | `#64748B` | `#F1F5F9` | `#94A3B8` | `#334155` |
 
 ### PM2.5 状态色
 
@@ -226,7 +236,7 @@ env_rgb_t graphic = env_color_air(ENV_PARAM_PM25, quality,
                                   ENV_COLOR_GRAPHIC);
 ```
 
-各状态函数接收已经计算好的评级枚举，不接收原始测量值，也不重复评级阈值。`env_color_air()` 处理 CO₂、PM2.5、PM10、甲醛、O₃、CO、SO₂ 和 NO₂ 的单项 `air_quality_t`；不处理整体空气质量、TVOC 指数或 Matter `LevelValue`。温度状态色应把 `thermal_rate()` 返回值传给 `env_color_thermal()`，相对湿度、噪声和照度同理。
+各状态函数接收已经计算好的评级枚举，不接收原始测量值，也不重复评级阈值。`env_color_air()` 处理 CO₂、PM2.5、PM10、甲醛、O₃、CO、SO₂ 和 NO₂ 的单项 `air_quality_t`；VOC 指数使用 `env_color_voc()`；不处理整体空气质量或 Matter `LevelValue`。温度状态色应把 `thermal_rate()` 返回值传给 `env_color_thermal()`，相对湿度、噪声和照度同理。
 
 Swift 使用 `EnvironmentColors`，返回 `RGBColor`、`ParameterColors` 或 `StateColors`；`RGBColor` 提供 `rawValue`、RGB 分量和 `hex`。Web 使用 `rating.colors`，直接返回 CSS HEX 字符串。不支持的 Swift/Web 组合返回 `nil`/`null`。
 

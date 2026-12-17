@@ -357,6 +357,10 @@
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">Калифорния OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">Калифорнийское управление по оценке опасностей для здоровья окружающей среды (OEHHA)</string>
   <string name="env_standard_oehha_hcho_2008_organization_1" formatted="false">Калифорнийское управление по оценке опасностей для здоровья окружающей среды (OEHHA)</string>
+  <string name="env_standard_sensirion_voc_description" formatted="false">За 100 Sensirion принимает типичный уровень летучих органических соединений за последние сутки. Чем выше индекс, тем выше уровень относительно этого ориентира.</string>
+  <string name="env_standard_sensirion_voc_name" formatted="false">Sensirion VOC Index</string>
+  <string name="env_standard_sensirion_voc_organization" formatted="false">Sensirion AG</string>
+  <string name="env_standard_sensirion_voc_organization_1" formatted="false">Sensirion AG</string>
   <string name="env_standard_uba_co2_2008_description" formatted="false">Для оценки вентиляции помещений UBA выделяет три диапазона концентрации CO₂ с границами 1 000 и 2 000 ppm. Им соответствуют подсказки «Норма», «Проветрить» и «Усилить вентиляцию».</string>
   <string name="env_standard_uba_co2_2008_name" formatted="false">Рекомендации UBA по уровню CO₂ в помещениях (2008)</string>
   <string name="env_standard_uba_co2_2008_organization" formatted="false">Немецкое агентство по охране окружающей среды (UBA)</string>
@@ -380,9 +384,6 @@
   <string name="env_temperature_advice" formatted="false">Если вам холодно или жарко, попробуйте одеться теплее или легче либо немного изменить настройки кондиционера или вентилятора. Подождите несколько минут. Если вам комфортно, добиваться нулевого PMV не нужно.</string>
   <string name="env_temperature_description" formatted="false">Температура показывает, насколько тёплый или холодный воздух. На ощущения также влияют влажность, движение воздуха, одежда и активность. Семь градаций теплоощущения определяются по индексу PMV с учётом этих факторов.</string>
   <string name="env_temperature_name" formatted="false">Температура</string>
-  <string name="env_tvoc_advice" formatted="false"></string>
-  <string name="env_tvoc_description" formatted="false">Индекс TVOC отслеживает изменения совокупной реакции сенсора на летучие органические соединения. Это не концентрация одного загрязнителя или прямая мера токсичности или риска для здоровья. В настоящее время этот проект отображает показания и тенденции без рейтинговых диапазонов.</string>
-  <string name="env_tvoc_name" formatted="false">Индекс TVOC</string>
   <string name="env_uv_index_advice" formatted="false">Перед выходом проверьте УФ-индекс и подготовьте головной убор, закрывающую одежду или солнцезащитный крем. На более высоких уровнях используйте тень и ограничьте пребывание в полдень. Прохладная или пасмурная погода не всегда означает низкий уровень УФ-излучения.</string>
   <string name="env_uv_index_description" formatted="false">УФ-индекс описывает потенциальную силу солнечного УФ-повреждения кожи и глаз, а не видимую освещённость. Более высокие значения требуют большего внимания к защите от солнца и тени. Отличайте текущее показание от дневного максимума.</string>
   <string name="env_uv_index_name" formatted="false">УФ-индекс</string>
@@ -404,4 +405,22 @@
   <string name="env_uv_index_rating_very_high_detail" formatted="false">Сейчас уровень УФ-излучения очень высокий. По возможности перенесите прогулку на время до или после полудня. Защитите кожу одеждой и солнцезащитным кремом.</string>
   <string name="env_uv_index_rating_very_high_label" formatted="false">Очень высокий</string>
   <string name="env_uv_index_rating_very_high_summary" formatted="false">Сейчас уровень УФ-излучения очень высокий. По возможности перенесите прогулку на время до или после полудня. Защитите кожу одеждой и солнцезащитным кремом.</string>
+  <string name="env_voc_index_advice" formatted="false">По умолчанию за 100 принят типичный уровень примерно за последние 24 часа. Даже при длительно высокой концентрации индекс может вернуться к 100. По нему нельзя судить о соблюдении нормативов.</string>
+  <string name="env_voc_index_description" formatted="false">Индекс VOC отражает изменение уровня летучих органических соединений. Приготовление еды, уборка и ароматизаторы могут повысить индекс.</string>
+  <string name="env_voc_index_name" formatted="false">Индекс VOC</string>
+  <string name="env_voc_index_rating_elevated_detail" formatted="false">Сейчас индекс повышен. Проверьте, не использовали ли недавно чистящие средства или ароматизаторы. При необходимости проветрите помещение.</string>
+  <string name="env_voc_index_rating_elevated_label" formatted="false">Повышенный</string>
+  <string name="env_voc_index_rating_elevated_summary" formatted="false">Сейчас индекс повышен.</string>
+  <string name="env_voc_index_rating_high_detail" formatted="false">Сейчас индекс высокий. Устраните возможные источники и усилите вентиляцию, если позволяет качество наружного воздуха.</string>
+  <string name="env_voc_index_rating_high_label" formatted="false">Высокий</string>
+  <string name="env_voc_index_rating_high_summary" formatted="false">Сейчас индекс высокий.</string>
+  <string name="env_voc_index_rating_normal_detail" formatted="false">Сейчас индекс в обычных пределах. Проветривайте как обычно и следите за изменениями.</string>
+  <string name="env_voc_index_rating_normal_label" formatted="false">Обычный</string>
+  <string name="env_voc_index_rating_normal_summary" formatted="false">Сейчас индекс в обычных пределах.</string>
+  <string name="env_voc_index_rating_unknown_detail" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_voc_index_rating_unknown_label" formatted="false">Неизвестно</string>
+  <string name="env_voc_index_rating_unknown_summary" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_voc_index_rating_very_high_detail" formatted="false">Сейчас индекс очень высокий. Найдите причину как можно скорее. Если позволяет наружный воздух, хорошо проветрите помещение и проследите за изменением индекса.</string>
+  <string name="env_voc_index_rating_very_high_label" formatted="false">Очень высокий</string>
+  <string name="env_voc_index_rating_very_high_summary" formatted="false">Сейчас индекс очень высокий.</string>
 </resources>

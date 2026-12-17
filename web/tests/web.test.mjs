@@ -3,6 +3,7 @@ import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import {
   AirQuality,
+  VocRating,
   ConcentrationLevel,
   EnvironmentParameter,
   FormaldehydeStandard,
@@ -19,6 +20,23 @@ import {
 } from "../dist/index.js";
 
 const rating = await createEnvironmentRating();
+
+test("VOC Index is relative, with four inclusive bands and a warm-up state", () => {
+  for (const [i,inputs] of [[0,-1,501,NaN,Infinity,1.5,2**32+1,"100",null],[1,150],[151,250],[251,400],[401,500]].entries()) {
+    for (const index of inputs) {
+      const grade = rating.air.voc(index);
+      assert.equal(grade, Object.values(VocRating)[i]);
+      assert.equal(rating.air.vocLevel(index), Object.values(ConcentrationLevel)[i]);
+      assert.equal(rating.colors.voc(grade).primary, ["#64748B","#16A34A","#A59408","#EA580C","#DC2626"][i]);
+    }
+  }
+  assert.equal(EnvironmentParameter.vocIndex, "voc_index");
+  assert.equal(materialIcon(EnvironmentParameter.vocIndex).name, "speed");
+  assert.deepEqual(rating.colors.parameter(EnvironmentParameter.vocIndex),
+    rating.colors.parameter(EnvironmentParameter.tvoc));
+  assert.equal(rating.colors.voc("invalid"), null);
+  assert.equal(rating.air.overall({voc: 500}), AirQuality.unknown);
+});
 
 test("UV index follows WHO five exposure categories", () => {
   assert.equal(rating.uvIndex.rate(0), UVIndexRating.low);

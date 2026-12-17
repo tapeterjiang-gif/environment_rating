@@ -357,6 +357,10 @@
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">カリフォルニア OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">カリフォルニア州環境健康有害性評価局（OEHHA）</string>
   <string name="env_standard_oehha_hcho_2008_organization_1" formatted="false">カリフォルニア州環境健康有害性評価局（OEHHA）</string>
+  <string name="env_standard_sensirion_voc_description" formatted="false">SensirionのVOC指数は、過去約24時間の標準的な水準を100とし、普段よりVOCが多いほど高くなります。</string>
+  <string name="env_standard_sensirion_voc_name" formatted="false">Sensirion VOC Index</string>
+  <string name="env_standard_sensirion_voc_organization" formatted="false">Sensirion AG</string>
+  <string name="env_standard_sensirion_voc_organization_1" formatted="false">Sensirion AG</string>
   <string name="env_standard_uba_co2_2008_description" formatted="false">ドイツ連邦環境庁のCO₂指針は、室内換気の状況を1000 ppmと2000 ppmで3区分に分けます。本製品は正常・換気を推奨・換気を強化と表示し、窓開けや外気導入のタイミングを考える目安にします。</string>
   <string name="env_standard_uba_co2_2008_name" formatted="false">ドイツUBA 2008 CO₂指針値</string>
   <string name="env_standard_uba_co2_2008_organization" formatted="false">ドイツ連邦環境庁（UBA）</string>
@@ -380,9 +384,6 @@
   <string name="env_temperature_advice" formatted="false">寒さや暑さを感じたら、服装、空調、扇風機を少し調整して様子を見ましょう。快適さは人それぞれなので、「中立」を目指して何度も調整する必要はありません。</string>
   <string name="env_temperature_description" formatted="false">気温は空気の暖かさや冷たさを表します。体感には湿度、気流、服装、活動量も影響します。本製品はこれらをPMVに組み合わせ、気温だけでなく7段階の温冷感を示します。</string>
   <string name="env_temperature_name" formatted="false">温度</string>
-  <string name="env_tvoc_advice" formatted="false"></string>
-  <string name="env_tvoc_description" formatted="false">TVOC指数は、複数の揮発性有機化合物に対するセンサーの総合的な応答変化を見る指標です。単一物質の濃度や毒性、健康リスクを直接示しません。本製品では現時点で評価区分を設けず、値と傾向を表示できます。</string>
-  <string name="env_tvoc_name" formatted="false">TVOC指数</string>
   <string name="env_uv_index_advice" formatted="false">外出前に紫外線指数を確認し、帽子、肌を覆う服、日焼け止めを準備しましょう。高いときは日陰を選び、正午前後の直射日光を避けてください。涼しい日や曇りでも、紫外線が低いとは限りません。</string>
   <string name="env_uv_index_description" formatted="false">紫外線指数は太陽紫外線による皮膚や目への潜在的な影響の強さを表し、可視光の照度とは異なります。高いほど日焼け対策や日陰に注意し、現在値と日最大値を区別します。</string>
   <string name="env_uv_index_name" formatted="false">紫外線指数</string>
@@ -404,4 +405,22 @@
   <string name="env_uv_index_rating_very_high_detail" formatted="false">現在、紫外線が非常に強くなっています。できれば正午前後を避けて外出し、衣服と日焼け止めで肌を守りましょう。</string>
   <string name="env_uv_index_rating_very_high_label" formatted="false">非常に高い</string>
   <string name="env_uv_index_rating_very_high_summary" formatted="false">現在、紫外線が非常に強くなっています。できれば正午前後を避けて外出し、衣服と日焼け止めで肌を守りましょう。</string>
+  <string name="env_voc_index_advice" formatted="false">既定の設定では過去約24時間の典型的な水準を100とします。高濃度が続いても100付近に戻ることがあるため、濃度基準への適合は判断できません。</string>
+  <string name="env_voc_index_description" formatted="false">VOC指数は揮発性有機化合物の最近の水準からの変化を示します。調理や掃除、芳香剤の使用で上がることがあります。</string>
+  <string name="env_voc_index_name" formatted="false">VOC指数</string>
+  <string name="env_voc_index_rating_elevated_detail" formatted="false">現在はやや高めです。洗剤や芳香剤を使ったか確認し、適宜換気しましょう。</string>
+  <string name="env_voc_index_rating_elevated_label" formatted="false">やや高い</string>
+  <string name="env_voc_index_rating_elevated_summary" formatted="false">現在はやや高めです。</string>
+  <string name="env_voc_index_rating_high_detail" formatted="false">現在は高い状態です。発生源を減らし、外気の状態がよければ換気を増やしましょう。</string>
+  <string name="env_voc_index_rating_high_label" formatted="false">高い</string>
+  <string name="env_voc_index_rating_high_summary" formatted="false">現在は高い状態です。</string>
+  <string name="env_voc_index_rating_normal_detail" formatted="false">現在は通常の範囲内です。普段の換気を続け、変化に注意しましょう。</string>
+  <string name="env_voc_index_rating_normal_label" formatted="false">通常</string>
+  <string name="env_voc_index_rating_normal_summary" formatted="false">現在は通常の範囲内です。</string>
+  <string name="env_voc_index_rating_unknown_detail" formatted="false">現在、信頼できる測定値がありません。</string>
+  <string name="env_voc_index_rating_unknown_label" formatted="false">不明</string>
+  <string name="env_voc_index_rating_unknown_summary" formatted="false">現在、信頼できる測定値がありません。</string>
+  <string name="env_voc_index_rating_very_high_detail" formatted="false">現在は非常に高い状態です。早めに発生源を調べ、外気の状態がよければ十分に換気して変化を確認しましょう。</string>
+  <string name="env_voc_index_rating_very_high_label" formatted="false">非常に高い</string>
+  <string name="env_voc_index_rating_very_high_summary" formatted="false">現在は非常に高い状態です。</string>
 </resources>

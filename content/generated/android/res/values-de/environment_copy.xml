@@ -357,6 +357,10 @@
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">Kalifornien OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">California Office of Environmental Health Hazard Assessment (OEHHA)</string>
   <string name="env_standard_oehha_hcho_2008_organization_1" formatted="false">California Office of Environmental Health Hazard Assessment (OEHHA)</string>
+  <string name="env_standard_sensirion_voc_description" formatted="false">Sensirion setzt den typischen VOC-Wert der vergangenen rund 24 Stunden auf 100. Höhere Indexwerte zeigen eine höhere Belastung im Vergleich zu diesem Referenzwert an.</string>
+  <string name="env_standard_sensirion_voc_name" formatted="false">Sensirion VOC Index</string>
+  <string name="env_standard_sensirion_voc_organization" formatted="false">Sensirion AG</string>
+  <string name="env_standard_sensirion_voc_organization_1" formatted="false">Sensirion AG</string>
   <string name="env_standard_uba_co2_2008_description" formatted="false">Das Umweltbundesamt unterscheidet anhand von 1.000 und 2.000 ppm drei Bereiche für CO₂ in Innenräumen. Dazu zeigt die Anwendung „Normal“, „Lüften“ oder „Stärker lüften“ an.</string>
   <string name="env_standard_uba_co2_2008_name" formatted="false">UBA-Leitfaden zu CO₂ in Innenräumen (2008)</string>
   <string name="env_standard_uba_co2_2008_organization" formatted="false">Umweltbundesamt (UBA)</string>
@@ -380,9 +384,6 @@
   <string name="env_temperature_advice" formatted="false">Passen Sie bei Bedarf Ihre Kleidung, die Klimaanlage oder den Ventilator etwas an und warten Sie ab. Wenn Sie sich wohlfühlen, müssen Sie keinen bestimmten PMV erreichen.</string>
   <string name="env_temperature_description" formatted="false">Die Temperatur gibt an, wie warm oder kalt die Luft ist. Wie sie sich anfühlt, hängt auch von Luftfeuchtigkeit, Luftbewegung, Kleidung und Aktivität ab. Die sieben Stufen des Wärmeempfindens beruhen auf dem PMV und berücksichtigen diese Einflüsse.</string>
   <string name="env_temperature_name" formatted="false">Temperatur</string>
-  <string name="env_tvoc_advice" formatted="false"></string>
-  <string name="env_tvoc_description" formatted="false">Der TVOC-Index verfolgt Veränderungen in der kombinierten Reaktion eines Sensors auf flüchtige organische Verbindungen. Dabei handelt es sich nicht um die Konzentration eines Schadstoffs oder um ein direktes Maß für die Toxizität oder das Gesundheitsrisiko. Dieses Projekt zeigt derzeit Messwerte und Trends ohne Bewertungsbänder an.</string>
-  <string name="env_tvoc_name" formatted="false">TVOC-Index</string>
   <string name="env_uv_index_advice" formatted="false">Überprüfen Sie den UV-Index, bevor Sie losfahren, und bereiten Sie einen Hut, bedeckende Kleidung oder Sonnenschutzmittel vor. Verwenden Sie bei höheren Lichtverhältnissen Schatten und begrenzen Sie die Mittagsbelastung. Kühles oder bewölktes Wetter bedeutet nicht immer niedrige UV-Strahlung.</string>
   <string name="env_uv_index_description" formatted="false">Der UV-Index beschreibt die potenzielle Stärke solarer UV-Schäden an Haut und Augen, nicht jedoch die sichtbare Beleuchtungsstärke. Höhere Werte erfordern eine stärkere Beachtung von Sonnenschutz und Beschattung. Unterscheiden Sie einen aktuellen Messwert vom Tagesmaximum.</string>
   <string name="env_uv_index_name" formatted="false">UV-Index</string>
@@ -404,4 +405,22 @@
   <string name="env_uv_index_rating_very_high_detail" formatted="false">Die UV-Strahlung ist derzeit sehr hoch. Planen Sie Aktivitäten im Freien möglichst außerhalb der Mittagszeit. Schützen Sie Ihre Haut mit Kleidung und Sonnencreme.</string>
   <string name="env_uv_index_rating_very_high_label" formatted="false">Sehr hoch</string>
   <string name="env_uv_index_rating_very_high_summary" formatted="false">Die UV-Strahlung ist derzeit sehr hoch. Planen Sie Aktivitäten im Freien möglichst außerhalb der Mittagszeit. Schützen Sie Ihre Haut mit Kleidung und Sonnencreme.</string>
+  <string name="env_voc_index_advice" formatted="false">Der typische Wert der letzten rund 24 Stunden entspricht standardmäßig 100. Selbst bei anhaltend hoher Belastung kann der Index auf 100 zurückkehren. Die Einhaltung von Grenzwerten lässt sich daraus nicht ableiten.</string>
+  <string name="env_voc_index_description" formatted="false">Der VOC-Index zeigt Veränderungen bei flüchtigen organischen Verbindungen. Kochen, Putzen und Duftstoffe können den Wert erhöhen.</string>
+  <string name="env_voc_index_name" formatted="false">VOC-Index</string>
+  <string name="env_voc_index_rating_elevated_detail" formatted="false">Der Index ist derzeit erhöht. Prüfen Sie, ob Reinigungs- oder Duftmittel im Einsatz waren, und lüften Sie bei Bedarf.</string>
+  <string name="env_voc_index_rating_elevated_label" formatted="false">Erhöht</string>
+  <string name="env_voc_index_rating_elevated_summary" formatted="false">Der Index ist derzeit erhöht.</string>
+  <string name="env_voc_index_rating_high_detail" formatted="false">Der Index ist derzeit hoch. Reduzieren Sie mögliche Quellen und lüften Sie stärker, wenn die Außenluft es zulässt.</string>
+  <string name="env_voc_index_rating_high_label" formatted="false">Hoch</string>
+  <string name="env_voc_index_rating_high_summary" formatted="false">Der Index ist derzeit hoch.</string>
+  <string name="env_voc_index_rating_normal_detail" formatted="false">Der Index liegt derzeit im üblichen Bereich. Lüften Sie wie gewohnt und achten Sie auf Änderungen.</string>
+  <string name="env_voc_index_rating_normal_label" formatted="false">Normal</string>
+  <string name="env_voc_index_rating_normal_summary" formatted="false">Der Index liegt derzeit im üblichen Bereich.</string>
+  <string name="env_voc_index_rating_unknown_detail" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_voc_index_rating_unknown_label" formatted="false">Unbekannt</string>
+  <string name="env_voc_index_rating_unknown_summary" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_voc_index_rating_very_high_detail" formatted="false">Der Index ist aktuell sehr hoch. Suchen Sie rasch nach der Ursache, lüften Sie bei geeigneter Außenluft gründlich und beobachten Sie den Verlauf.</string>
+  <string name="env_voc_index_rating_very_high_label" formatted="false">Sehr hoch</string>
+  <string name="env_voc_index_rating_very_high_summary" formatted="false">Der Index ist aktuell sehr hoch.</string>
 </resources>

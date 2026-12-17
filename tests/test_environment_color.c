@@ -22,7 +22,8 @@ static void test_parameter_colors(void)
           UINT32_C(0x667A83));
     CHECK(env_color_parameter(ENV_PARAM_PM10, ENV_COLOR_PRIMARY) ==
           UINT32_C(0x9A7958));
-    CHECK(env_color_parameter(ENV_PARAM_TVOC, ENV_COLOR_PRIMARY) ==
+    CHECK(ENV_PARAM_VOC_INDEX == ENV_PARAM_TVOC);
+    CHECK(env_color_parameter(ENV_PARAM_VOC_INDEX, ENV_COLOR_PRIMARY) ==
           UINT32_C(0x89941A));
     CHECK(env_color_parameter(ENV_PARAM_ILLUMINANCE, ENV_COLOR_BACKGROUND) ==
           UINT32_C(0xFEF9C3));
@@ -136,6 +137,8 @@ static void test_other_state_colors(void)
 
 int main(void)
 {
+    CHECK(env_color_voc(AIR_VOC_ELEVATED, ENV_COLOR_PRIMARY) == 0xA59408);
+    CHECK(env_color_voc((air_voc_rating_t)5, ENV_COLOR_PRIMARY) == ENV_RGB_INVALID);
     int q, role, standard;
     CHECK(env_color_parameter((env_parameter_t)12,ENV_COLOR_PRIMARY)==ENV_RGB_INVALID);
     CHECK(env_icon_name((env_parameter_t)12,ENV_ICON_MATERIAL_SYMBOLS_ROUNDED)==NULL);

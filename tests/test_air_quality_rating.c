@@ -393,6 +393,12 @@ static void test_no2(void)
 
 int main(void)
 {
+    const int indices[] = {-1, 0, 1, 150, 151, 250, 251, 400, 401, 500, 501};
+    const int grades[] = {0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 0};
+    for (unsigned i = 0; i < sizeof(indices)/sizeof(indices[0]); ++i) {
+        CHECK((int)air_rate_voc(indices[i]) == grades[i]);
+        CHECK((int)air_level_voc(indices[i]) == grades[i]);
+    }
     /* Bind public names to distinct reference outcomes independently of
      * the positional tables above; catch accidental enum/table reordering.
      */

@@ -55,6 +55,7 @@
 
   // Representative readings in grade order, with the applicable scheme shown.
   const samples={
+    voc_index:['','Sensirion',[100,200,320,450]],
     co2:['ppm','UBA',[650,1200,2400]],
     pmv:['PMV','ISO 7730',[-3,-2,-1,0,1,2,3]],
     humidity:['%RH','EPA',[20,45,55,70]],
@@ -75,20 +76,23 @@
     <div class="preview-top">
       <h2>${t.preview}</h2>
       <div class="metric-picker">
-        <button id="demo-metric" type="button" aria-expanded="false" aria-controls="metric-panel">
-          <span>${t.metric}</span><span class="metric-value"></span>
+        <button id="demo-metric" type="button" aria-expanded="false" aria-controls="metric-panel" aria-labelledby="metric-title metric-current">
+          <span id="metric-title" hidden>${t.metric}</span><span id="metric-current" class="metric-value"></span>
         </button>
         <div id="metric-panel" hidden></div>
       </div>
     </div>
     <div class="grade-picker">
-      <span id="grade-title">${t.grade}</span>
+      <span id="grade-title" hidden>${t.grade}</span>
       <div id="demo-grade" role="radiogroup" aria-labelledby="grade-title"></div>
     </div>
-    <div class="demo-grid" aria-live="polite"></div><p class="demo-rule">${t.rule}</p>`;
+    <div class="demo-content">
+      <div class="demo-grid" aria-live="polite"></div>
+      <div class="demo-copy"><p class="demo-description"></p><p class="demo-interpretation"></p></div>
+    </div>`;
   const metric=$('#demo-metric'), grade=$('#demo-grade');
   const categories=[
-    ['pmv','humidity'], ['co2','pm25','pm10','hcho'], ['noise','illuminance'],
+    ['pmv','humidity'], ['co2','pm25','pm10','hcho','voc_index'], ['noise','illuminance'],
     ['o3','co','so2','no2','uv_index','aqi_hj','aqi_epa']
   ];
   const panel=$('#metric-panel'), picker=$('.metric-picker');
@@ -149,13 +153,18 @@
     const value=`<div class="demo-number">${num} <small>${unit}</small></div>`;
     const symbol=symbolFor(id);
     const scale=levels.map(k=>`<i class="${k===key?'selected':''}" style="background:${ratings[id][k].graphic}"></i>`).join('');
-    $('.demo-grid').innerHTML=`<div><small>${t.compact}</small><div class="demo-line">${symbol}${value}</div></div>
-      <div><small>${t.standard}</small><div class="demo-line">${symbol}${name}</div>${value}${badge}</div>
-      <div><small>${t.detail} · ${source}</small><div class="demo-line">${symbol}${name}</div><div class="demo-line">${value}${badge}</div>
-      ${key==='unknown'?'':`<div class="demo-scale" aria-hidden="true">${scale}</div>`}<p>${copy[prefix+'detail']}</p></div>`;
+    $('.demo-grid').innerHTML=`
+        ${key==='unknown'?'':`<div class="demo-scale" aria-hidden="true">${scale}</div>`}
+      <div class="demo-reading">
+        <div class="demo-line">${symbol}<strong>${name}</strong><small>${source}</small></div>
+        <div class="demo-line">${value}${badge}</div>
+        <p class="demo-suggestion">${copy[prefix+'detail']}</p>
+      </div>`;
   }
   function chooseMetric(id){
     metric.value=id;
+    $('.demo-description').textContent=copy['env_'+id+'_description'];
+    $('.demo-interpretation').textContent=copy['env_'+id+'_advice'];
     $('.metric-value').innerHTML=symbolFor(id)+`<b>${copy['env_'+id+'_name']}</b>`;
     for(const choice of choices)choice.setAttribute('aria-pressed',String(choice.value===id));
     const levels=keys(id);

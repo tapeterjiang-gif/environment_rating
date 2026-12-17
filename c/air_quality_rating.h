@@ -90,6 +90,21 @@ typedef enum {
     AIR_LEVEL_CRITICAL = 4
 } air_level_t;
 
+/* Sensirion VOC Index, default tuning. Relative to the recent baseline,
+ * not a concentration or part of air_rate_all. Index 0 means warm-up.
+ * Upper bounds 150, 250, 400 and 500 are inclusive. */
+typedef enum {
+    AIR_VOC_UNKNOWN = 0,
+    AIR_VOC_NORMAL = 1,
+    AIR_VOC_ELEVATED = 2,
+    AIR_VOC_HIGH = 3,
+    AIR_VOC_VERY_HIGH = 4
+} air_voc_rating_t;
+
+air_voc_rating_t air_rate_voc(int voc_index);
+/* Product mapping only. Never publish the index as a TVOC concentration. */
+air_level_t air_level_voc(int voc_index);
+
 /* Units: CO2 in ppm; PM in ug/m3; HCHO in mg/m3. Outdoor O3 and CO
  * units are documented beside their separate declarations below.
  * Inputs are measurement results already averaged or otherwise processed by

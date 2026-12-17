@@ -239,11 +239,37 @@
         }
       }
     },
-    "tvoc": {
-      "name": "TVOC-Index",
-      "description": "Der TVOC-Index verfolgt Veränderungen in der kombinierten Reaktion eines Sensors auf flüchtige organische Verbindungen. Dabei handelt es sich nicht um die Konzentration eines Schadstoffs oder um ein direktes Maß für die Toxizität oder das Gesundheitsrisiko. Dieses Projekt zeigt derzeit Messwerte und Trends ohne Bewertungsbänder an.",
-      "advice": "",
-      "ratings": {}
+    "voc_index": {
+      "name": "VOC-Index",
+      "description": "Der VOC-Index zeigt Veränderungen bei flüchtigen organischen Verbindungen. Kochen, Putzen und Duftstoffe können den Wert erhöhen.",
+      "advice": "Der typische Wert der letzten rund 24 Stunden entspricht standardmäßig 100. Selbst bei anhaltend hoher Belastung kann der Index auf 100 zurückkehren. Die Einhaltung von Grenzwerten lässt sich daraus nicht ableiten.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "normal": {
+          "label": "Normal",
+          "summary": "Der Index liegt derzeit im üblichen Bereich.",
+          "detail": "Der Index liegt derzeit im üblichen Bereich. Lüften Sie wie gewohnt und achten Sie auf Änderungen."
+        },
+        "elevated": {
+          "label": "Erhöht",
+          "summary": "Der Index ist derzeit erhöht.",
+          "detail": "Der Index ist derzeit erhöht. Prüfen Sie, ob Reinigungs- oder Duftmittel im Einsatz waren, und lüften Sie bei Bedarf."
+        },
+        "high": {
+          "label": "Hoch",
+          "summary": "Der Index ist derzeit hoch.",
+          "detail": "Der Index ist derzeit hoch. Reduzieren Sie mögliche Quellen und lüften Sie stärker, wenn die Außenluft es zulässt."
+        },
+        "very_high": {
+          "label": "Sehr hoch",
+          "summary": "Der Index ist aktuell sehr hoch.",
+          "detail": "Der Index ist aktuell sehr hoch. Suchen Sie rasch nach der Ursache, lüften Sie bei geeigneter Außenluft gründlich und beobachten Sie den Verlauf."
+        }
+      }
     },
     "noise": {
       "name": "Lärm",
@@ -679,6 +705,11 @@
       "name": "Globaler solarer UV-Index der WHO",
       "description": "Der WHO Global Solar UV Index-Leitfaden verwendet fünf Expositionsstufen, um mögliche Auswirkungen auf Haut und Augen zu erläutern und Hinweise zum Sonnenschutz zu geben. Das Projekt übernimmt diese Ebenen und die RGB-Farben der WHO. Überprüfen Sie, ob die Messwerte den aktuellen Index oder das Tagesmaximum anzeigen. Der UV-Index unterscheidet sich von der Beleuchtungsstärke.",
       "organization": "Weltgesundheitsorganisation (WHO)"
+    },
+    "sensirion_voc": {
+      "name": "Sensirion VOC Index",
+      "description": "Sensirion setzt den typischen VOC-Wert der vergangenen rund 24 Stunden auf 100. Höhere Indexwerte zeigen eine höhere Belastung im Vergleich zu diesem Referenzwert an.",
+      "organization": "Sensirion AG"
     }
   }
 }

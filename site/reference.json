@@ -1,19 +1,19 @@
 {
   "design": [
-    "用图标识别指标，用标签说明当前状态。切换示例，看看同一笔读数在设备、列表和详情页中如何呈现。",
-    "用圖示辨識指標，用標籤說明目前狀態。切換範例，看看同一筆讀數在裝置、列表與詳細頁中的呈現方式。",
-    "Use icons to identify metrics and labels to explain their current state. Compare a single reading on a device, in a list and in a detail view.",
-    "アイコンで項目を、ラベルで現在の状態を伝えます。同じ測定値を機器、一覧、詳細画面で見比べてみましょう。",
-    "Symbole kennzeichnen Messgrößen, Beschriftungen erklären den aktuellen Zustand. Vergleichen Sie denselben Wert auf dem Gerät, in der Liste und in der Detailansicht.",
-    "Значок обозначает показатель, а подпись поясняет его состояние. Сравните одно измерение на экране устройства, в списке и на странице подробностей."
+    "切换指标和等级，预览读数、配色和建议。",
+    "切換指標和等級，預覽讀數、配色與建議。",
+    "Select a metric and rating to preview the reading, colors and advice.",
+    "項目と評価を切り替えて、測定値、配色、アドバイスを確認できます。",
+    "Wählen Sie Messgröße und Stufe, um Messwert, Farben und Hinweise zu sehen.",
+    "Выберите показатель и уровень, чтобы увидеть значение, цвета и рекомендации."
   ],
   "preview": [
-    "读数展示示例",
-    "讀數顯示範例",
+    "读数示例",
+    "讀數範例",
     "Reading preview",
     "表示例",
-    "Anzeigebeispiele",
-    "Примеры отображения"
+    "Messwertvorschau",
+    "Пример показания"
   ],
   "metric": [
     "指标",
@@ -24,44 +24,12 @@
     "Показатель"
   ],
   "grade": [
-    "示例等级",
-    "範例等級",
-    "Example rating",
-    "評価の例",
-    "Beispielstufe",
-    "Пример оценки"
-  ],
-  "compact": [
-    "紧凑 · 设备",
-    "精簡 · 裝置",
-    "Compact · Device",
-    "コンパクト · 機器",
-    "Kompakt · Gerät",
-    "Кратко · Устройство"
-  ],
-  "standard": [
-    "标准 · 列表",
-    "標準 · 列表",
-    "Standard · List",
-    "標準 · 一覧",
-    "Standard · Liste",
-    "Обычно · Список"
-  ],
-  "detail": [
-    "详细 · 指标页",
-    "詳細 · 指標頁",
-    "Detailed · Metric page",
-    "詳細 · 項目ページ",
-    "Details · Messgröße",
-    "Подробно · Показатель"
-  ],
-  "rule": [
-    "图标搭配名称或单位，识别色保持固定。等级变化时，更新标签、分档图示和建议。始终用文字说明状态，缺少可信读数时显示“未知”。",
-    "圖示搭配名稱或單位，識別色保持固定。等級變化時，更新標籤、分級圖示與建議。用文字說明狀態，缺乏可信讀數時顯示「未知」。",
-    "Pair each icon with a name or unit. Keep its color constant and update the label, scale and advice together. Include a text label even when using color. Show “Unknown” without a reliable reading.",
-    "アイコンには名称や単位を添え、識別色は固定します。評価に合わせてラベル、目盛り、アドバイスを更新し、色だけに頼らず文字でも伝えます。信頼できる値がない場合は「不明」と表示します。",
-    "Kombinieren Sie Symbole mit Namen oder Einheiten. Die Kennfarbe bleibt gleich. Aktualisieren Sie Text, Skala und Hinweis gemeinsam. Fehlt ein verlässlicher Wert, zeigen Sie „Unbekannt“ an.",
-    "Дополняйте значок названием или единицей измерения. Сохраняйте цвет показателя, меняйте подпись, шкалу и совет вместе. Не полагайтесь только на цвет. Без достоверных данных показывайте «Неизвестно»."
+    "等级",
+    "等級",
+    "Rating",
+    "評価",
+    "Stufe",
+    "Уровень"
   ],
   "downloadIcons": [
     "下载全部图标（SVG）",

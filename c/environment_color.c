@@ -132,7 +132,7 @@ env_rgb_t env_color_parameter(env_parameter_t parameter,
         { RGB(667A83), RGB(E8EEF0) }, /* PM2.5 */
         { RGB(9A7958), RGB(F1EBE4) }, /* PM10 */
         { RGB(DB2777), RGB(FCE7F3) }, /* HCHO */
-        { RGB(89941A), RGB(F1F5D5) }, /* tVOC */
+        { RGB(89941A), RGB(F1F5D5) }, /* VOC Index */
         { RGB(9333EA), RGB(F3E8FF) }, /* Noise */
         { RGB(F2C94C), RGB(FEF9C3) }, /* Illuminance */
         { RGB(3A6EAA), RGB(E8F1FB) }, /* Outdoor O3 */
@@ -149,6 +149,15 @@ env_rgb_t env_color_parameter(env_parameter_t parameter,
     if (role == ENV_COLOR_PRIMARY || role == ENV_COLOR_BACKGROUND)
         return colors[(int)parameter][(int)role];
     return ENV_RGB_INVALID;
+}
+
+env_rgb_t env_color_voc(air_voc_rating_t rating, env_color_role_t role)
+{
+    static const air_quality_t colors[] = {
+        AIR_UNKNOWN, AIR_GOOD, AIR_MODERATE, AIR_POOR, AIR_VERY_POOR
+    };
+    if ((unsigned)rating > AIR_VOC_VERY_HIGH) return ENV_RGB_INVALID;
+    return palette_color(&air_palettes[colors[rating]], role);
 }
 
 env_rgb_t env_color_air(env_parameter_t parameter,

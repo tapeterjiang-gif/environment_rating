@@ -239,11 +239,37 @@
         }
       }
     },
-    "tvoc": {
-      "name": "TVOC Index",
-      "description": "The TVOC index tracks changes in a sensor’s combined response to volatile organic compounds. It is not the concentration of one pollutant or a direct measure of toxicity or health risk. This project currently displays readings and trends without rating bands.",
-      "advice": "",
-      "ratings": {}
+    "voc_index": {
+      "name": "VOC Index",
+      "description": "The VOC Index tracks changes in volatile organic compounds relative to recent conditions. Cooking, cleaning and fragrances can raise the reading.",
+      "advice": "The default algorithm sets the typical level over roughly 24 hours to 100. Even with sustained high concentrations, the index may return to 100. It cannot establish compliance with concentration limits.",
+      "ratings": {
+        "unknown": {
+          "label": "Unknown",
+          "summary": "No reliable reading is available.",
+          "detail": "No reliable reading is available."
+        },
+        "normal": {
+          "label": "Normal",
+          "summary": "The current index is within the usual range.",
+          "detail": "The current index is within the usual range. Keep up regular ventilation and watch for changes."
+        },
+        "elevated": {
+          "label": "Elevated",
+          "summary": "The index is currently elevated.",
+          "detail": "The index is currently elevated. Check for recent use of cleaners or fragrances and air the room if appropriate."
+        },
+        "high": {
+          "label": "High",
+          "summary": "The index is currently high.",
+          "detail": "The index is currently high. Reduce likely sources and increase ventilation if outdoor air permits."
+        },
+        "very_high": {
+          "label": "Very high",
+          "summary": "The index is very high right now.",
+          "detail": "The index is very high right now. Check for sources promptly, ventilate thoroughly if conditions allow and watch for a drop."
+        }
+      }
     },
     "noise": {
       "name": "Noise",
@@ -679,6 +705,11 @@
       "name": "WHO Global Solar UV Index",
       "description": "The WHO Global Solar UV Index guide uses five exposure levels to explain potential effects on skin and eyes and guide sun protection. The project adopts these levels and WHO’s RGB colors. Check whether readings show the current index or daily maximum; UV Index differs from illuminance.",
       "organization": "World Health Organization (WHO)"
+    },
+    "sensirion_voc": {
+      "name": "Sensirion VOC Index",
+      "description": "Sensirion assigns an index of 100 to the typical VOC level over the past 24 hours or so. Higher readings indicate higher levels relative to that baseline.",
+      "organization": "Sensirion AG"
     }
   }
 }

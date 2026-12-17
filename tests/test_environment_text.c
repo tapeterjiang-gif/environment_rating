@@ -28,7 +28,7 @@ int main(void)
     assert(strcmp(env_text_rating_id("uv_index", UV_INDEX_EXTREME), "extreme") == 0);
     assert(strcmp(env_text_get_rating("en", "co2", AIR_MODERATE, "label"), "Ventilate") == 0);
     assert(strcmp(env_text_get_rating("en", "co2", -99, "label"), "Unknown") == 0);
-    assert(env_text_get_rating("en", "tvoc", 1, "label") == NULL);
+    assert(strcmp(env_text_get_rating("en", "voc_index", 1, "label"), "Normal") == 0);
     assert(env_text_get_rating("en", "temperature", 1, "label") == NULL);
     assert(env_text_get_rating("en", "co2", AIR_GOOD, "invalid") == NULL);
     assert(env_text_get_rating("en", NULL, AIR_GOOD, "label") == NULL);

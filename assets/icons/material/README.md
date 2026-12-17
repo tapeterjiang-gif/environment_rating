@@ -9,7 +9,7 @@ The line icons used in the guide use Google Material Symbols Rounded, unfilled, 
 | CO₂ | `air` | `air.svg` |
 | PM2.5 / PM10 | `blur_on` | `blur_on.svg` |
 | Formaldehyde | `science` | `science.svg` |
-| TVOC index | `speed` | `speed.svg` |
+| VOC Index | `speed` | `speed.svg` |
 | Noise | `graphic_eq` | `graphic_eq.svg` |
 | Illuminance | `light_mode` | `light_mode.svg` |
 | Outdoor O₃ | `dehaze` | `dehaze.svg` |

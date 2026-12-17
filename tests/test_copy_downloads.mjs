@@ -77,6 +77,11 @@ test('design downloads match the SVG masters, six catalogs and published colors'
   for(const [id,metric] of Object.entries(manifest.metrics)){
     assert.deepEqual(Object.keys(ratings[id]??{}).sort(),metric.ratings.map(r=>r.id).sort());
   }
+  assert.equal(identity.voc_index.primary, '#89941A');
+  assert.equal(mapping.voc_index, 'icons/material/speed.svg');
+  for (const [voc,air] of Object.entries({normal:'good', elevated:'moderate', high:'poor', very_high:'very_poor'})) {
+    assert.deepEqual(ratings.voc_index[voc],ratings.pm25[air]);
+  }
   assert.equal(ratings.co2.moderate.status,'#A59408');
   assert.ok(design.get('colors.css').toString().includes('--env-co2-moderate-status: #A59408'));
 });

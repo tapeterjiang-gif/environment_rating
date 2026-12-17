@@ -105,6 +105,26 @@ static air_quality_t rate_pm(air_pm_std_t standard, double value,
     }
 }
 
+air_voc_rating_t air_rate_voc(int voc_index)
+{
+    if (voc_index < 1 || voc_index > 500) return AIR_VOC_UNKNOWN;
+    if (voc_index <= 150) return AIR_VOC_NORMAL;
+    if (voc_index <= 250) return AIR_VOC_ELEVATED;
+    if (voc_index <= 400) return AIR_VOC_HIGH;
+    return AIR_VOC_VERY_HIGH;
+}
+
+air_level_t air_level_voc(int voc_index)
+{
+    switch (air_rate_voc(voc_index)) {
+        case AIR_VOC_NORMAL: return AIR_LEVEL_LOW;
+        case AIR_VOC_ELEVATED: return AIR_LEVEL_MEDIUM;
+        case AIR_VOC_HIGH: return AIR_LEVEL_HIGH;
+        case AIR_VOC_VERY_HIGH: return AIR_LEVEL_CRITICAL;
+        default: return AIR_LEVEL_UNKNOWN;
+    }
+}
+
 air_quality_t air_rate_co2(double co2)
 {
     if (!valid_value(co2)) {

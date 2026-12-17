@@ -357,6 +357,10 @@
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">California OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">California Office of Environmental Health Hazard Assessment (OEHHA)</string>
   <string name="env_standard_oehha_hcho_2008_organization_1" formatted="false">California Office of Environmental Health Hazard Assessment (OEHHA)</string>
+  <string name="env_standard_sensirion_voc_description" formatted="false">Sensirion assigns an index of 100 to the typical VOC level over the past 24 hours or so. Higher readings indicate higher levels relative to that baseline.</string>
+  <string name="env_standard_sensirion_voc_name" formatted="false">Sensirion VOC Index</string>
+  <string name="env_standard_sensirion_voc_organization" formatted="false">Sensirion AG</string>
+  <string name="env_standard_sensirion_voc_organization_1" formatted="false">Sensirion AG</string>
   <string name="env_standard_uba_co2_2008_description" formatted="false">The German Environment Agency’s CO₂ guidance uses 1000 and 2000 ppm to divide indoor ventilation conditions into three ranges. The project presents these as Normal, Ventilate, and Increase Ventilation, helping you decide when to open windows or introduce more fresh air.</string>
   <string name="env_standard_uba_co2_2008_name" formatted="false">German UBA 2008 CO₂ guidance</string>
   <string name="env_standard_uba_co2_2008_organization" formatted="false">German Environment Agency (UBA)</string>
@@ -380,9 +384,6 @@
   <string name="env_temperature_advice" formatted="false">If you feel cold or warm, try a small change to clothing, air conditioning, or a fan, then give it time. Comfort varies, so there is no need to keep adjusting just to reach Neutral.</string>
   <string name="env_temperature_description" formatted="false">Temperature describes how warm or cold the air is. Humidity, air movement, clothing, and activity also affect how it feels. The project combines these conditions in PMV to describe seven thermal sensations; it does not rate air temperature alone.</string>
   <string name="env_temperature_name" formatted="false">Temperature</string>
-  <string name="env_tvoc_advice" formatted="false"></string>
-  <string name="env_tvoc_description" formatted="false">The TVOC index tracks changes in a sensor’s combined response to volatile organic compounds. It is not the concentration of one pollutant or a direct measure of toxicity or health risk. This project currently displays readings and trends without rating bands.</string>
-  <string name="env_tvoc_name" formatted="false">TVOC Index</string>
   <string name="env_uv_index_advice" formatted="false">Check the UV Index before heading out and prepare a hat, covering clothing, or sunscreen. At higher levels, use shade and limit midday exposure. Cool or cloudy weather does not always mean low UV.</string>
   <string name="env_uv_index_description" formatted="false">The UV Index describes the potential strength of solar UV damage to skin and eyes, not visible illuminance. Higher values call for greater attention to sun protection and shade. Distinguish a current reading from the daily maximum.</string>
   <string name="env_uv_index_name" formatted="false">UV Index</string>
@@ -404,4 +405,22 @@
   <string name="env_uv_index_rating_very_high_detail" formatted="false">UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out.</string>
   <string name="env_uv_index_rating_very_high_label" formatted="false">Very high</string>
   <string name="env_uv_index_rating_very_high_summary" formatted="false">UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out.</string>
+  <string name="env_voc_index_advice" formatted="false">The default algorithm sets the typical level over roughly 24 hours to 100. Even with sustained high concentrations, the index may return to 100. It cannot establish compliance with concentration limits.</string>
+  <string name="env_voc_index_description" formatted="false">The VOC Index tracks changes in volatile organic compounds relative to recent conditions. Cooking, cleaning and fragrances can raise the reading.</string>
+  <string name="env_voc_index_name" formatted="false">VOC Index</string>
+  <string name="env_voc_index_rating_elevated_detail" formatted="false">The index is currently elevated. Check for recent use of cleaners or fragrances and air the room if appropriate.</string>
+  <string name="env_voc_index_rating_elevated_label" formatted="false">Elevated</string>
+  <string name="env_voc_index_rating_elevated_summary" formatted="false">The index is currently elevated.</string>
+  <string name="env_voc_index_rating_high_detail" formatted="false">The index is currently high. Reduce likely sources and increase ventilation if outdoor air permits.</string>
+  <string name="env_voc_index_rating_high_label" formatted="false">High</string>
+  <string name="env_voc_index_rating_high_summary" formatted="false">The index is currently high.</string>
+  <string name="env_voc_index_rating_normal_detail" formatted="false">The current index is within the usual range. Keep up regular ventilation and watch for changes.</string>
+  <string name="env_voc_index_rating_normal_label" formatted="false">Normal</string>
+  <string name="env_voc_index_rating_normal_summary" formatted="false">The current index is within the usual range.</string>
+  <string name="env_voc_index_rating_unknown_detail" formatted="false">No reliable reading is available.</string>
+  <string name="env_voc_index_rating_unknown_label" formatted="false">Unknown</string>
+  <string name="env_voc_index_rating_unknown_summary" formatted="false">No reliable reading is available.</string>
+  <string name="env_voc_index_rating_very_high_detail" formatted="false">The index is very high right now. Check for sources promptly, ventilate thoroughly if conditions allow and watch for a drop.</string>
+  <string name="env_voc_index_rating_very_high_label" formatted="false">Very high</string>
+  <string name="env_voc_index_rating_very_high_summary" formatted="false">The index is very high right now.</string>
 </resources>

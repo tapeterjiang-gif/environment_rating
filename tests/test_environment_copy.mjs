@@ -49,7 +49,7 @@ test('locale aliases, invalid input and algorithm enum mapping',()=>{
   assert.equal(getRating('en','co2',3).label,'Ventilate');
   assert.equal(getRating('en','co2',2).label,'Unknown');
   assert.equal(getRating('en','pmv',5).label,'Slightly warm');
-  assert.equal(getRating('en','tvoc',0),null);
+  assert.equal(getRating('en','voc_index',4).label,'Very high');
   assert.equal(getRating('en','temperature',0),null);
   assert.equal(getRating('en','pm25',NaN).label,'Unknown');
   assert.equal(getRating('en','pm25','bad_key').label,'Unknown');

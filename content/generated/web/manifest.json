@@ -240,10 +240,36 @@
         }
       ]
     },
-    "tvoc": {
+    "voc_index": {
       "group": "air",
-      "enumType": null,
-      "ratings": []
+      "enumType": "air_voc_rating_t",
+      "ratings": [
+        {
+          "id": "unknown",
+          "enum": "AIR_VOC_UNKNOWN",
+          "value": 0
+        },
+        {
+          "id": "normal",
+          "enum": "AIR_VOC_NORMAL",
+          "value": 1
+        },
+        {
+          "id": "elevated",
+          "enum": "AIR_VOC_ELEVATED",
+          "value": 2
+        },
+        {
+          "id": "high",
+          "enum": "AIR_VOC_HIGH",
+          "value": 3
+        },
+        {
+          "id": "very_high",
+          "enum": "AIR_VOC_VERY_HIGH",
+          "value": 4
+        }
+      ]
     },
     "noise": {
       "group": "sound_light",
@@ -746,6 +772,16 @@
         {
           "name": "世界卫生组织（WHO）",
           "url": "https://www.who.int/"
+        }
+      ]
+    },
+    "sensirion_voc": {
+      "group": "air",
+      "url": "https://sensirion.com/media/documents/ACD82D45/6294DFC0/Info_Note_Integration_VOC_NOx_Sensor.pdf",
+      "organizations": [
+        {
+          "name": "Sensirion AG",
+          "url": "https://sensirion.com/"
         }
       ]
     }

@@ -16,6 +16,9 @@ const iconFiles = readdirSync(iconSourceDirectory).filter(file => file.endsWith(
 iconFiles.push("LICENSE");
 
 const exportedFunctions = [
+  "_air_rate_voc",
+  "_air_level_voc",
+  "_env_color_voc",
   "_air_level_co2",
   "_air_level_pm25",
   "_air_level_pm10",

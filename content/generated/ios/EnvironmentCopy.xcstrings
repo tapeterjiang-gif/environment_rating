@@ -14241,6 +14241,166 @@
         }
       }
     },
+    "env_standard_sensirion_voc_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC 指数以 100 代表过去约 24 小时的典型水平。读数高于 100，说明当前空气中的挥发性有机物比平常多。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC 指數以 100 代表過去約 24 小時的典型水準。讀數高於 100，表示目前空氣中的揮發性有機物比平常多。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion assigns an index of 100 to the typical VOC level over the past 24 hours or so. Higher readings indicate higher levels relative to that baseline."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SensirionのVOC指数は、過去約24時間の標準的な水準を100とし、普段よりVOCが多いほど高くなります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion setzt den typischen VOC-Wert der vergangenen rund 24 Stunden auf 100. Höhere Indexwerte zeigen eine höhere Belastung im Vergleich zu diesem Referenzwert an."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За 100 Sensirion принимает типичный уровень летучих органических соединений за последние сутки. Чем выше индекс, тем выше уровень относительно этого ориентира."
+          }
+        }
+      }
+    },
+    "env_standard_sensirion_voc_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion VOC Index"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion VOC Index"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion VOC Index"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion VOC Index"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion VOC Index"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion VOC Index"
+          }
+        }
+      }
+    },
+    "env_standard_sensirion_voc_organization": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        }
+      }
+    },
+    "env_standard_sensirion_voc_organization_1": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensirion AG"
+          }
+        }
+      }
+    },
     "env_standard_uba_co2_2008_description": {
       "localizations": {
         "zh-Hans": {
@@ -15161,126 +15321,6 @@
         }
       }
     },
-    "env_tvoc_advice": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ""
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ""
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ""
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ""
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ""
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ""
-          }
-        }
-      }
-    },
-    "env_tvoc_description": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TVOC 指数用于观察传感器对多种挥发性有机物的综合响应变化。它不是单一污染物浓度，也不能直接等同于毒性或健康风险。本项目目前不为 TVOC 指数分档，可显示读数与趋势。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TVOC 指數用於觀察感測器對多種揮發性有機物的綜合反應變化。它不是單一污染物濃度，也不能直接等同毒性或健康風險。本專案目前不為 TVOC 指數分檔，可顯示讀數與趨勢。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The TVOC index tracks changes in a sensor’s combined response to volatile organic compounds. It is not the concentration of one pollutant or a direct measure of toxicity or health risk. This project currently displays readings and trends without rating bands."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TVOC指数は、複数の揮発性有機化合物に対するセンサーの総合的な応答変化を見る指標です。単一物質の濃度や毒性、健康リスクを直接示しません。本製品では現時点で評価区分を設けず、値と傾向を表示できます。"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der TVOC-Index verfolgt Veränderungen in der kombinierten Reaktion eines Sensors auf flüchtige organische Verbindungen. Dabei handelt es sich nicht um die Konzentration eines Schadstoffs oder um ein direktes Maß für die Toxizität oder das Gesundheitsrisiko. Dieses Projekt zeigt derzeit Messwerte und Trends ohne Bewertungsbänder an."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Индекс TVOC отслеживает изменения совокупной реакции сенсора на летучие органические соединения. Это не концентрация одного загрязнителя или прямая мера токсичности или риска для здоровья. В настоящее время этот проект отображает показания и тенденции без рейтинговых диапазонов."
-          }
-        }
-      }
-    },
-    "env_tvoc_name": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TVOC 指数"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TVOC 指數"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TVOC Index"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TVOC指数"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TVOC-Index"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Индекс TVOC"
-          }
-        }
-      }
-    },
     "env_uv_index_advice": {
       "localizations": {
         "zh-Hans": {
@@ -16117,6 +16157,726 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сейчас уровень УФ-излучения очень высокий. По возможности перенесите прогулку на время до или после полудня. Защитите кожу одеждой и солнцезащитным кремом."
+          }
+        }
+      }
+    },
+    "env_voc_index_advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认算法将过去约 24 小时的典型水平记为 100。即使背景浓度持续偏高，指数也可能回到 100 附近，因此不能据此判断浓度是否达标。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "預設演算法將過去約 24 小時的典型水準設為 100。即使背景濃度持續偏高，指數也可能回到 100 附近，因此無法據此判斷濃度是否達標。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The default algorithm sets the typical level over roughly 24 hours to 100. Even with sustained high concentrations, the index may return to 100. It cannot establish compliance with concentration limits."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "既定の設定では過去約24時間の典型的な水準を100とします。高濃度が続いても100付近に戻ることがあるため、濃度基準への適合は判断できません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der typische Wert der letzten rund 24 Stunden entspricht standardmäßig 100. Selbst bei anhaltend hoher Belastung kann der Index auf 100 zurückkehren. Die Einhaltung von Grenzwerten lässt sich daraus nicht ableiten."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По умолчанию за 100 принят типичный уровень примерно за последние 24 часа. Даже при длительно высокой концентрации индекс может вернуться к 100. По нему нельзя судить о соблюдении нормативов."
+          }
+        }
+      }
+    },
+    "env_voc_index_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC 指数反映挥发性有机物相对近期水平的变化。烹饪、清洁和使用香氛都可能使读数升高。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC 指數反映揮發性有機物相對近期水準的變化。烹飪、清潔和使用香氛都可能使讀數升高。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The VOC Index tracks changes in volatile organic compounds relative to recent conditions. Cooking, cleaning and fragrances can raise the reading."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC指数は揮発性有機化合物の最近の水準からの変化を示します。調理や掃除、芳香剤の使用で上がることがあります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der VOC-Index zeigt Veränderungen bei flüchtigen organischen Verbindungen. Kochen, Putzen und Duftstoffe können den Wert erhöhen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Индекс VOC отражает изменение уровня летучих органических соединений. Приготовление еды, уборка и ароматизаторы могут повысить индекс."
+          }
+        }
+      }
+    },
+    "env_voc_index_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC 指数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC 指數"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC Index"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC指数"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC-Index"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Индекс VOC"
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_elevated_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前指数偏高，看看是否刚用过清洁剂或香氛，适当通风。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前指數偏高，看看是否剛用過清潔劑或香氛，適度通風。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The index is currently elevated. Check for recent use of cleaners or fragrances and air the room if appropriate."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在はやや高めです。洗剤や芳香剤を使ったか確認し、適宜換気しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Index ist derzeit erhöht. Prüfen Sie, ob Reinigungs- oder Duftmittel im Einsatz waren, und lüften Sie bei Bedarf."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас индекс повышен. Проверьте, не использовали ли недавно чистящие средства или ароматизаторы. При необходимости проветрите помещение."
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_elevated_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偏高"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偏高"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elevated"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "やや高い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erhöht"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повышенный"
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_elevated_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前指数偏高，看看是否刚用过清洁剂或香氛，适当通风。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前指數偏高，看看是否剛用過清潔劑或香氛，適度通風。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The index is currently elevated."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在はやや高めです。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Index ist derzeit erhöht."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас индекс повышен."
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_high_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前指数较高，建议排查挥发源，室外空气适宜时加强通风。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前指數較高，建議排查揮發源，室外空氣適宜時加強通風。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The index is currently high. Reduce likely sources and increase ventilation if outdoor air permits."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は高い状態です。発生源を減らし、外気の状態がよければ換気を増やしましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Index ist derzeit hoch. Reduzieren Sie mögliche Quellen und lüften Sie stärker, wenn die Außenluft es zulässt."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас индекс высокий. Устраните возможные источники и усилите вентиляцию, если позволяет качество наружного воздуха."
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_high_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoch"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высокий"
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_high_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前指数较高，建议排查挥发源，室外空气适宜时加强通风。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前指數較高，建議排查揮發源，室外空氣適宜時加強通風。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The index is currently high."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は高い状態です。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Index ist derzeit hoch."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас индекс высокий."
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_normal_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前指数处于常见范围，保持日常通风并留意变化。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前指數在常見範圍內，維持日常通風並留意變化。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current index is within the usual range. Keep up regular ventilation and watch for changes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は通常の範囲内です。普段の換気を続け、変化に注意しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Index liegt derzeit im üblichen Bereich. Lüften Sie wie gewohnt und achten Sie auf Änderungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас индекс в обычных пределах. Проветривайте как обычно и следите за изменениями."
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_normal_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通常"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычный"
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_normal_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前指数处于常见范围，保持日常通风并留意变化。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前指數在常見範圍內，維持日常通風並留意變化。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current index is within the usual range."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は通常の範囲内です。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Index liegt derzeit im üblichen Bereich."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас индекс в обычных пределах."
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_unknown_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前暂无可信读数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有可信的讀數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reliable reading is available."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、信頼できる測定値がありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es liegen keine verlässlichen Messwerte vor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достоверных показаний нет."
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_unknown_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизвестно"
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_unknown_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前暂无可信读数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有可信的讀數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reliable reading is available."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、信頼できる測定値がありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es liegen keine verlässlichen Messwerte vor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достоверных показаний нет."
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_very_high_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前指数很高，请尽快查找并减少挥发源。室外条件允许时充分通风，观察指数是否回落。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前指數很高，請儘快找出並減少揮發源。室外條件允許時充分通風，觀察指數是否回落。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The index is very high right now. Check for sources promptly, ventilate thoroughly if conditions allow and watch for a drop."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は非常に高い状態です。早めに発生源を調べ、外気の状態がよければ十分に換気して変化を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Index ist aktuell sehr hoch. Suchen Sie rasch nach der Ursache, lüften Sie bei geeigneter Außenluft gründlich und beobachten Sie den Verlauf."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас индекс очень высокий. Найдите причину как можно скорее. Если позволяет наружный воздух, хорошо проветрите помещение и проследите за изменением индекса."
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_very_high_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "很高"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "很高"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very high"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非常に高い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehr hoch"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очень высокий"
+          }
+        }
+      }
+    },
+    "env_voc_index_rating_very_high_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前指数很高，请尽快查找并减少挥发源。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前指數很高，請儘快找出並減少揮發源。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The index is very high right now."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は非常に高い状態です。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Index ist aktuell sehr hoch."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас индекс очень высокий."
           }
         }
       }

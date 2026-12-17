@@ -2,6 +2,18 @@
 // @ts-expect-error The Emscripten module has no generated TypeScript declaration.
 import createNativeModule from "../dist/environment-rating-wasm.mjs";
 
+export const VocRating = {
+  unknown: "unknown", normal: "normal", elevated: "elevated",
+  high: "high", veryHigh: "very_high"
+} as const;
+export type VocRating = typeof VocRating[keyof typeof VocRating];
+const vocRatings = Object.values(VocRating);
+
+// Reject invalid JS values before WebAssembly converts them to int32.
+function vocInput(value: number): number {
+  return Number.isInteger(value) && value >= 1 && value <= 500 ? value : 0;
+}
+
 export const AirQuality = {
   unknown: "unknown",
   good: "good",
@@ -127,6 +139,7 @@ export const EnvironmentParameter = {
   pm25: "pm25",
   pm10: "pm10",
   formaldehyde: "formaldehyde",
+  vocIndex: "voc_index",
   tvoc: "tvoc",
   noise: "noise",
   illuminance: "illuminance",
@@ -147,6 +160,7 @@ const materialIconNames: Readonly<Record<EnvironmentParameter, string>> =
     [EnvironmentParameter.pm25]: "blur_on",
     [EnvironmentParameter.pm10]: "blur_on",
     [EnvironmentParameter.formaldehyde]: "science",
+    [EnvironmentParameter.vocIndex]: "speed",
     [EnvironmentParameter.tvoc]: "speed",
     [EnvironmentParameter.noise]: "graphic_eq",
     [EnvironmentParameter.illuminance]: "light_mode",
@@ -247,6 +261,9 @@ const illuminanceRatingValues = [
 interface NativeModule {
   _outdoor_index_rate(standard: number, value: number): number;
   _uv_index_rate(uvi: number): number;
+  _air_rate_voc(index: number): number;
+  _air_level_voc(index: number): number;
+  _env_color_voc(grade: number, role: number): number;
   _air_level_co2(value: number): number;
   _air_level_pm25(standard: number, value: number): number;
   _air_level_pm10(standard: number, value: number): number;
@@ -343,6 +360,8 @@ export interface ThermalResult {
 }
 
 export interface AirRatingApi {
+  voc(index: number): VocRating;
+  vocLevel(index: number): ConcentrationLevel;
   co2(ppm: number): AirQuality;
   pm25(concentration: number, standard?: PMStandard): AirQuality;
   pm10(concentration: number, standard?: PMStandard): AirQuality;
@@ -420,6 +439,7 @@ export interface StateColors {
 
 export interface EnvironmentColorsApi {
   parameter(parameter: EnvironmentParameter): ParameterColors | null;
+  voc(grade: VocRating): StateColors | null;
   air(parameter: AirColorParameter, quality: AirQuality): StateColors | null;
   /** Product palette for the selected external index scheme and native ordinal. */
   index(standard: OutdoorIndexStandard, grade: OutdoorIndexGrade): StateColors | null;
@@ -458,6 +478,7 @@ function environmentParameterValue(parameter: EnvironmentParameter): number {
     case EnvironmentParameter.pm25: return 3;
     case EnvironmentParameter.pm10: return 4;
     case EnvironmentParameter.formaldehyde: return 5;
+    case EnvironmentParameter.vocIndex:
     case EnvironmentParameter.tvoc: return 6;
     case EnvironmentParameter.noise: return 7;
     case EnvironmentParameter.illuminance: return 8;
@@ -506,6 +527,8 @@ function noiseSceneValue(scene: NoiseScene): number {
 
 function createAirApi(native: NativeModule): AirRatingApi {
   return Object.freeze({
+    voc: (index: number) => enumValue(vocRatings, native._air_rate_voc(vocInput(index))),
+    vocLevel: (index: number) => enumValue(concentrationLevelValues, native._air_level_voc(vocInput(index))),
     co2: (ppm: number) =>
       enumValue(airQualityValues, native._air_rate_co2(numeric(ppm))),
     pm25: (concentration: number, standard = PMStandard.eeaAQI2024) =>
@@ -702,6 +725,9 @@ function createColorsApi(native: NativeModule): EnvironmentColorsApi {
         (role) => native._env_color_parameter(parameterValue, role)
       );
     },
+    voc: (grade: VocRating) => stateColors(
+      (role) => native._env_color_voc(valueIndex(vocRatings, grade), role)
+    ),
     air: (parameter: AirColorParameter, quality: AirQuality) => {
       const parameterValue = environmentParameterValue(parameter);
       const qualityValue = valueIndex(airQualityValues, quality);

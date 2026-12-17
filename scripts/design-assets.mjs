@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 export async function designAssets(read, zip) {
   const page = await read('site/dist/design.html');
   const manifest = JSON.parse(await read('content/manifest.json'));
-  const names = ['temperature','humidity','co2','pm25','pm10','hcho','tvoc','noise','illuminance','o3','co','so2','no2','uv_index'];
+  const names = ['temperature','humidity','co2','pm25','pm10','hcho','voc_index','noise','illuminance','o3','co','so2','no2','uv_index'];
   const files = [...page.matchAll(/data-icon-src="(assets\/icons\/[^"]+\.svg)"/g)].map(m=>m[1]);
   const tones = [...page.matchAll(/class="color-resource" style="--tone:(#\w+);--soft-tone:(#\w+)"/g)];
   if (files.length !== names.length || tones.length !== 14) throw Error('Check design asset mapping');
@@ -18,7 +18,7 @@ export async function designAssets(read, zip) {
     identity[id]=add(id,{primary,background});
     iconMap[id]=files[i].replace('assets/','');
   });
-  const groups = ['aqi_hj','pmv','humidity','co2','pm25','noise','illuminance','uv_index'];
+  const groups = ['aqi_hj','pmv','humidity','co2','pm25','voc_index','noise','illuminance','uv_index'];
   const tables = [...page.matchAll(/<table class="resource-table">([\s\S]*?)<\/table>/g)];
   if (tables.length !== groups.length) throw Error('Unexpected palette count');
   for (const [i,id] of groups.entries()) {

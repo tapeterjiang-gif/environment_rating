@@ -37,7 +37,7 @@ if (guide.includes('href="#standards">评级依据</a>')) {
   throw new Error("The guide navigation still links to standards");
 }
 const navigation = (page) => [...page.matchAll(/<div class="nav-links">([\s\S]*?)<\/div>/g)][0]?.[1].replace(/ aria-current="page"/g, "");
-if ((guide.match(/class="standard-metrics"/g) ?? []).length !== 14) throw new Error("A standard lacks metric associations");
+if ((guide.match(/class="standard-metrics"/g) ?? []).length !== 15) throw new Error("A standard lacks metric associations");
 const footer = (page) => page.match(/<footer class="page-footer">[\s\S]*?<\/footer>/)?.[0];
 const sharedNavigation = '<a href="index.html">评级方法</a><a href="indicators.html">指标解读</a><a href="design.html">设计参考</a><a href="developer.html">开发参考</a>';
 for (const [name, page] of [["guide", guide], ["detail", detail], ["design", design], ["developer", developer]]) {
@@ -53,7 +53,7 @@ if ([...guide.matchAll(/<span class="standard-org">([\s\S]*?)<\/span>/g)].some((
 
 includesAll(detail, "indicators.html", [
   "环境指标解读", "id=\"thermal\"", "id=\"air\"", "id=\"sound-light\"", "id=\"outdoor\"",
-  "PMV 七点冷热感", "相对湿度三档提示", "CO₂ 三档通风提示", "照度六档活动提示",
+  "PMV 七点冷热感", "相对湿度三档提示", "CO₂ 三档通风提示", "id=\"voc-index\"", "1–150", "151–250", "251–400", "401–500", "照度六档活动提示",
   "WHO 紫外线指数五档图示",
   "id=\"uv-index\""
 ]);
@@ -142,7 +142,7 @@ function exerciseReferences(){
     const grade = document.querySelector('#demo-grade');
     const panel=document.querySelector('#metric-panel');
     const choices=panel.querySelectorAll('button');
-    if(choices.length!==15 || grade.querySelector(':checked')?.value!=='moderate' || panel.querySelectorAll('[role=group]').length!==4) return;
+    if(choices.length!==16 || grade.querySelector(':checked')?.value!=='moderate' || panel.querySelectorAll('[role=group]').length!==4) return;
     select.click();
     if(panel.hidden || document.activeElement.value!=='co2') return;
     document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
@@ -154,12 +154,20 @@ function exerciseReferences(){
       if(panel.hidden || panel.scrollWidth>panel.clientWidth+1) return;
       metric.click();
       if(!panel.hidden || metric.getAttribute('aria-pressed')!=='true') return;
+      const catalog = window.ENV_METRIC_COPY[document.documentElement.lang.replace('zh-CN','zh-Hans')];
+      const base = 'env_'+metric.value+'_';
+      if (document.querySelector('.demo-description')?.textContent !== catalog[base+'description'] ||
+          document.querySelector('.demo-interpretation')?.textContent !== catalog[base+'advice']) return;
       const options=grade.querySelectorAll('input');
       if(options.length<4 || document.querySelector('.metric-value b').textContent!==metric.querySelector("span:last-child").textContent) return;
       for(const level of options) {
         level.click();
         const preview = document.querySelector('.demo-grid');
-        if (preview.textContent.includes('undefined') ||
+        const bands = preview.querySelectorAll('.demo-scale i');
+        if (level.value === 'unknown' ? bands.length !== 0 :
+            bands.length !== options.length-1 || bands[0].offsetTop <= bands[1].offsetTop) return;
+        if (preview.querySelectorAll('.demo-number').length !== 1 || preview.textContent.includes('undefined') ||
+            preview.querySelector('.demo-suggestion')?.textContent !== catalog[base+'rating_'+level.value+'_detail'] ||
             preview.querySelector('.demo-label')?.textContent !== level.nextElementSibling.textContent ||
             preview.querySelectorAll('.selected').length !== Number(level.value !== 'unknown')) return;
       }

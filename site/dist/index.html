@@ -18,11 +18,11 @@
   <link rel="alternate" hreflang="de" href="https://tapeterjiang-gif.github.io/environment_rating/?lang=de">
   <link rel="alternate" hreflang="ru" href="https://tapeterjiang-gif.github.io/environment_rating/?lang=ru">
   <link rel="alternate" hreflang="x-default" href="https://tapeterjiang-gif.github.io/environment_rating/">
-  <link rel="stylesheet" href="styles.css?v=42d93c29362f">
-  <script src="rating-copy.js?v=2940205a6f66" defer></script>
-  <script src="i18n-zh-hant.js?v=0c6943f7c0d8" defer></script>
-  <script src="i18n-de-ru.js?v=a8ccbbfc404b" defer></script>
-  <script src="i18n.js?v=a741039a1604" defer></script>
+  <link rel="stylesheet" href="styles.css?v=f1b0f439640f">
+  <script src="rating-copy.js?v=2cde936ece40" defer></script>
+  <script src="i18n-zh-hant.js?v=a3d1139b8ee0" defer></script>
+  <script src="i18n-de-ru.js?v=c6065c8056ac" defer></script>
+  <script src="i18n.js?v=b84d20af3104" defer></script>
   <script src="site.js?v=10ca83a735b0" defer></script>
 </head>
 <body class="method-page">
@@ -90,6 +90,7 @@
           <div class="standard"><b><a href="https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf" target="_blank" rel="noreferrer">美国 EPA AQI</a></b><span class="standard-org"><a href="https://www.epa.gov/" target="_blank" rel="noreferrer">美国环境保护署（EPA）</a></span><p>美国面向公众报告空气质量的六类指数体系，包含 PM 浓度断点和健康提示类别。</p><small>本项目提供对应的 PM 六档选项，并保留 EPA 的截断规则。</small><div class="standard-metrics"><span>关联指标</span><ul><li><a href="indicators.html#air">PM2.5</a></li><li><a href="indicators.html#air">PM10</a></li><li><a href="indicators.html#o3">O₃</a></li><li><a href="indicators.html#co">CO</a></li><li><a href="indicators.html#so2">SO₂</a></li><li><a href="indicators.html#no2">NO₂</a></li><li><a href="indicators.html#outdoor-index">外部美国 AQI</a></li></ul></div></div>
 
           <div class="standard"><b><a href="https://www.umweltbundesamt.de/system/files/medien/pdfs/kohlendioxid_2008.pdf" target="_blank" rel="noreferrer">德国 UBA 2008 CO₂ 指导值</a></b><span class="standard-org"><a href="https://www.umweltbundesamt.de/en" target="_blank" rel="noreferrer">德国联邦环境署（UBA）</a></span><p>以 1000 ppm 和 2000 ppm 将室内 CO₂ 分为无明显问题、需要关注和不可接受三类。</p><small>本项目据此生成正常、建议通风和应加强通风三档提示。</small><div class="standard-metrics"><span>关联指标</span><ul><li><a href="indicators.html#air">CO₂</a></li></ul></div></div>
+          <div class="standard"><b><a href="https://sensirion.com/media/documents/ACD82D45/6294DFC0/Info_Note_Integration_VOC_NOx_Sensor.pdf" target="_blank" rel="noreferrer">Sensirion VOC Index</a></b><span class="standard-org"><a href="https://sensirion.com/" target="_blank" rel="noreferrer">Sensirion AG</a></span><p><span data-copy-key="env_standard_sensirion_voc_description">VOC 指数以 100 代表过去约 24 小时的典型水平。读数高于 100，说明当前空气中的挥发性有机物比平常多。</span></p><div class="standard-metrics"><span>关联指标</span><ul><li><a href="indicators.html#voc-index"><span data-copy-key="env_voc_index_name">VOC 指数</span></a></li></ul></div></div>
           <div class="standard"><b><a href="https://www.ncbi.nlm.nih.gov/books/NBK138711/" target="_blank" rel="noreferrer">WHO 2010 室内空气质量指南</a></b><span class="standard-org"><a href="https://www.who.int/" target="_blank" rel="noreferrer">世界卫生组织（WHO）</a></span><p>针对多种室内污染物给出健康参考，其中甲醛参考浓度为 0.10 mg/m³、30 分钟平均。</p><small>本项目将其作为甲醛默认依据，并围绕参考浓度映射六档。</small><div class="standard-metrics"><span>关联指标</span><ul><li><a href="indicators.html#air">甲醛（HCHO）</a></li></ul></div></div>
           <div class="standard"><b><a href="https://www.ndcpa.gov.cn/doc/ucap/1625444428300685312/document/20230607/ZgwODgwF.pdf" target="_blank" rel="noreferrer">GB/T 18883—2022</a></b><span class="standard-org"><a href="https://www.samr.gov.cn/" target="_blank" rel="noreferrer">国家市场监督管理总局</a>、<a href="https://www.sac.gov.cn/" target="_blank" rel="noreferrer">国家标准化管理委员会</a></span><p>中国室内空气质量标准，规定室内污染物限值及检验方法，甲醛限值为 0.08 mg/m³、1 小时平均。</p><small>本项目将其作为可选甲醛依据。</small><div class="standard-metrics"><span>关联指标</span><ul><li><a href="indicators.html#air">甲醛（HCHO）</a></li></ul></div></div>
           <div class="standard"><b><a href="https://oehha.ca.gov/chemicals/formaldehyde" target="_blank" rel="noreferrer">加州 OEHHA 2008</a></b><span class="standard-org"><a href="https://oehha.ca.gov/" target="_blank" rel="noreferrer">加利福尼亚州环境健康危害评估办公室（OEHHA）</a></span><p>加州健康风险评估机构发布的甲醛参考暴露水平，其中 1 小时急性参考值为 0.055 mg/m³。</p><small>本项目将其作为可选甲醛依据；它不是美国联邦标准。</small><div class="standard-metrics"><span>关联指标</span><ul><li><a href="indicators.html#air">甲醛（HCHO）</a></li></ul></div></div>

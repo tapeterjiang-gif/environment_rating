@@ -103,7 +103,7 @@ Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Mate
 | 空气质量 | PM2.5 | ![PM2.5](assets/icons/material/blur_on.svg) | `aqi.medium` | `blur_on` |
 | 空气质量 | PM10 | ![PM10](assets/icons/material/blur_on.svg) | `aqi.medium` | `blur_on` |
 | 空气质量 | 甲醛 HCHO | ![甲醛](assets/icons/material/science.svg) | `flask` | `science` |
-| 空气质量 | TVOC 指数 | ![TVOC 指数](assets/icons/material/speed.svg) | `speedometer` | `speed` |
+| 空气质量 | VOC 指数 | ![VOC 指数](assets/icons/material/speed.svg) | `speedometer` | `speed` |
 | 声光环境 | 噪声 | ![噪声](assets/icons/material/graphic_eq.svg) | `waveform` | `graphic_eq` |
 | 声光环境 | 光照 / 照度 | ![照度](assets/icons/material/light_mode.svg) | `sun.max` | `light_mode` |
 | 室外环境 | 臭氧 O₃ | ![臭氧](assets/icons/custom/o3.svg) | `sun.haze.fill` | `dehaze` |
@@ -272,7 +272,7 @@ env_rgb_t graphic = env_color_air(ENV_PARAM_PM25, quality,
                                   ENV_COLOR_GRAPHIC);
 ```
 
-颜色函数只读取评级枚举，不再次接收评级标准或原始测量值，因此不会重复评级阈值。空气质量颜色只支持 CO₂、PM2.5、PM10 和甲醛的单项 `air_quality_t`；不提供整体空气质量、tVOC 或 Matter `LevelValue` 的颜色。tVOC 仍可调用 `env_color_parameter()` 取得参数识别色。完整色值与使用方式见 [环境指标颜色说明](docs/COLOR_STANDARD.md)。
+颜色函数只读取评级枚举，不再次接收评级标准或原始测量值，因此不会重复评级阈值。单项污染物评级使用 `env_color_air()`，VOC 指数使用 `env_color_voc()`。完整色值与使用方式见 [环境指标颜色说明](docs/COLOR_STANDARD.md)。
 
 ## 1. 热舒适度
 
@@ -542,7 +542,17 @@ OEHHA 项是加州参考暴露水平，不是美国联邦标准。调用方须�
 
 来源：[WHO 2010 甲醛章节](https://www.ncbi.nlm.nih.gov/books/NBK138711/)、[GB/T 18883—2022](https://www.ndcpa.gov.cn/doc/ucap/1625444428300685312/document/20230607/ZgwODgwF.pdf)、[加州 OEHHA 甲醛参考值](https://oehha.ca.gov/chemicals/formaldehyde)、[OEHHA 平均时间说明（脚注 1）](https://oehha.ca.gov/air/general-info/oehha-acute-8-hour-and-chronic-reference-exposure-level-rel-summary)。
 
-### 2.7 Matter 接入 Guide
+### 2.7 VOC 指数
+
+设备、App 和网页统一显示「VOC 指数」（英文 VOC Index），空间有限时可简写为 VOC。中文全称为「挥发性有机物指数」，不显示单位。开放 API 和资源文件统一使用 `voc_index`。TVOC 用于总挥发性有机物浓度，不能与此指数混用。
+
+输入为 [Sensirion Gas Index Algorithm](https://github.com/Sensirion/gas-index-algorithm) 默认设置计算出的整数 VOC Index（无量纲）。调用方负责采样、温湿度补偿及基准学习。请勿传入传感器原始信号或 TVOC 浓度。0 表示初始化，超出 1～500 的输入统一显示未知。
+
+`air_rate_voc(index)` 独立返回正常（1～150）、偏高（151～250）、高（251～400）、很高（401～500）。[四档依据及颜色](docs/rating.md#24-voc-指数)参考 Sensirion 技术资料，边界归属由青萍定义。100 表示近期典型水平，无法据此判断浓度达标。VOC 指数不参与 `air_rate_all()`，请勿作为 Matter TVOC 浓度上报。
+
+C 和 Web 提供评级接口。多语言文案、图标和颜色数据的 ID 从 `tvoc` 更新为 `voc_index`。C 的 `ENV_PARAM_TVOC` 和 Web 的 `EnvironmentParameter.tvoc` 仍可查询原识别色。
+
+### 2.8 Matter 接入 Guide
 
 **启用 Cluster**
 
@@ -787,6 +797,7 @@ Web 使用 `rating.air.no2Eea()`、`no2HjHourly()`、`no2HjDaily()`、`no2Epa()`
 
 | 编号或机构 | 中文名称 | English name |
 | --- | --- | --- |
+| [Sensirion](https://sensirion.com/media/documents/ACD82D45/6294DFC0/Info_Note_Integration_VOC_NOx_Sensor.pdf) | 如何将 VOC 或 NOₓ 传感器集成到空气净化器中？ | *How can I integrate Sensirion’s VOC and/or NOₓ sensors into my air purifier?* |
 | Matter 1.6 | Matter 1.6 应用集群规范 | *Matter Application Cluster Specification, Version 1.6* |
 | HJ 633—2026 | 环境空气质量指数（AQI）技术规定 | *Technical specifications on ambient air quality index* |
 | U.S. EPA | 每日空气质量报告技术援助文件——空气质量指数（AQI） | *Technical Assistance Document for the Reporting of Daily Air Quality – the Air Quality Index (AQI)* |

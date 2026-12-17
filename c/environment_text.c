@@ -29,31 +29,36 @@ typedef char env_copy_enum_16[(AIR_POOR == 4) ? 1 : -1];
 typedef char env_copy_enum_17[(AIR_FAIR == 2) ? 1 : -1];
 typedef char env_copy_enum_18[(AIR_VERY_POOR == 5) ? 1 : -1];
 typedef char env_copy_enum_19[(AIR_EXTREMELY_POOR == 6) ? 1 : -1];
-typedef char env_copy_enum_20[(NOISE_UNKNOWN == 0) ? 1 : -1];
-typedef char env_copy_enum_21[(NOISE_QUIET == 1) ? 1 : -1];
-typedef char env_copy_enum_22[(NOISE_NOTICEABLE == 2) ? 1 : -1];
-typedef char env_copy_enum_23[(NOISE_LOUD == 3) ? 1 : -1];
-typedef char env_copy_enum_24[(NOISE_VERY_LOUD == 4) ? 1 : -1];
-typedef char env_copy_enum_25[(ILLUMINANCE_UNKNOWN == 0) ? 1 : -1];
-typedef char env_copy_enum_26[(ILLUMINANCE_LOW_LIGHT == 1) ? 1 : -1];
-typedef char env_copy_enum_27[(ILLUMINANCE_AMBIENT == 2) ? 1 : -1];
-typedef char env_copy_enum_28[(ILLUMINANCE_DAILY_ACTIVITY == 3) ? 1 : -1];
-typedef char env_copy_enum_29[(ILLUMINANCE_READING == 4) ? 1 : -1];
-typedef char env_copy_enum_30[(ILLUMINANCE_FOCUSED_ACTIVITY == 5) ? 1 : -1];
-typedef char env_copy_enum_31[(ILLUMINANCE_DETAIL_WORK == 6) ? 1 : -1];
-typedef char env_copy_enum_32[(UV_INDEX_UNKNOWN == 0) ? 1 : -1];
-typedef char env_copy_enum_33[(UV_INDEX_LOW == 1) ? 1 : -1];
-typedef char env_copy_enum_34[(UV_INDEX_MODERATE == 2) ? 1 : -1];
-typedef char env_copy_enum_35[(UV_INDEX_HIGH == 3) ? 1 : -1];
-typedef char env_copy_enum_36[(UV_INDEX_VERY_HIGH == 4) ? 1 : -1];
-typedef char env_copy_enum_37[(UV_INDEX_EXTREME == 5) ? 1 : -1];
-typedef char env_copy_enum_38[(OUTDOOR_INDEX_UNKNOWN == 0) ? 1 : -1];
-typedef char env_copy_enum_39[(OUTDOOR_INDEX_GRADE_1 == 1) ? 1 : -1];
-typedef char env_copy_enum_40[(OUTDOOR_INDEX_GRADE_2 == 2) ? 1 : -1];
-typedef char env_copy_enum_41[(OUTDOOR_INDEX_GRADE_3 == 3) ? 1 : -1];
-typedef char env_copy_enum_42[(OUTDOOR_INDEX_GRADE_4 == 4) ? 1 : -1];
-typedef char env_copy_enum_43[(OUTDOOR_INDEX_GRADE_5 == 5) ? 1 : -1];
-typedef char env_copy_enum_44[(OUTDOOR_INDEX_GRADE_6 == 6) ? 1 : -1];
+typedef char env_copy_enum_20[(AIR_VOC_UNKNOWN == 0) ? 1 : -1];
+typedef char env_copy_enum_21[(AIR_VOC_NORMAL == 1) ? 1 : -1];
+typedef char env_copy_enum_22[(AIR_VOC_ELEVATED == 2) ? 1 : -1];
+typedef char env_copy_enum_23[(AIR_VOC_HIGH == 3) ? 1 : -1];
+typedef char env_copy_enum_24[(AIR_VOC_VERY_HIGH == 4) ? 1 : -1];
+typedef char env_copy_enum_25[(NOISE_UNKNOWN == 0) ? 1 : -1];
+typedef char env_copy_enum_26[(NOISE_QUIET == 1) ? 1 : -1];
+typedef char env_copy_enum_27[(NOISE_NOTICEABLE == 2) ? 1 : -1];
+typedef char env_copy_enum_28[(NOISE_LOUD == 3) ? 1 : -1];
+typedef char env_copy_enum_29[(NOISE_VERY_LOUD == 4) ? 1 : -1];
+typedef char env_copy_enum_30[(ILLUMINANCE_UNKNOWN == 0) ? 1 : -1];
+typedef char env_copy_enum_31[(ILLUMINANCE_LOW_LIGHT == 1) ? 1 : -1];
+typedef char env_copy_enum_32[(ILLUMINANCE_AMBIENT == 2) ? 1 : -1];
+typedef char env_copy_enum_33[(ILLUMINANCE_DAILY_ACTIVITY == 3) ? 1 : -1];
+typedef char env_copy_enum_34[(ILLUMINANCE_READING == 4) ? 1 : -1];
+typedef char env_copy_enum_35[(ILLUMINANCE_FOCUSED_ACTIVITY == 5) ? 1 : -1];
+typedef char env_copy_enum_36[(ILLUMINANCE_DETAIL_WORK == 6) ? 1 : -1];
+typedef char env_copy_enum_37[(UV_INDEX_UNKNOWN == 0) ? 1 : -1];
+typedef char env_copy_enum_38[(UV_INDEX_LOW == 1) ? 1 : -1];
+typedef char env_copy_enum_39[(UV_INDEX_MODERATE == 2) ? 1 : -1];
+typedef char env_copy_enum_40[(UV_INDEX_HIGH == 3) ? 1 : -1];
+typedef char env_copy_enum_41[(UV_INDEX_VERY_HIGH == 4) ? 1 : -1];
+typedef char env_copy_enum_42[(UV_INDEX_EXTREME == 5) ? 1 : -1];
+typedef char env_copy_enum_43[(OUTDOOR_INDEX_UNKNOWN == 0) ? 1 : -1];
+typedef char env_copy_enum_44[(OUTDOOR_INDEX_GRADE_1 == 1) ? 1 : -1];
+typedef char env_copy_enum_45[(OUTDOOR_INDEX_GRADE_2 == 2) ? 1 : -1];
+typedef char env_copy_enum_46[(OUTDOOR_INDEX_GRADE_3 == 3) ? 1 : -1];
+typedef char env_copy_enum_47[(OUTDOOR_INDEX_GRADE_4 == 4) ? 1 : -1];
+typedef char env_copy_enum_48[(OUTDOOR_INDEX_GRADE_5 == 5) ? 1 : -1];
+typedef char env_copy_enum_49[(OUTDOOR_INDEX_GRADE_6 == 6) ? 1 : -1];
 static const struct { const char *key; const char *text[6]; } texts[] = {
     { "env_aqi_epa_advice", { "请结合数据来源、地点和更新时间理解当前结果，并遵循当地发布的活动建议；不要将不同体系的相同数值视为相同空气状况。", "請參考資料來源、地點與更新時間理解目前結果，並遵循當地發布的活動建議；不同體系的相同數值不代表相同空氣狀況。", "Check the source, location and update time, and follow local activity advisories. Equal numbers across schemes do not indicate equal air conditions.", "情報源、場所、更新時刻を確認し、地域の活動案内を参考にしてください。異なる体系の同じ数値は同じ大気の状態を意味しません。", "Prüfen Sie Quelle, Ort und Zeitpunkt der Aktualisierung und beachten Sie die örtlichen Empfehlungen. Derselbe AQI-Wert kann je nach System eine andere Luftqualität bedeuten.", "Проверьте источник данных, место и время обновления. Учитывайте местные рекомендации. Одинаковые значения AQI в разных системах могут означать разное качество воздуха." } },
     { "env_aqi_epa_description", { "接收外部按 US EPA 体系发布的 AQI 数值，保留美国原生六档。查看时应区分当前、日报或预报数据。", "接收外部依 US EPA 體系發布的 AQI 數值，保留美國原生六檔。查看時應區分目前、日報或預報資料。", "Accepts an external US EPA AQI with its six native categories. Distinguish current, daily and forecast data when reading it.", "外部のUS EPA AQIを受け取り、米国の6区分を保ちます。現在値、日報、予報の違いを確認してください。", "Der AQI stammt aus einer externen Quelle. Die Anzeige verwendet die sechs Stufen nach US EPA. Achten Sie darauf, ob es sich um aktuelle Werte, Tageswerte oder eine Vorhersage handelt.", "Индекс AQI поступает из внешнего источника. Для оценки используются шесть категорий по системе US EPA. Уточните, показаны ли текущие данные, итог за сутки или прогноз." } },
@@ -411,6 +416,10 @@ static const struct { const char *key; const char *text[6]; } texts[] = {
     { "env_standard_oehha_hcho_2008_name", { "加州 OEHHA 2008", "加州 OEHHA 2008", "California OEHHA 2008", "カリフォルニア OEHHA 2008", "Kalifornien OEHHA 2008", "Калифорния OEHHA 2008" } },
     { "env_standard_oehha_hcho_2008_organization", { "加利福尼亚州环境健康危害评估办公室（OEHHA）", "加利福尼亞州環境健康危害評估辦公室（OEHHA）", "California Office of Environmental Health Hazard Assessment (OEHHA)", "カリフォルニア州環境健康有害性評価局（OEHHA）", "California Office of Environmental Health Hazard Assessment (OEHHA)", "Калифорнийское управление по оценке опасностей для здоровья окружающей среды (OEHHA)" } },
     { "env_standard_oehha_hcho_2008_organization_1", { "加利福尼亚州环境健康危害评估办公室（OEHHA）", "加利福尼亞州環境健康危害評估辦公室（OEHHA）", "California Office of Environmental Health Hazard Assessment (OEHHA)", "カリフォルニア州環境健康有害性評価局（OEHHA）", "California Office of Environmental Health Hazard Assessment (OEHHA)", "Калифорнийское управление по оценке опасностей для здоровья окружающей среды (OEHHA)" } },
+    { "env_standard_sensirion_voc_description", { "VOC 指数以 100 代表过去约 24 小时的典型水平。读数高于 100，说明当前空气中的挥发性有机物比平常多。", "VOC 指數以 100 代表過去約 24 小時的典型水準。讀數高於 100，表示目前空氣中的揮發性有機物比平常多。", "Sensirion assigns an index of 100 to the typical VOC level over the past 24 hours or so. Higher readings indicate higher levels relative to that baseline.", "SensirionのVOC指数は、過去約24時間の標準的な水準を100とし、普段よりVOCが多いほど高くなります。", "Sensirion setzt den typischen VOC-Wert der vergangenen rund 24 Stunden auf 100. Höhere Indexwerte zeigen eine höhere Belastung im Vergleich zu diesem Referenzwert an.", "За 100 Sensirion принимает типичный уровень летучих органических соединений за последние сутки. Чем выше индекс, тем выше уровень относительно этого ориентира." } },
+    { "env_standard_sensirion_voc_name", { "Sensirion VOC Index", "Sensirion VOC Index", "Sensirion VOC Index", "Sensirion VOC Index", "Sensirion VOC Index", "Sensirion VOC Index" } },
+    { "env_standard_sensirion_voc_organization", { "Sensirion AG", "Sensirion AG", "Sensirion AG", "Sensirion AG", "Sensirion AG", "Sensirion AG" } },
+    { "env_standard_sensirion_voc_organization_1", { "Sensirion AG", "Sensirion AG", "Sensirion AG", "Sensirion AG", "Sensirion AG", "Sensirion AG" } },
     { "env_standard_uba_co2_2008_description", { "德国联邦环境署的 CO₂ 指导值用于提示室内换气状况，以 1000 ppm 和 2000 ppm 划分三个区间。本项目据此提供“正常、建议通风、应加强通风”提示，帮助你判断何时开窗或增加新风。", "德國聯邦環境署的 CO₂ 指導值用於提示室內換氣狀況，以 1000 ppm 與 2000 ppm 劃分三個區間。本專案據此提供「正常、建議通風、應加強通風」提示，協助判斷何時開窗或增加新風。", "The German Environment Agency’s CO₂ guidance uses 1000 and 2000 ppm to divide indoor ventilation conditions into three ranges. The project presents these as Normal, Ventilate, and Increase Ventilation, helping you decide when to open windows or introduce more fresh air.", "ドイツ連邦環境庁のCO₂指針は、室内換気の状況を1000 ppmと2000 ppmで3区分に分けます。本製品は正常・換気を推奨・換気を強化と表示し、窓開けや外気導入のタイミングを考える目安にします。", "Das Umweltbundesamt unterscheidet anhand von 1.000 und 2.000 ppm drei Bereiche für CO₂ in Innenräumen. Dazu zeigt die Anwendung „Normal“, „Lüften“ oder „Stärker lüften“ an.", "Для оценки вентиляции помещений UBA выделяет три диапазона концентрации CO₂ с границами 1 000 и 2 000 ppm. Им соответствуют подсказки «Норма», «Проветрить» и «Усилить вентиляцию»." } },
     { "env_standard_uba_co2_2008_name", { "德国 UBA 2008 CO₂ 指导值", "德國 UBA 2008 CO₂ 指導值", "German UBA 2008 CO₂ guidance", "ドイツUBA 2008 CO₂指針値", "UBA-Leitfaden zu CO₂ in Innenräumen (2008)", "Рекомендации UBA по уровню CO₂ в помещениях (2008)" } },
     { "env_standard_uba_co2_2008_organization", { "德国联邦环境署（UBA）", "德國聯邦環境署（UBA）", "German Environment Agency (UBA)", "ドイツ連邦環境庁（UBA）", "Umweltbundesamt (UBA)", "Немецкое агентство по охране окружающей среды (UBA)" } },
@@ -434,9 +443,6 @@ static const struct { const char *key; const char *text[6]; } texts[] = {
     { "env_temperature_advice", { "感觉冷或热时，可以先从衣着、空调和风扇做小幅调整，等一会儿再看体感是否改善。每个人的舒适点不同，不必为了追求“中性”反复调节。", "感覺冷或熱時，可以先從衣著、空調與風扇做小幅調整，等一會兒再看體感是否改善。每個人的舒適點不同，不必為了追求「中性」反覆調節。", "If you feel cold or warm, try a small change to clothing, air conditioning, or a fan, then give it time. Comfort varies, so there is no need to keep adjusting just to reach Neutral.", "寒さや暑さを感じたら、服装、空調、扇風機を少し調整して様子を見ましょう。快適さは人それぞれなので、「中立」を目指して何度も調整する必要はありません。", "Passen Sie bei Bedarf Ihre Kleidung, die Klimaanlage oder den Ventilator etwas an und warten Sie ab. Wenn Sie sich wohlfühlen, müssen Sie keinen bestimmten PMV erreichen.", "Если вам холодно или жарко, попробуйте одеться теплее или легче либо немного изменить настройки кондиционера или вентилятора. Подождите несколько минут. Если вам комфортно, добиваться нулевого PMV не нужно." } },
     { "env_temperature_description", { "温度表示空气的冷热程度，但体感还受湿度、风速、衣着和活动量影响。本项目结合这些条件计算 PMV，以七档描述冷热感，不按温度读数直接分档。", "溫度表示空氣的冷熱程度，但體感還受濕度、風速、衣著與活動量影響。本專案結合這些條件計算 PMV，以七檔描述冷熱感，不直接依溫度讀數分檔。", "Temperature describes how warm or cold the air is. Humidity, air movement, clothing, and activity also affect how it feels. The project combines these conditions in PMV to describe seven thermal sensations; it does not rate air temperature alone.", "気温は空気の暖かさや冷たさを表します。体感には湿度、気流、服装、活動量も影響します。本製品はこれらをPMVに組み合わせ、気温だけでなく7段階の温冷感を示します。", "Die Temperatur gibt an, wie warm oder kalt die Luft ist. Wie sie sich anfühlt, hängt auch von Luftfeuchtigkeit, Luftbewegung, Kleidung und Aktivität ab. Die sieben Stufen des Wärmeempfindens beruhen auf dem PMV und berücksichtigen diese Einflüsse.", "Температура показывает, насколько тёплый или холодный воздух. На ощущения также влияют влажность, движение воздуха, одежда и активность. Семь градаций теплоощущения определяются по индексу PMV с учётом этих факторов." } },
     { "env_temperature_name", { "温度", "溫度", "Temperature", "温度", "Temperatur", "Температура" } },
-    { "env_tvoc_advice", { "", "", "", "", "", "" } },
-    { "env_tvoc_description", { "TVOC 指数用于观察传感器对多种挥发性有机物的综合响应变化。它不是单一污染物浓度，也不能直接等同于毒性或健康风险。本项目目前不为 TVOC 指数分档，可显示读数与趋势。", "TVOC 指數用於觀察感測器對多種揮發性有機物的綜合反應變化。它不是單一污染物濃度，也不能直接等同毒性或健康風險。本專案目前不為 TVOC 指數分檔，可顯示讀數與趨勢。", "The TVOC index tracks changes in a sensor’s combined response to volatile organic compounds. It is not the concentration of one pollutant or a direct measure of toxicity or health risk. This project currently displays readings and trends without rating bands.", "TVOC指数は、複数の揮発性有機化合物に対するセンサーの総合的な応答変化を見る指標です。単一物質の濃度や毒性、健康リスクを直接示しません。本製品では現時点で評価区分を設けず、値と傾向を表示できます。", "Der TVOC-Index verfolgt Veränderungen in der kombinierten Reaktion eines Sensors auf flüchtige organische Verbindungen. Dabei handelt es sich nicht um die Konzentration eines Schadstoffs oder um ein direktes Maß für die Toxizität oder das Gesundheitsrisiko. Dieses Projekt zeigt derzeit Messwerte und Trends ohne Bewertungsbänder an.", "Индекс TVOC отслеживает изменения совокупной реакции сенсора на летучие органические соединения. Это не концентрация одного загрязнителя или прямая мера токсичности или риска для здоровья. В настоящее время этот проект отображает показания и тенденции без рейтинговых диапазонов." } },
-    { "env_tvoc_name", { "TVOC 指数", "TVOC 指數", "TVOC Index", "TVOC指数", "TVOC-Index", "Индекс TVOC" } },
     { "env_uv_index_advice", { "出门前看看紫外线指数，准备遮阳帽、衣物或防晒用品；指数较高时，可以多走阴凉处，减少正午暴晒。天气凉爽或有云，也不一定代表紫外线很低。", "出門前看看紫外線指數，準備遮陽帽、衣物或防曬用品；指數較高時，可以多走陰涼處，減少正午曝曬。天氣涼爽或有雲，也不一定代表紫外線很低。", "Check the UV Index before heading out and prepare a hat, covering clothing, or sunscreen. At higher levels, use shade and limit midday exposure. Cool or cloudy weather does not always mean low UV.", "外出前に紫外線指数を確認し、帽子、肌を覆う服、日焼け止めを準備しましょう。高いときは日陰を選び、正午前後の直射日光を避けてください。涼しい日や曇りでも、紫外線が低いとは限りません。", "Überprüfen Sie den UV-Index, bevor Sie losfahren, und bereiten Sie einen Hut, bedeckende Kleidung oder Sonnenschutzmittel vor. Verwenden Sie bei höheren Lichtverhältnissen Schatten und begrenzen Sie die Mittagsbelastung. Kühles oder bewölktes Wetter bedeutet nicht immer niedrige UV-Strahlung.", "Перед выходом проверьте УФ-индекс и подготовьте головной убор, закрывающую одежду или солнцезащитный крем. На более высоких уровнях используйте тень и ограничьте пребывание в полдень. Прохладная или пасмурная погода не всегда означает низкий уровень УФ-излучения." } },
     { "env_uv_index_description", { "紫外线指数反映太阳紫外线对皮肤和眼睛产生损伤的潜在强度，与可见光照度不同。指数越高，越应留意防晒与遮蔽；查看时应区分当前值和当日最大值。", "紫外線指數反映太陽紫外線對皮膚與眼睛產生損傷的潛在強度，與可見光照度不同。指數越高，越應留意防曬與遮蔽；查看時應區分目前值與當日最大值。", "The UV Index describes the potential strength of solar UV damage to skin and eyes, not visible illuminance. Higher values call for greater attention to sun protection and shade. Distinguish a current reading from the daily maximum.", "紫外線指数は太陽紫外線による皮膚や目への潜在的な影響の強さを表し、可視光の照度とは異なります。高いほど日焼け対策や日陰に注意し、現在値と日最大値を区別します。", "Der UV-Index beschreibt die potenzielle Stärke solarer UV-Schäden an Haut und Augen, nicht jedoch die sichtbare Beleuchtungsstärke. Höhere Werte erfordern eine stärkere Beachtung von Sonnenschutz und Beschattung. Unterscheiden Sie einen aktuellen Messwert vom Tagesmaximum.", "УФ-индекс описывает потенциальную силу солнечного УФ-повреждения кожи и глаз, а не видимую освещённость. Более высокие значения требуют большего внимания к защите от солнца и тени. Отличайте текущее показание от дневного максимума." } },
     { "env_uv_index_name", { "紫外线指数", "紫外線指數", "UV Index", "紫外線指数", "UV-Index", "УФ-индекс" } },
@@ -457,7 +463,25 @@ static const struct { const char *key; const char *text[6]; } texts[] = {
     { "env_uv_index_rating_unknown_summary", { "当前暂无可信读数。", "目前沒有可信的讀數。", "No reliable reading is available.", "現在、信頼できる測定値がありません。", "Es liegen keine verlässlichen Messwerte vor.", "Достоверных показаний нет." } },
     { "env_uv_index_rating_very_high_detail", { "当前紫外线很强。尽量把户外活动安排在正午以外的时段，外出时用衣物遮挡并涂抹防晒霜。", "目前紫外線很強。盡量避開正午安排戶外活動，外出時用衣物遮蔽並擦防曬乳。", "UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out.", "現在、紫外線が非常に強くなっています。できれば正午前後を避けて外出し、衣服と日焼け止めで肌を守りましょう。", "Die UV-Strahlung ist derzeit sehr hoch. Planen Sie Aktivitäten im Freien möglichst außerhalb der Mittagszeit. Schützen Sie Ihre Haut mit Kleidung und Sonnencreme.", "Сейчас уровень УФ-излучения очень высокий. По возможности перенесите прогулку на время до или после полудня. Защитите кожу одеждой и солнцезащитным кремом." } },
     { "env_uv_index_rating_very_high_label", { "很高", "很高", "Very high", "非常に高い", "Sehr hoch", "Очень высокий" } },
-    { "env_uv_index_rating_very_high_summary", { "当前紫外线很强。尽量把户外活动安排在正午以外的时段，外出时用衣物遮挡并涂抹防晒霜。", "目前紫外線很強。盡量避開正午安排戶外活動，外出時用衣物遮蔽並擦防曬乳。", "UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out.", "現在、紫外線が非常に強くなっています。できれば正午前後を避けて外出し、衣服と日焼け止めで肌を守りましょう。", "Die UV-Strahlung ist derzeit sehr hoch. Planen Sie Aktivitäten im Freien möglichst außerhalb der Mittagszeit. Schützen Sie Ihre Haut mit Kleidung und Sonnencreme.", "Сейчас уровень УФ-излучения очень высокий. По возможности перенесите прогулку на время до или после полудня. Защитите кожу одеждой и солнцезащитным кремом." } }
+    { "env_uv_index_rating_very_high_summary", { "当前紫外线很强。尽量把户外活动安排在正午以外的时段，外出时用衣物遮挡并涂抹防晒霜。", "目前紫外線很強。盡量避開正午安排戶外活動，外出時用衣物遮蔽並擦防曬乳。", "UV levels are currently very high. If possible, move outdoor activities away from midday. Cover exposed skin and use sunscreen when you go out.", "現在、紫外線が非常に強くなっています。できれば正午前後を避けて外出し、衣服と日焼け止めで肌を守りましょう。", "Die UV-Strahlung ist derzeit sehr hoch. Planen Sie Aktivitäten im Freien möglichst außerhalb der Mittagszeit. Schützen Sie Ihre Haut mit Kleidung und Sonnencreme.", "Сейчас уровень УФ-излучения очень высокий. По возможности перенесите прогулку на время до или после полудня. Защитите кожу одеждой и солнцезащитным кремом." } },
+    { "env_voc_index_advice", { "默认算法将过去约 24 小时的典型水平记为 100。即使背景浓度持续偏高，指数也可能回到 100 附近，因此不能据此判断浓度是否达标。", "預設演算法將過去約 24 小時的典型水準設為 100。即使背景濃度持續偏高，指數也可能回到 100 附近，因此無法據此判斷濃度是否達標。", "The default algorithm sets the typical level over roughly 24 hours to 100. Even with sustained high concentrations, the index may return to 100. It cannot establish compliance with concentration limits.", "既定の設定では過去約24時間の典型的な水準を100とします。高濃度が続いても100付近に戻ることがあるため、濃度基準への適合は判断できません。", "Der typische Wert der letzten rund 24 Stunden entspricht standardmäßig 100. Selbst bei anhaltend hoher Belastung kann der Index auf 100 zurückkehren. Die Einhaltung von Grenzwerten lässt sich daraus nicht ableiten.", "По умолчанию за 100 принят типичный уровень примерно за последние 24 часа. Даже при длительно высокой концентрации индекс может вернуться к 100. По нему нельзя судить о соблюдении нормативов." } },
+    { "env_voc_index_description", { "VOC 指数反映挥发性有机物相对近期水平的变化。烹饪、清洁和使用香氛都可能使读数升高。", "VOC 指數反映揮發性有機物相對近期水準的變化。烹飪、清潔和使用香氛都可能使讀數升高。", "The VOC Index tracks changes in volatile organic compounds relative to recent conditions. Cooking, cleaning and fragrances can raise the reading.", "VOC指数は揮発性有機化合物の最近の水準からの変化を示します。調理や掃除、芳香剤の使用で上がることがあります。", "Der VOC-Index zeigt Veränderungen bei flüchtigen organischen Verbindungen. Kochen, Putzen und Duftstoffe können den Wert erhöhen.", "Индекс VOC отражает изменение уровня летучих органических соединений. Приготовление еды, уборка и ароматизаторы могут повысить индекс." } },
+    { "env_voc_index_name", { "VOC 指数", "VOC 指數", "VOC Index", "VOC指数", "VOC-Index", "Индекс VOC" } },
+    { "env_voc_index_rating_elevated_detail", { "当前指数偏高，看看是否刚用过清洁剂或香氛，适当通风。", "目前指數偏高，看看是否剛用過清潔劑或香氛，適度通風。", "The index is currently elevated. Check for recent use of cleaners or fragrances and air the room if appropriate.", "現在はやや高めです。洗剤や芳香剤を使ったか確認し、適宜換気しましょう。", "Der Index ist derzeit erhöht. Prüfen Sie, ob Reinigungs- oder Duftmittel im Einsatz waren, und lüften Sie bei Bedarf.", "Сейчас индекс повышен. Проверьте, не использовали ли недавно чистящие средства или ароматизаторы. При необходимости проветрите помещение." } },
+    { "env_voc_index_rating_elevated_label", { "偏高", "偏高", "Elevated", "やや高い", "Erhöht", "Повышенный" } },
+    { "env_voc_index_rating_elevated_summary", { "当前指数偏高，看看是否刚用过清洁剂或香氛，适当通风。", "目前指數偏高，看看是否剛用過清潔劑或香氛，適度通風。", "The index is currently elevated.", "現在はやや高めです。", "Der Index ist derzeit erhöht.", "Сейчас индекс повышен." } },
+    { "env_voc_index_rating_high_detail", { "当前指数较高，建议排查挥发源，室外空气适宜时加强通风。", "目前指數較高，建議排查揮發源，室外空氣適宜時加強通風。", "The index is currently high. Reduce likely sources and increase ventilation if outdoor air permits.", "現在は高い状態です。発生源を減らし、外気の状態がよければ換気を増やしましょう。", "Der Index ist derzeit hoch. Reduzieren Sie mögliche Quellen und lüften Sie stärker, wenn die Außenluft es zulässt.", "Сейчас индекс высокий. Устраните возможные источники и усилите вентиляцию, если позволяет качество наружного воздуха." } },
+    { "env_voc_index_rating_high_label", { "高", "高", "High", "高い", "Hoch", "Высокий" } },
+    { "env_voc_index_rating_high_summary", { "当前指数较高，建议排查挥发源，室外空气适宜时加强通风。", "目前指數較高，建議排查揮發源，室外空氣適宜時加強通風。", "The index is currently high.", "現在は高い状態です。", "Der Index ist derzeit hoch.", "Сейчас индекс высокий." } },
+    { "env_voc_index_rating_normal_detail", { "当前指数处于常见范围，保持日常通风并留意变化。", "目前指數在常見範圍內，維持日常通風並留意變化。", "The current index is within the usual range. Keep up regular ventilation and watch for changes.", "現在は通常の範囲内です。普段の換気を続け、変化に注意しましょう。", "Der Index liegt derzeit im üblichen Bereich. Lüften Sie wie gewohnt und achten Sie auf Änderungen.", "Сейчас индекс в обычных пределах. Проветривайте как обычно и следите за изменениями." } },
+    { "env_voc_index_rating_normal_label", { "正常", "正常", "Normal", "通常", "Normal", "Обычный" } },
+    { "env_voc_index_rating_normal_summary", { "当前指数处于常见范围，保持日常通风并留意变化。", "目前指數在常見範圍內，維持日常通風並留意變化。", "The current index is within the usual range.", "現在は通常の範囲内です。", "Der Index liegt derzeit im üblichen Bereich.", "Сейчас индекс в обычных пределах." } },
+    { "env_voc_index_rating_unknown_detail", { "当前暂无可信读数。", "目前沒有可信的讀數。", "No reliable reading is available.", "現在、信頼できる測定値がありません。", "Es liegen keine verlässlichen Messwerte vor.", "Достоверных показаний нет." } },
+    { "env_voc_index_rating_unknown_label", { "未知", "未知", "Unknown", "不明", "Unbekannt", "Неизвестно" } },
+    { "env_voc_index_rating_unknown_summary", { "当前暂无可信读数。", "目前沒有可信的讀數。", "No reliable reading is available.", "現在、信頼できる測定値がありません。", "Es liegen keine verlässlichen Messwerte vor.", "Достоверных показаний нет." } },
+    { "env_voc_index_rating_very_high_detail", { "当前指数很高，请尽快查找并减少挥发源。室外条件允许时充分通风，观察指数是否回落。", "目前指數很高，請儘快找出並減少揮發源。室外條件允許時充分通風，觀察指數是否回落。", "The index is very high right now. Check for sources promptly, ventilate thoroughly if conditions allow and watch for a drop.", "現在は非常に高い状態です。早めに発生源を調べ、外気の状態がよければ十分に換気して変化を確認しましょう。", "Der Index ist aktuell sehr hoch. Suchen Sie rasch nach der Ursache, lüften Sie bei geeigneter Außenluft gründlich und beobachten Sie den Verlauf.", "Сейчас индекс очень высокий. Найдите причину как можно скорее. Если позволяет наружный воздух, хорошо проветрите помещение и проследите за изменением индекса." } },
+    { "env_voc_index_rating_very_high_label", { "很高", "很高", "Very high", "非常に高い", "Sehr hoch", "Очень высокий" } },
+    { "env_voc_index_rating_very_high_summary", { "当前指数很高，请尽快查找并减少挥发源。", "目前指數很高，請儘快找出並減少揮發源。", "The index is very high right now.", "現在は非常に高い状態です。", "Der Index ist aktuell sehr hoch.", "Сейчас индекс очень высокий." } }
 };
 static const struct { const char *metric; int value; const char *id; } ratings[] = {
     { "pmv", THERMAL_UNKNOWN, "unknown" },
@@ -498,6 +522,11 @@ static const struct { const char *metric; int value; const char *id; } ratings[]
     { "hcho", AIR_POOR, "poor" },
     { "hcho", AIR_VERY_POOR, "very_poor" },
     { "hcho", AIR_EXTREMELY_POOR, "extremely_poor" },
+    { "voc_index", AIR_VOC_UNKNOWN, "unknown" },
+    { "voc_index", AIR_VOC_NORMAL, "normal" },
+    { "voc_index", AIR_VOC_ELEVATED, "elevated" },
+    { "voc_index", AIR_VOC_HIGH, "high" },
+    { "voc_index", AIR_VOC_VERY_HIGH, "very_high" },
     { "noise", NOISE_UNKNOWN, "unknown" },
     { "noise", NOISE_QUIET, "quiet" },
     { "noise", NOISE_NOTICEABLE, "noticeable" },

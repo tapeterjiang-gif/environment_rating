@@ -33,7 +33,8 @@ typedef enum {
     ENV_PARAM_PM25 = 3,
     ENV_PARAM_PM10 = 4,
     ENV_PARAM_HCHO = 5,
-    ENV_PARAM_TVOC = 6,
+    ENV_PARAM_VOC_INDEX = 6,
+    ENV_PARAM_TVOC = ENV_PARAM_VOC_INDEX, /* Legacy identity color alias. */
     ENV_PARAM_NOISE = 7,
     ENV_PARAM_ILLUMINANCE = 8,
     ENV_PARAM_O3 = 9,
@@ -69,9 +70,10 @@ env_rgb_t env_color_parameter(env_parameter_t parameter,
  *
  * env_color_air supports CO2, PM2.5, PM10, HCHO, O3, CO, SO2 and NO2. CO2 accepts its
  * actual GOOD/MODERATE/POOR results; its MODERATE result intentionally uses
- * the transition palette used by MODERATE for other pollutants. There is no overall-air,
- * tVOC, or Matter LevelValue color mapping.
+ * the transition palette used by MODERATE for other pollutants. There is no overall-air
+ * or Matter LevelValue color mapping. VOC Index uses env_color_voc().
  */
+env_rgb_t env_color_voc(air_voc_rating_t rating, env_color_role_t role);
 env_rgb_t env_color_air(env_parameter_t parameter,
                         air_quality_t quality,
                         env_color_role_t role);

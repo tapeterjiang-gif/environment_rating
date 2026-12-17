@@ -112,3 +112,16 @@ const colors = rating.colors.index(OutdoorIndexStandard.epaAQI2026, grade);
 ```
 
 HJ/EPA use green, yellow, orange, red, purple and maroon. Unknown is gray; invalid schemes or grades return null. These are product colors, not agency-specified RGB. Retain native names and the selected standard; do not pass AQI ordinals to `colors.air()`.
+
+## VOC Index
+
+传入 Sensirion 默认算法输出的整数指数（1～500）。0、非整数及越界值返回 unknown。此相对指数不计入整体空气质量。
+
+```ts
+const grade = rating.air.voc(200); // elevated
+const level = rating.air.vocLevel(200); // medium
+const colors = rating.colors.voc(grade);
+const identity = rating.colors.parameter(EnvironmentParameter.vocIndex);
+```
+
+文案和设计资源使用 `voc_index`，分档键为 `unknown`、`normal`、`elevated`、`high`、`very_high`。

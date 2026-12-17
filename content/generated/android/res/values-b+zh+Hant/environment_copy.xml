@@ -357,6 +357,10 @@
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">加州 OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">加利福尼亞州環境健康危害評估辦公室（OEHHA）</string>
   <string name="env_standard_oehha_hcho_2008_organization_1" formatted="false">加利福尼亞州環境健康危害評估辦公室（OEHHA）</string>
+  <string name="env_standard_sensirion_voc_description" formatted="false">VOC 指數以 100 代表過去約 24 小時的典型水準。讀數高於 100，表示目前空氣中的揮發性有機物比平常多。</string>
+  <string name="env_standard_sensirion_voc_name" formatted="false">Sensirion VOC Index</string>
+  <string name="env_standard_sensirion_voc_organization" formatted="false">Sensirion AG</string>
+  <string name="env_standard_sensirion_voc_organization_1" formatted="false">Sensirion AG</string>
   <string name="env_standard_uba_co2_2008_description" formatted="false">德國聯邦環境署的 CO₂ 指導值用於提示室內換氣狀況，以 1000 ppm 與 2000 ppm 劃分三個區間。本專案據此提供「正常、建議通風、應加強通風」提示，協助判斷何時開窗或增加新風。</string>
   <string name="env_standard_uba_co2_2008_name" formatted="false">德國 UBA 2008 CO₂ 指導值</string>
   <string name="env_standard_uba_co2_2008_organization" formatted="false">德國聯邦環境署（UBA）</string>
@@ -380,9 +384,6 @@
   <string name="env_temperature_advice" formatted="false">感覺冷或熱時，可以先從衣著、空調與風扇做小幅調整，等一會兒再看體感是否改善。每個人的舒適點不同，不必為了追求「中性」反覆調節。</string>
   <string name="env_temperature_description" formatted="false">溫度表示空氣的冷熱程度，但體感還受濕度、風速、衣著與活動量影響。本專案結合這些條件計算 PMV，以七檔描述冷熱感，不直接依溫度讀數分檔。</string>
   <string name="env_temperature_name" formatted="false">溫度</string>
-  <string name="env_tvoc_advice" formatted="false"></string>
-  <string name="env_tvoc_description" formatted="false">TVOC 指數用於觀察感測器對多種揮發性有機物的綜合反應變化。它不是單一污染物濃度，也不能直接等同毒性或健康風險。本專案目前不為 TVOC 指數分檔，可顯示讀數與趨勢。</string>
-  <string name="env_tvoc_name" formatted="false">TVOC 指數</string>
   <string name="env_uv_index_advice" formatted="false">出門前看看紫外線指數，準備遮陽帽、衣物或防曬用品；指數較高時，可以多走陰涼處，減少正午曝曬。天氣涼爽或有雲，也不一定代表紫外線很低。</string>
   <string name="env_uv_index_description" formatted="false">紫外線指數反映太陽紫外線對皮膚與眼睛產生損傷的潛在強度，與可見光照度不同。指數越高，越應留意防曬與遮蔽；查看時應區分目前值與當日最大值。</string>
   <string name="env_uv_index_name" formatted="false">紫外線指數</string>
@@ -404,4 +405,22 @@
   <string name="env_uv_index_rating_very_high_detail" formatted="false">目前紫外線很強。盡量避開正午安排戶外活動，外出時用衣物遮蔽並擦防曬乳。</string>
   <string name="env_uv_index_rating_very_high_label" formatted="false">很高</string>
   <string name="env_uv_index_rating_very_high_summary" formatted="false">目前紫外線很強。盡量避開正午安排戶外活動，外出時用衣物遮蔽並擦防曬乳。</string>
+  <string name="env_voc_index_advice" formatted="false">預設演算法將過去約 24 小時的典型水準設為 100。即使背景濃度持續偏高，指數也可能回到 100 附近，因此無法據此判斷濃度是否達標。</string>
+  <string name="env_voc_index_description" formatted="false">VOC 指數反映揮發性有機物相對近期水準的變化。烹飪、清潔和使用香氛都可能使讀數升高。</string>
+  <string name="env_voc_index_name" formatted="false">VOC 指數</string>
+  <string name="env_voc_index_rating_elevated_detail" formatted="false">目前指數偏高，看看是否剛用過清潔劑或香氛，適度通風。</string>
+  <string name="env_voc_index_rating_elevated_label" formatted="false">偏高</string>
+  <string name="env_voc_index_rating_elevated_summary" formatted="false">目前指數偏高，看看是否剛用過清潔劑或香氛，適度通風。</string>
+  <string name="env_voc_index_rating_high_detail" formatted="false">目前指數較高，建議排查揮發源，室外空氣適宜時加強通風。</string>
+  <string name="env_voc_index_rating_high_label" formatted="false">高</string>
+  <string name="env_voc_index_rating_high_summary" formatted="false">目前指數較高，建議排查揮發源，室外空氣適宜時加強通風。</string>
+  <string name="env_voc_index_rating_normal_detail" formatted="false">目前指數在常見範圍內，維持日常通風並留意變化。</string>
+  <string name="env_voc_index_rating_normal_label" formatted="false">正常</string>
+  <string name="env_voc_index_rating_normal_summary" formatted="false">目前指數在常見範圍內，維持日常通風並留意變化。</string>
+  <string name="env_voc_index_rating_unknown_detail" formatted="false">目前沒有可信的讀數。</string>
+  <string name="env_voc_index_rating_unknown_label" formatted="false">未知</string>
+  <string name="env_voc_index_rating_unknown_summary" formatted="false">目前沒有可信的讀數。</string>
+  <string name="env_voc_index_rating_very_high_detail" formatted="false">目前指數很高，請儘快找出並減少揮發源。室外條件允許時充分通風，觀察指數是否回落。</string>
+  <string name="env_voc_index_rating_very_high_label" formatted="false">很高</string>
+  <string name="env_voc_index_rating_very_high_summary" formatted="false">目前指數很高，請儘快找出並減少揮發源。</string>
 </resources>

@@ -1,3 +1,11 @@
+export declare const VocRating: {
+    readonly unknown: "unknown";
+    readonly normal: "normal";
+    readonly elevated: "elevated";
+    readonly high: "high";
+    readonly veryHigh: "very_high";
+};
+export type VocRating = typeof VocRating[keyof typeof VocRating];
 export declare const AirQuality: {
     readonly unknown: "unknown";
     readonly good: "good";
@@ -113,6 +121,7 @@ export declare const EnvironmentParameter: {
     readonly pm25: "pm25";
     readonly pm10: "pm10";
     readonly formaldehyde: "formaldehyde";
+    readonly vocIndex: "voc_index";
     readonly tvoc: "tvoc";
     readonly noise: "noise";
     readonly illuminance: "illuminance";
@@ -158,6 +167,8 @@ export interface ThermalResult {
     sensation: ThermalSensation;
 }
 export interface AirRatingApi {
+    voc(index: number): VocRating;
+    vocLevel(index: number): ConcentrationLevel;
     co2(ppm: number): AirQuality;
     pm25(concentration: number, standard?: PMStandard): AirQuality;
     pm10(concentration: number, standard?: PMStandard): AirQuality;
@@ -223,6 +234,7 @@ export interface StateColors {
 }
 export interface EnvironmentColorsApi {
     parameter(parameter: EnvironmentParameter): ParameterColors | null;
+    voc(grade: VocRating): StateColors | null;
     air(parameter: AirColorParameter, quality: AirQuality): StateColors | null;
     /** Product palette for the selected external index scheme and native ordinal. */
     index(standard: OutdoorIndexStandard, grade: OutdoorIndexGrade): StateColors | null;

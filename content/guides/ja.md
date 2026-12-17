@@ -9,7 +9,7 @@
 
 構造は `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail` です。指標名の下に説明（`description`）を表示し、解説（`advice`）があれば次の段落に続けます。どちらも同じ本文スタイルで常に表示します。各区分のアドバイスには `summary` と `detail` を使います。後者は短い版と詳しい版に対応し、小さい画面向けの短い版は独立して編集します。長文を実行時に切り詰めて短文にしないでください。
 
-温度とPMVは別のIDです。`temperature` は測定値の説明のみ、`pmv` は7段階の温冷感を持ちます。`tvoc` には評価区分がありません。評価するすべての指標に不明の文言があります。
+温度とPMVは別のIDです。`temperature` は測定値の説明のみ、`pmv` は7段階の温冷感を持ちます。`voc_index` は相対的な4段階評価です。評価するすべての指標に不明の文言があります。
 
 ## 更新と生成
 
@@ -48,7 +48,7 @@ env_co2_rating_moderate_detail
 
 ## 評価基準の説明文
 
-各言語カタログの `standards` には14件の基準の `name`（名称）、`description`（概要）、`organization`（発行機関）があります。固定ID、出典URL、機関の公式サイトは `manifest.json` の `standards` を参照してください。
+各言語カタログの `standards` には15件の基準の `name`（名称）、`description`（概要）、`organization`（発行機関）があります。固定ID、出典URL、機関の公式サイトは `manifest.json` の `standards` を参照してください。
 
 キーの例は `env_standard_who_uv_index_name`、`env_standard_who_uv_index_description`、`env_standard_who_uv_index_organization` です。複数機関の場合は `organization_1`、`organization_2` も生成し、個別リンクに使えます。Webは `getStandard('ja', 'who_uv_index')`、ファームウェアは同じキーを `env_text_get()` で取得できます。
 

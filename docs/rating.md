@@ -14,7 +14,7 @@ Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Mate
 | 空气质量 | PM2.5 | ![PM2.5](../assets/icons/material/blur_on.svg) | `aqi.medium` | `blur_on` |
 | 空气质量 | PM10 | ![PM10](../assets/icons/material/blur_on.svg) | `aqi.medium` | `blur_on` |
 | 空气质量 | 甲醛 HCHO | ![甲醛](../assets/icons/material/science.svg) | `flask` | `science` |
-| 空气质量 | TVOC 指数 | ![TVOC 指数](../assets/icons/material/speed.svg) | `speedometer` | `speed` |
+| 空气质量 | VOC 指数 | ![VOC 指数](../assets/icons/material/speed.svg) | `speedometer` | `speed` |
 | 声光环境 | 噪声 | ![噪声](../assets/icons/material/graphic_eq.svg) | `waveform` | `graphic_eq` |
 | 声光环境 | 光照 / 照度 | ![照度](../assets/icons/material/light_mode.svg) | `sun.max` | `light_mode` |
 | 室外环境 | 臭氧 O₃ | ![臭氧](../assets/icons/custom/o3.svg) | `sun.haze.fill` | `dehaze` |
@@ -144,7 +144,19 @@ CO₂ 只有三个有效档位，不输出 Critical；1000、2000 均归入 Medi
 
 来源：[WHO 2010](https://www.ncbi.nlm.nih.gov/books/NBK138711/)、[GB/T 18883—2022](https://www.ndcpa.gov.cn/doc/ucap/1625444428300685312/document/20230607/ZgwODgwF.pdf)、[OEHHA 甲醛参考值](https://oehha.ca.gov/chemicals/formaldehyde)、[OEHHA 平均时间说明](https://oehha.ca.gov/air/general-info/oehha-acute-8-hour-and-chronic-reference-exposure-level-rel-summary)。
 
-### 2.4 通用规则
+### 2.4 VOC 指数
+
+青萍参考 [Sensirion 技术资料](https://sensirion.com/media/documents/ACD82D45/6294DFC0/Info_Note_Integration_VOC_NOx_Sensor.pdf)分档，重叠端点归入较低档。输入为默认算法输出的无量纲整数，100 代表近期典型水平。该相对指数独立展示，不参与整体评级，不用于判断浓度是否达标。
+
+| VOC 指数 | `air_rate_voc()` | 显示 | `air_level_voc()` 产品映射 |
+| --- | --- | --- | --- |
+| 1–150 | AIR_VOC_NORMAL | 正常 | Low |
+| 151–250 | AIR_VOC_ELEVATED | 偏高 | Medium |
+| 251–400 | AIR_VOC_HIGH | 高 | High |
+| 401–500 | AIR_VOC_VERY_HIGH | 很高 | Critical |
+| 初始化或越界 | AIR_VOC_UNKNOWN | 未知 | Unknown |
+
+### 2.5 浓度通用规则
 
 | 情况 | 处理 |
 | --- | --- |
