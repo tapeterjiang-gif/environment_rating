@@ -235,6 +235,54 @@
   <string name="env_outdoor_humidity_rating_unknown_detail" formatted="false">No reliable reading is available.</string>
   <string name="env_outdoor_humidity_rating_unknown_label" formatted="false">Unknown</string>
   <string name="env_outdoor_humidity_rating_unknown_summary" formatted="false">No reliable reading is available.</string>
+  <string name="env_outdoor_pm10_advice" formatted="false">If PM10 rises sharply while PM2.5 stays steady, there may be more coarse particles in the air. Look for nearby construction, changes in wind direction or blowing dust.</string>
+  <string name="env_outdoor_pm10_description" formatted="false">PM10 includes airborne particles up to 10 micrometers across, including PM2.5. Road dust, construction and dust storms can raise the reading.</string>
+  <string name="env_outdoor_pm10_name" formatted="false">Outdoor PM10</string>
+  <string name="env_outdoor_pm10_rating_extremely_poor_detail" formatted="false">PM10 levels are now in the highest band. Postpone outdoor activities and follow local alerts when planning trips.</string>
+  <string name="env_outdoor_pm10_rating_extremely_poor_label" formatted="false">Extremely poor</string>
+  <string name="env_outdoor_pm10_rating_extremely_poor_summary" formatted="false">Top band now. Follow local alerts before going out.</string>
+  <string name="env_outdoor_pm10_rating_fair_detail" formatted="false">PM10 levels are slightly elevated now. Try to avoid dust near construction sites.</string>
+  <string name="env_outdoor_pm10_rating_fair_label" formatted="false">Fair</string>
+  <string name="env_outdoor_pm10_rating_fair_summary" formatted="false">Levels are slightly elevated. Avoid construction dust.</string>
+  <string name="env_outdoor_pm10_rating_good_detail" formatted="false">PM10 levels are low now. Check the wind and dust forecast before heading out.</string>
+  <string name="env_outdoor_pm10_rating_good_label" formatted="false">Good</string>
+  <string name="env_outdoor_pm10_rating_good_summary" formatted="false">Levels are low. Check the dust forecast.</string>
+  <string name="env_outdoor_pm10_rating_moderate_detail" formatted="false">PM10 levels are moderate now. On windy days, choose paved paths away from dusty open ground.</string>
+  <string name="env_outdoor_pm10_rating_moderate_label" formatted="false">Moderate</string>
+  <string name="env_outdoor_pm10_rating_moderate_summary" formatted="false">Levels are moderate. Choose less dusty paths.</string>
+  <string name="env_outdoor_pm10_rating_poor_detail" formatted="false">PM10 levels are high now. Shorten outdoor workouts and steer clear of construction sites and dusty roads.</string>
+  <string name="env_outdoor_pm10_rating_poor_label" formatted="false">Poor</string>
+  <string name="env_outdoor_pm10_rating_poor_summary" formatted="false">Levels are high. Avoid dusty roads.</string>
+  <string name="env_outdoor_pm10_rating_unknown_detail" formatted="false">No reliable reading is available.</string>
+  <string name="env_outdoor_pm10_rating_unknown_label" formatted="false">Unknown</string>
+  <string name="env_outdoor_pm10_rating_unknown_summary" formatted="false">No reliable reading is available.</string>
+  <string name="env_outdoor_pm10_rating_very_poor_detail" formatted="false">PM10 levels are very high now. Limit time outdoors and check local dust and air quality advisories.</string>
+  <string name="env_outdoor_pm10_rating_very_poor_label" formatted="false">Very poor</string>
+  <string name="env_outdoor_pm10_rating_very_poor_summary" formatted="false">Levels are very high. Check local dust alerts.</string>
+  <string name="env_outdoor_pm25_advice" formatted="false">Before going out or opening windows, check the nearest station and the trend over the past hour. Smoke along your route can raise local levels above the station reading.</string>
+  <string name="env_outdoor_pm25_description" formatted="false">PM2.5 includes fine particles up to 2.5 micrometers across. Vehicle emissions, smoke and chemical reactions in the air can all raise outdoor levels.</string>
+  <string name="env_outdoor_pm25_name" formatted="false">Outdoor PM2.5</string>
+  <string name="env_outdoor_pm25_rating_extremely_poor_detail" formatted="false">Fine particle levels are now in the highest band. Postpone outdoor exercise, check local alerts and wait for conditions to improve.</string>
+  <string name="env_outdoor_pm25_rating_extremely_poor_label" formatted="false">Extremely poor</string>
+  <string name="env_outdoor_pm25_rating_extremely_poor_summary" formatted="false">Top band now. Postpone outdoor exercise.</string>
+  <string name="env_outdoor_pm25_rating_fair_detail" formatted="false">Fine particle levels are slightly elevated now. Consider quieter streets for walking or cycling.</string>
+  <string name="env_outdoor_pm25_rating_fair_label" formatted="false">Fair</string>
+  <string name="env_outdoor_pm25_rating_fair_summary" formatted="false">Levels are slightly elevated. Avoid heavy traffic.</string>
+  <string name="env_outdoor_pm25_rating_good_detail" formatted="false">Fine particle levels are low now. Check the local AQI and weather when planning outdoor activities.</string>
+  <string name="env_outdoor_pm25_rating_good_label" formatted="false">Good</string>
+  <string name="env_outdoor_pm25_rating_good_summary" formatted="false">Levels are low now. Check the local AQI too.</string>
+  <string name="env_outdoor_pm25_rating_moderate_detail" formatted="false">Fine particle levels are moderate now. Check the trend over the past few hours before a long workout.</string>
+  <string name="env_outdoor_pm25_rating_moderate_label" formatted="false">Moderate</string>
+  <string name="env_outdoor_pm25_rating_moderate_summary" formatted="false">Levels are moderate. Check the trend before exercise.</string>
+  <string name="env_outdoor_pm25_rating_poor_detail" formatted="false">Fine particle levels are high now. Consider a shorter workout and avoid busy roads or smoke.</string>
+  <string name="env_outdoor_pm25_rating_poor_label" formatted="false">Poor</string>
+  <string name="env_outdoor_pm25_rating_poor_summary" formatted="false">Levels are high. Keep outdoor workouts short.</string>
+  <string name="env_outdoor_pm25_rating_unknown_detail" formatted="false">No reliable reading is available.</string>
+  <string name="env_outdoor_pm25_rating_unknown_label" formatted="false">Unknown</string>
+  <string name="env_outdoor_pm25_rating_unknown_summary" formatted="false">No reliable reading is available.</string>
+  <string name="env_outdoor_pm25_rating_very_poor_detail" formatted="false">Fine particle levels are very high now. Exercise indoors where the air is cleaner and check local air quality advice.</string>
+  <string name="env_outdoor_pm25_rating_very_poor_label" formatted="false">Very poor</string>
+  <string name="env_outdoor_pm25_rating_very_poor_summary" formatted="false">Levels are very high. Exercise indoors in cleaner air.</string>
   <string name="env_outdoor_temperature_advice" formatted="false">Use the reading in °C without rounding. Each boundary starts the warmer band. Wind, sunshine and humidity affect how it feels. Check local weather alerts before heading out.</string>
   <string name="env_outdoor_temperature_description" formatted="false">The 12 bands describe the current outdoor air temperature. They draw on CMA and JMA references and use the same thresholds everywhere, year-round.</string>
   <string name="env_outdoor_temperature_name" formatted="false">Outdoor temperature</string>

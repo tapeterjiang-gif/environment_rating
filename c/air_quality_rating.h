@@ -17,7 +17,8 @@ typedef uint32_t air_param_mask_t;
 
 /* PM2.5/PM10 threshold and numeric-processing standard.
  * The selection names the referenced standard, not a product region.
- * It applies only to PM; CO2 uses one common rule.
+ * Indoor and outdoor PM share these bands. Keep their histories separate
+ * and pass only indoor readings to air_rate_all().
  * The caller supplies concentrations averaged using the selected standard's
  * required time basis. For clock hours, calendar days and EPA NowCast see
  * air_period_rating.h. Neither API retains samples or computes official AQI.

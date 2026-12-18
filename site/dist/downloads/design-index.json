@@ -1,18 +1,18 @@
 {
   "colors.json": {
-    "bytes": 19465,
-    "sha256": "8aa19de594570c99adb424487d0be2e8f04ff204045835f0fbb270a8724ba3dd"
+    "bytes": 21741,
+    "sha256": "80ce2eee6c87d48033da3199be4ba4840f20ebc093f878d8d4774ab4fadf25e3"
   },
   "colors.css": {
-    "bytes": 21366,
-    "sha256": "cd92f92fee947ccb19e60e7e716461bce9951d4e10ad7c9e731c7cf6c4e3fb23"
+    "bytes": 24154,
+    "sha256": "5323f88856c300a2a5a0e1fd5398fc1dc38e73b761504b94fa17ddd194d17fac"
   },
   "icons.zip": {
-    "bytes": 39532,
-    "sha256": "81909b4f00d27ad0e5e869c8a2cbe3ac48f4d4a5af21fd9db20284bed38cff96"
+    "bytes": 39628,
+    "sha256": "cf3eade200a6076e79102c4dfbfa22366d13737198e0ded8c841f78bc0a475e8"
   },
   "design.zip": {
-    "bytes": 483502,
-    "sha256": "17d68ad84630deb2ec49fc189b096270633861243169238831646b2f71dd2ec6"
+    "bytes": 520461,
+    "sha256": "a8f67ff9bcf6eceb62dfee17235e8380614716470c912f4062ce179d2aad9f35"
   }
 }

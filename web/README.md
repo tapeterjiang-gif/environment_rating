@@ -83,10 +83,13 @@ const hcho = rating.period.formaldehyde(Array(30).fill(0.04), FormaldehydeStanda
 
 | 指标 | `rating.air` 方法 | 注意事项 |
 | --- | --- | --- |
+| 室外 PM2.5、PM10 | `pm25`、`pm10` | 输入 μg/m³，默认 EEA。室外分钟历史分别传给 `rating.period.pm25`、`rating.period.pm10`。文案使用 `outdoor_pm25`、`outdoor_pm10`。 |
 | O₃ | `o3Eea`、`o3Hj`、`o3Epa` | EPA 必须提供 8 小时均值，1 小时均值可选。各方法都有对应的 `*Level` 方法。 |
 | CO | `coHj`、`coEpa` | 分别使用 1 小时、8 小时均值，也提供 `*Level` 方法。 |
 | SO₂ | `so2Eea`、`so2HjHourly`、`so2HjDaily`、`so2Epa` | EPA 需要 1 小时和 24 小时均值，任一缺失或无效均返回 `unknown`。 |
 | NO₂ | `no2Eea`、`no2HjHourly`、`no2HjDaily`、`no2Epa` | EEA 和 HJ 使用 μg/m³，美国 EPA 使用 ppb。详见 [NO₂ 分档](../README.md#46-室外-no₂-单项评级)。 |
+
+室外颗粒物与室内共用 `EnvironmentParameter.pm25` 和 `EnvironmentParameter.pm10`。例如，用 `rating.colors.air(EnvironmentParameter.pm25, grade)` 获取室外 PM2.5 的等级色，用 `outdoor_pm25` 查询室外建议。
 
 室外气温使用 `rating.outdoorTemperature.rate(celsius)`。直接传入当前摄氏度读数，保留小数。例如 22.5°C 返回 `OutdoorTemperatureRating.warm`，35°C 返回 `OutdoorTemperatureRating.veryHot`。缺测请传 `NaN`，得到 `unknown`。详见[12 档边界与参考资料](../docs/rating.md#47-室外气温)。气温不参与室内 PMV 或室外 AQI。
 

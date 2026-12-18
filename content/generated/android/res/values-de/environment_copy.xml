@@ -235,6 +235,54 @@
   <string name="env_outdoor_humidity_rating_unknown_detail" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
   <string name="env_outdoor_humidity_rating_unknown_label" formatted="false">Unbekannt</string>
   <string name="env_outdoor_humidity_rating_unknown_summary" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_outdoor_pm10_advice" formatted="false">Steigt der PM10-Wert deutlich, während PM2.5 stabil bleibt, können mehr grobe Partikel in der Luft sein. Achten Sie auf Baustellen, die Windrichtung und aufgewirbelten Staub.</string>
+  <string name="env_outdoor_pm10_description" formatted="false">PM10 umfasst Schwebstaub mit einem Durchmesser von bis zu 10 Mikrometern, darunter auch PM2.5. Straßenstaub, Bauarbeiten und Staubstürme können den Messwert erhöhen.</string>
+  <string name="env_outdoor_pm10_name" formatted="false">PM10 im Freien</string>
+  <string name="env_outdoor_pm10_rating_extremely_poor_detail" formatted="false">Der PM10-Wert liegt derzeit in der höchsten Stufe. Verschieben Sie Aktivitäten im Freien und richten Sie Ihre Pläne nach den örtlichen Warnungen.</string>
+  <string name="env_outdoor_pm10_rating_extremely_poor_label" formatted="false">Äußerst schlecht</string>
+  <string name="env_outdoor_pm10_rating_extremely_poor_summary" formatted="false">Höchste Stufe. Beachten Sie örtliche Warnungen.</string>
+  <string name="env_outdoor_pm10_rating_fair_detail" formatted="false">Der PM10-Wert ist derzeit leicht erhöht. Meiden Sie möglichst staubige Bereiche an Baustellen.</string>
+  <string name="env_outdoor_pm10_rating_fair_label" formatted="false">Akzeptabel</string>
+  <string name="env_outdoor_pm10_rating_fair_summary" formatted="false">Leicht erhöht. Meiden Sie Baustellenstaub.</string>
+  <string name="env_outdoor_pm10_rating_good_detail" formatted="false">Der PM10-Wert ist derzeit niedrig. Prüfen Sie vor dem Aufbruch auch die Windvorhersage und mögliche Staubwarnungen.</string>
+  <string name="env_outdoor_pm10_rating_good_label" formatted="false">Gut</string>
+  <string name="env_outdoor_pm10_rating_good_summary" formatted="false">Niedriger Wert. Achten Sie auf die Windvorhersage.</string>
+  <string name="env_outdoor_pm10_rating_moderate_detail" formatted="false">Der PM10-Wert liegt derzeit im mittleren Bereich. Wählen Sie bei Wind befestigte Wege abseits staubiger Flächen.</string>
+  <string name="env_outdoor_pm10_rating_moderate_label" formatted="false">Mäßig</string>
+  <string name="env_outdoor_pm10_rating_moderate_summary" formatted="false">Mittlerer Wert. Wählen Sie staubarme Wege.</string>
+  <string name="env_outdoor_pm10_rating_poor_detail" formatted="false">Der PM10-Wert ist derzeit hoch. Verkürzen Sie Ihr Training im Freien und meiden Sie Baustellen und staubige Straßen.</string>
+  <string name="env_outdoor_pm10_rating_poor_label" formatted="false">Schlecht</string>
+  <string name="env_outdoor_pm10_rating_poor_summary" formatted="false">Hoher Wert. Meiden Sie staubige Straßen.</string>
+  <string name="env_outdoor_pm10_rating_unknown_detail" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_outdoor_pm10_rating_unknown_label" formatted="false">Unbekannt</string>
+  <string name="env_outdoor_pm10_rating_unknown_summary" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_outdoor_pm10_rating_very_poor_detail" formatted="false">Der PM10-Wert ist derzeit sehr hoch. Bleiben Sie möglichst nur kurz im Freien und beachten Sie örtliche Staubwarnungen und Hinweise zur Luftqualität.</string>
+  <string name="env_outdoor_pm10_rating_very_poor_label" formatted="false">Sehr schlecht</string>
+  <string name="env_outdoor_pm10_rating_very_poor_summary" formatted="false">Sehr hoch. Beachten Sie Staubwarnungen.</string>
+  <string name="env_outdoor_pm25_advice" formatted="false">Prüfen Sie vor dem Lüften oder einem Spaziergang die Werte der nächsten Messstation für die letzte Stunde. Bei Rauch kann die Belastung unterwegs höher sein als an der Station.</string>
+  <string name="env_outdoor_pm25_description" formatted="false">PM2.5 umfasst Feinstaub mit einem Durchmesser von bis zu 2,5 Mikrometern. Abgase, Rauch und chemische Reaktionen in der Luft können die Konzentration im Freien erhöhen.</string>
+  <string name="env_outdoor_pm25_name" formatted="false">PM2.5 im Freien</string>
+  <string name="env_outdoor_pm25_rating_extremely_poor_detail" formatted="false">Der PM2.5-Wert liegt derzeit in der höchsten Stufe. Beachten Sie örtliche Warnungen und verschieben Sie Sport im Freien, bis sich die Luftqualität bessert.</string>
+  <string name="env_outdoor_pm25_rating_extremely_poor_label" formatted="false">Äußerst schlecht</string>
+  <string name="env_outdoor_pm25_rating_extremely_poor_summary" formatted="false">Höchste Stufe. Verschieben Sie Sport im Freien.</string>
+  <string name="env_outdoor_pm25_rating_fair_detail" formatted="false">Der PM2.5-Wert ist derzeit leicht erhöht. Wählen Sie zum Gehen oder Radfahren möglichst verkehrsarme Straßen.</string>
+  <string name="env_outdoor_pm25_rating_fair_label" formatted="false">Akzeptabel</string>
+  <string name="env_outdoor_pm25_rating_fair_summary" formatted="false">Leicht erhöht. Wählen Sie verkehrsarme Straßen.</string>
+  <string name="env_outdoor_pm25_rating_good_detail" formatted="false">Der PM2.5-Wert ist derzeit niedrig. Beachten Sie bei der Planung von Aktivitäten im Freien auch den örtlichen AQI und das Wetter.</string>
+  <string name="env_outdoor_pm25_rating_good_label" formatted="false">Gut</string>
+  <string name="env_outdoor_pm25_rating_good_summary" formatted="false">Der Wert ist niedrig. Prüfen Sie auch den örtlichen AQI.</string>
+  <string name="env_outdoor_pm25_rating_moderate_detail" formatted="false">Der PM2.5-Wert liegt derzeit im mittleren Bereich. Prüfen Sie vor längerem Training den Verlauf der letzten Stunden.</string>
+  <string name="env_outdoor_pm25_rating_moderate_label" formatted="false">Mäßig</string>
+  <string name="env_outdoor_pm25_rating_moderate_summary" formatted="false">Mittlerer Wert. Prüfen Sie vor dem Sport den Verlauf.</string>
+  <string name="env_outdoor_pm25_rating_poor_detail" formatted="false">Der PM2.5-Wert ist derzeit hoch. Verkürzen Sie Ihr Training im Freien und meiden Sie stark befahrene Straßen und Rauch.</string>
+  <string name="env_outdoor_pm25_rating_poor_label" formatted="false">Schlecht</string>
+  <string name="env_outdoor_pm25_rating_poor_summary" formatted="false">Hoher Wert. Trainieren Sie draußen kürzer.</string>
+  <string name="env_outdoor_pm25_rating_unknown_detail" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_outdoor_pm25_rating_unknown_label" formatted="false">Unbekannt</string>
+  <string name="env_outdoor_pm25_rating_unknown_summary" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_outdoor_pm25_rating_very_poor_detail" formatted="false">Der PM2.5-Wert ist derzeit sehr hoch. Trainieren Sie möglichst in Innenräumen mit sauberer Luft und beachten Sie örtliche Hinweise zur Luftqualität.</string>
+  <string name="env_outdoor_pm25_rating_very_poor_label" formatted="false">Sehr schlecht</string>
+  <string name="env_outdoor_pm25_rating_very_poor_summary" formatted="false">Sehr hoch. Trainieren Sie drinnen bei sauberer Luft.</string>
   <string name="env_outdoor_temperature_advice" formatted="false">Der ungerundete Wert in °C zählt ab jeder Grenze zur wärmeren Stufe. Wind, Sonne und Luftfeuchte beeinflussen das Wärmeempfinden. Beachten Sie auch örtliche Wetterwarnungen.</string>
   <string name="env_outdoor_temperature_description" formatted="false">Die aktuelle Außenlufttemperatur wird in zwölf Stufen eingeteilt. Die Grenzen orientieren sich an Angaben von CMA und JMA und gelten überall und zu jeder Jahreszeit.</string>
   <string name="env_outdoor_temperature_name" formatted="false">Außentemperatur</string>

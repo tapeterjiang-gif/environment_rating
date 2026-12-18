@@ -732,6 +732,90 @@
           "detail": "Humidity is high right now. In hot weather, sweat evaporates more slowly, so take breaks in the shade. In cool weather, high humidity may not feel muggy."
         }
       }
+    },
+    "outdoor_pm25": {
+      "name": "Outdoor PM2.5",
+      "description": "PM2.5 includes fine particles up to 2.5 micrometers across. Vehicle emissions, smoke and chemical reactions in the air can all raise outdoor levels.",
+      "advice": "Before going out or opening windows, check the nearest station and the trend over the past hour. Smoke along your route can raise local levels above the station reading.",
+      "ratings": {
+        "unknown": {
+          "label": "Unknown",
+          "summary": "No reliable reading is available.",
+          "detail": "No reliable reading is available."
+        },
+        "good": {
+          "label": "Good",
+          "summary": "Levels are low now. Check the local AQI too.",
+          "detail": "Fine particle levels are low now. Check the local AQI and weather when planning outdoor activities."
+        },
+        "fair": {
+          "label": "Fair",
+          "summary": "Levels are slightly elevated. Avoid heavy traffic.",
+          "detail": "Fine particle levels are slightly elevated now. Consider quieter streets for walking or cycling."
+        },
+        "moderate": {
+          "label": "Moderate",
+          "summary": "Levels are moderate. Check the trend before exercise.",
+          "detail": "Fine particle levels are moderate now. Check the trend over the past few hours before a long workout."
+        },
+        "poor": {
+          "label": "Poor",
+          "summary": "Levels are high. Keep outdoor workouts short.",
+          "detail": "Fine particle levels are high now. Consider a shorter workout and avoid busy roads or smoke."
+        },
+        "very_poor": {
+          "label": "Very poor",
+          "summary": "Levels are very high. Exercise indoors in cleaner air.",
+          "detail": "Fine particle levels are very high now. Exercise indoors where the air is cleaner and check local air quality advice."
+        },
+        "extremely_poor": {
+          "label": "Extremely poor",
+          "summary": "Top band now. Postpone outdoor exercise.",
+          "detail": "Fine particle levels are now in the highest band. Postpone outdoor exercise, check local alerts and wait for conditions to improve."
+        }
+      }
+    },
+    "outdoor_pm10": {
+      "name": "Outdoor PM10",
+      "description": "PM10 includes airborne particles up to 10 micrometers across, including PM2.5. Road dust, construction and dust storms can raise the reading.",
+      "advice": "If PM10 rises sharply while PM2.5 stays steady, there may be more coarse particles in the air. Look for nearby construction, changes in wind direction or blowing dust.",
+      "ratings": {
+        "unknown": {
+          "label": "Unknown",
+          "summary": "No reliable reading is available.",
+          "detail": "No reliable reading is available."
+        },
+        "good": {
+          "label": "Good",
+          "summary": "Levels are low. Check the dust forecast.",
+          "detail": "PM10 levels are low now. Check the wind and dust forecast before heading out."
+        },
+        "fair": {
+          "label": "Fair",
+          "summary": "Levels are slightly elevated. Avoid construction dust.",
+          "detail": "PM10 levels are slightly elevated now. Try to avoid dust near construction sites."
+        },
+        "moderate": {
+          "label": "Moderate",
+          "summary": "Levels are moderate. Choose less dusty paths.",
+          "detail": "PM10 levels are moderate now. On windy days, choose paved paths away from dusty open ground."
+        },
+        "poor": {
+          "label": "Poor",
+          "summary": "Levels are high. Avoid dusty roads.",
+          "detail": "PM10 levels are high now. Shorten outdoor workouts and steer clear of construction sites and dusty roads."
+        },
+        "very_poor": {
+          "label": "Very poor",
+          "summary": "Levels are very high. Check local dust alerts.",
+          "detail": "PM10 levels are very high now. Limit time outdoors and check local dust and air quality advisories."
+        },
+        "extremely_poor": {
+          "label": "Extremely poor",
+          "summary": "Top band now. Follow local alerts before going out.",
+          "detail": "PM10 levels are now in the highest band. Postpone outdoor activities and follow local alerts when planning trips."
+        }
+      }
     }
   },
   "standards": {

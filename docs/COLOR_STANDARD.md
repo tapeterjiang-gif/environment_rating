@@ -182,7 +182,7 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 | 二氧化氮 NO₂ | ![二氧化氮](../assets/icons/custom/no2.svg) | `car.side.fill` | `directions_car` | ![#B4533C](../assets/colors/B4533C.svg) | 尾气赭红 | `#B4533C` | `#F8EAE5` |
 | 紫外线指数 | ![紫外线指数](../assets/icons/custom/uv-index.svg) | `sun.max.fill` | `flare` | ![#6853BE](../assets/colors/6853BE.svg) | 紫外紫 | `#6853BE` | `#EEEAFB` |
 
-室外气温、相对湿度和颗粒物的图标及识别色与室内共用。室外气温和相对湿度各有独立的分档色。室外污染物沿用第 3 节的六档等级色，通过 `env_color_air()` 或 `rating.colors.air()` 查询。
+室外气温、相对湿度和颗粒物的图标及识别色与室内共用。下载资源中的 `outdoor_pm25`、`outdoor_pm10` 分别沿用 `pm25`、`pm10` 的全部配色。室外气温和相对湿度各有独立的分档色。室外污染物沿用第 3 节的六档等级色，通过 `env_color_air()` 或 `rating.colors.air()` 查询。
 
 ### 室外气温等级状态色
 

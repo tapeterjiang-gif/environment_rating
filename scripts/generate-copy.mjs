@@ -220,12 +220,18 @@ function text(key) {
   const source=flat['zh-Hans'][key];
   return `<span data-copy-key="${key}">${escape(source)}</span>`;
 }
-const displayGroups = {thermal:['temperature','humidity'],air:['co2','pm25','pm10','hcho','voc_index'],sound_light:['noise','illuminance'],outdoor:['aqi_hj','aqi_epa','o3','co','so2','no2','uv_index','outdoor_temperature','outdoor_humidity']};
+const displayGroups = {thermal:['temperature','humidity'],air:['co2','pm25','pm10','hcho','voc_index'],sound_light:['noise','illuminance'],outdoor:['aqi_hj','aqi_epa','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','uv_index','outdoor_temperature','outdoor_humidity']};
 const titles = {thermal:'热舒适度',air:'空气质量',sound_light:'声光环境',outdoor:'室外环境'};
 const sourceLinks={
   aqi_hj:manifest.standards.hj_633_2026.url,
   aqi_epa:'https://www.airnow.gov/aqi/aqi-basics/',
   voc_index:'https://sensirion.com/media/documents/ACD82D45/6294DFC0/Info_Note_Integration_VOC_NOx_Sensor.pdf',humidity:'https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home',pm25:'https://www.epa.gov/pm-pollution/particulate-matter-pm-basics',pm10:'https://www.epa.gov/pm-pollution/particulate-matter-pm-basics',hcho:'https://www.epa.gov/indoor-air-quality-iaq/volatile-organic-compounds-impact-indoor-air-quality',o3:'https://www.epa.gov/ground-level-ozone-pollution/ground-level-ozone-basics',co:'https://www.cdc.gov/carbon-monoxide/about/index.html',so2:'https://www.epa.gov/so2-pollution/sulfur-dioxide-basics',uv_index:'https://www.who.int/publications-detail-redirect/9241590076'};
+for (const id of ['pm25', 'pm10']) {
+  const outdoor = 'outdoor_' + id;
+  sourceLinks[outdoor] = sourceLinks[id];
+  assert(JSON.stringify(manifest.metrics[outdoor].ratings) === JSON.stringify(manifest.metrics[id].ratings),
+    'Outdoor PM must share the indoor rating scale: ' + id);
+}
 let html='<!-- BEGIN GENERATED METRIC COPY -->\n';
 for(const [group,ids]of Object.entries(displayGroups)){
   html+=`<div class="copy-category"><h3>${titles[group]}</h3><div class="copy-groups">\n`;
@@ -282,9 +288,24 @@ if (!copyScripts.length) {
 output('site/dist/design.html',page);
 // The guide only needs text referenced by its markup. The design preview
 // also selects ratings at runtime. Full catalogs remain in platform exports.
+// Both PM sections share one static scale, with independent accessible tabs.
+const indicatorPath = 'site/dist/indicators.html';
+const indicators = await readFile(resolve(root, indicatorPath), 'utf8');
+const pmControls = indicators.match(/<!-- BEGIN SHARED PM -->([\s\S]*?)<!-- END SHARED PM -->/)?.[1].trim();
+const outdoorSlot = /<!-- BEGIN GENERATED OUTDOOR PM -->[\s\S]*?<!-- END GENERATED OUTDOOR PM -->/;
+assert(pmControls && outdoorSlot.test(indicators), 'Missing PM controls or outdoor section');
+const outdoorMarkup = [
+  '<!-- BEGIN GENERATED OUTDOOR PM -->',
+  '<p>' + text('env_outdoor_pm25_description') + '</p>',
+  '<p>' + text('env_outdoor_pm10_description') + '</p>',
+  pmControls.replaceAll('"pm-', '"outdoor-pm-').replaceAll('="pm"', '="outdoor-pm"'),
+  '<!-- END GENERATED OUTDOOR PM -->'
+].join('\n            ');
+const updatedIndicators = indicators.replace(outdoorSlot, outdoorMarkup);
+output(indicatorPath, updatedIndicators);
 const guideKeys = new Set();
 for (const file of ['index.html', 'indicators.html']) {
-  const markup = await readFile(resolve(root, 'site/dist', file), 'utf8');
+  const markup = file === 'indicators.html' ? updatedIndicators : await readFile(resolve(root, 'site/dist', file), 'utf8');
   for (const [, key] of markup.matchAll(/data-copy-key="([^"]+)"/g)) {
     assert(key in flat['zh-Hans'], 'Unknown guide copy key: ' + key);
     guideKeys.add(key);

@@ -4,7 +4,7 @@
 
 - `dist/index.html`：评级方法、整体规则和评级依据
 - `dist/indicators.html`：环境指标解读，包含各参数分档图示与读数说明
-- `dist/design.html`：设计参考，提供可切换的读数示例、SVG 下载、颜色值、19 项标准与参考资料的名称/简介/组织，以及 18 项指标简介与分档建议
+- `dist/design.html`：设计参考，提供可切换的读数示例、SVG 下载、颜色值、19 项标准与参考资料的名称/简介/组织，以及 20 项指标简介与分档建议
 - `dist/developer.html`：开发参考，提供平台选择、CO₂ 示例、评级输入、文案与配色映射、下载和许可说明
 - `dist/colors.html`：旧颜色说明链接的兼容跳转页，转至设计参考
 
@@ -13,6 +13,8 @@
 页眉采用[青萍品牌规范](https://tapeterjiang-gif.github.io/qingping-brand/)的青萍蓝 SVG 字标（`#073B53`，宽 80 px、按原比例显示），浏览器图标采用同源约 20% 圆角的 SVG favicon。两项素材均随页面本地提供；ICO 保留为兼容回退。
 
 指标简介与分档文案来自根目录 `content/`。更新六种语言的源文件后，执行 `node scripts/generate-copy.mjs`；生成器根据首页和指标解读页的 `data-copy-key` 生成 `dist/guide-copy.js`，同步生成设计参考页的文案板块和 `dist/rating-copy.js`。详见[跨平台文案资源](../content/README.md)。
+
+室内外颗粒物的标准切换互相独立。修改分档图时只编辑 `indicators.html` 的 `SHARED PM` 区域，运行 `node scripts/generate-copy.mjs` 同步室外区域。
 
 设计参考页的 PM 和甲醛时段示例在生成时调用 `web/dist` 中的实际评级接口。修改算法后先重新构建 Web 包，再生成网页。网页仍可离线打开。
 
@@ -32,4 +34,4 @@
 
 首页、指标解读和设计参考使用同一个 AQI 图标。下载包的 `icons.json` 将 `aqi_hj` 和 `aqi_epa` 都指向 `icons/custom/aqi.svg`。图标使用固定的清风青识别色，读数示例中的等级标签随分档变化。
 
-设计资源由 `scripts/design-assets.mjs` 读取设计参考的图标路径（data-icon-src）、配色表和 `content/manifest.json` 生成。图标、识别色和色表用 `data-metric` 标记指标，分档行用 `data-rating` 标记等级。室内外温度、相对湿度各自共用图标和识别色。室外指标均导出图标、识别色、浅色背景和分档色。除共用图标的 `aqi` 外，均使用清单中的 ID，调整展示顺序无需修改打包脚本。运行 `node scripts/package-copy.mjs` 更新 `icons.zip`、`design.zip`、`colors.json`、`colors.css` 和 `design-index.json`，再生成开发参考及资源版本号。
+设计资源由 `scripts/design-assets.mjs` 读取设计参考的图标路径（data-icon-src）、配色表和 `content/manifest.json` 生成。图标、识别色和色表用 `data-metric` 标记指标，分档行用 `data-rating` 标记等级。室内外温度、相对湿度、PM2.5 和 PM10 各自共用图标和识别色。室外指标均导出图标、识别色、浅色背景和分档色。除共用图标的 `aqi` 外，均使用清单中的 ID，调整展示顺序无需修改打包脚本。运行 `node scripts/package-copy.mjs` 更新 `icons.zip`、`design.zip`、`colors.json`、`colors.css` 和 `design-index.json`，再生成开发参考及资源版本号。

@@ -40,7 +40,7 @@ export async function designAssets(read, zip) {
     if (tones(card, id).join() !== [primary, background].join()) throw Error('Icon color mismatch: ' + id);
     // Shared resources are shown once, then exported under each metric ID.
     const metrics = id === 'aqi' ? ['aqi_hj', 'aqi_epa'] :
-      ['temperature', 'humidity'].includes(id) ? [id, 'outdoor_' + id] : [id];
+      ['temperature', 'humidity', 'pm25', 'pm10'].includes(id) ? [id, 'outdoor_' + id] : [id];
     for (const metric of metrics) {
       if (!manifest.metrics[metric]) throw Error('Missing metric: ' + metric);
       iconMap[metric] = src.slice('assets/'.length);
@@ -67,7 +67,7 @@ export async function designAssets(read, zip) {
       ratings[id][grade] = {status, background, graphic, text};
     }
   }
-  for (const id of ['pm10', 'hcho', 'o3', 'co', 'so2', 'no2']) ratings[id] = ratings.pm25;
+  for (const id of ['pm10', 'outdoor_pm25', 'outdoor_pm10', 'hcho', 'o3', 'co', 'so2', 'no2']) ratings[id] = ratings.pm25;
   ratings.aqi_epa = ratings.aqi_hj;
   for (const [id, levels] of Object.entries(ratings)) {
     levels.unknown ??= ratings.co2.unknown;

@@ -11,6 +11,8 @@ JSON 结构为 `metrics.co2.name / description / advice / ratings.moderate.label
 
 温度与 PMV 使用不同 ID：`temperature` 只有读数说明，`pmv` 才有七点冷热感评级。`outdoor_temperature` 按当前室外气温分为 12 档。`outdoor_humidity` 按当前室外相对湿度分为 3 档。`voc_index` 使用四档相对评级。所有有效评级均有 `unknown` 文案。
 
+室外颗粒物使用 `outdoor_pm25` 和 `outdoor_pm10`。室内外共用分档、图标和配色，分别提供说明、解读和建议。
+
 ## 更新和生成
 
 在项目根目录执行（只需 Node.js 18 或以上，无额外依赖）：

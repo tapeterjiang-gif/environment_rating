@@ -235,6 +235,54 @@
   <string name="env_outdoor_humidity_rating_unknown_detail" formatted="false">Достоверных показаний нет.</string>
   <string name="env_outdoor_humidity_rating_unknown_label" formatted="false">Неизвестно</string>
   <string name="env_outdoor_humidity_rating_unknown_summary" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_outdoor_pm10_advice" formatted="false">Если PM10 резко вырос, а PM2.5 почти не изменился, в воздухе могло стать больше крупных частиц. Обратите внимание на стройки поблизости, направление ветра и пыль.</string>
+  <string name="env_outdoor_pm10_description" formatted="false">PM10 — взвешенные в воздухе частицы диаметром до 10 микрометров, включая PM2.5. Дорожная пыль, строительные работы и пыльные бури могут повышать их концентрацию.</string>
+  <string name="env_outdoor_pm10_name" formatted="false">PM10 на улице</string>
+  <string name="env_outdoor_pm10_rating_extremely_poor_detail" formatted="false">Сейчас концентрация PM10 в самом высоком диапазоне. Отложите занятия на улице и учитывайте местные предупреждения при планировании поездок.</string>
+  <string name="env_outdoor_pm10_rating_extremely_poor_label" formatted="false">Крайне плохо</string>
+  <string name="env_outdoor_pm10_rating_extremely_poor_summary" formatted="false">Высшая ступень. Учитывайте местные предупреждения.</string>
+  <string name="env_outdoor_pm10_rating_fair_detail" formatted="false">Сейчас концентрация PM10 немного повышена. Старайтесь обходить пыльные участки рядом со стройками.</string>
+  <string name="env_outdoor_pm10_rating_fair_label" formatted="false">Приемлемо</string>
+  <string name="env_outdoor_pm10_rating_fair_summary" formatted="false">Уровень слегка повышен. Избегайте пыли у строек.</string>
+  <string name="env_outdoor_pm10_rating_good_detail" formatted="false">Сейчас концентрация PM10 низкая. Перед выходом проверьте прогноз ветра и предупреждения о пыльных бурях.</string>
+  <string name="env_outdoor_pm10_rating_good_label" formatted="false">Хорошо</string>
+  <string name="env_outdoor_pm10_rating_good_summary" formatted="false">Уровень низкий. Проверьте прогноз ветра.</string>
+  <string name="env_outdoor_pm10_rating_moderate_detail" formatted="false">Сейчас концентрация PM10 на среднем уровне. В ветреную погоду выбирайте дорожки с твёрдым покрытием вдали от пыльных пустырей.</string>
+  <string name="env_outdoor_pm10_rating_moderate_label" formatted="false">Умеренно</string>
+  <string name="env_outdoor_pm10_rating_moderate_summary" formatted="false">Уровень средний. Выбирайте дорожки без пыли.</string>
+  <string name="env_outdoor_pm10_rating_poor_detail" formatted="false">Сейчас концентрация PM10 высокая. Сократите тренировку на улице и обходите стройки и пыльные дороги.</string>
+  <string name="env_outdoor_pm10_rating_poor_label" formatted="false">Плохо</string>
+  <string name="env_outdoor_pm10_rating_poor_summary" formatted="false">Уровень высокий. Избегайте пыльных дорог.</string>
+  <string name="env_outdoor_pm10_rating_unknown_detail" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_outdoor_pm10_rating_unknown_label" formatted="false">Неизвестно</string>
+  <string name="env_outdoor_pm10_rating_unknown_summary" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_outdoor_pm10_rating_very_poor_detail" formatted="false">Сейчас концентрация PM10 очень высокая. Проводите меньше времени на улице и следите за местными сообщениями о пыли и качестве воздуха.</string>
+  <string name="env_outdoor_pm10_rating_very_poor_label" formatted="false">Очень плохо</string>
+  <string name="env_outdoor_pm10_rating_very_poor_summary" formatted="false">Очень высокий уровень. Следите за сообщениями о пыли.</string>
+  <string name="env_outdoor_pm25_advice" formatted="false">Перед прогулкой или проветриванием проверьте показания ближайшей станции за последний час. Там, где есть дым, концентрация может быть выше, чем на станции.</string>
+  <string name="env_outdoor_pm25_description" formatted="false">PM2.5 — мелкие частицы диаметром до 2,5 микрометра. Их концентрация на улице может расти из-за выхлопных газов, дыма и химических реакций в атмосфере.</string>
+  <string name="env_outdoor_pm25_name" formatted="false">PM2.5 на улице</string>
+  <string name="env_outdoor_pm25_rating_extremely_poor_detail" formatted="false">Сейчас концентрация PM2.5 в самом высоком диапазоне. Проверьте местные предупреждения и отложите тренировки на улице до улучшения качества воздуха.</string>
+  <string name="env_outdoor_pm25_rating_extremely_poor_label" formatted="false">Крайне плохо</string>
+  <string name="env_outdoor_pm25_rating_extremely_poor_summary" formatted="false">Высшая ступень. Отложите тренировку на улице.</string>
+  <string name="env_outdoor_pm25_rating_fair_detail" formatted="false">Сейчас концентрация PM2.5 немного повышена. Для прогулки или поездки на велосипеде лучше выбрать тихие улицы с небольшим движением.</string>
+  <string name="env_outdoor_pm25_rating_fair_label" formatted="false">Приемлемо</string>
+  <string name="env_outdoor_pm25_rating_fair_summary" formatted="false">Уровень слегка повышен. Выбирайте тихие улицы.</string>
+  <string name="env_outdoor_pm25_rating_good_detail" formatted="false">Сейчас концентрация PM2.5 низкая. Планируя занятия на улице, проверьте также местный AQI и прогноз погоды.</string>
+  <string name="env_outdoor_pm25_rating_good_label" formatted="false">Хорошо</string>
+  <string name="env_outdoor_pm25_rating_good_summary" formatted="false">Уровень низкий. Проверьте и местный AQI.</string>
+  <string name="env_outdoor_pm25_rating_moderate_detail" formatted="false">Сейчас концентрация PM2.5 на среднем уровне. Перед долгой тренировкой посмотрите, как она менялась за последние часы.</string>
+  <string name="env_outdoor_pm25_rating_moderate_label" formatted="false">Умеренно</string>
+  <string name="env_outdoor_pm25_rating_moderate_summary" formatted="false">Уровень средний. Перед тренировкой проверьте динамику.</string>
+  <string name="env_outdoor_pm25_rating_poor_detail" formatted="false">Сейчас концентрация PM2.5 высокая. Сократите тренировку на улице и избегайте оживлённых дорог и задымлённых участков.</string>
+  <string name="env_outdoor_pm25_rating_poor_label" formatted="false">Плохо</string>
+  <string name="env_outdoor_pm25_rating_poor_summary" formatted="false">Уровень высокий. Сократите тренировку на улице.</string>
+  <string name="env_outdoor_pm25_rating_unknown_detail" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_outdoor_pm25_rating_unknown_label" formatted="false">Неизвестно</string>
+  <string name="env_outdoor_pm25_rating_unknown_summary" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_outdoor_pm25_rating_very_poor_detail" formatted="false">Сейчас концентрация PM2.5 очень высокая. По возможности тренируйтесь в помещении с более чистым воздухом и следите за местными сообщениями о качестве воздуха.</string>
+  <string name="env_outdoor_pm25_rating_very_poor_label" formatted="false">Очень плохо</string>
+  <string name="env_outdoor_pm25_rating_very_poor_summary" formatted="false">Очень высокий уровень. Занимайтесь в помещении с чистым воздухом.</string>
   <string name="env_outdoor_temperature_advice" formatted="false">Показания в °C не округляются. На границе выбирается более тёплая ступень. На ощущения влияют ветер, солнце и влажность. Перед выходом проверьте местные предупреждения о погоде.</string>
   <string name="env_outdoor_temperature_description" formatted="false">Для текущей температуры воздуха на улице предусмотрено 12 градаций по материалам CMA и JMA. Границы одинаковы для всех регионов и времён года.</string>
   <string name="env_outdoor_temperature_name" formatted="false">Температура на улице</string>

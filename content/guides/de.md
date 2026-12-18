@@ -6,6 +6,8 @@ Im Verzeichnis `content/` liegen die Beschreibungen der Messgrößen und die Tex
 - Unter `ratings` steht für jede Stufe ein Name (`label`) sowie ein kurzer (`summary`) und ein ausführlicher Hinweis (`detail`). Formulieren Sie die Kurzfassung so, dass sie auf kleinen Displays für sich verständlich ist.
 - `manifest.json` ordnet Messgrößen und Stufen den C-Enumerationen zu. `temperature` beschreibt die Lufttemperatur, `pmv` die sieben Stufen des Wärmeempfindens. `outdoor_temperature` beschreibt die aktuelle Außentemperatur in zwölf Stufen. `outdoor_humidity` beschreibt die relative Außenluftfeuchte in drei Stufen. `voc_index` hat vier relative Stufen.
 
+Für Feinstaub im Freien verwenden Sie `outdoor_pm25` und `outdoor_pm10`. Innen- und Außenwerte haben dieselben Stufen, Symbole und Farben, aber eigene Beschreibungen und Empfehlungen.
+
 ## Texte aktualisieren
 
 Bearbeiten Sie die sechs Sprachdateien. Bei neuen Messgrößen oder Stufen ergänzen Sie auch `manifest.json`. Führen Sie die folgenden Befehle mit Node.js ab Version 18 im Projektverzeichnis aus.

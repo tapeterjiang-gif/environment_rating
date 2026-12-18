@@ -475,6 +475,8 @@ test("WebAssembly colors agree with every published identity and supported grade
     uv_index: EnvironmentParameter.uvIndex,
     outdoor_temperature: EnvironmentParameter.temperature,
     outdoor_humidity: EnvironmentParameter.humidity,
+    outdoor_pm25: EnvironmentParameter.pm25,
+    outdoor_pm10: EnvironmentParameter.pm10,
     aqi_hj: EnvironmentParameter.aqi,
     aqi_epa: EnvironmentParameter.aqi
   })[id] ?? id;

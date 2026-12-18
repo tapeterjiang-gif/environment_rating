@@ -732,6 +732,90 @@
           "detail": "Die Luftfeuchte ist derzeit hoch. Bei Hitze verdunstet Schweiß langsamer. Machen Sie dann öfter Pausen im Schatten. Bei kühlem Wetter muss es sich nicht schwül anfühlen."
         }
       }
+    },
+    "outdoor_pm25": {
+      "name": "PM2.5 im Freien",
+      "description": "PM2.5 umfasst Feinstaub mit einem Durchmesser von bis zu 2,5 Mikrometern. Abgase, Rauch und chemische Reaktionen in der Luft können die Konzentration im Freien erhöhen.",
+      "advice": "Prüfen Sie vor dem Lüften oder einem Spaziergang die Werte der nächsten Messstation für die letzte Stunde. Bei Rauch kann die Belastung unterwegs höher sein als an der Station.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "good": {
+          "label": "Gut",
+          "summary": "Der Wert ist niedrig. Prüfen Sie auch den örtlichen AQI.",
+          "detail": "Der PM2.5-Wert ist derzeit niedrig. Beachten Sie bei der Planung von Aktivitäten im Freien auch den örtlichen AQI und das Wetter."
+        },
+        "fair": {
+          "label": "Akzeptabel",
+          "summary": "Leicht erhöht. Wählen Sie verkehrsarme Straßen.",
+          "detail": "Der PM2.5-Wert ist derzeit leicht erhöht. Wählen Sie zum Gehen oder Radfahren möglichst verkehrsarme Straßen."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Mittlerer Wert. Prüfen Sie vor dem Sport den Verlauf.",
+          "detail": "Der PM2.5-Wert liegt derzeit im mittleren Bereich. Prüfen Sie vor längerem Training den Verlauf der letzten Stunden."
+        },
+        "poor": {
+          "label": "Schlecht",
+          "summary": "Hoher Wert. Trainieren Sie draußen kürzer.",
+          "detail": "Der PM2.5-Wert ist derzeit hoch. Verkürzen Sie Ihr Training im Freien und meiden Sie stark befahrene Straßen und Rauch."
+        },
+        "very_poor": {
+          "label": "Sehr schlecht",
+          "summary": "Sehr hoch. Trainieren Sie drinnen bei sauberer Luft.",
+          "detail": "Der PM2.5-Wert ist derzeit sehr hoch. Trainieren Sie möglichst in Innenräumen mit sauberer Luft und beachten Sie örtliche Hinweise zur Luftqualität."
+        },
+        "extremely_poor": {
+          "label": "Äußerst schlecht",
+          "summary": "Höchste Stufe. Verschieben Sie Sport im Freien.",
+          "detail": "Der PM2.5-Wert liegt derzeit in der höchsten Stufe. Beachten Sie örtliche Warnungen und verschieben Sie Sport im Freien, bis sich die Luftqualität bessert."
+        }
+      }
+    },
+    "outdoor_pm10": {
+      "name": "PM10 im Freien",
+      "description": "PM10 umfasst Schwebstaub mit einem Durchmesser von bis zu 10 Mikrometern, darunter auch PM2.5. Straßenstaub, Bauarbeiten und Staubstürme können den Messwert erhöhen.",
+      "advice": "Steigt der PM10-Wert deutlich, während PM2.5 stabil bleibt, können mehr grobe Partikel in der Luft sein. Achten Sie auf Baustellen, die Windrichtung und aufgewirbelten Staub.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "good": {
+          "label": "Gut",
+          "summary": "Niedriger Wert. Achten Sie auf die Windvorhersage.",
+          "detail": "Der PM10-Wert ist derzeit niedrig. Prüfen Sie vor dem Aufbruch auch die Windvorhersage und mögliche Staubwarnungen."
+        },
+        "fair": {
+          "label": "Akzeptabel",
+          "summary": "Leicht erhöht. Meiden Sie Baustellenstaub.",
+          "detail": "Der PM10-Wert ist derzeit leicht erhöht. Meiden Sie möglichst staubige Bereiche an Baustellen."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Mittlerer Wert. Wählen Sie staubarme Wege.",
+          "detail": "Der PM10-Wert liegt derzeit im mittleren Bereich. Wählen Sie bei Wind befestigte Wege abseits staubiger Flächen."
+        },
+        "poor": {
+          "label": "Schlecht",
+          "summary": "Hoher Wert. Meiden Sie staubige Straßen.",
+          "detail": "Der PM10-Wert ist derzeit hoch. Verkürzen Sie Ihr Training im Freien und meiden Sie Baustellen und staubige Straßen."
+        },
+        "very_poor": {
+          "label": "Sehr schlecht",
+          "summary": "Sehr hoch. Beachten Sie Staubwarnungen.",
+          "detail": "Der PM10-Wert ist derzeit sehr hoch. Bleiben Sie möglichst nur kurz im Freien und beachten Sie örtliche Staubwarnungen und Hinweise zur Luftqualität."
+        },
+        "extremely_poor": {
+          "label": "Äußerst schlecht",
+          "summary": "Höchste Stufe. Beachten Sie örtliche Warnungen.",
+          "detail": "Der PM10-Wert liegt derzeit in der höchsten Stufe. Verschieben Sie Aktivitäten im Freien und richten Sie Ihre Pläne nach den örtlichen Warnungen."
+        }
+      }
     }
   },
   "standards": {

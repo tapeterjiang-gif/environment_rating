@@ -721,6 +721,88 @@
           "value": 3
         }
       ]
+    },
+    "outdoor_pm25": {
+      "group": "outdoor",
+      "enumType": "air_quality_t",
+      "ratings": [
+        {
+          "id": "unknown",
+          "enum": "AIR_UNKNOWN",
+          "value": 0
+        },
+        {
+          "id": "good",
+          "enum": "AIR_GOOD",
+          "value": 1
+        },
+        {
+          "id": "fair",
+          "enum": "AIR_FAIR",
+          "value": 2
+        },
+        {
+          "id": "moderate",
+          "enum": "AIR_MODERATE",
+          "value": 3
+        },
+        {
+          "id": "poor",
+          "enum": "AIR_POOR",
+          "value": 4
+        },
+        {
+          "id": "very_poor",
+          "enum": "AIR_VERY_POOR",
+          "value": 5
+        },
+        {
+          "id": "extremely_poor",
+          "enum": "AIR_EXTREMELY_POOR",
+          "value": 6
+        }
+      ]
+    },
+    "outdoor_pm10": {
+      "group": "outdoor",
+      "enumType": "air_quality_t",
+      "ratings": [
+        {
+          "id": "unknown",
+          "enum": "AIR_UNKNOWN",
+          "value": 0
+        },
+        {
+          "id": "good",
+          "enum": "AIR_GOOD",
+          "value": 1
+        },
+        {
+          "id": "fair",
+          "enum": "AIR_FAIR",
+          "value": 2
+        },
+        {
+          "id": "moderate",
+          "enum": "AIR_MODERATE",
+          "value": 3
+        },
+        {
+          "id": "poor",
+          "enum": "AIR_POOR",
+          "value": 4
+        },
+        {
+          "id": "very_poor",
+          "enum": "AIR_VERY_POOR",
+          "value": 5
+        },
+        {
+          "id": "extremely_poor",
+          "enum": "AIR_EXTREMELY_POOR",
+          "value": 6
+        }
+      ]
     }
   },
   "standards": {

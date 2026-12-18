@@ -9361,6 +9361,1926 @@
         }
       }
     },
+    "env_outdoor_pm10_advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果 PM10 明显升高而 PM2.5 变化不大，可能有较粗的颗粒物增多。可以留意附近的施工、风向和扬尘情况。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果 PM10 明顯升高而 PM2.5 變化不大，可能是較粗的微粒增多了。可以留意附近的施工、風向和揚塵情況。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If PM10 rises sharply while PM2.5 stays steady, there may be more coarse particles in the air. Look for nearby construction, changes in wind direction or blowing dust."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM2.5 があまり変わらず PM10 が大きく上がった場合は、粗い粒子が増えた可能性があります。近くの工事や風向き、砂ぼこりに注目しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steigt der PM10-Wert deutlich, während PM2.5 stabil bleibt, können mehr grobe Partikel in der Luft sein. Achten Sie auf Baustellen, die Windrichtung und aufgewirbelten Staub."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если PM10 резко вырос, а PM2.5 почти не изменился, в воздухе могло стать больше крупных частиц. Обратите внимание на стройки поблизости, направление ветра и пыль."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 是直径不超过 10 微米的可吸入颗粒物，也包括 PM2.5。道路扬尘、施工和沙尘天气都可能让读数升高。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 是直徑不超過 10 微米的懸浮微粒，也包括 PM2.5。道路揚塵、施工和沙塵天氣都可能使讀數升高。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 includes airborne particles up to 10 micrometers across, including PM2.5. Road dust, construction and dust storms can raise the reading."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 は直径が 10 マイクロメートル以下の粒子状物質で、PM2.5 も含みます。道路の砂ぼこりや工事、黄砂などで値が上がることがあります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 umfasst Schwebstaub mit einem Durchmesser von bis zu 10 Mikrometern, darunter auch PM2.5. Straßenstaub, Bauarbeiten und Staubstürme können den Messwert erhöhen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 — взвешенные в воздухе частицы диаметром до 10 микрометров, включая PM2.5. Дорожная пыль, строительные работы и пыльные бури могут повышать их концентрацию."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外 PM10"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外 PM10"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outdoor PM10"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屋外の PM10"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 im Freien"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 на улице"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_extremely_poor_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前可吸入颗粒物浓度已达最高档。请暂缓户外活动，按照当地预警安排出行。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前懸浮微粒濃度已達最高級。請暫緩戶外活動，依當地警報安排出行。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 levels are now in the highest band. Postpone outdoor activities and follow local alerts when planning trips."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM10 の濃度は最も高い区分です。屋外での活動は延期し、地域の注意報に従って外出を計画しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM10-Wert liegt derzeit in der höchsten Stufe. Verschieben Sie Aktivitäten im Freien und richten Sie Ihre Pläne nach den örtlichen Warnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM10 в самом высоком диапазоне. Отложите занятия на улице и учитывайте местные предупреждения при планировании поездок."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_extremely_poor_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "极差"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "極差"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extremely poor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "極めて悪い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Äußerst schlecht"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Крайне плохо"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_extremely_poor_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度已达最高档，请按预警安排出行。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度已達最高級，請依警報安排外出。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top band now. Follow local alerts before going out."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は最高区分です。外出前に注意報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höchste Stufe. Beachten Sie örtliche Warnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высшая ступень. Учитывайте местные предупреждения."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_fair_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前可吸入颗粒物浓度略有升高。经过施工路段时，尽量避开扬尘。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前懸浮微粒濃度稍高。經過施工路段時，盡量避開揚塵。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 levels are slightly elevated now. Try to avoid dust near construction sites."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM10 の濃度はやや高めです。工事現場の近くでは、砂ぼこりの舞う場所を避けましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM10-Wert ist derzeit leicht erhöht. Meiden Sie möglichst staubige Bereiche an Baustellen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM10 немного повышена. Старайтесь обходить пыльные участки рядом со стройками."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_fair_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚可"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚可"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fair"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まずまず"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akzeptabel"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приемлемо"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_fair_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度略高，尽量避开施工扬尘。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度稍高，盡量避開施工揚塵。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels are slightly elevated. Avoid construction dust."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在はやや高めです。工事現場の砂ぼこりに注意しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leicht erhöht. Meiden Sie Baustellenstaub."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уровень слегка повышен. Избегайте пыли у строек."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_good_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前可吸入颗粒物浓度较低。出行前可以再看看风力和沙尘预报。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前懸浮微粒濃度較低。出門前可以再看看風力和沙塵預報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 levels are low now. Check the wind and dust forecast before heading out."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM10 の濃度は低めです。外出前に風の強さや黄砂の予報も確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM10-Wert ist derzeit niedrig. Prüfen Sie vor dem Aufbruch auch die Windvorhersage und mögliche Staubwarnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM10 низкая. Перед выходом проверьте прогноз ветра и предупреждения о пыльных бурях."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_good_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "良い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gut"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хорошо"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_good_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度较低，可留意风力和沙尘预报。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度較低，可留意風力和沙塵預報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels are low. Check the dust forecast."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は低めです。黄砂の予報も確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niedriger Wert. Achten Sie auf die Windvorhersage."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уровень низкий. Проверьте прогноз ветра."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_moderate_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前可吸入颗粒物浓度处于中等水平。风大时，可选择铺装路面，远离容易起尘的空地。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前懸浮微粒濃度中等。風大時，可選擇鋪設路面的步道，遠離容易揚塵的空地。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 levels are moderate now. On windy days, choose paved paths away from dusty open ground."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM10 の濃度は中程度です。風の強い日は砂ぼこりの立つ空き地を避け、舗装された道を選びましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM10-Wert liegt derzeit im mittleren Bereich. Wählen Sie bei Wind befestigte Wege abseits staubiger Flächen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM10 на среднем уровне. В ветреную погоду выбирайте дорожки с твёрдым покрытием вдали от пыльных пустырей."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_moderate_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中等"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中等"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moderate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中程度"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mäßig"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Умеренно"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_moderate_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度中等，风大时选少尘的路线。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度中等，風大時選少塵的路線。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels are moderate. Choose less dusty paths."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は中程度です。ほこりの少ない道を選びましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittlerer Wert. Wählen Sie staubarme Wege."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уровень средний. Выбирайте дорожки без пыли."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_poor_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前可吸入颗粒物浓度偏高。建议缩短户外运动时间，绕开工地和扬尘明显的道路。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前懸浮微粒濃度偏高。建議縮短戶外運動時間，繞開工地和揚塵明顯的道路。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 levels are high now. Shorten outdoor workouts and steer clear of construction sites and dusty roads."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM10 の濃度は高めです。屋外での運動は短めにし、工事現場やほこりの多い道を避けましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM10-Wert ist derzeit hoch. Verkürzen Sie Ihr Training im Freien und meiden Sie Baustellen und staubige Straßen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM10 высокая. Сократите тренировку на улице и обходите стройки и пыльные дороги."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_poor_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "差"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "差"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "悪い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlecht"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Плохо"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_poor_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度偏高，少在扬尘路段停留。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度偏高，少在揚塵路段停留。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels are high. Avoid dusty roads."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は高めです。砂ぼこりの多い道は避けましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoher Wert. Meiden Sie staubige Straßen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уровень высокий. Избегайте пыльных дорог."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_unknown_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前暂无可信读数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有可信的讀數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reliable reading is available."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、信頼できる測定値がありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es liegen keine verlässlichen Messwerte vor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достоверных показаний нет."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_unknown_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизвестно"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_unknown_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前暂无可信读数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有可信的讀數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reliable reading is available."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、信頼できる測定値がありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es liegen keine verlässlichen Messwerte vor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достоверных показаний нет."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_very_poor_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前可吸入颗粒物浓度很高。尽量减少在户外停留，留意当地沙尘和空气质量提示。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前懸浮微粒濃度很高。盡量減少在戶外停留，留意當地沙塵和空氣品質提醒。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM10 levels are very high now. Limit time outdoors and check local dust and air quality advisories."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM10 の濃度はかなり高くなっています。屋外で過ごす時間を減らし、地域の黄砂や大気の情報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM10-Wert ist derzeit sehr hoch. Bleiben Sie möglichst nur kurz im Freien und beachten Sie örtliche Staubwarnungen und Hinweise zur Luftqualität."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM10 очень высокая. Проводите меньше времени на улице и следите за местными сообщениями о пыли и качестве воздуха."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_very_poor_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "很差"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "很差"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very poor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非常に悪い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehr schlecht"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очень плохо"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm10_rating_very_poor_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度很高，留意当地沙尘提示。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度很高，留意當地沙塵提醒。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels are very high. Check local dust alerts."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在はかなり高めです。黄砂の情報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehr hoch. Beachten Sie Staubwarnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очень высокий уровень. Следите за сообщениями о пыли."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出门或开窗前，看看附近站点的读数和过去一小时的变化。遇到烟雾时，沿途的浓度可能比站点读数高。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出門或開窗前，看看附近測站的讀數和過去一小時的變化。遇到煙霧時，沿途的濃度可能比測站讀數高。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before going out or opening windows, check the nearest station and the trend over the past hour. Smoke along your route can raise local levels above the station reading."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外出や換気の前に、近くの観測局の値と過去 1 時間の変化を確認しましょう。煙が漂う場所では、観測局の値よりも濃度が高いことがあります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfen Sie vor dem Lüften oder einem Spaziergang die Werte der nächsten Messstation für die letzte Stunde. Bei Rauch kann die Belastung unterwegs höher sein als an der Station."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перед прогулкой или проветриванием проверьте показания ближайшей станции за последний час. Там, где есть дым, концентрация может быть выше, чем на станции."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM2.5 是直径不超过 2.5 微米的细颗粒物。车辆排放、燃烧产生的烟雾和大气中的化学反应都可能让室外浓度升高。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM2.5 是直徑不超過 2.5 微米的細懸浮微粒。車輛廢氣、燃燒產生的煙霧和大氣中的化學反應都可能使室外濃度升高。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM2.5 includes fine particles up to 2.5 micrometers across. Vehicle emissions, smoke and chemical reactions in the air can all raise outdoor levels."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM2.5 は直径が 2.5 マイクロメートル以下の微小粒子状物質です。車の排気や燃焼による煙、大気中の化学反応などで屋外の濃度が上がることがあります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM2.5 umfasst Feinstaub mit einem Durchmesser von bis zu 2,5 Mikrometern. Abgase, Rauch und chemische Reaktionen in der Luft können die Konzentration im Freien erhöhen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM2.5 — мелкие частицы диаметром до 2,5 микрометра. Их концентрация на улице может расти из-за выхлопных газов, дыма и химических реакций в атмосфере."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外 PM2.5"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外 PM2.5"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outdoor PM2.5"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屋外の PM2.5"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM2.5 im Freien"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM2.5 на улице"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_extremely_poor_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前细颗粒物浓度已达最高档。请暂缓户外运动，查看当地预警，等空气改善后再安排。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前細懸浮微粒濃度已達最高級。請暫緩戶外運動，查看當地警報，等空氣改善後再安排。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine particle levels are now in the highest band. Postpone outdoor exercise, check local alerts and wait for conditions to improve."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM2.5 の濃度は最も高い区分です。地域の注意報を確認し、空気が改善するまで屋外での運動を控えましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM2.5-Wert liegt derzeit in der höchsten Stufe. Beachten Sie örtliche Warnungen und verschieben Sie Sport im Freien, bis sich die Luftqualität bessert."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM2.5 в самом высоком диапазоне. Проверьте местные предупреждения и отложите тренировки на улице до улучшения качества воздуха."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_extremely_poor_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "极差"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "極差"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extremely poor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "極めて悪い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Äußerst schlecht"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Крайне плохо"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_extremely_poor_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度已达最高档，请暂缓户外运动。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度已達最高級，請暫緩戶外運動。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top band now. Postpone outdoor exercise."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は最高区分です。屋外での運動は控えましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höchste Stufe. Verschieben Sie Sport im Freien."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высшая ступень. Отложите тренировку на улице."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_fair_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前细颗粒物浓度略有升高。步行或骑行时，可选车流较少的路线。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前細懸浮微粒濃度稍高。步行或騎車時，可選車流較少的路線。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine particle levels are slightly elevated now. Consider quieter streets for walking or cycling."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM2.5 の濃度はやや高めです。徒歩や自転車での移動には、車の少ない道を選びましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM2.5-Wert ist derzeit leicht erhöht. Wählen Sie zum Gehen oder Radfahren möglichst verkehrsarme Straßen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM2.5 немного повышена. Для прогулки или поездки на велосипеде лучше выбрать тихие улицы с небольшим движением."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_fair_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚可"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚可"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fair"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まずまず"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akzeptabel"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приемлемо"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_fair_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度略高，尽量避开车流。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度稍高，盡量避開車流。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels are slightly elevated. Avoid heavy traffic."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在はやや高めです。車の少ない道を選びましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leicht erhöht. Wählen Sie verkehrsarme Straßen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уровень слегка повышен. Выбирайте тихие улицы."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_good_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前细颗粒物浓度较低。安排户外活动时，可以再看看当地 AQI 和天气。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前細懸浮微粒濃度較低。安排戶外活動時，可以再看看當地 AQI 和天氣。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine particle levels are low now. Check the local AQI and weather when planning outdoor activities."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM2.5 の濃度は低めです。屋外での活動を計画する際は、地域の AQI や天気も確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM2.5-Wert ist derzeit niedrig. Beachten Sie bei der Planung von Aktivitäten im Freien auch den örtlichen AQI und das Wetter."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM2.5 низкая. Планируя занятия на улице, проверьте также местный AQI и прогноз погоды."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_good_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "良い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gut"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хорошо"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_good_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度较低，可参考当地 AQI 安排出行。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度較低，可參考當地 AQI 安排外出。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels are low now. Check the local AQI too."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は低めです。地域の AQI も確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Wert ist niedrig. Prüfen Sie auch den örtlichen AQI."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уровень низкий. Проверьте и местный AQI."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_moderate_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前细颗粒物浓度处于中等水平。准备长时间运动时，先看看最近几小时的变化。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前細懸浮微粒濃度中等。準備長時間運動時，先看看最近幾小時的變化。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine particle levels are moderate now. Check the trend over the past few hours before a long workout."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM2.5 の濃度は中程度です。長時間の運動の前に、ここ数時間の変化を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM2.5-Wert liegt derzeit im mittleren Bereich. Prüfen Sie vor längerem Training den Verlauf der letzten Stunden."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM2.5 на среднем уровне. Перед долгой тренировкой посмотрите, как она менялась за последние часы."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_moderate_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中等"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中等"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moderate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中程度"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mäßig"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Умеренно"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_moderate_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度中等，运动前先看变化趋势。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度中等，運動前先看變化趨勢。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels are moderate. Check the trend before exercise."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は中程度です。運動前に推移を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittlerer Wert. Prüfen Sie vor dem Sport den Verlauf."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уровень средний. Перед тренировкой проверьте динамику."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_poor_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前细颗粒物浓度偏高。可以缩短户外运动时间，避开车流密集或有烟雾的路段。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前細懸浮微粒濃度偏高。可以縮短戶外運動時間，避開車流密集或有煙霧的路段。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine particle levels are high now. Consider a shorter workout and avoid busy roads or smoke."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM2.5 の濃度は高めです。屋外での運動は短めにし、交通量の多い道や煙のある場所を避けましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM2.5-Wert ist derzeit hoch. Verkürzen Sie Ihr Training im Freien und meiden Sie stark befahrene Straßen und Rauch."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM2.5 высокая. Сократите тренировку на улице и избегайте оживлённых дорог и задымлённых участков."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_poor_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "差"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "差"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "悪い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlecht"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Плохо"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_poor_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度偏高，建议缩短户外运动时间。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度偏高，建議縮短戶外運動時間。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels are high. Keep outdoor workouts short."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は高めです。屋外での運動は短めに。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoher Wert. Trainieren Sie draußen kürzer."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уровень высокий. Сократите тренировку на улице."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_unknown_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前暂无可信读数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有可信的讀數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reliable reading is available."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、信頼できる測定値がありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es liegen keine verlässlichen Messwerte vor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достоверных показаний нет."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_unknown_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизвестно"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_unknown_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前暂无可信读数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有可信的讀數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reliable reading is available."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、信頼できる測定値がありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es liegen keine verlässlichen Messwerte vor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достоверных показаний нет."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_very_poor_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前细颗粒物浓度很高。尽量把运动安排在空气较好的室内，并留意当地空气质量提示。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前細懸浮微粒濃度很高。盡量改在空氣較好的室內運動，並留意當地空氣品質提醒。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine particle levels are very high now. Exercise indoors where the air is cleaner and check local air quality advice."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、PM2.5 の濃度はかなり高くなっています。空気のきれいな室内で運動し、地域の大気情報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PM2.5-Wert ist derzeit sehr hoch. Trainieren Sie möglichst in Innenräumen mit sauberer Luft und beachten Sie örtliche Hinweise zur Luftqualität."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас концентрация PM2.5 очень высокая. По возможности тренируйтесь в помещении с более чистым воздухом и следите за местными сообщениями о качестве воздуха."
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_very_poor_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "很差"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "很差"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very poor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非常に悪い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehr schlecht"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очень плохо"
+          }
+        }
+      }
+    },
+    "env_outdoor_pm25_rating_very_poor_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前浓度很高，尽量改在室内运动。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前濃度很高，盡量改在室內運動。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels are very high. Exercise indoors in cleaner air."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在はかなり高めです。室内での運動を検討しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehr hoch. Trainieren Sie drinnen bei sauberer Luft."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очень высокий уровень. Занимайтесь в помещении с чистым воздухом."
+          }
+        }
+      }
+    },
     "env_outdoor_temperature_advice": {
       "localizations": {
         "zh-Hans": {

@@ -107,3 +107,19 @@ test('external AQI copy retains HJ and EPA only', ()=>{
   assert.equal(getStandard('en','nea_psi'),null);
   assert.ok(getStandard('en','eea_aqi'));
 });
+test('outdoor PM uses the same scale with localized outdoor guidance', () => {
+  for (const locale of manifest.locales) {
+    for (const id of ['pm25', 'pm10']) {
+      const outdoor = 'outdoor_' + id;
+      assert.equal(manifest.metrics[outdoor].group, 'outdoor');
+      assert.deepEqual(manifest.metrics[outdoor].ratings, manifest.metrics[id].ratings);
+      for (const {value} of manifest.metrics[id].ratings) {
+        const grade = getRating(locale, outdoor, value);
+        assert.equal(grade.label, getRating(locale, id, value).label);
+        if (value === 0) continue;
+        assert.notEqual(grade.detail, getRating(locale, id, value).detail);
+        assert.ok(grade.summary.length > 0 && grade.summary.length < grade.detail.length);
+      }
+    }
+  }
+});

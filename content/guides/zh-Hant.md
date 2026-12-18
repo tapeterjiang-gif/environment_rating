@@ -11,6 +11,8 @@
 
 溫度與 PMV 使用不同 ID：`temperature` 只有讀數說明，`pmv` 才有七點冷熱感評級。`outdoor_temperature` 依目前室外氣溫分為 12 級。`outdoor_humidity` 依目前室外相對濕度分為 3 級。`voc_index` 使用四級相對評級。所有已評級指標都有未知文字。
 
+室外懸浮微粒使用 `outdoor_pm25` 和 `outdoor_pm10`。室內外共用分級、圖示和配色，分別提供說明、解讀和建議。
+
 ## 更新與產生
 
 在專案根目錄執行，只需 Node.js 18 或以上，不需要額外相依套件：

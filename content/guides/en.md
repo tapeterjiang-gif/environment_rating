@@ -11,6 +11,8 @@ Fields follow `metrics.co2.name / description / advice / ratings.moderate.label 
 
 Temperature and PMV have separate IDs: `temperature` provides reading information; `pmv` has the seven thermal sensation ratings. `outdoor_temperature` uses 12 bands for the current outdoor reading. `outdoor_humidity` uses three bands for current outdoor relative humidity. `voc_index` has four relative levels. Every rated metric includes Unknown copy.
 
+Use `outdoor_pm25` and `outdoor_pm10` for outdoor particles. Indoor and outdoor readings share bands, icons and colors but have separate descriptions and advice.
+
 ## Updating and generating
 
 Run from the repository root with Node.js 18 or later. No additional dependencies are required:

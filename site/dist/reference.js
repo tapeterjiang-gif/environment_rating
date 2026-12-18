@@ -75,6 +75,8 @@
     aqi_hj:['','HJ 633—2026',[25,75,125,175,250,350]],
     aqi_epa:['','US EPA',[25,75,125,175,250,350]]
   };
+  samples.outdoor_pm25 = samples.pm25;
+  samples.outdoor_pm10 = samples.pm10;
   $('#preview .design-chapter').innerHTML=`
     <div class="preview-top">
       <h2>${t.preview}</h2>
@@ -96,10 +98,10 @@
   const metric=$('#demo-metric'), grade=$('#demo-grade');
   const categories=[
     ['pmv','humidity'], ['co2','pm25','pm10','hcho','voc_index'], ['noise','illuminance'],
-    ['outdoor_temperature','outdoor_humidity','o3','co','so2','no2','uv_index','aqi_hj','aqi_epa']
+    ['outdoor_temperature','outdoor_humidity','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','uv_index','aqi_hj','aqi_epa']
   ];
   const panel=$('#metric-panel'), picker=$('.metric-picker');
-  const sharedIcons = {pmv:'temperature', outdoor_temperature:'temperature', outdoor_humidity:'humidity', aqi_hj:'aqi', aqi_epa:'aqi'};
+  const sharedIcons = {pmv:'temperature', outdoor_temperature:'temperature', outdoor_humidity:'humidity', outdoor_pm25:'pm25', outdoor_pm10:'pm10', aqi_hj:'aqi', aqi_epa:'aqi'};
   function symbolFor(id){
     const icon=sharedIcons[id] ?? id;
     return iconFor[icon]?`<span class="demo-icon" style="color:${identity[id === 'pmv' ? 'temperature' : id].primary}">${iconFor[icon].outerHTML}</span>`:'';

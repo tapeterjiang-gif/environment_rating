@@ -17,7 +17,7 @@
 - [1. 热舒适度](#1-热舒适度)：PMV、PPD、冷热与湿度提示。
 - [2. 空气质量](#2-空气质量)：室内 CO₂、PM、甲醛及整体评级，另含独立的 VOC 指数。
 - [3. 声光](#3-声光)：噪声提示与照度活动参考。
-- [4. 室外环境](#4-室外环境)：室外气温、相对湿度、O₃、CO、SO₂、NO₂、紫外线指数和外部 AQI。
+- [4. 室外环境](#4-室外环境)：室外气温、相对湿度、PM2.5、PM10、O₃、CO、SO₂、NO₂、紫外线指数和外部 AQI。
 
 | 模块 | 文件 |
 | --- | --- |
@@ -88,6 +88,7 @@ node scripts/version-site-assets.mjs
 | PM10（pm10） | μg/m³ | 按指定 PM 标准分档 |
 | 室外气温 | °C | 当前读数直接分 12 档，不参与室内 PMV |
 | 室外相对湿度 | %RH | 当前读数直接分为干燥、适中、潮湿三档 |
+| 室外 PM2.5、PM10 | μg/m³ | 分别按所选 PM 标准评级，使用各自的室外读数和历史 |
 | 室外 O₃ | EEA/HJ：μg/m³；EPA：ppm | 按对应时段和标准单项评级，不参与整体评级 |
 | 室外 CO | HJ：mg/m³；EPA：ppm | 按对应时段和标准单项评级，不参与整体评级 |
 | 室外 SO₂ | EEA/HJ：μg/m³；EPA：ppb | 按对应时段和标准单项评级，不参与整体评级 |
@@ -705,7 +706,7 @@ IES 照度目标通常是指定任务面上的维持照度，并可能分别规�
 
 ## 4. 室外环境
 
-室外气温、相对湿度、O₃、CO、SO₂、NO₂ 和紫外线指数分别评级，不合并成室外整体等级。另可接收外部已发布的中国或美国 AQI，见 4.5。紫外线指数使用独立模块；室外污染物的 C 接口仍位于 `air_quality_rating.h/.c`。
+室外气温、相对湿度、PM2.5、PM10、O₃、CO、SO₂、NO₂ 和紫外线指数分别评级，不合并成室外整体等级。另可接收外部已发布的中国或美国 AQI，见 4.5。紫外线指数使用独立模块；室外污染物的 C 接口仍位于 `air_quality_rating.h/.c`。
 
 ### 4.1 室外 O₃ 单项评级
 
@@ -846,6 +847,17 @@ Web 调用 `rating.outdoorTemperature.rate(22.5)`，返回 `"warm"`。调用方�
 参考日本气象厅（JMA）[气象预报用语——气温、湿度](https://www.jma.go.jp/jma/kishou/know/yougo_hp/kion.html)对干燥和潮湿空气的描述，按当前相对湿度直接分档。低于 50% 为干燥，50% 至不足 80% 为适中，80% 至 100% 为潮湿。中间档由项目补充，仅描述干湿程度。
 
 C 调用 `outdoor_humidity_rate(65.0)`，返回 `OUTDOOR_HUMIDITY_MODERATE`。Web 调用 `rating.outdoorHumidity.rate(65)`，返回 `"moderate"`。传入百分数，保留小数。文案 ID 为 `outdoor_humidity`，图标和识别色与室内相对湿度共用，分档色独立。详见[室外相对湿度分档表](docs/rating.md#48-室外相对湿度)。
+
+### 4.9 室外 PM2.5、PM10
+
+室内外共用[三套六档分级](docs/rating.md#21-pm25pm10)，默认 EEA。分别保存室内外读数和分钟历史。室外数据只用于单项评级，不传入 `air_rate_all()` 或 `rating.air.overall()`。当地 AQI 使用单独发布的指数。
+
+| 输入 | C | Web |
+| --- | --- | --- |
+| 当前浓度或已算好的时段浓度 | `air_rate_pm25`、`air_rate_pm10` | `rating.air.pm25`、`rating.air.pm10` |
+| 分钟历史 | `air_rate_pm25_period`、`air_rate_pm10_period` | `rating.period.pm25`、`rating.period.pm10` |
+
+界面用 `outdoor_pm25`、`outdoor_pm10` 读取室外说明和分档建议。图标、识别色和等级色与对应的室内颗粒物共用，C 端使用 `ENV_PARAM_PM25` 和 `ENV_PARAM_PM10`。
 
 ## 5. 代码引用的标准与指南
 

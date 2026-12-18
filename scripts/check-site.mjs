@@ -108,9 +108,10 @@ for (const [index, name] of heroNames.entries()) {
   }
 }
 if ((design.match(/class="color-resource"/g) ?? []).length !== 15) throw new Error("Design identity colors are incomplete");
-if ((design.match(/class="metric-description"/g) ?? []).length !== 18) throw new Error("Design rating copy is incomplete");
+if ((design.match(/class="metric-description"/g) ?? []).length !== 20) throw new Error("Design rating copy is incomplete");
 for (const [group, options] of Object.entries({
   "outdoor-index": ["hj", "epa"],
+  "outdoor-pm": ["eea", "hj", "epa"],
   pm: ["eea", "hj", "epa"], hcho: ["who", "gbt", "oehha"],
   o3: ["eea", "hj", "epa"], co: ["hj", "epa"],
   no2: ["eea", "hj-hourly", "hj-daily", "epa"],
@@ -171,7 +172,7 @@ function exerciseReferences(){
     const grade = document.querySelector('#demo-grade');
     const panel=document.querySelector('#metric-panel');
     const choices=panel.querySelectorAll('button');
-    if(choices.length!==18 || grade.querySelector(':checked')?.value!=='moderate' || panel.querySelectorAll('[role=group]').length!==4) return;
+    if(choices.length!==20 || grade.querySelector(':checked')?.value!=='moderate' || panel.querySelectorAll('[role=group]').length!==4) return;
     select.click();
     if(panel.hidden || document.activeElement.value!=='co2') return;
     document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
@@ -184,7 +185,7 @@ function exerciseReferences(){
       metric.click();
       if(!panel.hidden || metric.getAttribute('aria-pressed')!=='true') return;
       const catalog = window.ENV_METRIC_COPY[document.documentElement.lang.replace('zh-CN','zh-Hans')];
-      const iconId = { pmv:'temperature', outdoor_temperature:'temperature', outdoor_humidity:'humidity', aqi_hj:'aqi', aqi_epa:'aqi' }[metric.value] ?? metric.value;
+      const iconId = { pmv:'temperature', outdoor_temperature:'temperature', outdoor_humidity:'humidity', outdoor_pm25:'pm25', outdoor_pm10:'pm10', aqi_hj:'aqi', aqi_epa:'aqi' }[metric.value] ?? metric.value;
       const source = document.querySelector('.resource-card[data-metric="' + iconId + '"] svg');
       const current = select.querySelector('svg');
       if (!source?.isEqualNode(current) || !source.isEqualNode(metric.querySelector('svg')) ||
@@ -210,7 +211,7 @@ function exerciseReferences(){
           if (row?.textContent !== label || preview.querySelector('.demo-label')?.textContent !== label) return;
         }
         const periods = preview.querySelectorAll('.demo-periods > div');
-        const expectedPeriods = ['pm25','pm10'].includes(metric.value) ? 2 : metric.value === 'hcho' ? 1 : 0;
+        const expectedPeriods = ['pm25','pm10','outdoor_pm25','outdoor_pm10'].includes(metric.value) ? 2 : metric.value === 'hcho' ? 1 : 0;
         if (periods.length !== expectedPeriods) return;
         if (preview.querySelector('.demo-periods')?.textContent !== completed) return;
         for (const row of periods) {
@@ -240,6 +241,22 @@ function exerciseReferences(){
   }
   document.body.dataset.controls = 'passed';
 }
+function exerciseOutdoorPM() {
+  if (!document.getElementById('outdoor-pm')) return;
+  const indoor = document.getElementById('pm-eea-panel');
+  const outdoor = document.getElementById('outdoor-pm-eea-panel');
+  if (indoor.hidden || outdoor.hidden) return;
+  for (const scheme of ['hj','epa','eea']) {
+    const tab = document.getElementById('outdoor-pm-' + scheme + '-tab');
+    tab.click();
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    const source = document.getElementById('pm-' + scheme + '-panel');
+    if (panel.hidden || indoor.hidden || tab.getAttribute('aria-selected') !== 'true' ||
+        panel.innerHTML !== source.innerHTML || panel.querySelectorAll('.metric-scale.six > div').length !== 12 ||
+        document.querySelectorAll('#outdoor-pm [role=tabpanel]:not([hidden])').length !== 1) return;
+  }
+  document.body.dataset.pm = 'passed';
+}
 let missing = false;
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
 const server = createServer((request, response) => {
@@ -247,6 +264,10 @@ const server = createServer((request, response) => {
   const file = resolve(root, pathname === "/" ? "index.html" : `.${pathname}`);
   if (!file.startsWith(root)) return response.writeHead(403).end();
   response.setHeader("Content-Type", types[extname(file)] ?? "application/octet-stream");
+  if(pathname === '/site.js') {
+    read('site.js').then(script=>response.end(script+'\n('+exerciseOutdoorPM.toString()+')();'));
+    return;
+  }
   if(pathname === '/reference.js') {
     read('reference.js').then(script=>response.end(script+'\n('+exerciseReferences.toString()+')();'));
     return;
@@ -314,8 +335,9 @@ try {
           `data-copy-key="env_co2_rating_${key}_summary">${summary}</small>`
         ]);
       }
+      includesAll(output.stdout, url, ['data-pm="passed"', metrics.outdoor_pm25.description, metrics.outdoor_pm10.description]);
       const notes = [...output.stdout.matchAll(/<p class="period-note">([^<]+)<\/p>/g)].map(m => m[1]);
-      if (notes.length !== 6 || !notes[2].includes('NowCast') || !notes[3].includes('30') ||
+      if (notes.length !== 9 || notes.slice(6).some((note,i) => note !== notes[i]) || !notes[2].includes('NowCast') || !notes[3].includes('30') ||
           notes[4] !== notes[5] || (url.includes('?lang=') && !url.includes('zh-Hant') &&
           notes.some(note => note.includes('每到整点') || note.includes('连续测满')))) {
         throw Error('Missing period guidance: ' + url);
