@@ -220,7 +220,7 @@ function text(key) {
   const source=flat['zh-Hans'][key];
   return `<span data-copy-key="${key}">${escape(source)}</span>`;
 }
-const displayGroups = {thermal:['temperature','humidity'],air:['co2','pm25','pm10','hcho','voc_index'],sound_light:['noise','illuminance'],outdoor:['aqi_hj','aqi_epa','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','uv_index','outdoor_temperature','outdoor_humidity']};
+const displayGroups = {thermal:['temperature','humidity'],air:['co2','pm25','pm10','hcho','voc_index'],sound_light:['noise','illuminance'],outdoor:['aqi_hj','aqi_epa','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','outdoor_temperature','outdoor_humidity','uv_index']};
 const titles = {thermal:'热舒适度',air:'空气质量',sound_light:'声光环境',outdoor:'室外环境'};
 const sourceLinks={
   aqi_hj:manifest.standards.hj_633_2026.url,
@@ -256,9 +256,12 @@ for(const [group,ids]of Object.entries(displayGroups)){
 html+='<!-- END GENERATED METRIC COPY -->\n';
 let page=await readFile(resolve(root,'site/dist/design.html'),'utf8');
 let standardHTML='<!-- BEGIN GENERATED STANDARD COPY -->\n<section class="section" id="standard-copy"><div class="container"><div class="design-chapter"><div class="section-heading"><span class="kicker">评级标准说明文案</span><h2>名称、简介与发布组织</h2><p>按所引用的标准与指南整理，供标准选择和介绍页面使用；标准名称链接至出处，组织名称链接至官网。</p></div>';
+// Keep UV last in the outdoor section without changing the exported catalogs.
+const standardCards = Object.entries(manifest.standards)
+  .sort(([a], [b]) => Number(a === 'who_uv_index') - Number(b === 'who_uv_index'));
 for (const [group,title] of Object.entries(titles)) {
   standardHTML+=`<div class="copy-category"><h3>${title}</h3><div class="standard-copy-grid">`;
-  for (const [id,standard] of Object.entries(manifest.standards)) {
+  for (const [id,standard] of standardCards) {
     if(standard.group!==group)continue;
     const prefix=`env_standard_${id}`;
     standardHTML+=`<article class="standard-copy-card"><h4><a href="${escape(standard.url)}" target="_blank" rel="noreferrer">${text(prefix+'_name')}</a></h4><p>${text(prefix+'_description')}</p><dl><dt>发布组织</dt><dd>`;

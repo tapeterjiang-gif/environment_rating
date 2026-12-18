@@ -172,6 +172,9 @@ function exerciseReferences(){
     const grade = document.querySelector('#demo-grade');
     const panel=document.querySelector('#metric-panel');
     const choices=panel.querySelectorAll('button');
+    if (choices[choices.length - 1]?.value !== 'uv_index' ||
+        !document.querySelector('#rating-copy .metric-explainer:last-child [data-copy-key="env_uv_index_name"]') ||
+        !document.querySelector('#standard-copy .standard-copy-card:last-child [data-copy-key="env_standard_who_uv_index_name"]')) return;
     if(choices.length!==20 || grade.querySelector(':checked')?.value!=='moderate' || panel.querySelectorAll('[role=group]').length!==4) return;
     select.click();
     if(panel.hidden || document.activeElement.value!=='co2') return;

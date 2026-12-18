@@ -8,11 +8,11 @@
     "sha256": "5323f88856c300a2a5a0e1fd5398fc1dc38e73b761504b94fa17ddd194d17fac"
   },
   "icons.zip": {
-    "bytes": 39628,
-    "sha256": "cf3eade200a6076e79102c4dfbfa22366d13737198e0ded8c841f78bc0a475e8"
+    "bytes": 38625,
+    "sha256": "747d25a8404ac6149cb0336e7f5ea08a9c1d88512189b6cfc4ead18cd4f43104"
   },
   "design.zip": {
-    "bytes": 520461,
-    "sha256": "a8f67ff9bcf6eceb62dfee17235e8380614716470c912f4062ce179d2aad9f35"
+    "bytes": 519458,
+    "sha256": "d7798a486c31e94ea7a84d0de786078f130e41182006b66bd7467f5cc3e712cb"
   }
 }

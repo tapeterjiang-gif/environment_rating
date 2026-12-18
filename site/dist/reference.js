@@ -98,7 +98,7 @@
   const metric=$('#demo-metric'), grade=$('#demo-grade');
   const categories=[
     ['pmv','humidity'], ['co2','pm25','pm10','hcho','voc_index'], ['noise','illuminance'],
-    ['outdoor_temperature','outdoor_humidity','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','uv_index','aqi_hj','aqi_epa']
+    ['outdoor_temperature','outdoor_humidity','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','aqi_hj','aqi_epa','uv_index']
   ];
   const panel=$('#metric-panel'), picker=$('.metric-picker');
   const sharedIcons = {pmv:'temperature', outdoor_temperature:'temperature', outdoor_humidity:'humidity', outdoor_pm25:'pm25', outdoor_pm10:'pm10', aqi_hj:'aqi', aqi_epa:'aqi'};
