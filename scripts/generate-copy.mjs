@@ -222,7 +222,10 @@ function text(key) {
 }
 const displayGroups = {thermal:['temperature','humidity'],air:['co2','pm25','pm10','hcho','voc_index'],sound_light:['noise','illuminance'],outdoor:['aqi_hj','aqi_epa','o3','co','so2','no2','uv_index']};
 const titles = {thermal:'热舒适度',air:'空气质量',sound_light:'声光环境',outdoor:'室外环境'};
-const sourceLinks={voc_index:'https://sensirion.com/media/documents/ACD82D45/6294DFC0/Info_Note_Integration_VOC_NOx_Sensor.pdf',humidity:'https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home',pm25:'https://www.epa.gov/pm-pollution/particulate-matter-pm-basics',pm10:'https://www.epa.gov/pm-pollution/particulate-matter-pm-basics',hcho:'https://www.epa.gov/indoor-air-quality-iaq/volatile-organic-compounds-impact-indoor-air-quality',o3:'https://www.epa.gov/ground-level-ozone-pollution/ground-level-ozone-basics',co:'https://www.cdc.gov/carbon-monoxide/about/index.html',so2:'https://www.epa.gov/so2-pollution/sulfur-dioxide-basics',uv_index:'https://www.who.int/publications-detail-redirect/9241590076'};
+const sourceLinks={
+  aqi_hj:manifest.standards.hj_633_2026.url,
+  aqi_epa:'https://www.airnow.gov/aqi/aqi-basics/',
+  voc_index:'https://sensirion.com/media/documents/ACD82D45/6294DFC0/Info_Note_Integration_VOC_NOx_Sensor.pdf',humidity:'https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home',pm25:'https://www.epa.gov/pm-pollution/particulate-matter-pm-basics',pm10:'https://www.epa.gov/pm-pollution/particulate-matter-pm-basics',hcho:'https://www.epa.gov/indoor-air-quality-iaq/volatile-organic-compounds-impact-indoor-air-quality',o3:'https://www.epa.gov/ground-level-ozone-pollution/ground-level-ozone-basics',co:'https://www.cdc.gov/carbon-monoxide/about/index.html',so2:'https://www.epa.gov/so2-pollution/sulfur-dioxide-basics',uv_index:'https://www.who.int/publications-detail-redirect/9241590076'};
 let html='<!-- BEGIN GENERATED METRIC COPY -->\n';
 for(const [group,ids]of Object.entries(displayGroups)){
   html+=`<div class="copy-category"><h3>${titles[group]}</h3><div class="copy-groups">\n`;

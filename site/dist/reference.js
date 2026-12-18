@@ -70,8 +70,8 @@
     so2:['μg/m³','EEA · 1 h',[10,30,80,160,210,300]],
     no2:['μg/m³','EEA · 1 h',[5,18,40,80,125,170]],
     uv_index:['UVI','WHO',[1,4,7,9,12]],
-    aqi_hj:['AQI','HJ 633—2026',[25,75,125,175,250,350]],
-    aqi_epa:['AQI','US EPA',[25,75,125,175,250,350]]
+    aqi_hj:['','HJ 633—2026',[25,75,125,175,250,350]],
+    aqi_epa:['','US EPA',[25,75,125,175,250,350]]
   };
   $('#preview .design-chapter').innerHTML=`
     <div class="preview-top">
@@ -97,9 +97,10 @@
     ['o3','co','so2','no2','uv_index','aqi_hj','aqi_epa']
   ];
   const panel=$('#metric-panel'), picker=$('.metric-picker');
-  function symbolFor(id){
-    const icon=id==='pmv'?'temperature':id;
-    return iconFor[icon]?`<span class="demo-icon" style="color:${identity[icon].primary}">${iconFor[icon].outerHTML}</span>`:'';
+  const sharedIcons = {pmv:'temperature', aqi_hj:'aqi', aqi_epa:'aqi'};
+  function symbolFor(id, fallback='currentColor'){
+    const icon=sharedIcons[id] ?? id;
+    return iconFor[icon]?`<span class="demo-icon" style="color:${identity[icon]?.primary ?? fallback}">${iconFor[icon].outerHTML}</span>`:'';
   }
   panel.innerHTML=t.groups.split(' / ').map((name,i)=>`
     <div role="group" aria-label="${name}">
@@ -154,7 +155,7 @@
     const history = window.ENV_PERIOD_PREVIEWS[id];
     const live = history ? `<small class="reading-time">${t.liveReading}</small>` : '';
     const value=`<div class="demo-number"${history ? ` style="color:${palette.status}"` : ''}>${live}${num} <small>${unit}</small></div>`;
-    const symbol=symbolFor(id);
+    const symbol=symbolFor(id, palette.status);
     const scale=levels.map(k=>`<i class="${k===key?'selected':''}" style="background:${ratings[id][k].graphic}"></i>`).join('');
     let periods = '';
     if (history) {

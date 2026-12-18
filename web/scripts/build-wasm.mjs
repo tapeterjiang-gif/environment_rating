@@ -126,6 +126,9 @@ mkdirSync(iconOutputDirectory, { recursive: true });
 for (const file of iconFiles) {
   copyFileSync(join(iconSourceDirectory, file), join(iconOutputDirectory, file));
 }
+mkdirSync(join(iconOutputDirectory, "custom"), { recursive: true });
+copyFileSync(join(projectDirectory, "assets", "icons", "custom", "aqi.svg"), join(iconOutputDirectory, "custom", "aqi.svg"));
+copyFileSync(join(projectDirectory, "LICENSE-SCOPE.md"), join(outputDirectory, "LICENSE-SCOPE.md"));
 copyFileSync(outputFile, join(outputDirectory, "environment-rating-wasm.mjs"));
 copyFileSync(
   join(temporaryDirectory, "environment-rating-wasm.wasm"),

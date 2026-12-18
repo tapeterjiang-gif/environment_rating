@@ -126,6 +126,8 @@ const materialIconNames = Object.freeze({
     [EnvironmentParameter.no2]: "directions_car",
     [EnvironmentParameter.uvIndex]: "flare"
 });
+/** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
+export const aqiIconUrl = new URL("./icons/custom/aqi.svg", import.meta.url).href;
 /** Material Symbols Rounded icon used by Web and other non-Apple UIs. */
 export function materialIcon(parameter) {
     const name = materialIconNames[parameter];

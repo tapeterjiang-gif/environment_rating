@@ -509,86 +509,86 @@
       }
     },
     "aqi_hj": {
-      "name": "Air Quality Index · HJ 633—2026",
-      "description": "Accepts an external HJ 633—2026 AQI with its six native categories. This is an index, not a pollutant concentration or a calculation from local readings.",
-      "advice": "Check the source, location and update time, and follow local activity advisories. Equal numbers across schemes do not indicate equal air conditions.",
+      "name": "China AQI",
+      "description": "China’s Air Quality Index (HJ 633—2026) rates outdoor air on a six-point scale from Excellent to Severe pollution. Higher numbers mean more pollution.",
+      "advice": "Check the latest local AQI before you head out. If you’re planning for tomorrow, use the forecast and check again just before you leave.",
       "ratings": {
         "unknown": {
           "label": "Unknown",
-          "summary": "No valid external index or category is available for this scheme. Check the source, supported range and update time.",
-          "detail": "No valid external index or category is available for this scheme. Check the source, supported range and update time."
+          "summary": "No current AQI is available for China’s scale.",
+          "detail": "Check the latest AQI from a nearby monitoring station before making outdoor plans."
         },
         "grade_1": {
           "label": "Excellent",
-          "summary": "The current external data indicate “Excellent”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Excellent”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "There’s very little pollution in the air right now.",
+          "detail": "It’s a good time to be active outside. Enjoy your usual walk, bike ride or run."
         },
         "grade_2": {
           "label": "Good",
-          "summary": "The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "Air quality is good, though a few people may notice the pollution.",
+          "detail": "Most people can go outside as usual. If you’re especially sensitive to air pollution, spend less time outdoors for now."
         },
         "grade_3": {
           "label": "Mild air pollution",
-          "summary": "The current external data indicate “Mild air pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Mild air pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "Pollution is mild but may cause discomfort during prolonged exercise.",
+          "detail": "Children, older adults and people with heart or lung conditions should keep outdoor exercise shorter and easier for now. Try a walk instead of a long run."
         },
         "grade_4": {
           "label": "Moderate pollution",
-          "summary": "The current external data indicate “Moderate pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Moderate pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "Even people who aren’t usually sensitive may feel the effects of pollution now.",
+          "detail": "Cut back on outdoor exercise for now. Children, older adults and people with heart or lung conditions should avoid long or strenuous workouts outside."
         },
         "grade_5": {
           "label": "Heavy pollution",
-          "summary": "The current external data indicate “Heavy pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Heavy pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "Pollution is high enough to affect many people right now.",
+          "detail": "Reduce outdoor exercise. Children, older adults and people with heart or lung conditions should stay indoors and pause outdoor workouts."
         },
         "grade_6": {
           "label": "Severe pollution",
-          "summary": "The current external data indicate “Severe pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Severe pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "Severe pollution is likely to affect everyone right now.",
+          "detail": "Avoid outdoor activities and follow local alerts. Children, older adults and anyone who is ill should stay indoors and limit physical exertion."
         }
       }
     },
     "aqi_epa": {
-      "name": "Air Quality Index · US EPA",
-      "description": "Accepts an external US EPA AQI with its six native categories. Distinguish current, daily and forecast data when reading it.",
-      "advice": "Check the source, location and update time, and follow local activity advisories. Equal numbers across schemes do not indicate equal air conditions.",
+      "name": "U.S. AQI",
+      "description": "The U.S. Environmental Protection Agency (EPA) uses six categories to describe how outdoor air pollution can affect health. An AQI above 100 is a concern for sensitive groups. Above 150, others may be affected too.",
+      "advice": "Who is most at risk depends on the pollutant. If you have asthma or a heart or lung condition, look for the main pollutant in the local report and follow its activity advice.",
       "ratings": {
         "unknown": {
           "label": "Unknown",
-          "summary": "No valid external index or category is available for this scheme. Check the source, supported range and update time.",
-          "detail": "No valid external index or category is available for this scheme. Check the source, supported range and update time."
+          "summary": "No current U.S. AQI is available.",
+          "detail": "Check your area’s latest air quality report. Look for current conditions at your location before you go out."
         },
         "grade_1": {
           "label": "Good",
-          "summary": "The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "Air pollution poses little risk right now.",
+          "detail": "It’s a good time for a walk, a run or a trip to the park with the kids."
         },
         "grade_2": {
           "label": "Moderate",
-          "summary": "The current external data indicate “Moderate”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Moderate”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "Air quality is acceptable, though unusually sensitive people may notice effects.",
+          "detail": "Most people can keep their plans. If you’re especially sensitive, consider a shorter or less intense outdoor workout today."
         },
         "grade_3": {
           "label": "Unhealthy for Sensitive Groups",
-          "summary": "The current external data indicate “Unhealthy for Sensitive Groups”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Unhealthy for Sensitive Groups”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "People sensitive to the main pollutant are most likely to be affected now.",
+          "detail": "If you’re sensitive to the main pollutant, take more breaks and keep outdoor activities shorter and easier. Most others can carry on as usual."
         },
         "grade_4": {
           "label": "Unhealthy",
-          "summary": "The current external data indicate “Unhealthy”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Unhealthy”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "Anyone may feel the effects now, especially people in sensitive groups.",
+          "detail": "Make outdoor workouts shorter and easier for now. If you’re in a sensitive group, avoid long or strenuous exercise outside."
         },
         "grade_5": {
           "label": "Very Unhealthy",
-          "summary": "The current external data indicate “Very Unhealthy”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Very Unhealthy”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "Air pollution poses a greater health risk to everyone right now.",
+          "detail": "Avoid long or strenuous outdoor activities. If you’re in a sensitive group, move all exercise indoors where the air is cleaner."
         },
         "grade_6": {
           "label": "Hazardous",
-          "summary": "The current external data indicate “Hazardous”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings.",
-          "detail": "The current external data indicate “Hazardous”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+          "summary": "Air pollution is dangerous for everyone right now.",
+          "detail": "Avoid all physical activity outdoors and follow local alerts. People in sensitive groups should stay indoors and limit exertion."
         }
       }
     },
@@ -663,12 +663,12 @@
     },
     "hj_633_2026": {
       "name": "HJ 633—2026",
-      "description": "HJ 633—2026 defines China’s rules for calculating AQI, assigning pollution categories, and reporting results. The project uses its concentration boundaries for particulate matter and supported outdoor gases. Readings must match the required averaging period: hourly and daily averages are not interchangeable.",
+      "description": "China uses the AQI to report outdoor air quality. This standard explains how measurements of particles, ozone and other pollutants determine the index. Each of its six categories includes guidance on outdoor activities.",
       "organization": "Ministry of Ecology and Environment of the People's Republic of China"
     },
     "epa_aqi": {
       "name": "U.S. EPA AQI",
-      "description": "The US EPA AQI reports air quality in six categories to guide pollution awareness and outdoor activities. The project offers its concentration boundaries for supported pollutants as an alternative reference. Averaging periods and numeric processing differ, so ratings may vary between references.",
+      "description": "The U.S. EPA uses the AQI to show who is most likely to be affected by air pollution. Each of its six categories has a color and advice for outdoor activities. China and the U.S. use different thresholds, so the same AQI can reflect different pollutant concentrations.",
       "organization": "U.S. Environmental Protection Agency (EPA)"
     },
     "uba_co2_2008": {

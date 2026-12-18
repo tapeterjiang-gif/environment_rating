@@ -24,7 +24,8 @@ export async function designAssets(read, zip) {
   const page = await read('site/dist/design.html');
   const manifest = JSON.parse(await read('content/manifest.json'));
   const names = ['temperature','humidity','co2','pm25','pm10','hcho','voc_index','noise','illuminance','o3','co','so2','no2','uv_index'];
-  const icons = byId(page, /<article class="resource-card"[^>]*>/g, 'metric', names, 'icon');
+  const iconIds = [...names, 'aqi'];
+  const icons = byId(page, /<article class="resource-card"[^>]*>/g, 'metric', iconIds, 'icon');
   const swatches = byId(page, /<div class="color-resource"[^>]*>/g, 'metric', names, 'swatch');
   const identity = {}, ratings = {}, iconMap = {};
   const css = [':root {'];
@@ -32,14 +33,19 @@ export async function designAssets(read, zip) {
     for (const [role,value] of Object.entries(values)) css.push('  --env-'+(key+'-'+role).replaceAll('_','-')+': '+value+';');
     return values;
   };
-  for (const id of names) {
+  for (const id of iconIds) {
     const card = icons.get(id);
     const src = card?.match(/data-icon-src="(assets\/icons\/[\w-]+\/[\w-]+\.svg)"/)?.[1];
-    if (!src || !manifest.metrics[id]) throw Error('Missing icon or metric: ' + id);
+    if (!src) throw Error('Missing icon: ' + id);
+    // Both regional AQIs use a single symbol and have grade colors only.
+    for (const metric of id === 'aqi' ? ['aqi_hj','aqi_epa'] : [id]) {
+      if (!manifest.metrics[metric]) throw Error('Missing metric: ' + metric);
+      iconMap[metric] = src.slice('assets/'.length);
+    }
+    if (id === 'aqi') continue;
     const [primary, background] = tones(swatches.get(id), id);
     if (tones(card, id).join() !== [primary, background].join()) throw Error('Icon color mismatch: ' + id);
     identity[id] = add(id, {primary, background});
-    iconMap[id] = src.slice('assets/'.length);
   }
   const groups = ['aqi_hj','pmv','humidity','co2','pm25','voc_index','noise','illuminance','uv_index'];
   const tables = byId(page, /<table class="resource-table"[^>]*>.*?<\/table>/gs, 'metric', groups, 'palette');

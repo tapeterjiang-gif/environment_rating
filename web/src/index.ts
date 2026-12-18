@@ -171,6 +171,9 @@ const materialIconNames: Readonly<Record<EnvironmentParameter, string>> =
     [EnvironmentParameter.uvIndex]: "flare"
   });
 
+/** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
+export const aqiIconUrl = new URL("./icons/custom/aqi.svg", import.meta.url).href;
+
 export interface MaterialIcon {
   readonly name: string;
   readonly svgUrl: string;

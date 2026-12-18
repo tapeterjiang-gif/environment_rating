@@ -19,6 +19,14 @@ if (guidePath.endsWith("/indicators.html") && (oldHash === "icon-sources" || old
   window.location.replace(destination.href);
 }
 
+// Translated navigation can wrap. Keep linked metric headings below the sticky header.
+const metricHeader = document.querySelector('.metrics-page .site-header');
+if (metricHeader) {
+  const syncHeaderHeight = () => document.body.style.setProperty('--header-height', metricHeader.offsetHeight + 'px');
+  syncHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(metricHeader);
+}
+
 document.querySelectorAll("[data-year]").forEach((node) => {
   node.textContent = new Date().getFullYear().toString();
 });

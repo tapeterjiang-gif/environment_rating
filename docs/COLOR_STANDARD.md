@@ -173,8 +173,9 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 
 ### 参数识别色
 
-| 参数 | Material 图标 | Apple · SF Symbols | Material Symbols Rounded | 色样 | 识别色 | HEX | 浅色背景 |
+| 参数 | 图标预览 | Apple · SF Symbols | Material Symbols Rounded | 色样 | 识别色 | HEX | 浅色背景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 空气质量指数 AQI | ![AQI](../assets/icons/custom/aqi.svg) | 自定义 SVG | 自定义 SVG | — | 随文字或等级 | — | — |
 | 臭氧 O₃ | ![臭氧](../assets/icons/custom/o3.svg) | `sun.haze.fill` | `dehaze` | ![#3A6EAA](../assets/colors/3A6EAA.svg) | 臭氧蓝 | `#3A6EAA` | `#E8F1FB` |
 | 一氧化碳 CO | ![一氧化碳](../assets/icons/custom/co.svg) | `smoke.fill` | `detector_smoke` | ![#56616D](../assets/colors/56616D.svg) | 石墨灰 | `#56616D` | `#EDF0F3` |
 | 二氧化硫 SO₂ | ![二氧化硫](../assets/icons/custom/so2.svg) | `cloud.fog.fill` | `foggy` | ![#9A6B0A](../assets/colors/9A6B0A.svg) | 硫磺金 | `#9A6B0A` | `#FAF1D8` |
@@ -246,7 +247,7 @@ Swift 使用 `EnvironmentColors`，返回 `RGBColor`、`ParameterColors` 或 `St
 
 ### 外部 AQI
 
-中国 HJ 与美国 EPA AQI 仅定义等级状态色，不设置图标、识别色或识别色浅背景。
+中国 HJ 与美国 EPA 共用 [AQI 图标](../assets/icons/custom/aqi.svg)。菜单中图标随文字颜色显示，搭配读数时可使用当前等级的状态色。AQI 不设固定识别色和浅色背景。
 
 以下是产品 UI 配色，不是官方指定 RGB。状态色、标签背景、图示色和文字色分别列出；未知状态统一灰色。不能将外部档序号传给 `env_color_air()`。
 

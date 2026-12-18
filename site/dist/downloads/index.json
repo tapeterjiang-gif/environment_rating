@@ -1,8 +1,8 @@
 {
   "all": {
     "file": "environment-copy-all.zip",
-    "bytes": 2525506,
-    "sha256": "fa76e5bd76e44b583d7fce3c6180a63e367bff53d495e03fe15c46f5d40433ff",
+    "bytes": 2446829,
+    "sha256": "669a67bb57cb9498486b861599b22c3a9d61c68cf3b3d4f5f6043901bd703d19",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -53,8 +53,8 @@
   },
   "ios": {
     "file": "environment-copy-ios.zip",
-    "bytes": 631337,
-    "sha256": "1a81258f2493b9784d63069aca61b1ea248651897576eca512f9d2dc8faa6b5f",
+    "bytes": 618185,
+    "sha256": "304ddffce70d115f3f3af282e8dc36086d9830be47775a2454e74b0ef193d657",
     "files": [
       "EnvironmentCopy.xcstrings",
       "LICENSE",
@@ -63,8 +63,8 @@
   },
   "android": {
     "file": "environment-copy-android.zip",
-    "bytes": 474305,
-    "sha256": "196126976146864b75c3904125005637462420d5d58c3315ef884daece70c35f",
+    "bytes": 461153,
+    "sha256": "cc7df617e805c7f07d1b5ab1acb42232b1d211ee4aefa607e5bad61361024624",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -78,8 +78,8 @@
   },
   "web": {
     "file": "environment-copy-web.zip",
-    "bytes": 696611,
-    "sha256": "71ddce32c31470f95f508502ab66e730926ddeb0eabc8543840a09a1d31ed347",
+    "bytes": 670307,
+    "sha256": "b5282f5a26b549cae191ade17364210b777792205e9eddcb234b3031c62cd104",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -96,8 +96,8 @@
   },
   "lvgl": {
     "file": "environment-copy-lvgl.zip",
-    "bytes": 352083,
-    "sha256": "6ce394d07a0550e8b3ab9cb3877b5ef55ebcdac6326839197db1c81664e048bf",
+    "bytes": 339166,
+    "sha256": "808a9dd91ebf419674a3e7054fcd00d7d7010a5df95fdc21dd20ccc28f2a0a0a",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",

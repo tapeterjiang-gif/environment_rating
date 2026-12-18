@@ -67,13 +67,13 @@ if (design.includes("<dt>Apple SF</dt>") || design.includes("developer.apple.com
 }
 if ((design.match(/data-icon-src="assets\/icons\/material\//g) ?? []).length !== 6) throw new Error("Material icon references are incomplete");
 const customCards = [...design.matchAll(/<article class="resource-card" data-icon-resource="custom"[\s\S]*?<\/article>/g)];
-if (customCards.length !== 8 || customCards.some(([card]) => /<dt>|PNG|Apple SF|<dt>Material<|device_thermostat|humidity_percentage|thermometer.medium|humidity.fill/.test(card))) {
+if (customCards.length !== 9 || customCards.some(([card]) => /<dt>|PNG|Apple SF|<dt>Material<|device_thermostat|humidity_percentage|thermometer.medium|humidity.fill/.test(card))) {
   throw new Error("Custom metric icons must provide SVG previews and downloads only");
 }
 // Compare the actual download, inline preview and hero against the same master.
 const svgBody = (markup) => markup.match(/<svg\b[^>]*>([\s\S]*?)<\/svg>/)?.[1].trim();
 const cards = [...design.matchAll(/<article class="resource-card"[^>]*>[\s\S]*?<\/article>/g)];
-if (cards.length !== 14) throw new Error("Design icon assets are incomplete");
+if (cards.length !== 15) throw new Error("Design icon assets are incomplete");
 const publishedIcons = new Set(await readdir(resolve(root, "assets/icons"), { recursive: true }));
 const icons = new Map();
 for (const [card] of cards) {
@@ -88,7 +88,10 @@ for (const [card] of cards) {
   if (!body || svgBody(card) !== body) throw new Error(`Outdated design preview: ${name}`);
   icons.set(name, body);
 }
-const heroNames = ["temperature", "humidity", "air", "blur_on", "science", "noise", "light_mode", "uv-index", "so2"];
+if (svgBody(detail.match(/<svg class="aqi-symbol"[^>]*>[\s\S]*?<\/svg>/)?.[0] ?? "") !== icons.get("aqi")) {
+  throw new Error("Missing or outdated AQI icon in the outdoor guide");
+}
+const heroNames = ["temperature", "humidity", "air", "blur_on", "science", "noise", "light_mode", "aqi", "uv-index", "so2"];
 for (const file of publishedIcons) {
   if (file.endsWith(".svg")) throw new Error("Unreferenced guide icon: " + file);
 }
@@ -176,10 +179,11 @@ function exerciseReferences(){
       metric.click();
       if(!panel.hidden || metric.getAttribute('aria-pressed')!=='true') return;
       const catalog = window.ENV_METRIC_COPY[document.documentElement.lang.replace('zh-CN','zh-Hans')];
-      const iconId = metric.value === 'pmv' ? 'temperature' : metric.value;
+      const iconId = { pmv:'temperature', aqi_hj:'aqi', aqi_epa:'aqi' }[metric.value] ?? metric.value;
       const source = document.querySelector('.resource-card[data-metric="' + iconId + '"] svg');
       const current = select.querySelector('svg');
-      if (metric.value.startsWith('aqi_') ? current : !source?.isEqualNode(current)) return;
+      if (!source?.isEqualNode(current) || !source.isEqualNode(metric.querySelector('svg')) ||
+          !source.isEqualNode(document.querySelector('.demo-reading svg'))) return;
       const base = 'env_'+metric.value+'_';
       if (document.querySelector('.demo-description')?.textContent !== catalog[base+'description'] ||
           document.querySelector('.demo-interpretation')?.textContent !== catalog[base+'advice']) return;
@@ -195,6 +199,11 @@ function exerciseReferences(){
         if (preview.querySelector('.demo-periods')?.textContent !== completed) return;
         for (const row of periods) {
           if (!row.querySelector('b') || row.textContent.includes('undefined')) return;
+        }
+        if (iconId === 'aqi') {
+          const swatch = document.createElement('span');
+          swatch.style.color = window.ENV_PALETTE.ratings[metric.value][level.value].status;
+          if (preview.querySelector('.demo-icon')?.style.color !== swatch.style.color) return;
         }
         const bands = preview.querySelectorAll('.demo-scale i');
         if (level.value === 'unknown' ? bands.length !== 0 :

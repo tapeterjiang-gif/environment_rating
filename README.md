@@ -46,7 +46,7 @@
 | `site/` | 网站说明；`dist/` 是 GitHub Pages 静态发布目录 |
 | `.github/workflows/` | 构建、检查及网页部署 |
 
-`site/dist/downloads/` 是网页下载包，`content/generated/` 是可直接集成的文案资源，两者用途不同。图标原文件在 `assets/icons/`。网站只保留设计参考使用的图标，Web 包独立发布其接口所需的 Material 图标。
+`site/dist/downloads/` 是网页下载包，`content/generated/` 是可直接集成的文案资源，两者用途不同。图标原文件在 `assets/icons/`。网站只保留设计参考使用的图标，Web 包随附 Material 图标和 AQI 自定义图标。
 
 文案更新后依次运行：
 
@@ -96,9 +96,9 @@ PMV 的其他输入（平均辐射温度、相对风速、代谢率、衣着热�
 
 ### 环境参数图标
 
-Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Material Symbols Rounded。图标语义和参数顺序一致，PM2.5 与 PM10 在两套图标中均共用图形，并通过参数名称和识别色区分。图标应与名称或数值同时出现，不能作为唯一信息来源。
+AQI 在各平台共用自定义 SVG。其余指标的原生接口在 Apple 平台使用 SF Symbols，在 Android、Web、Linux 和设备屏幕使用 Material Symbols Rounded。图标语义和参数顺序一致，PM2.5 与 PM10 在两套图标中均共用图形，并通过参数名称和识别色区分。图标应与名称或数值同时出现，不能作为唯一信息来源。
 
-| 类别 | 环境参数 | Material 图标预览 | Apple · SF Symbols | Android 与其他平台 · Material Symbols Rounded |
+| 类别 | 环境参数 | 图标预览 | Apple · SF Symbols | Android 与其他平台 · Material Symbols Rounded |
 | --- | --- | --- | --- | --- |
 | 热舒适度 | 温度 | ![温度](assets/icons/material/device_thermostat.svg) | `thermometer.medium` | `device_thermostat` |
 | 热舒适度 | 相对湿度 | ![相对湿度](assets/icons/material/humidity_percentage.svg) | `humidity.fill` | `humidity_percentage` |
@@ -109,6 +109,7 @@ Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Mate
 | 空气质量 | VOC 指数 | ![VOC 指数](assets/icons/material/speed.svg) | `speedometer` | `speed` |
 | 声光环境 | 噪声 | ![噪声](assets/icons/material/graphic_eq.svg) | `waveform` | `graphic_eq` |
 | 声光环境 | 光照 / 照度 | ![照度](assets/icons/material/light_mode.svg) | `sun.max` | `light_mode` |
+| 室外环境 | 空气质量指数 AQI | ![AQI](assets/icons/custom/aqi.svg) | 自定义 SVG | 自定义 SVG |
 | 室外环境 | 臭氧 O₃ | ![臭氧](assets/icons/custom/o3.svg) | `sun.haze.fill` | `dehaze` |
 | 室外环境 | 一氧化碳 CO | ![一氧化碳](assets/icons/custom/co.svg) | `smoke.fill` | `detector_smoke` |
 | 室外环境 | 二氧化硫 SO₂ | ![二氧化硫](assets/icons/custom/so2.svg) | `cloud.fog.fill` | `foggy` |
@@ -117,7 +118,7 @@ Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Mate
 
 C/C++ 使用 `env_icon_name()` 查询两套名称；Swift 使用 `EnvironmentParameter.sfSymbolName`；Android 使用 `EnvironmentParameter.materialSymbolName` 和 `iconResource`；Web 使用 `materialIcon()` 取得名称及随包发布的 SVG 地址。Material SVG 原文件位于 [`assets/icons/material`](assets/icons/material)，采用 Apache 2.0 许可。
 
-室外五项当前由 C 和 Web 颜色／图标接口提供；Apple 与 Android 图标名称为跨平台设计约定，室外参数的原生包装层尚未接入。图标是便于辨认的视觉隐喻，不表示气体的分子结构或污染来源。
+AQI 的两套标准共用 `assets/icons/custom/aqi.svg`，Web 可直接导入 `aqiIconUrl`。室外四种气体及紫外线指数由 C 和 Web 颜色、图标接口提供。室外参数的 Apple 与 Android 原生接口尚未接入。
 
 ### 构建与验证
 
@@ -802,7 +803,7 @@ outdoor_index_grade_t grade = outdoor_index_rate(OUTDOOR_INDEX_EPA_AQI_2026, 150
 const char *label = env_text_get_rating("zh-Hans", "aqi_epa", grade, "label");
 ```
 
-中国和美国分别使用文案 ID `aqi_hj`、`aqi_epa`，同档序号不表示相同浓度。该模块不返回 Matter `AirQuality` 或 `LevelValue`，也不参与室内整体评级。AQI 仅有等级状态色，不设置图标和识别色；颜色使用 `env_color_index()` 按体系查询，见 [环境指标颜色说明](docs/COLOR_STANDARD.md)。
+中国和美国分别使用文案 ID `aqi_hj`、`aqi_epa`，同档序号不表示相同浓度。该模块不返回 Matter `AirQuality` 或 `LevelValue`，也不参与室内整体评级。两套标准共用 [AQI 图标](assets/icons/custom/aqi.svg)，不设置固定识别色。等级状态色使用 `env_color_index()` 按体系查询，见 [环境指标颜色说明](docs/COLOR_STANDARD.md)。
 
 来源：[HJ 633—2026](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/t20260225_1144441.shtml)、[EPA AQI 技术指南](https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf)。
 

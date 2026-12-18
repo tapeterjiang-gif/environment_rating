@@ -63,7 +63,7 @@ test('design downloads match the SVG masters, six catalogs and published colors'
     for(const name of ['LICENSE','LICENSE-SCOPE.md'])assert.deepEqual(archive.get(name),await read(name));
   }
   const mapping=JSON.parse(icons.get('icons.json'));
-  assert.equal(Object.keys(mapping).length,14);
+  assert.equal(Object.keys(mapping).length,16);
   for(const file of [...Object.values(mapping),'icons/material/LICENSE']){
     assert.deepEqual(icons.get(file),await read('assets/'+file));
     assert.deepEqual(design.get(file),icons.get(file));
@@ -74,7 +74,9 @@ test('design downloads match the SVG masters, six catalogs and published colors'
   }
   for(const name of ['colors.css','colors.json'])assert.deepEqual(design.get(name),await read(base+name));
   const {identity,ratings}=JSON.parse(design.get('colors.json'));
-  assert.deepEqual(Object.keys(mapping),Object.keys(identity));
+  assert.deepEqual(Object.keys(mapping),[...Object.keys(identity),'aqi_hj','aqi_epa']);
+  assert.equal(mapping.aqi_hj,'icons/custom/aqi.svg');
+  assert.equal(mapping.aqi_epa,mapping.aqi_hj);
   for(const [id,metric] of Object.entries(manifest.metrics)){
     assert.deepEqual(Object.keys(ratings[id]??{}).sort(),metric.ratings.map(r=>r.id).sort());
   }
@@ -90,6 +92,7 @@ test('design downloads match the SVG masters, six catalogs and published colors'
 test('Web and guide distribute the project license',async()=>{
   const license=await read('LICENSE');
   for(const path of ['web/LICENSE','site/dist/LICENSE.txt'])assert.deepEqual(await read(path),license);
+  assert.deepEqual(await read('web/dist/LICENSE-SCOPE.md'),await read('LICENSE-SCOPE.md'));
   assert.equal(JSON.parse(await read('web/package.json')).license,'Apache-2.0');
 });
 

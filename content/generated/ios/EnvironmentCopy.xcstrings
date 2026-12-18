@@ -6,37 +6,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请结合数据来源、地点和更新时间理解当前结果，并遵循当地发布的活动建议；不要将不同体系的相同数值视为相同空气状况。"
+            "value": "敏感人群会因污染物而异。如果你有哮喘或心肺疾病，建议看看当地报告中哪种污染物影响最大，再按提示安排运动。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請參考資料來源、地點與更新時間理解目前結果，並遵循當地發布的活動建議；不同體系的相同數值不代表相同空氣狀況。"
+            "value": "容易受影響的族群會因污染物而異。如果你有氣喘或心肺疾病，建議看看當地報告中哪種污染物影響最大，再依提示安排運動。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the source, location and update time, and follow local activity advisories. Equal numbers across schemes do not indicate equal air conditions."
+            "value": "Who is most at risk depends on the pollutant. If you have asthma or a heart or lung condition, look for the main pollutant in the local report and follow its activity advice."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "情報源、場所、更新時刻を確認し、地域の活動案内を参考にしてください。異なる体系の同じ数値は同じ大気の状態を意味しません。"
+            "value": "影響を受けやすい人は汚染物質によって異なります。ぜんそくや心臓・肺の病気がある方は、地域の大気情報で主な汚染物質と運動時の注意点を確認しましょう。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prüfen Sie Quelle, Ort und Zeitpunkt der Aktualisierung und beachten Sie die örtlichen Empfehlungen. Derselbe AQI-Wert kann je nach System eine andere Luftqualität bedeuten."
+            "value": "Wer besonders gefährdet ist, hängt vom Schadstoff ab. Wenn Sie Asthma oder eine Herz- oder Lungenerkrankung haben, achten Sie im örtlichen Bericht auf den wichtigsten Schadstoff und die Bewegungsempfehlungen."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверьте источник данных, место и время обновления. Учитывайте местные рекомендации. Одинаковые значения AQI в разных системах могут означать разное качество воздуха."
+            "value": "Кто особенно чувствителен к загрязнению, зависит от конкретного вещества. Если у вас астма, заболевание сердца или лёгких, проверьте, какой загрязнитель преобладает в вашем районе, и учтите местные рекомендации при планировании нагрузок."
           }
         }
       }
@@ -46,37 +46,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "接收外部按 US EPA 体系发布的 AQI 数值，保留美国原生六档。查看时应区分当前、日报或预报数据。"
+            "value": "美国环保署（EPA）用六个等级说明室外空气污染对健康的影响。AQI 超过 100 时，敏感人群要格外留意。超过 150 时，其他人也可能受到影响。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "接收外部依 US EPA 體系發布的 AQI 數值，保留美國原生六檔。查看時應區分目前、日報或預報資料。"
+            "value": "美國環保署（EPA）用六個等級說明室外空氣污染對健康的影響。AQI 超過 100 時，敏感族群要格外留意。超過 150 時，其他人也可能受到影響。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accepts an external US EPA AQI with its six native categories. Distinguish current, daily and forecast data when reading it."
+            "value": "The U.S. Environmental Protection Agency (EPA) uses six categories to describe how outdoor air pollution can affect health. An AQI above 100 is a concern for sensitive groups. Above 150, others may be affected too."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "外部のUS EPA AQIを受け取り、米国の6区分を保ちます。現在値、日報、予報の違いを確認してください。"
+            "value": "米国環境保護庁（EPA）は、大気汚染による健康への影響を6段階で示しています。AQIが100を超えると敏感な方は注意が必要です。150を超えると、それ以外の方にも影響が出ることがあります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der AQI stammt aus einer externen Quelle. Die Anzeige verwendet die sechs Stufen nach US EPA. Achten Sie darauf, ob es sich um aktuelle Werte, Tageswerte oder eine Vorhersage handelt."
+            "value": "Die US-Umweltbehörde EPA beschreibt die gesundheitlichen Folgen der Luftverschmutzung in sechs Stufen. Bei einem AQI über 100 sollten empfindliche Personen aufpassen. Über 150 können auch andere betroffen sein."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Индекс AQI поступает из внешнего источника. Для оценки используются шесть категорий по системе US EPA. Уточните, показаны ли текущие данные, итог за сутки или прогноз."
+            "value": "Агентство по охране окружающей среды США (EPA) выделяет шесть уровней риска для здоровья. При AQI выше 100 стоит быть осторожнее людям, чувствительным к загрязнению воздуха. При значениях выше 150 последствия могут ощутить и другие."
           }
         }
       }
@@ -86,37 +86,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "空气质量指数 AQI · US EPA"
+            "value": "美国 AQI"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "空氣品質指數 AQI · US EPA"
+            "value": "美國 AQI"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Air Quality Index · US EPA"
+            "value": "U.S. AQI"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "大気質指数 AQI · US EPA"
+            "value": "米国のAQI"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Luftqualitätsindex · US EPA"
+            "value": "AQI USA"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Индекс качества воздуха · US EPA"
+            "value": "AQI США"
           }
         }
       }
@@ -126,37 +126,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“良好”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前适合出门活动，可以按原计划散步、跑步或带孩子出去玩。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「良好」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前適合出門活動，可以按原計畫散步、跑步或帶孩子出去玩。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "It’s a good time for a walk, a run or a trip to the park with the kids."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「良好」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "今は外で過ごすのに適しています。散歩やランニング、お子さんとの外遊びを楽しめます。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Jetzt ist eine gute Zeit für einen Spaziergang, eine Laufrunde oder einen Ausflug mit den Kindern in den Park."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Хорошо». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас хорошее время для прогулки, пробежки или игр с детьми в парке."
           }
         }
       }
@@ -206,37 +206,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“良好”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前空气质量良好，污染带来的健康风险很低。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「良好」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前空氣品質良好，污染帶來的健康風險很低。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Air pollution poses little risk right now."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「良好」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在、大気汚染による健康リスクは低い状態です。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die Luftverschmutzung birgt zurzeit kaum gesundheitliche Risiken."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Хорошо». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас загрязнение воздуха почти не представляет риска для здоровья."
           }
         }
       }
@@ -246,37 +246,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“中等”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "目前大多数人可以照常活动。如果你对污染特别敏感，可以缩短户外锻炼时间，或选择轻松一些的活动。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「中等」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前大多數人可以照常活動。如果你對污染特別敏感，可以縮短戶外運動時間，或選擇輕鬆一些的活動。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Moderate”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Most people can keep their plans. If you’re especially sensitive, consider a shorter or less intense outdoor workout today."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「中程度」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "普段どおり活動できる方がほとんどです。特に敏感な方は、今は屋外での運動を短くするか、軽い運動に変えてみましょう。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßig“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die meisten können bei ihren Plänen bleiben. Wenn Sie besonders empfindlich reagieren, trainieren Sie draußen heute etwas kürzer oder weniger intensiv."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Умеренно». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Большинство людей могут не менять планы. Если вы особенно чувствительны к загрязнению, сегодня лучше сократить тренировку на улице или снизить темп."
           }
         }
       }
@@ -326,37 +326,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“中等”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前空气质量可以接受，特别敏感的人可能受到影响。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「中等」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前空氣品質尚可，特別敏感的人可能受到影響。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Moderate”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Air quality is acceptable, though unusually sensitive people may notice effects."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「中程度」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在、ほとんどの方には問題ありませんが、特に敏感な方は影響を受けることがあります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßig“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die Luftqualität ist akzeptabel. Besonders empfindliche Menschen können die Belastung spüren."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Умеренно». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Качество воздуха приемлемое, но особо чувствительные люди могут ощутить влияние загрязнения."
           }
         }
       }
@@ -366,37 +366,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“对敏感人群不健康”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "目前大多数人可以照常外出。如果你对当地的主要污染物敏感，可以缩短跑步时间，放慢脚步，多休息几次。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「對敏感族群不健康」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前大多數人可以照常外出。如果你對當地的主要污染物敏感，可以縮短跑步時間，放慢腳步，多休息幾次。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Unhealthy for Sensitive Groups”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "If you’re sensitive to the main pollutant, take more breaks and keep outdoor activities shorter and easier. Most others can carry on as usual."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「敏感な方には不健康」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "今の主な汚染物質に敏感な方は、屋外での活動を短く軽めにし、こまめに休みましょう。それ以外の方は通常どおり活動できます。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund für sensible Gruppen“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Wenn Sie auf diesen Schadstoff empfindlich reagieren, machen Sie öfter Pausen und bewegen Sie sich draußen kürzer und weniger intensiv. Die meisten anderen können wie gewohnt aktiv bleiben."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Вредно для чувствительных групп». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Если вы чувствительны к этому загрязнителю, сократите занятия на улице, снизьте темп и чаще отдыхайте. Остальные обычно могут заниматься как прежде."
           }
         }
       }
@@ -446,37 +446,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“对敏感人群不健康”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前污染主要影响敏感人群，大多数人受影响较小。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「對敏感族群不健康」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前污染主要影響敏感族群，大多數人受到的影響較小。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Unhealthy for Sensitive Groups”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "People sensitive to the main pollutant are most likely to be affected now."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「敏感な方には不健康」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在、主な汚染物質に敏感な方は特に影響を受けやすい状態です。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund für sensible Gruppen“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Vor allem Menschen, die auf den derzeit wichtigsten Schadstoff empfindlich reagieren, können Beschwerden bekommen."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Вредно для чувствительных групп». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас больше всего рискуют люди, чувствительные к основному загрязнителю воздуха."
           }
         }
       }
@@ -486,37 +486,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“不健康”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "目前建议大家缩短户外锻炼时间、降低强度。敏感人群应避免长时间或剧烈的户外运动。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「不健康」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前建議大家縮短戶外運動時間、降低強度。敏感族群應避免長時間或劇烈的戶外運動。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Unhealthy”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Make outdoor workouts shorter and easier for now. If you’re in a sensitive group, avoid long or strenuous exercise outside."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「不健康」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "今は屋外での運動時間を短くし、ペースを落としましょう。敏感な方は、屋外での長時間の運動や激しい運動を避けてください。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Trainieren Sie draußen jetzt kürzer und weniger intensiv. Empfindliche Menschen sollten lange oder anstrengende Aktivitäten im Freien vermeiden."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Вредно для здоровья». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сократите тренировки на улице и снизьте темп. Если вы чувствительны к загрязнению, избегайте длительных или интенсивных нагрузок на улице."
           }
         }
       }
@@ -566,37 +566,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“不健康”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前任何人都可能感到不适，敏感人群受影响更大。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「不健康」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前任何人都可能感到不適，敏感族群受到的影響較大。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Unhealthy”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Anyone may feel the effects now, especially people in sensitive groups."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「不健康」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在は誰でも影響を受ける可能性があり、敏感な方は特に注意が必要です。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die Belastung kann jetzt alle treffen, besonders aber empfindliche Menschen."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Вредно для здоровья». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас любой может почувствовать недомогание, особенно люди из чувствительных групп."
           }
         }
       }
@@ -606,37 +606,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“非常不健康”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前请避免长时间或剧烈的户外运动。敏感人群应暂停户外锻炼，改在空气较好的室内活动。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「非常不健康」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前請避免長時間或劇烈的戶外運動。敏感族群應暫停戶外運動，改在空氣較好的室內活動。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Very Unhealthy”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Avoid long or strenuous outdoor activities. If you’re in a sensitive group, move all exercise indoors where the air is cleaner."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「非常に不健康」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "今は屋外での長時間の活動や激しい運動を避けてください。敏感な方は、運動をするなら空気のきれいな室内にしましょう。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Vermeiden Sie lange oder anstrengende Aktivitäten im Freien. Wenn Sie empfindlich reagieren, treiben Sie jetzt nur drinnen Sport, wo die Luft sauberer ist."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Очень вредно для здоровья». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Избегайте длительных или интенсивных нагрузок на улице. Если вы чувствительны к загрязнению, перенесите все тренировки в помещение с более чистым воздухом."
           }
         }
       }
@@ -686,37 +686,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“非常不健康”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前空气污染对所有人的健康都有较大影响。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「非常不健康」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前空氣污染對所有人的健康都有較大影響。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Very Unhealthy”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Air pollution poses a greater health risk to everyone right now."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「非常に不健康」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在、すべての方にとって健康リスクが高まっています。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die Luftverschmutzung erhöht derzeit das Gesundheitsrisiko für alle deutlich."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Очень вредно для здоровья». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас риск для здоровья значительно повышен для всех."
           }
         }
       }
@@ -726,37 +726,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“危险”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前请暂停所有户外运动，关注当地预警。敏感人群应留在室内，减少体力活动。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「危險」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前請暫停所有戶外運動，留意當地警報。敏感族群應留在室內，減少體力活動。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Hazardous”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Avoid all physical activity outdoors and follow local alerts. People in sensitive groups should stay indoors and limit exertion."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「危険」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "今は屋外での運動をすべて中止し、地域の警報に従ってください。敏感な方は室内で過ごし、体に負担のかかる活動を控えてください。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Gefährlich“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Vermeiden Sie draußen jede körperliche Anstrengung und beachten Sie örtliche Warnungen. Empfindliche Personen sollten drinnen bleiben und sich schonen."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Опасно для здоровья». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Откажитесь от любых физических нагрузок на улице и следите за местными предупреждениями. Чувствительным людям следует оставаться в помещении и ограничить физическую активность."
           }
         }
       }
@@ -806,37 +806,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“危险”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前空气污染对所有人都有危险。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「危險」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前空氣污染對所有人都有危險。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Hazardous”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Air pollution is dangerous for everyone right now."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「危険」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在の大気汚染は、すべての方にとって危険です。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Gefährlich“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die Luftverschmutzung ist derzeit für alle gefährlich."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Опасно для здоровья». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас загрязнение воздуха опасно для всех."
           }
         }
       }
@@ -846,37 +846,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前没有符合所选体系的有效指数或等级，请检查数据来源、数值范围与更新时间。"
+            "value": "目前还无法判断室外空气质量。请在当地空气质量报告中查看最新实况，并确认所在地区。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前沒有符合所選體系的有效指數或等級，請檢查資料來源、數值範圍與更新時間。"
+            "value": "目前還無法判斷室外空氣品質。請查看當地最新的空氣品質實況，並確認所在地區。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No valid external index or category is available for this scheme. Check the source, supported range and update time."
+            "value": "Check your area’s latest air quality report. Look for current conditions at your location before you go out."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在、選択した体系の有効な指数や等級がありません。情報源、対応範囲、更新時刻を確認してください。"
+            "value": "お住まいの地域の最新の大気情報を開き、現在地と更新時刻を確かめてください。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung."
+            "value": "Sehen Sie im örtlichen Luftqualitätsbericht nach, welcher Wert aktuell für Ihren Standort gilt."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет достоверного значения AQI для выбранной системы. Проверьте источник данных, диапазон значений и время обновления."
+            "value": "Проверьте последний отчёт о качестве воздуха для своего района. Убедитесь, что смотрите текущие данные."
           }
         }
       }
@@ -926,37 +926,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前没有符合所选体系的有效指数或等级，请检查数据来源、数值范围与更新时间。"
+            "value": "目前没有可用的美国 AQI 数据。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前沒有符合所選體系的有效指數或等級，請檢查資料來源、數值範圍與更新時間。"
+            "value": "目前沒有可用的美國 AQI 資料。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No valid external index or category is available for this scheme. Check the source, supported range and update time."
+            "value": "No current U.S. AQI is available."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在、選択した体系の有効な指数や等級がありません。情報源、対応範囲、更新時刻を確認してください。"
+            "value": "現在、米国の基準によるAQIを確認できません。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung."
+            "value": "Für den US-AQI liegt aktuell kein Wert vor."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет достоверного значения AQI для выбранной системы. Проверьте источник данных, диапазон значений и время обновления."
+            "value": "Сейчас нет данных об AQI по американской шкале."
           }
         }
       }
@@ -966,37 +966,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请结合数据来源、地点和更新时间理解当前结果，并遵循当地发布的活动建议；不要将不同体系的相同数值视为相同空气状况。"
+            "value": "准备出门时，看当地最新的 AQI。安排明天的户外活动时，可以先看预报，出发前再确认一次。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請參考資料來源、地點與更新時間理解目前結果，並遵循當地發布的活動建議；不同體系的相同數值不代表相同空氣狀況。"
+            "value": "準備出門時，請查看當地最新的 AQI。安排明天的戶外活動時，可以先看預報，出發前再確認一次。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the source, location and update time, and follow local activity advisories. Equal numbers across schemes do not indicate equal air conditions."
+            "value": "Check the latest local AQI before you head out. If you’re planning for tomorrow, use the forecast and check again just before you leave."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "情報源、場所、更新時刻を確認し、地域の活動案内を参考にしてください。異なる体系の同じ数値は同じ大気の状態を意味しません。"
+            "value": "外出前には地域の最新のAQIを確認しましょう。明日の予定を立てるときは予報を参考にし、出発前にもう一度確認してください。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prüfen Sie Quelle, Ort und Zeitpunkt der Aktualisierung und beachten Sie die örtlichen Empfehlungen. Derselbe AQI-Wert kann je nach System eine andere Luftqualität bedeuten."
+            "value": "Prüfen Sie vor dem Aufbruch den aktuellen AQI für Ihren Ort. Planen Sie für morgen, schauen Sie zuerst in die Vorhersage und prüfen Sie kurz vorher den aktuellen Wert."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверьте источник данных, место и время обновления. Учитывайте местные рекомендации. Одинаковые значения AQI в разных системах могут означать разное качество воздуха."
+            "value": "Перед выходом проверьте текущий AQI для своего района. Если вы планируете прогулку на завтра, посмотрите прогноз и сверьтесь с актуальными данными перед выходом."
           }
         }
       }
@@ -1006,37 +1006,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "接收外部按 HJ 633—2026 发布的 AQI 数值，保留中国原生六档。它不是单项污染物浓度，也不由本库重新计算。"
+            "value": "中国的空气质量指数（HJ 633—2026）把室外空气质量分为六档，从“优”到“严重污染”。数值越高，空气污染越重。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "接收外部依 HJ 633—2026 發布的 AQI 數值，保留中國原生六檔。它不是單項污染物濃度，也不由本庫重新計算。"
+            "value": "中國的空氣品質指數（HJ 633—2026）將室外空氣品質分為六級，從「優」到「嚴重污染」。數值越高，空氣污染越嚴重。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accepts an external HJ 633—2026 AQI with its six native categories. This is an index, not a pollutant concentration or a calculation from local readings."
+            "value": "China’s Air Quality Index (HJ 633—2026) rates outdoor air on a six-point scale from Excellent to Severe pollution. Higher numbers mean more pollution."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "外部のHJ 633—2026 AQIを受け取り、中国の6区分を保ちます。濃度ではなく、本機の測定値から計算するものでもありません。"
+            "value": "中国の大気質指数（HJ 633—2026）は、屋外の空気の状態を「優」から「深刻な汚染」までの6段階で示します。数値が高いほど汚染が進んでいます。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der AQI stammt aus einer externen Quelle. Die Anzeige verwendet die sechs Stufen nach HJ 633—2026. Achten Sie darauf, ob es sich um aktuelle Werte, Tageswerte oder eine Vorhersage handelt."
+            "value": "Chinas Luftqualitätsindex (HJ 633—2026) bewertet die Außenluft in sechs Stufen von „Ausgezeichnet“ bis „Sehr starke Luftverschmutzung“. Je höher der Wert, desto stärker ist die Luft belastet."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Индекс AQI поступает из внешнего источника. Для оценки используются шесть категорий по системе HJ 633—2026. Уточните, показаны ли текущие данные, итог за сутки или прогноз."
+            "value": "Китайский индекс качества воздуха (HJ 633—2026) показывает, насколько загрязнён воздух на улице. У шкалы шесть уровней от отличного качества воздуха до очень сильного загрязнения. Чем выше число, тем сильнее загрязнение."
           }
         }
       }
@@ -1046,37 +1046,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "空气质量指数 AQI · HJ 633—2026"
+            "value": "中国 AQI"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "空氣品質指數 AQI · HJ 633—2026"
+            "value": "中國 AQI"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Air Quality Index · HJ 633—2026"
+            "value": "China AQI"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "大気質指数 AQI · HJ 633—2026"
+            "value": "中国のAQI"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Luftqualitätsindex · HJ 633—2026"
+            "value": "AQI China"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Индекс качества воздуха · HJ 633—2026"
+            "value": "AQI Китая"
           }
         }
       }
@@ -1086,37 +1086,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“优”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前适合户外活动。散步、骑车或跑步都可以照常安排。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「優」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前適合戶外活動。散步、騎單車或跑步都可以照常安排。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Excellent”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "It’s a good time to be active outside. Enjoy your usual walk, bike ride or run."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「優」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "今は屋外での活動に適しています。散歩やサイクリング、ランニングをいつもどおり楽しめます。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Ausgezeichnet“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Jetzt ist eine gute Zeit zum Spazierengehen, Radfahren oder Laufen. Sie können Ihre Aktivitäten wie gewohnt planen."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Отлично». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас можно гулять, кататься на велосипеде или бегать в привычном темпе."
           }
         }
       }
@@ -1166,37 +1166,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“优”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前空气质量优，空气污染很少。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「優」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前空氣品質優，空氣污染很少。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Excellent”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "There’s very little pollution in the air right now."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「優」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在、空気はきれいで、汚染はほとんどありません。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Ausgezeichnet“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die Luft ist derzeit kaum belastet."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Отлично». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас воздух практически чистый."
           }
         }
       }
@@ -1206,37 +1206,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“良”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "目前大多数人可以照常外出。如果你对空气污染特别敏感，建议缩短在户外停留的时间。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「良」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前大多數人可以照常外出。如果你對空氣污染特別敏感，建議縮短在戶外停留的時間。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Most people can go outside as usual. If you’re especially sensitive to air pollution, spend less time outdoors for now."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「良」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "ほとんどの方は普段どおり外出できます。大気汚染に特に敏感な方は、今は外で過ごす時間を短くしましょう。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die meisten Menschen können wie gewohnt nach draußen gehen. Wenn Sie besonders empfindlich auf Luftverschmutzung reagieren, bleiben Sie vorerst kürzer draußen."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Хорошо». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Большинство людей могут выходить на улицу как обычно. Если вы особенно чувствительны к загрязнению воздуха, пока проводите на улице меньше времени."
           }
         }
       }
@@ -1286,37 +1286,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“良”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "目前空气质量良好，少数特别敏感的人可能感到不适。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「良」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前空氣品質良好，少數特別敏感的人可能感到不適。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Good”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Air quality is good, though a few people may notice the pollution."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「良」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在、空気の状態は良好ですが、特に敏感な方は不調を感じることがあります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die Luftqualität ist gut. Nur besonders empfindliche Menschen könnten die Belastung spüren."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Хорошо». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Качество воздуха хорошее, но особо чувствительные люди могут ощутить дискомфорт."
           }
         }
       }
@@ -1326,37 +1326,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“轻度污染”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "目前建议儿童、青少年、老人和有心肺疾病的人缩短户外运动时间，放慢节奏，比如把长跑换成散步。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「輕度污染」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前建議兒童、青少年、長者和有心肺疾病的人縮短戶外運動時間，放慢步調，例如將長跑改為散步。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Mild air pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Children, older adults and people with heart or lung conditions should keep outdoor exercise shorter and easier for now. Try a walk instead of a long run."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「軽度汚染」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "お子さんや高齢の方、心臓や肺に病気のある方は、今は屋外での運動を短めにしましょう。長く走る代わりにゆっくり歩くのもよいでしょう。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Leichte Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Kinder, ältere Menschen und Personen mit Herz- oder Lungenerkrankungen sollten sich draußen jetzt kürzer und weniger anstrengen. Ein Spaziergang ist eine gute Alternative zum Dauerlauf."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Небольшое загрязнение воздуха». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Детям, пожилым людям и людям с заболеваниями сердца или лёгких сейчас лучше сократить время и интенсивность занятий на улице. Можно заменить долгую пробежку прогулкой."
           }
         }
       }
@@ -1406,37 +1406,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“轻度污染”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前有轻度污染，长时间运动时更容易感到不适。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「輕度污染」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前有輕度污染，長時間運動時較容易感到不適。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Mild air pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Pollution is mild but may cause discomfort during prolonged exercise."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「軽度汚染」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在は軽度の汚染があり、長時間の運動で不調を感じることがあります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Leichte Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die Luft ist leicht belastet. Bei längerem Sport im Freien können Beschwerden auftreten."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Небольшое загрязнение воздуха». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас воздух слегка загрязнён. При долгих тренировках возможен дискомфорт."
           }
         }
       }
@@ -1446,37 +1446,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“中度污染”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "目前建议大家减少户外运动。孩子、老人和有心肺疾病的人应避免长时间或剧烈的户外运动。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「中度污染」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前建議大家減少戶外運動。孩子、長者和有心肺疾病的人應避免長時間或劇烈的戶外運動。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Moderate pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Cut back on outdoor exercise for now. Children, older adults and people with heart or lung conditions should avoid long or strenuous workouts outside."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「中度汚染」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "今は屋外での運動を控えめにしましょう。お子さんや高齢の方、心臓や肺に病気のある方は、屋外での長時間の運動や激しい運動を避けてください。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßige Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Treiben Sie draußen jetzt weniger Sport. Kinder, ältere Menschen und Personen mit Herz- oder Lungenerkrankungen sollten lange oder intensive Trainingseinheiten im Freien vermeiden."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Умеренное загрязнение воздуха». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сократите занятия спортом на улице. Детям, пожилым людям и людям с заболеваниями сердца или лёгких стоит избегать долгих или интенсивных тренировок на открытом воздухе."
           }
         }
       }
@@ -1526,37 +1526,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“中度污染”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前空气污染也可能影响平时不敏感的人。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「中度污染」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前空氣污染也可能影響平時不敏感的人。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Moderate pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Even people who aren’t usually sensitive may feel the effects of pollution now."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「中度汚染」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在、普段は敏感でない方にも影響が出ることがあります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßige Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Auch Menschen, die sonst kaum auf Luftverschmutzung reagieren, können die Belastung jetzt spüren."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Умеренное загрязнение воздуха». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас загрязнение могут почувствовать даже те, кто обычно на него не реагирует."
           }
         }
       }
@@ -1566,37 +1566,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“重度污染”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前请减少户外运动。孩子、老人和有心肺疾病的人应留在室内，暂停户外锻炼。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「重度污染」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前請減少戶外運動。孩子、長者和有心肺疾病的人應留在室內，暫停戶外運動。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Heavy pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Reduce outdoor exercise. Children, older adults and people with heart or lung conditions should stay indoors and pause outdoor workouts."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「重度汚染」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "今は屋外での運動を減らしてください。お子さんや高齢の方、心臓や肺に病気のある方は、屋外での運動を中止し、室内で過ごしてください。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Schränken Sie Sport im Freien ein. Kinder, ältere Menschen und Personen mit Herz- oder Lungenerkrankungen sollten drinnen bleiben und draußen keinen Sport treiben."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Сильное загрязнение воздуха». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сократите физическую нагрузку на улице. Детям, пожилым людям и людям с заболеваниями сердца или лёгких лучше остаться в помещении и отменить тренировки на улице."
           }
         }
       }
@@ -1646,37 +1646,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“重度污染”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前污染较重，很多人都可能感到不适。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「重度污染」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前污染嚴重，許多人都可能感到不適。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Heavy pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Pollution is high enough to affect many people right now."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「重度汚染」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在は汚染がひどく、多くの方が不調を感じる可能性があります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die Luft ist derzeit so stark belastet, dass viele Menschen Beschwerden bekommen können."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Сильное загрязнение воздуха». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас воздух сильно загрязнён, и многие могут почувствовать себя хуже."
           }
         }
       }
@@ -1686,37 +1686,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“严重污染”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前请避免户外活动，留意当地预警。孩子、老人和患病的人应留在室内，尽量少做费力的事。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「嚴重污染」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前請避免戶外活動，留意當地警報。孩子、長者和生病的人應留在室內，盡量少做費力的事。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Severe pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Avoid outdoor activities and follow local alerts. Children, older adults and anyone who is ill should stay indoors and limit physical exertion."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「深刻な汚染」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "今は屋外での活動を避け、地域の注意情報を確認してください。お子さんや高齢の方、病気の方は室内で過ごし、体に負担のかかる活動を控えてください。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Vermeiden Sie Aktivitäten im Freien und beachten Sie örtliche Warnungen. Kinder, ältere und kranke Menschen sollten drinnen bleiben und sich möglichst wenig anstrengen."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Очень сильное загрязнение воздуха». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Избегайте занятий на улице и следите за местными предупреждениями. Детям, пожилым и заболевшим людям следует оставаться в помещении и избегать физических нагрузок."
           }
         }
       }
@@ -1766,37 +1766,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前外部数据对应“严重污染”。请结合当地提示与个人情况安排活动；这不是由本设备现场读数计算的结果。"
+            "value": "当前污染严重，所有人都可能受到明显影响。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前外部資料對應「嚴重污染」。請參考當地提示與個人情況安排活動；這不是由本裝置現場讀數計算的結果。"
+            "value": "目前污染非常嚴重，所有人都可能受到明顯影響。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current external data indicate “Severe pollution”. Plan activities with local advisories and personal circumstances in mind; this is not calculated from this device’s local readings."
+            "value": "Severe pollution is likely to affect everyone right now."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の外部データは「深刻な汚染」に該当します。地域の案内と自身の状況に合わせて活動を決めましょう。本機の現地測定から算出した結果ではありません。"
+            "value": "現在は汚染が深刻で、誰もが強い影響を受けるおそれがあります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+            "value": "Die sehr starke Luftverschmutzung kann jetzt alle erheblich belasten."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По данным внешнего источника, текущая категория AQI — «Очень сильное загрязнение воздуха». Планируя занятия на улице, учитывайте местные рекомендации и своё самочувствие."
+            "value": "Сейчас очень сильное загрязнение воздуха может серьёзно повлиять на всех."
           }
         }
       }
@@ -1806,37 +1806,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前没有符合所选体系的有效指数或等级，请检查数据来源、数值范围与更新时间。"
+            "value": "目前还无法判断室外空气质量。出门前，请查看当地监测站最新发布的 AQI。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前沒有符合所選體系的有效指數或等級，請檢查資料來源、數值範圍與更新時間。"
+            "value": "目前還無法判斷室外空氣品質。出門前，請查看當地監測站最新公布的 AQI。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No valid external index or category is available for this scheme. Check the source, supported range and update time."
+            "value": "Check the latest AQI from a nearby monitoring station before making outdoor plans."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在、選択した体系の有効な指数や等級がありません。情報源、対応範囲、更新時刻を確認してください。"
+            "value": "今の空気の状態がわからないため、外出前に最寄りの測定局が公表した最新のAQIを確認してください。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung."
+            "value": "Prüfen Sie vor dem Aufbruch den neuesten AQI einer Messstation in Ihrer Nähe."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет достоверного значения AQI для выбранной системы. Проверьте источник данных, диапазон значений и время обновления."
+            "value": "Прежде чем планировать занятия на улице, проверьте последние данные AQI ближайшей станции наблюдения."
           }
         }
       }
@@ -1886,37 +1886,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前没有符合所选体系的有效指数或等级，请检查数据来源、数值范围与更新时间。"
+            "value": "目前没有可用的中国 AQI 数据。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前沒有符合所選體系的有效指數或等級，請檢查資料來源、數值範圍與更新時間。"
+            "value": "目前沒有可用的中國 AQI 資料。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No valid external index or category is available for this scheme. Check the source, supported range and update time."
+            "value": "No current AQI is available for China’s scale."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在、選択した体系の有効な指数や等級がありません。情報源、対応範囲、更新時刻を確認してください。"
+            "value": "現在、中国の基準によるAQIを確認できません。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung."
+            "value": "Für den chinesischen AQI liegt aktuell kein Wert vor."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет достоверного значения AQI для выбранной системы. Проверьте источник данных, диапазон значений и время обновления."
+            "value": "Сейчас нет данных об AQI по китайской шкале."
           }
         }
       }
@@ -13046,37 +13046,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "美国 EPA AQI 用六个类别报告空气质量，帮助公众关注污染、调整户外活动。本项目采用已支持污染物的浓度分界，作为可选评级依据。各污染物的平均时间和数值处理规则不同，同一读数在不同标准下可能得到不同等级。"
+            "value": "美国环保署用 AQI 提醒公众哪些人更容易受空气污染影响。六个等级各有对应的颜色和活动建议。中美两套标准对污染物浓度的分档不同，相同的 AQI 数字可能对应不同的浓度。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "美國 EPA AQI 以六個類別報告空氣品質，協助公眾關注污染、調整戶外活動。本專案採用已支援污染物的濃度分界，作為可選評級依據。各污染物的平均時間與數值處理規則不同，同一讀數在不同標準下可能得到不同等級。"
+            "value": "美國環保署用 AQI 提醒大家哪些人較容易受到空氣污染影響。六個等級各有對應的顏色和活動建議。中美兩套標準劃分濃度區間的方式不同，相同的 AQI 數字可能對應不同的污染物濃度。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The US EPA AQI reports air quality in six categories to guide pollution awareness and outdoor activities. The project offers its concentration boundaries for supported pollutants as an alternative reference. Averaging periods and numeric processing differ, so ratings may vary between references."
+            "value": "The U.S. EPA uses the AQI to show who is most likely to be affected by air pollution. Each of its six categories has a color and advice for outdoor activities. China and the U.S. use different thresholds, so the same AQI can reflect different pollutant concentrations."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "米国EPAのAQIは大気質を6区分で伝え、汚染への注意や屋外活動の調整に役立てます。本製品では対応物質の濃度境界を選択肢として提供します。物質ごとに平均時間や数値処理が異なり、基準によって評価が変わる場合があります。"
+            "value": "米国環境保護庁は、どのような人が大気汚染の影響を受けやすいかをAQIで知らせています。6段階の色と屋外活動の目安があり、中国と米国では基準が異なるため、同じAQIでも汚染物質の濃度が異なる場合があります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das US EPA AQI meldet die Luftqualität in sechs Kategorien, um das Bewusstsein für Umweltverschmutzung und Outdoor-Aktivitäten zu lenken. Als alternative Referenz bietet das Projekt seine Konzentrationsgrenzen für unterstützte Schadstoffe an. Die Mittelungsperioden und die numerische Verarbeitung unterscheiden sich, sodass die Bewertungen je nach Referenz variieren können."
+            "value": "Der AQI der US-Umweltbehörde EPA zeigt, für wen die Luftbelastung besonders relevant ist. Jede der sechs Stufen hat eine Farbe und Empfehlungen für Aktivitäten im Freien. Da China und die USA unterschiedliche Schwellenwerte verwenden, kann derselbe AQI für verschiedene Schadstoffkonzentrationen stehen."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "AQI Агентства по охране окружающей среды США сообщает о качестве воздуха по шести категориям, что помогает повысить осведомленность о загрязнении и мероприятиях на свежем воздухе. В качестве альтернативного ориентира проект предлагает границы концентрации поддерживаемых загрязнителей. Периоды усреднения и числовая обработка различаются, поэтому рейтинги могут различаться в зависимости от ссылки."
+            "value": "Индекс AQI агентства EPA помогает понять, на кого сильнее всего влияет загрязнение воздуха. Каждому из шести уровней соответствуют свой цвет и рекомендации для занятий на улице. В США и Китае пороговые значения различаются, поэтому один и тот же AQI может соответствовать разным концентрациям загрязнителей."
           }
         }
       }
@@ -13566,37 +13566,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "HJ 633—2026 是中国环境空气质量指数的技术规定，约定 AQI 计算、污染分级与报告方法。本项目参考其浓度分界，为颗粒物和已支持的室外气体提供评级选项。读数须符合规定的平均时间，小时值与日平均值不能混用。"
+            "value": "中国用 AQI 报告室外空气质量。这项标准规定了如何根据颗粒物、臭氧等污染物的浓度计算指数，并为从“优”到“严重污染”的六个等级提供户外活动建议。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "HJ 633—2026 是中國環境空氣品質指數的技術規定，約定 AQI 計算、污染分級與報告方法。本專案參考其濃度分界，提供顆粒物和已支援室外氣體的評級選項。讀數須符合規定的平均時間，小時值與日平均值不能混用。"
+            "value": "中國以 AQI 公布室外空氣品質。這項標準說明如何根據懸浮微粒、臭氧等污染物的濃度計算指數，並為從「優」到「嚴重污染」的六個等級提供戶外活動建議。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "HJ 633—2026 defines China’s rules for calculating AQI, assigning pollution categories, and reporting results. The project uses its concentration boundaries for particulate matter and supported outdoor gases. Readings must match the required averaging period: hourly and daily averages are not interchangeable."
+            "value": "China uses the AQI to report outdoor air quality. This standard explains how measurements of particles, ozone and other pollutants determine the index. Each of its six categories includes guidance on outdoor activities."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "HJ 633—2026は中国のAQI計算、汚染区分、報告方法を定める技術規定です。本製品は濃度境界を粒子状物質と対応する屋外気体の評価に使います。平均時間も合わせる必要があり、1時間値と日平均値は置き換えられません。"
+            "value": "中国で屋外の空気の状態を知らせるための基準です。粒子状物質やオゾンなどの濃度からAQIを算出する方法を定め、6つの段階ごとに屋外での過ごし方を示しています。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "HJ 633–2026 definiert Chinas Regeln für die Berechnung des AQI, die Zuweisung von Verschmutzungskategorien und die Berichterstattung über Ergebnisse. Das Projekt nutzt seine Konzentrationsgrenzen für Feinstaub und unterstützte Außengase. Die Messwerte müssen mit dem erforderlichen Mittelungszeitraum übereinstimmen: Stunden- und Tagesmittelwerte sind nicht austauschbar."
+            "value": "China informiert mit dem AQI über die Luftqualität im Freien. Die Norm erklärt, wie sich der Index aus den Konzentrationen von Feinstaub, Ozon und anderen Schadstoffen ergibt. Für jede der sechs Stufen gibt es Empfehlungen für Aktivitäten im Freien."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "HJ 633-2026 определяет китайские правила расчета AQI, присвоения категорий загрязнения и отчетности о результатах. В проекте используются границы концентрации твердых частиц и поддерживаемых атмосферных газов. Показания должны соответствовать требуемому периоду усреднения: средние значения за час и за день не являются взаимозаменяемыми."
+            "value": "В Китае индекс AQI используют для оценки качества воздуха на улице. Стандарт описывает, как рассчитать индекс по концентрации взвешенных частиц, озона и других загрязнителей. Для каждого из шести уровней есть рекомендации по занятиям на улице."
           }
         }
       }

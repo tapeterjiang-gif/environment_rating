@@ -77,6 +77,18 @@ test('font character sets cover every localized text',async()=>{
   }
 });
 
+test('both AQI scales offer distinct guidance for every grade in all locales', ()=>{
+  for (const locale of manifest.locales) {
+    for (const id of ['aqi_hj','aqi_epa']) {
+      const {ratings} = getMetric(locale,id);
+      const rows = Object.values(ratings);
+      assert.equal(rows.length,7);
+      assert.equal(new Set(rows.map(row=>row.detail)).size,7);
+      for (const row of rows) assert.notEqual(row.summary,row.detail);
+    }
+  }
+});
+
 test('external AQI copy retains HJ and EPA only', ()=>{
   assert.equal(getRating('en','aqi_epa','grade_3').label,'Unhealthy for Sensitive Groups');
   assert.equal(getRating('zh-Hans','aqi_hj','grade_3').label,'轻度污染');

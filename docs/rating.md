@@ -311,7 +311,7 @@ outdoor_index_grade_t grade = outdoor_index_rate(OUTDOOR_INDEX_EPA_AQI_2026, 150
 const char *label = env_text_get_rating("zh-Hans", "aqi_epa", grade, "label");
 ```
 
-中国和美国分别使用文案 ID `aqi_hj`、`aqi_epa`，同档序号不表示相同浓度。该模块不返回 Matter `AirQuality` 或 `LevelValue`，也不参与室内整体评级。AQI 仅有等级状态色，不设置图标和识别色；颜色使用 `env_color_index()` 按体系查询，见 [环境指标颜色说明](COLOR_STANDARD.md)。
+中国和美国分别使用文案 ID `aqi_hj`、`aqi_epa`，同档序号不表示相同浓度。该模块不返回 Matter `AirQuality` 或 `LevelValue`，也不参与室内整体评级。两套标准共用 [AQI 图标](../assets/icons/custom/aqi.svg)，不设置固定识别色。等级状态色使用 `env_color_index()` 按体系查询，见 [环境指标颜色说明](COLOR_STANDARD.md)。
 
 来源：[HJ 633—2026](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/t20260225_1144441.shtml)、[EPA AQI 技术指南](https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf)。
 

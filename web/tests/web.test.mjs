@@ -16,6 +16,7 @@ import {
   PMStandard,
   UVIndexRating,
   ThermalSensation,
+  aqiIconUrl,
   createEnvironmentRating,
   materialIcon
 } from "../dist/index.js";
@@ -51,11 +52,13 @@ test("UV index follows WHO five exposure categories", () => {
 });
 
 
-test("packaged Material icons and license match source files", async () => {
+test("packaged AQI and Material icons and license match source files", async () => {
   const source = new URL("../../assets/icons/material/", import.meta.url);
   const packaged = new URL("../dist/icons/", import.meta.url);
   const files = (await readdir(source)).filter(name => name.endsWith(".svg") || name === "LICENSE");
-  assert.deepEqual((await readdir(packaged)).sort(), files.sort());
+  assert.deepEqual((await readdir(packaged)).sort(), [...files, "custom"].sort());
+  assert.equal(aqiIconUrl, new URL("custom/aqi.svg", packaged).href);
+  assert.deepEqual(await readFile(new URL(aqiIconUrl)), await readFile(new URL("../custom/aqi.svg", source)));
   for (const file of files) {
     assert.deepEqual(await readFile(new URL(file, packaged)), await readFile(new URL(file, source)), file);
   }

@@ -2,7 +2,7 @@
 
 浏览器、Web Worker 和 Node.js 的 WebAssembly 封装。评级计算直接使用项目根目录的 C99 源码，与 ESP32、Linux 和 iOS 保持一致。
 
-环境参数图标使用随包发布的 Material Symbols Rounded SVG。调用 `materialIcon(parameter)` 可取得图标名称和相对于 Web 包的 SVG 地址；PM2.5 与 PM10 共用 `blur_on` 图标，并通过名称和参数识别色区分。O₃、CO、SO₂、NO₂ 和紫外线指数也有各自的图标和固定识别色，可用 `rating.colors.parameter()` 获取。
+除 AQI 外，Web 接口提供随包发布的 Material Symbols Rounded SVG。调用 `materialIcon(parameter)` 可取得图标名称和相对于 Web 包的 SVG 地址；PM2.5 与 PM10 共用 `blur_on` 图标，并通过名称和参数识别色区分。O₃、CO、SO₂、NO₂ 和紫外线指数也有各自的图标和固定识别色，可用 `rating.colors.parameter()` 获取。
 
 当前仓库已包含可发布的 npm 包结构和预编译文件，但尚未发布到 npm registry。在仓库内可直接导入 `web/dist/index.js`，也可以执行 `npm pack --ignore-scripts` 生成本地安装包；发布后使用下面的包名导入。
 
@@ -112,6 +112,8 @@ npm test
 ```js
 import { createEnvironmentRating, OutdoorIndexStandard } from '@tapeterjiang-gif/environment-rating';
 const rating = await createEnvironmentRating();
+import { aqiIconUrl } from "@tapeterjiang-gif/environment-rating";
+
 const grade = rating.outdoorIndex.rate(150, OutdoorIndexStandard.epaAQI2026);
 // "grade-3": EPA Unhealthy for Sensitive Groups.
 ```
@@ -120,9 +122,9 @@ const grade = rating.outdoorIndex.rate(150, OutdoorIndexStandard.epaAQI2026);
 
 Use matching copy metric IDs `aqi_hj` and `aqi_epa`. The Web value `grade-3` maps to copy ID `grade_3`; C uses ordinals 0–6. Retain source, location, update time and current/daily/forecast context. Existing EEA pollutant rating APIs are independent and remain available.
 
-## External AQI rating colors
+## Outdoor AQI icon and rating colors
 
-AQI has rating colors only, with no icons or parameter identity colors.
+Both standards share the SVG exported as `aqiIconUrl`. Use the text color for the icon in a menu and the grade color beside a reading. AQI has no fixed identity color. The custom SVG is outside the code license. See [license scope](dist/LICENSE-SCOPE.md) before reuse.
 
 ```js
 const grade = rating.outdoorIndex.rate(150, OutdoorIndexStandard.epaAQI2026);

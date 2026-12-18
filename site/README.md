@@ -28,8 +28,8 @@
 
 设计参考的噪声图标位于 `assets/icons/custom/noise.svg`，采用七根等宽圆头短线，以高低交错表达声波波动，提供 SVG 预览与下载。
 
-设计参考页中，温度、相对湿度、噪声、紫外线和四种气体分子式为自定义 SVG，其余图标统一采用 Material Symbols Rounded，所有平台使用同一 SVG 资源，不再列出 Apple SF Symbols 选项。
+设计参考页中，温度、相对湿度、噪声、AQI、紫外线和四种气体分子式为自定义 SVG，其余图标统一采用 Material Symbols Rounded，所有平台使用同一 SVG 资源，不再列出 Apple SF Symbols 选项。
 
-评级方法页首屏的温度、相对湿度和噪声图形与设计参考使用同一套自定义 SVG；网页检查会校验首页内嵌图形与原文件一致。
+首页、指标解读和设计参考使用同一个 AQI 图标。下载包的 `icons.json` 将 `aqi_hj` 和 `aqi_epa` 都指向 `icons/custom/aqi.svg`。图标默认随文字颜色显示，读数示例中跟随当前等级的状态色。
 
-设计资源由 `scripts/design-assets.mjs` 读取设计参考的图标路径（data-icon-src）、配色表和 `content/manifest.json` 生成。图标、识别色和色表用 `data-metric` 标记指标，分档行用 `data-rating` 标记等级。两者均使用清单中的 ID，调整展示顺序无需修改打包脚本。运行 `node scripts/package-copy.mjs` 更新 `icons.zip`、`design.zip`、`colors.json`、`colors.css` 和 `design-index.json`，再生成开发参考及资源版本号。
+设计资源由 `scripts/design-assets.mjs` 读取设计参考的图标路径（data-icon-src）、配色表和 `content/manifest.json` 生成。图标、识别色和色表用 `data-metric` 标记指标，分档行用 `data-rating` 标记等级。除共用图标的 `aqi` 外，均使用清单中的 ID，调整展示顺序无需修改打包脚本。运行 `node scripts/package-copy.mjs` 更新 `icons.zip`、`design.zip`、`colors.json`、`colors.css` 和 `design-index.json`，再生成开发参考及资源版本号。

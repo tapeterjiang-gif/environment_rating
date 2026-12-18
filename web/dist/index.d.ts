@@ -132,6 +132,8 @@ export declare const EnvironmentParameter: {
     readonly uvIndex: "uv-index";
 };
 export type EnvironmentParameter = typeof EnvironmentParameter[keyof typeof EnvironmentParameter];
+/** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
+export declare const aqiIconUrl: string;
 export interface MaterialIcon {
     readonly name: string;
     readonly svgUrl: string;

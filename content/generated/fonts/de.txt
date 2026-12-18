@@ -1,1 +1,1 @@
- %()+,-./0123456789:;ABCDEFGHIJKLMNOPQRSTUVWZabcdefghijklmnopqrstuvwxyz³·ÄÖÜßäöü–—“„₂₃
+ %()+,-./0123456789:;ABCDEFGHIJKLMNOPQRSTUVWZabcdefghijklmnopqrstuvwxyz³ÄÖÜßäöü–—“„₂₃

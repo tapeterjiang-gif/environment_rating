@@ -509,86 +509,86 @@
       }
     },
     "aqi_hj": {
-      "name": "Luftqualitätsindex · HJ 633—2026",
-      "description": "Der AQI stammt aus einer externen Quelle. Die Anzeige verwendet die sechs Stufen nach HJ 633—2026. Achten Sie darauf, ob es sich um aktuelle Werte, Tageswerte oder eine Vorhersage handelt.",
-      "advice": "Prüfen Sie Quelle, Ort und Zeitpunkt der Aktualisierung und beachten Sie die örtlichen Empfehlungen. Derselbe AQI-Wert kann je nach System eine andere Luftqualität bedeuten.",
+      "name": "AQI China",
+      "description": "Chinas Luftqualitätsindex (HJ 633—2026) bewertet die Außenluft in sechs Stufen von „Ausgezeichnet“ bis „Sehr starke Luftverschmutzung“. Je höher der Wert, desto stärker ist die Luft belastet.",
+      "advice": "Prüfen Sie vor dem Aufbruch den aktuellen AQI für Ihren Ort. Planen Sie für morgen, schauen Sie zuerst in die Vorhersage und prüfen Sie kurz vorher den aktuellen Wert.",
       "ratings": {
         "unknown": {
           "label": "Unbekannt",
-          "summary": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung.",
-          "detail": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung."
+          "summary": "Für den chinesischen AQI liegt aktuell kein Wert vor.",
+          "detail": "Prüfen Sie vor dem Aufbruch den neuesten AQI einer Messstation in Ihrer Nähe."
         },
         "grade_1": {
           "label": "Ausgezeichnet",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Ausgezeichnet“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Ausgezeichnet“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Die Luft ist derzeit kaum belastet.",
+          "detail": "Jetzt ist eine gute Zeit zum Spazierengehen, Radfahren oder Laufen. Sie können Ihre Aktivitäten wie gewohnt planen."
         },
         "grade_2": {
           "label": "Gut",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Die Luftqualität ist gut. Nur besonders empfindliche Menschen könnten die Belastung spüren.",
+          "detail": "Die meisten Menschen können wie gewohnt nach draußen gehen. Wenn Sie besonders empfindlich auf Luftverschmutzung reagieren, bleiben Sie vorerst kürzer draußen."
         },
         "grade_3": {
           "label": "Leichte Luftverschmutzung",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Leichte Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Leichte Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Die Luft ist leicht belastet. Bei längerem Sport im Freien können Beschwerden auftreten.",
+          "detail": "Kinder, ältere Menschen und Personen mit Herz- oder Lungenerkrankungen sollten sich draußen jetzt kürzer und weniger anstrengen. Ein Spaziergang ist eine gute Alternative zum Dauerlauf."
         },
         "grade_4": {
           "label": "Mäßige Luftverschmutzung",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßige Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßige Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Auch Menschen, die sonst kaum auf Luftverschmutzung reagieren, können die Belastung jetzt spüren.",
+          "detail": "Treiben Sie draußen jetzt weniger Sport. Kinder, ältere Menschen und Personen mit Herz- oder Lungenerkrankungen sollten lange oder intensive Trainingseinheiten im Freien vermeiden."
         },
         "grade_5": {
           "label": "Starke Luftverschmutzung",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Die Luft ist derzeit so stark belastet, dass viele Menschen Beschwerden bekommen können.",
+          "detail": "Schränken Sie Sport im Freien ein. Kinder, ältere Menschen und Personen mit Herz- oder Lungenerkrankungen sollten drinnen bleiben und draußen keinen Sport treiben."
         },
         "grade_6": {
           "label": "Sehr starke Luftverschmutzung",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr starke Luftverschmutzung“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Die sehr starke Luftverschmutzung kann jetzt alle erheblich belasten.",
+          "detail": "Vermeiden Sie Aktivitäten im Freien und beachten Sie örtliche Warnungen. Kinder, ältere und kranke Menschen sollten drinnen bleiben und sich möglichst wenig anstrengen."
         }
       }
     },
     "aqi_epa": {
-      "name": "Luftqualitätsindex · US EPA",
-      "description": "Der AQI stammt aus einer externen Quelle. Die Anzeige verwendet die sechs Stufen nach US EPA. Achten Sie darauf, ob es sich um aktuelle Werte, Tageswerte oder eine Vorhersage handelt.",
-      "advice": "Prüfen Sie Quelle, Ort und Zeitpunkt der Aktualisierung und beachten Sie die örtlichen Empfehlungen. Derselbe AQI-Wert kann je nach System eine andere Luftqualität bedeuten.",
+      "name": "AQI USA",
+      "description": "Die US-Umweltbehörde EPA beschreibt die gesundheitlichen Folgen der Luftverschmutzung in sechs Stufen. Bei einem AQI über 100 sollten empfindliche Personen aufpassen. Über 150 können auch andere betroffen sein.",
+      "advice": "Wer besonders gefährdet ist, hängt vom Schadstoff ab. Wenn Sie Asthma oder eine Herz- oder Lungenerkrankung haben, achten Sie im örtlichen Bericht auf den wichtigsten Schadstoff und die Bewegungsempfehlungen.",
       "ratings": {
         "unknown": {
           "label": "Unbekannt",
-          "summary": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung.",
-          "detail": "Für das ausgewählte System liegt kein gültiger AQI vor. Prüfen Sie Quelle, Wertebereich und Zeitpunkt der Aktualisierung."
+          "summary": "Für den US-AQI liegt aktuell kein Wert vor.",
+          "detail": "Sehen Sie im örtlichen Luftqualitätsbericht nach, welcher Wert aktuell für Ihren Standort gilt."
         },
         "grade_1": {
           "label": "Gut",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Gut“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Die Luftverschmutzung birgt zurzeit kaum gesundheitliche Risiken.",
+          "detail": "Jetzt ist eine gute Zeit für einen Spaziergang, eine Laufrunde oder einen Ausflug mit den Kindern in den Park."
         },
         "grade_2": {
           "label": "Mäßig",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßig“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Mäßig“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Die Luftqualität ist akzeptabel. Besonders empfindliche Menschen können die Belastung spüren.",
+          "detail": "Die meisten können bei ihren Plänen bleiben. Wenn Sie besonders empfindlich reagieren, trainieren Sie draußen heute etwas kürzer oder weniger intensiv."
         },
         "grade_3": {
           "label": "Ungesund für sensible Gruppen",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund für sensible Gruppen“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund für sensible Gruppen“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Vor allem Menschen, die auf den derzeit wichtigsten Schadstoff empfindlich reagieren, können Beschwerden bekommen.",
+          "detail": "Wenn Sie auf diesen Schadstoff empfindlich reagieren, machen Sie öfter Pausen und bewegen Sie sich draußen kürzer und weniger intensiv. Die meisten anderen können wie gewohnt aktiv bleiben."
         },
         "grade_4": {
           "label": "Ungesund",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Die Belastung kann jetzt alle treffen, besonders aber empfindliche Menschen.",
+          "detail": "Trainieren Sie draußen jetzt kürzer und weniger intensiv. Empfindliche Menschen sollten lange oder anstrengende Aktivitäten im Freien vermeiden."
         },
         "grade_5": {
           "label": "Sehr ungesund",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Sehr ungesund“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Die Luftverschmutzung erhöht derzeit das Gesundheitsrisiko für alle deutlich.",
+          "detail": "Vermeiden Sie lange oder anstrengende Aktivitäten im Freien. Wenn Sie empfindlich reagieren, treiben Sie jetzt nur drinnen Sport, wo die Luft sauberer ist."
         },
         "grade_6": {
           "label": "Gefährlich",
-          "summary": "Der gemeldete AQI liegt derzeit in der Kategorie „Gefährlich“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter.",
-          "detail": "Der gemeldete AQI liegt derzeit in der Kategorie „Gefährlich“. Berücksichtigen Sie bei der Planung die örtlichen Hinweise und Ihre persönliche Situation. Der Index stammt von einem externen Anbieter."
+          "summary": "Die Luftverschmutzung ist derzeit für alle gefährlich.",
+          "detail": "Vermeiden Sie draußen jede körperliche Anstrengung und beachten Sie örtliche Warnungen. Empfindliche Personen sollten drinnen bleiben und sich schonen."
         }
       }
     },
@@ -663,12 +663,12 @@
     },
     "hj_633_2026": {
       "name": "HJ 633—2026",
-      "description": "HJ 633–2026 definiert Chinas Regeln für die Berechnung des AQI, die Zuweisung von Verschmutzungskategorien und die Berichterstattung über Ergebnisse. Das Projekt nutzt seine Konzentrationsgrenzen für Feinstaub und unterstützte Außengase. Die Messwerte müssen mit dem erforderlichen Mittelungszeitraum übereinstimmen: Stunden- und Tagesmittelwerte sind nicht austauschbar.",
+      "description": "China informiert mit dem AQI über die Luftqualität im Freien. Die Norm erklärt, wie sich der Index aus den Konzentrationen von Feinstaub, Ozon und anderen Schadstoffen ergibt. Für jede der sechs Stufen gibt es Empfehlungen für Aktivitäten im Freien.",
       "organization": "Ministerium für Ökologie und Umwelt der Volksrepublik China"
     },
     "epa_aqi": {
       "name": "US EPA AQI",
-      "description": "Das US EPA AQI meldet die Luftqualität in sechs Kategorien, um das Bewusstsein für Umweltverschmutzung und Outdoor-Aktivitäten zu lenken. Als alternative Referenz bietet das Projekt seine Konzentrationsgrenzen für unterstützte Schadstoffe an. Die Mittelungsperioden und die numerische Verarbeitung unterscheiden sich, sodass die Bewertungen je nach Referenz variieren können.",
+      "description": "Der AQI der US-Umweltbehörde EPA zeigt, für wen die Luftbelastung besonders relevant ist. Jede der sechs Stufen hat eine Farbe und Empfehlungen für Aktivitäten im Freien. Da China und die USA unterschiedliche Schwellenwerte verwenden, kann derselbe AQI für verschiedene Schadstoffkonzentrationen stehen.",
       "organization": "US-Umweltschutzbehörde (EPA)"
     },
     "uba_co2_2008": {
