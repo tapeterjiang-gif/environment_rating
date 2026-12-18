@@ -8761,6 +8761,2286 @@
         }
       }
     },
+    "env_outdoor_humidity_advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相同的湿度，清晨和午后的感受可能很不一样。判断是否闷热时，请结合气温和露点一起看。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相同的濕度，清晨和午後的感受可能很不一樣。判斷是否悶熱時，請搭配氣溫和露點一起看。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The same humidity reading can feel different on a cool morning and a hot afternoon. Check the temperature and dew point to judge how muggy it may feel."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じ湿度でも、涼しい朝と暑い午後では感じ方が変わります。蒸し暑さの目安には気温と露点温度も確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei gleicher Luftfeuchte kann sich ein kühler Morgen ganz anders anfühlen als ein heißer Nachmittag. Temperatur und Taupunkt helfen, die Schwüle einzuschätzen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При одинаковой влажности прохладным утром и жарким днём ощущения могут различаться. Чтобы оценить духоту, учитывайте также температуру и точку росы."
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外相对湿度表示当前气温下空气接近水汽饱和的程度。参考日本气象厅的用语，以 50% 和 80% 为分界，将两者之间的湿度标为“适中”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外相對濕度表示目前氣溫下空氣接近水氣飽和的程度。參考日本氣象廳的用語，以 50% 和 80% 為分界，將兩者之間的濕度標為「適中」。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outdoor relative humidity shows how close the air is to saturation at the current temperature. We use the Japan Meteorological Agency’s reference values of 50% and 80% as boundaries and call the middle band “Moderate”."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屋外の相対湿度は、現在の気温で空気がどれほど水蒸気の飽和に近いかを示します。気象庁の目安を参考に50％と80％で区切り、その間を「中程度」としています。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die relative Luftfeuchte zeigt, wie nahe die Außenluft bei der aktuellen Temperatur an der Sättigung ist. Als Grenzen dienen die Richtwerte des japanischen Wetterdienstes JMA von 50 und 80 %. Den Bereich dazwischen nennen wir „Mäßig“."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Относительная влажность показывает, насколько воздух близок к насыщению водяным паром при текущей температуре. Ориентиры Японского метеорологического управления — 50 и 80 %. Промежуточный диапазон мы обозначаем как «Умеренно»."
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外相对湿度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外相對濕度"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outdoor relative humidity"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屋外の相対湿度"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relative Luftfeuchte im Freien"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Относительная влажность на улице"
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_dry_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外空气较干。如果气温升高，即使空气中的水汽没有减少，相对湿度也可能继续下降。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外空氣較乾燥。若氣溫上升，即使空氣中的水氣沒有減少，相對濕度也可能繼續下降。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The air outside is dry right now. As the day warms up, relative humidity may fall further even if the amount of water vapor stays the same."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は屋外の空気が乾燥しています。空気中の水蒸気量が同じでも、気温が上がると相対湿度はさらに下がることがあります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Außenluft ist derzeit trocken. Steigt die Temperatur, kann die relative Luftfeuchte weiter sinken, auch wenn der Wasserdampfgehalt gleich bleibt."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас на улице сухо. При потеплении относительная влажность может ещё снизиться, даже если количество водяного пара в воздухе не изменится."
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_dry_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "干燥"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "乾燥"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dry"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "乾燥"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trocken"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сухо"
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_dry_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外空气较干。如果气温升高，即使空气中的水汽没有减少，相对湿度也可能继续下降。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外空氣較乾燥。若氣溫上升，即使空氣中的水氣沒有減少，相對濕度也可能繼續下降。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The air outside is dry right now. As the day warms up, relative humidity may fall further even if the amount of water vapor stays the same."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は屋外の空気が乾燥しています。空気中の水蒸気量が同じでも、気温が上がると相対湿度はさらに下がることがあります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Außenluft ist derzeit trocken. Steigt die Temperatur, kann die relative Luftfeuchte weiter sinken, auch wenn der Wasserdampfgehalt gleich bleibt."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас на улице сухо. При потеплении относительная влажность может ещё снизиться, даже если количество водяного пара в воздухе не изменится."
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_humid_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外湿度较高。天气炎热时，汗水不容易蒸发，活动时可以多在阴凉处休息。天气凉时，湿度高也可能并不闷热。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外濕度較高。天熱時汗水較難蒸發，活動時可以多在陰涼處休息。天涼時，即使濕度高也可能不覺得悶熱。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidity is high right now. In hot weather, sweat evaporates more slowly, so take breaks in the shade. In cool weather, high humidity may not feel muggy."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は屋外の湿度が高めです。暑い日は汗が蒸発しにくいので、日陰で休憩を取りましょう。涼しい日は湿度が高くても蒸し暑いとは限りません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Luftfeuchte ist derzeit hoch. Bei Hitze verdunstet Schweiß langsamer. Machen Sie dann öfter Pausen im Schatten. Bei kühlem Wetter muss es sich nicht schwül anfühlen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас влажность высокая. В жару пот испаряется медленнее, поэтому чаще отдыхайте в тени. В прохладную погоду даже при высокой влажности может не быть душно."
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_humid_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "潮湿"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "潮濕"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humid"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "湿潤"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feucht"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Влажно"
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_humid_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外湿度较高。天气炎热时，汗水不容易蒸发，活动时可以多在阴凉处休息。天气凉时，湿度高也可能并不闷热。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外濕度較高。天熱時汗水較難蒸發，活動時可以多在陰涼處休息。天涼時，即使濕度高也可能不覺得悶熱。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidity is high right now. In hot weather, sweat evaporates more slowly, so take breaks in the shade. In cool weather, high humidity may not feel muggy."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は屋外の湿度が高めです。暑い日は汗が蒸発しにくいので、日陰で休憩を取りましょう。涼しい日は湿度が高くても蒸し暑いとは限りません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Luftfeuchte ist derzeit hoch. Bei Hitze verdunstet Schweiß langsamer. Machen Sie dann öfter Pausen im Schatten. Bei kühlem Wetter muss es sich nicht schwül anfühlen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас влажность высокая. В жару пот испаряется медленнее, поэтому чаще отдыхайте в тени. В прохладную погоду даже при высокой влажности может не быть душно."
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_moderate_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外湿度适中。若准备长时间在户外活动，可以再看看气温和风速，了解实际体感。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外濕度適中。若打算長時間在戶外活動，可以再看看氣溫和風速，了解實際體感。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outdoor humidity is moderate right now. If you’ll be outside for a while, check the temperature and wind speed to get a better idea of how it will feel."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の屋外の湿度は中程度です。長く外にいる場合は、体感の目安として気温や風の強さも確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Luftfeuchte im Freien ist derzeit mäßig. Wenn Sie länger draußen bleiben, geben Temperatur und Windstärke weitere Hinweise darauf, wie es sich anfühlt."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас влажность на улице умеренная. Если собираетесь надолго выйти из дома, учтите также температуру и скорость ветра."
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_moderate_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "适中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "適中"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moderate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中程度"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mäßig"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Умеренно"
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_moderate_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外湿度适中。若准备长时间在户外活动，可以再看看气温和风速，了解实际体感。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外濕度適中。若打算長時間在戶外活動，可以再看看氣溫和風速，了解實際體感。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outdoor humidity is moderate right now. If you’ll be outside for a while, check the temperature and wind speed to get a better idea of how it will feel."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の屋外の湿度は中程度です。長く外にいる場合は、体感の目安として気温や風の強さも確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Luftfeuchte im Freien ist derzeit mäßig. Wenn Sie länger draußen bleiben, geben Temperatur und Windstärke weitere Hinweise darauf, wie es sich anfühlt."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас влажность на улице умеренная. Если собираетесь надолго выйти из дома, учтите также температуру и скорость ветра."
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_unknown_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前暂无可信读数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有可信的讀數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reliable reading is available."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、信頼できる測定値がありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es liegen keine verlässlichen Messwerte vor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достоверных показаний нет."
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_unknown_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизвестно"
+          }
+        }
+      }
+    },
+    "env_outdoor_humidity_rating_unknown_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前暂无可信读数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有可信的讀數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reliable reading is available."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、信頼できる測定値がありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es liegen keine verlässlichen Messwerte vor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достоверных показаний нет."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读数直接按摄氏度分档，达到分界值就进入较暖一档。风、日晒和湿度会影响体感。出门前也请留意当地气象预警。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接依攝氏讀數分級，達到分界值就進入較暖一級。風、日曬與濕度會影響體感。出門前也請留意當地氣象警報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the reading in °C without rounding. Each boundary starts the warmer band. Wind, sunshine and humidity affect how it feels. Check local weather alerts before heading out."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摂氏の値を丸めずに使い、境界値は暖かい側に含めます。体感は風や日差し、湿度で変わります。外出前に地元の気象情報も確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der ungerundete Wert in °C zählt ab jeder Grenze zur wärmeren Stufe. Wind, Sonne und Luftfeuchte beeinflussen das Wärmeempfinden. Beachten Sie auch örtliche Wetterwarnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показания в °C не округляются. На границе выбирается более тёплая ступень. На ощущения влияют ветер, солнце и влажность. Перед выходом проверьте местные предупреждения о погоде."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外气温表示户外空气的冷热程度。这里参考中国气象局和日本气象厅的资料，将当前气温分为 12 档。各地全年使用相同的温度界限。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外氣溫表示戶外空氣的冷熱程度。這裡參考中國氣象局與日本氣象廳的資料，將目前氣溫分為 12 個等級。各地全年採用相同的溫度界線。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 12 bands describe the current outdoor air temperature. They draw on CMA and JMA references and use the same thresholds everywhere, year-round."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屋外の現在の気温を、中国気象局と日本の気象庁の資料を参考に12段階で表します。地域や季節にかかわらず、区切りは共通です。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die aktuelle Außenlufttemperatur wird in zwölf Stufen eingeteilt. Die Grenzen orientieren sich an Angaben von CMA und JMA und gelten überall und zu jeder Jahreszeit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для текущей температуры воздуха на улице предусмотрено 12 градаций по материалам CMA и JMA. Границы одинаковы для всех регионов и времён года."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外气温"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "室外氣溫"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outdoor temperature"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屋外気温"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Außentemperatur"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Температура на улице"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_chilly_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外偏冷，带件挡风的外套，早晚在外等车时尤其用得上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外偏冷，帶件防風外套，早晚在外等車時尤其用得上。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s chilly outside. A windproof jacket can help if you’ll be waiting outdoors."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は肌寒いので、外で待つ時間が長ければ風を防ぐ上着が役立ちます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draußen ist es frisch. Eine winddichte Jacke hilft, wenn Sie länger draußen warten."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас на улице холодно. Если предстоит долго ждать на улице, пригодится куртка, защищающая от ветра."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_chilly_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偏冷"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偏冷"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chilly"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "肌寒い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frisch"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Холодно"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_chilly_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外偏冷，带件挡风的外套，早晚在外等车时尤其用得上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外偏冷，帶件防風外套，早晚在外等車時尤其用得上。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s chilly outside. A windproof jacket can help if you’ll be waiting outdoors."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は肌寒いので、外で待つ時間が長ければ風を防ぐ上着が役立ちます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draußen ist es frisch. Eine winddichte Jacke hilft, wenn Sie länger draußen warten."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас на улице холодно. Если предстоит долго ждать на улице, пригодится куртка, защищающая от ветра."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_cold_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前气温低于冰点，出门注意保暖，走过湿滑或背阴路面时留意结冰。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣溫低於冰點，出門注意保暖，走過濕滑或背陰路面時留意結冰。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s below freezing now. Wrap up and watch for ice on damp or shaded paths."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は氷点下です。暖かくして、ぬれた道や日陰では凍結に注意しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist jetzt unter null. Ziehen Sie sich warm an und achten Sie auf Eis an feuchten oder schattigen Stellen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас температура ниже нуля. Оденьтесь теплее и следите за наледью на влажных участках и в тени."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_cold_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻寒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輕寒"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cold"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寒い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лёгкий мороз"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_cold_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前气温低于冰点，出门注意保暖，走过湿滑或背阴路面时留意结冰。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣溫低於冰點，出門注意保暖，走過濕滑或背陰路面時留意結冰。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s below freezing now. Wrap up and watch for ice on damp or shaded paths."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は氷点下です。暖かくして、ぬれた道や日陰では凍結に注意しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist jetzt unter null. Ziehen Sie sich warm an und achten Sie auf Eis an feuchten oder schattigen Stellen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас температура ниже нуля. Оденьтесь теплее и следите за наледью на влажных участках и в тени."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_cool_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前天气凉爽，步行时可以穿件薄外套，活动起来后再按需增减。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前天氣涼爽，步行時可以穿件薄外套，活動後再視需要增減衣物。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s cool out. A light jacket is easy to take off once you start moving."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は涼しいので、歩いて体が温まったら脱げる薄手の上着が便利です。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist gerade kühl. Eine leichte Jacke lässt sich beim Gehen einfach ausziehen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас прохладно. Возьмите лёгкую куртку, которую можно снять, когда согреетесь на ходу."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_cool_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "凉爽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "涼爽"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cool"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "涼しい"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kühl"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прохладно"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_cool_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前天气凉爽，步行时可以穿件薄外套，活动起来后再按需增减。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前天氣涼爽，步行時可以穿件薄外套，活動後再視需要增減衣物。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s cool out. A light jacket is easy to take off once you start moving."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は涼しいので、歩いて体が温まったら脱げる薄手の上着が便利です。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist gerade kühl. Eine leichte Jacke lässt sich beim Gehen einfach ausziehen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас прохладно. Возьмите лёгкую куртку, которую можно снять, когда согреетесь на ходу."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_extremely_cold_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外酷寒，尽量缩短在户外停留的时间，出门前确认沿途有可以取暖的地方。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外酷寒，盡量縮短在戶外停留的時間，出門前確認沿途有可以取暖的地方。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s extremely cold outside. Keep trips short and plan where you can warm up along the way."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は極寒です。外にいる時間を短くし、途中で暖を取れる場所を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draußen ist es extrem kalt. Halten Sie Wege kurz und planen Sie Orte zum Aufwärmen ein."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас на улице экстремальный мороз. Сократите время на улице и заранее продумайте, где можно согреться."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_extremely_cold_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "酷寒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "酷寒"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extremely cold"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "極寒"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extrem kalt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экстремальный мороз"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_extremely_cold_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外酷寒，尽量缩短在户外停留的时间，出门前确认沿途有可以取暖的地方。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外酷寒，盡量縮短在戶外停留的時間，出門前確認沿途有可以取暖的地方。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s extremely cold outside. Keep trips short and plan where you can warm up along the way."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は極寒です。外にいる時間を短くし、途中で暖を取れる場所を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draußen ist es extrem kalt. Halten Sie Wege kurz und planen Sie Orte zum Aufwärmen ein."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас на улице экстремальный мороз. Сократите время на улице и заранее продумайте, где можно согреться."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_extremely_hot_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前气温极高，尽量留在凉爽处，推迟不必要的户外活动，并留意当地高温预警。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣溫極高，盡量待在涼爽處，延後非必要的戶外活動，並留意當地高溫警報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s extremely hot outside. Stay somewhere cool, postpone nonessential trips and follow local heat alerts."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は猛烈な暑さです。涼しい場所で過ごし、不要な外出を控えて、地域の警戒情報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist derzeit extrem heiß. Bleiben Sie möglichst im Kühlen, verschieben Sie unnötige Wege und beachten Sie Hitzewarnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас сильная жара. Оставайтесь в прохладе, отложите необязательные выходы на улицу и следите за предупреждениями о жаре."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_extremely_hot_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "极热"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "極熱"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extremely hot"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猛烈な暑さ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extrem heiß"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сильная жара"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_extremely_hot_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前气温极高，尽量留在凉爽处，推迟不必要的户外活动，并留意当地高温预警。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣溫極高，盡量待在涼爽處，延後非必要的戶外活動，並留意當地高溫警報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s extremely hot outside. Stay somewhere cool, postpone nonessential trips and follow local heat alerts."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は猛烈な暑さです。涼しい場所で過ごし、不要な外出を控えて、地域の警戒情報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist derzeit extrem heiß. Bleiben Sie möglichst im Kühlen, verschieben Sie unnötige Wege und beachten Sie Hitzewarnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас сильная жара. Оставайтесь в прохладе, отложите необязательные выходы на улицу и следите за предупреждениями о жаре."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_hot_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外炎热，记得补水，户外活动时多安排几次阴凉处休息。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外炎熱，記得補充水分，戶外活動時多到陰涼處休息。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s hot outside. Drink water regularly and take frequent breaks in the shade."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は暑いので、こまめに水分を取り、日陰で休憩しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draußen ist es heiß. Trinken Sie regelmäßig Wasser und machen Sie öfter Pausen im Schatten."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас жарко. Регулярно пейте воду и чаще отдыхайте в тени."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_hot_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "炎热"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "炎熱"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hot"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暑い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heiß"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жарко"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_hot_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外炎热，记得补水，户外活动时多安排几次阴凉处休息。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外炎熱，記得補充水分，戶外活動時多到陰涼處休息。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s hot outside. Drink water regularly and take frequent breaks in the shade."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は暑いので、こまめに水分を取り、日陰で休憩しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draußen ist es heiß. Trinken Sie regelmäßig Wasser und machen Sie öfter Pausen im Schatten."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас жарко. Регулярно пейте воду и чаще отдыхайте в тени."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_mild_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前气温温和，出门可穿方便增减的衣物，起风时多留意体感变化。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣溫溫和，出門可穿方便增減的衣物，起風時多留意體感變化。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s mild right now. Wear layers you can adjust if the wind picks up."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は穏やかな気温です。風が出たときに調節できる服装がおすすめです。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist derzeit mild. Mehrere dünne Schichten sind praktisch, falls der Wind auffrischt."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас умеренно тепло. Выберите одежду, которую легко накинуть, если поднимется ветер."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_mild_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "温和"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "溫和"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mild"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "穏やか"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mild"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Умеренно тепло"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_mild_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前气温温和，出门可穿方便增减的衣物，起风时多留意体感变化。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣溫溫和，出門可穿方便增減的衣物，起風時多留意體感變化。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s mild right now. Wear layers you can adjust if the wind picks up."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は穏やかな気温です。風が出たときに調節できる服装がおすすめです。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist derzeit mild. Mehrere dünne Schichten sind praktisch, falls der Wind auffrischt."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас умеренно тепло. Выберите одежду, которую легко накинуть, если поднимется ветер."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_quite_warm_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前气温偏热，外出时可穿透气衣物，带上饮用水，走路尽量选阴凉处。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣溫偏熱，外出可穿透氣衣物，帶上飲用水，盡量走在陰涼處。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s quite warm now. Wear breathable clothes, bring water and choose a shady route."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今はやや暑いので、通気性のよい服を選び、水を持って日陰を歩きましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist gerade sehr warm. Wählen Sie luftige Kleidung und schattige Wege und nehmen Sie Wasser mit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас очень тепло. Возьмите воду, наденьте лёгкую одежду и выбирайте маршрут в тени."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_quite_warm_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偏热"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偏熱"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quite warm"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "やや暑い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehr warm"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очень тепло"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_quite_warm_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前气温偏热，外出时可穿透气衣物，带上饮用水，走路尽量选阴凉处。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣溫偏熱，外出可穿透氣衣物，帶上飲用水，盡量走在陰涼處。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s quite warm now. Wear breathable clothes, bring water and choose a shady route."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今はやや暑いので、通気性のよい服を選び、水を持って日陰を歩きましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist gerade sehr warm. Wählen Sie luftige Kleidung und schattige Wege und nehmen Sie Wasser mit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас очень тепло. Возьмите воду, наденьте лёгкую одежду и выбирайте маршрут в тени."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_severely_cold_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外严寒，外出时注意防风，戴好帽子和手套，遮护耳朵和面部。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外嚴寒，外出時注意防風，戴好帽子與手套，保護耳朵與臉部。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s bitterly cold now. Wear a windproof layer, a hat and gloves, and cover your ears and face."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は厳しい寒さです。風を通しにくい服に帽子と手袋を合わせ、耳や顔も覆いましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist gerade eisig. Tragen Sie winddichte Kleidung, Mütze und Handschuhe. Schützen Sie auch Ohren und Gesicht."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас сильный мороз. Наденьте непродуваемую одежду, шапку и варежки, закройте уши и лицо."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_severely_cold_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "严寒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "嚴寒"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Severely cold"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "厳寒"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eisig"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сильный мороз"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_severely_cold_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外严寒，外出时注意防风，戴好帽子和手套，遮护耳朵和面部。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外嚴寒，外出時注意防風，戴好帽子與手套，保護耳朵與臉部。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s bitterly cold now. Wear a windproof layer, a hat and gloves, and cover your ears and face."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は厳しい寒さです。風を通しにくい服に帽子と手袋を合わせ、耳や顔も覆いましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist gerade eisig. Tragen Sie winddichte Kleidung, Mütze und Handschuhe. Schützen Sie auch Ohren und Gesicht."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас сильный мороз. Наденьте непродуваемую одежду, шапку и варежки, закройте уши и лицо."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_unknown_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前暂无可信读数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有可信的讀數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reliable reading is available."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、信頼できる測定値がありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es liegen keine verlässlichen Messwerte vor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достоверных показаний нет."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_unknown_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизвестно"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_unknown_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前暂无可信读数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有可信的讀數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reliable reading is available."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、信頼できる測定値がありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es liegen keine verlässlichen Messwerte vor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достоверных показаний нет."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_very_cold_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前气温很低，出门可多穿一层保暖衣物，长时间在外时留出取暖的时间。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣溫很低，出門可多穿一層保暖衣物，長時間在外時記得安排時間取暖。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s very cold outside. Add an insulating layer and plan warming breaks on longer trips."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今はとても寒いので、保温性のある服を重ね、長時間の外出では途中で暖を取りましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist sehr kalt draußen. Ziehen Sie eine zusätzliche Schicht an und planen Sie Pausen zum Aufwärmen ein."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас морозно. Наденьте ещё один тёплый слой и делайте перерывы, чтобы согреться."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_very_cold_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寒冷"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寒冷"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very cold"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "とても寒い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehr kalt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Морозно"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_very_cold_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前气温很低，出门可多穿一层保暖衣物，长时间在外时留出取暖的时间。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣溫很低，出門可多穿一層保暖衣物，長時間在外時記得安排時間取暖。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s very cold outside. Add an insulating layer and plan warming breaks on longer trips."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今はとても寒いので、保温性のある服を重ね、長時間の外出では途中で暖を取りましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist sehr kalt draußen. Ziehen Sie eine zusätzliche Schicht an und planen Sie Pausen zum Aufwärmen ein."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас морозно. Наденьте ещё один тёплый слой и делайте перерывы, чтобы согреться."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_very_hot_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外酷热，尽量把费力的户外活动安排在较凉快的时段，留意当地预警。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外酷熱，盡量把費力的戶外活動安排在較涼快的時段，留意當地警報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s very hot now. Move strenuous activities to a cooler time and check local alerts."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今はとても暑いので、激しい運動は涼しい時間帯に移し、地域の気象情報も確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist jetzt sehr heiß. Verschieben Sie anstrengende Aktivitäten auf kühlere Stunden und beachten Sie örtliche Warnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас очень жарко. Отложите физические нагрузки до прохлады и следите за местными предупреждениями."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_very_hot_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "酷热"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "酷熱"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very hot"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "とても暑い"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehr heiß"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очень жарко"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_very_hot_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外酷热，尽量把费力的户外活动安排在较凉快的时段，留意当地预警。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外酷熱，盡量把費力的戶外活動安排在較涼快的時段，留意當地警報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s very hot now. Move strenuous activities to a cooler time and check local alerts."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今はとても暑いので、激しい運動は涼しい時間帯に移し、地域の気象情報も確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist jetzt sehr heiß. Verschieben Sie anstrengende Aktivitäten auf kühlere Stunden und beachten Sie örtliche Warnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас очень жарко. Отложите физические нагрузки до прохлады и следите за местными предупреждениями."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_warm_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外温暖，轻便衣着通常就够了。若在阳光下久留，也要留意紫外线指数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外溫暖，輕便衣著通常就足夠。若在陽光下久留，也要留意紫外線指數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s warm outside. Light clothing may be enough. Check the UV index if you’ll be in direct sun."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は暖かく、軽い服装で過ごしやすい気温です。日なたに長くいるなら紫外線指数も確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist jetzt warm. Leichte Kleidung reicht oft aus. Beachten Sie bei längerem Aufenthalt in der Sonne den UV-Index."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас тепло. Обычно достаточно лёгкой одежды. Если будете долго на солнце, проверьте УФ-индекс."
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_warm_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "温暖"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "溫暖"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warm"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暖かい"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warm"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тепло"
+          }
+        }
+      }
+    },
+    "env_outdoor_temperature_rating_warm_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前室外温暖，轻便衣着通常就够了。若在阳光下久留，也要留意紫外线指数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前室外溫暖，輕便衣著通常就足夠。若在陽光下久留，也要留意紫外線指數。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s warm outside. Light clothing may be enough. Check the UV index if you’ll be in direct sun."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今は暖かく、軽い服装で過ごしやすい気温です。日なたに長くいるなら紫外線指数も確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist jetzt warm. Leichte Kleidung reicht oft aus. Beachten Sie bei längerem Aufenthalt in der Sonne den UV-Index."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас тепло. Обычно достаточно лёгкой одежды. Если будете долго на солнце, проверьте УФ-индекс."
+          }
+        }
+      }
+    },
     "env_pm10_advice": {
       "localizations": {
         "zh-Hans": {
@@ -12881,6 +15161,326 @@
         }
       }
     },
+    "env_standard_cma_cold_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "《中国气象报》介绍了从凉到极寒的八个等级。这里保留 −30、−20、−10 和 0°C 等分界，合并部分相邻档位，便于比较冬季气温。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "《中國氣象報》介紹了從涼到極寒的八個等級。這裡保留 −30、−20、−10 和 0°C 等分界，合併部分相鄰等級，方便比較冬季氣溫。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "China Meteorological News describes eight degrees of cold. This guide combines adjacent bands while retaining boundaries at −30, −20, −10 and 0°C to distinguish winter temperatures."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "『中国気象報』は寒さを8段階で紹介しています。ここでは冬の気温を比べやすくするため、−30、−20、−10、0°Cなどの境界を残し、一部の段階をまとめています。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zeitung China Meteorological News beschreibt acht Kältestufen. Für den Vergleich im Winter fasst dieser Leitfaden einige Stufen zusammen und behält die Grenzen bei −30, −20, −10 und 0 °C bei."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В газете China Meteorological News описаны восемь градаций холода. Для сравнения зимних температур мы объединили часть соседних градаций, сохранив границы −30, −20, −10 и 0 °C."
+          }
+        }
+      }
+    },
+    "env_standard_cma_cold_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寒冷程度等级表"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寒冷程度等級表"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cold severity scale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寒さの段階表"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kältestufen"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шкала интенсивности холода"
+          }
+        }
+      }
+    },
+    "env_standard_cma_cold_organization": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国气象局（CMA）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中國氣象局（CMA）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "China Meteorological Administration (CMA)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国気象局（CMA）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chinesische Meteorologiebehörde (CMA)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метеорологическое управление Китая (CMA)"
+          }
+        }
+      }
+    },
+    "env_standard_cma_cold_organization_1": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国气象局（CMA）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中國氣象局（CMA）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "China Meteorological Administration (CMA)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国気象局（CMA）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chinesische Meteorologiebehörde (CMA)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метеорологическое управление Китая (CMA)"
+          }
+        }
+      }
+    },
+    "env_standard_cma_heat_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高温预警依据预报的最高气温和持续时间等条件发布。这里只参考 35°C 和 40°C 两个分界，当前气温达到这些值不代表当地已发布预警。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高溫警報的發布取決於預測的最高氣溫與持續時間等條件。這裡只參考 35°C 和 40°C 兩個分界，目前氣溫達到這些數值不代表當地已發布警報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heat warnings depend on forecast highs and timing. The guide uses 35°C and 40°C as reference points. Reaching either temperature does not mean a warning is in effect."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高温の警報には予想最高気温や継続時間などの条件があります。ここでは35°Cと40°Cを区切りに使い、現在の気温だけで警報の有無は判断しません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hitzewarnungen hängen von vorhergesagten Höchstwerten und Zeiträumen ab. Hier dienen 35 und 40 °C als Anhaltspunkte. Das Erreichen dieser Werte bedeutet keine amtliche Warnung."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предупреждения о жаре зависят от прогноза максимальной температуры и сроков. Здесь 35 и 40 °C служат ориентирами. Достижение этих значений не означает, что объявлено предупреждение."
+          }
+        }
+      }
+    },
+    "env_standard_cma_heat_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "气象灾害预警信号发布与传播管理办法"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "氣象災害預警信號發布與傳播管理辦法"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rules for issuing and communicating weather hazard warnings"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気象災害警報の発表・伝達に関する規則"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regeln zur Ausgabe und Verbreitung von Wetterwarnungen"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Правила выпуска и распространения предупреждений об опасной погоде"
+          }
+        }
+      }
+    },
+    "env_standard_cma_heat_organization": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国气象局（CMA）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中國氣象局（CMA）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "China Meteorological Administration (CMA)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国気象局（CMA）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chinesische Meteorologiebehörde (CMA)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метеорологическое управление Китая (CMA)"
+          }
+        }
+      }
+    },
+    "env_standard_cma_heat_organization_1": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国气象局（CMA）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中國氣象局（CMA）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "China Meteorological Administration (CMA)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国気象局（CMA）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chinesische Meteorologiebehörde (CMA)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метеорологическое управление Китая (CMA)"
+          }
+        }
+      }
+    },
     "env_standard_eea_aqi_description": {
       "localizations": {
         "zh-Hans": {
@@ -14081,6 +16681,326 @@
         }
       }
     },
+    "env_standard_jma_distribution_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本气象厅在预报图上每隔 5°C 换一种颜色。这里借用这一间隔，从 10°C 起细分日常气温，方便看出从凉爽到炎热的变化。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本氣象廳在預報圖上每隔 5°C 換一種顏色。這裡沿用這個間距，從 10°C 起細分日常氣溫，方便看出從涼爽到炎熱的變化。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMA forecast maps change color every 5°C. Starting at 10°C, the guide uses the same spacing to show changes from cool to hot weather."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気象庁の予報図は5°Cごとに色分けされています。ここでは10°Cから同じ間隔で区切り、涼しさから暑さへの変化を示します。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die JMA wechselt auf ihren Vorhersagekarten alle 5 °C die Farbe. Ab 10 °C verwendet dieser Leitfaden dieselben Abstände, um den Übergang von kühl zu heiß zu zeigen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На картах прогноза JMA цвет меняется через каждые 5 °C. Начиная с 10 °C мы используем такой же шаг, чтобы показать переход от прохлады к жаре."
+          }
+        }
+      }
+    },
+    "env_standard_jma_distribution_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天气分布预报"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天氣分布預報"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather distribution forecasts"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天気分布予報"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wettervorhersagekarten"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Карты прогноза погоды"
+          }
+        }
+      }
+    },
+    "env_standard_jma_distribution_organization": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本气象厅（JMA）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本氣象廳（JMA）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japan Meteorological Agency (JMA)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気象庁（JMA）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japanische Meteorologiebehörde (JMA)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метеорологическое управление Японии (JMA)"
+          }
+        }
+      }
+    },
+    "env_standard_jma_distribution_organization_1": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本气象厅（JMA）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本氣象廳（JMA）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japan Meteorological Agency (JMA)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気象庁（JMA）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japanische Meteorologiebehörde (JMA)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метеорологическое управление Японии (JMA)"
+          }
+        }
+      }
+    },
+    "env_standard_jma_temperature_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本气象厅按日最高气温区分 25、30、35、40°C 四个界限，并以相对湿度约低于 50% 描述干燥、约 80% 及以上描述潮湿。本项目将这些参考值用于当前读数，另将中间湿度范围标为“适中”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本氣象廳以每日最高氣溫區分 25、30、35、40°C 四個界線，並以相對濕度約低於 50% 描述乾燥、約 80% 以上描述潮濕。本專案將這些參考值用於目前讀數，另將中間濕度範圍標為「適中」。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMA uses daily highs of 25, 30, 35 and 40°C to classify hot days. It describes air below about 50% relative humidity as dry and air at about 80% or above as humid. This guide applies those values to current readings and labels the middle humidity band “Moderate”."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気象庁は日最高気温が25、30、35、40°Cに達した日を区別し、乾燥した空気の目安を湿度約50％未満、湿った空気を約80％以上としています。ここでは現在の測定値に適用し、その間の湿度を「中程度」と呼びます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die JMA unterscheidet Tage mit Höchstwerten ab 25, 30, 35 und 40 °C. Als trocken gilt Luft unter etwa 50 % relativer Feuchte, als feucht ab etwa 80 %. Dieser Leitfaden nutzt die Werte für aktuelle Messungen und nennt die mittlere Feuchtestufe „Mäßig“."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMA классифицирует дни по суточному максимуму температуры с порогами 25, 30, 35 и 40 °C. Сухим считается воздух с влажностью ниже примерно 50 %, влажным — от 80 % ориентировочно. Здесь эти пороги применяются к текущим показаниям, а средняя ступень влажности названа «Умеренно»."
+          }
+        }
+      }
+    },
+    "env_standard_jma_temperature_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "气象预报用语——气温、湿度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "氣象預報用語——氣溫、濕度"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forecast terms for temperature and humidity"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予報用語「気温、湿度」"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorhersagebegriffe für Temperatur und Luftfeuchtigkeit"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Термины прогноза погоды для температуры и влажности"
+          }
+        }
+      }
+    },
+    "env_standard_jma_temperature_organization": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本气象厅（JMA）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本氣象廳（JMA）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japan Meteorological Agency (JMA)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気象庁（JMA）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japanische Meteorologiebehörde (JMA)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метеорологическое управление Японии (JMA)"
+          }
+        }
+      }
+    },
+    "env_standard_jma_temperature_organization_1": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本气象厅（JMA）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本氣象廳（JMA）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japan Meteorological Agency (JMA)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気象庁（JMA）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japanische Meteorologiebehörde (JMA)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метеорологическое управление Японии (JMA)"
+          }
+        }
+      }
+    },
     "env_standard_oehha_hcho_2008_description": {
       "localizations": {
         "zh-Hans": {
@@ -15246,19 +18166,19 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "温度表示空气的冷热程度，但体感还受湿度、风速、衣着和活动量影响。本项目结合这些条件计算 PMV，以七档描述冷热感，不按温度读数直接分档。"
+            "value": "温度表示空气的冷热程度，但体感还受湿度、风速、衣着和活动量影响。室内评级结合这些条件计算 PMV，以七档描述冷热感，不按温度读数直接分档。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "溫度表示空氣的冷熱程度，但體感還受濕度、風速、衣著與活動量影響。本專案結合這些條件計算 PMV，以七檔描述冷熱感，不直接依溫度讀數分檔。"
+            "value": "溫度表示空氣的冷熱程度，但體感還受濕度、風速、衣著與活動量影響。室內評級結合這些條件計算 PMV，以七檔描述冷熱感，不直接依溫度讀數分檔。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Temperature describes how warm or cold the air is. Humidity, air movement, clothing, and activity also affect how it feels. The project combines these conditions in PMV to describe seven thermal sensations; it does not rate air temperature alone."
+            "value": "Temperature describes how warm or cold the air is. Humidity, air movement, clothing, and activity also affect how it feels. The indoor rating combines these conditions in PMV to describe seven thermal sensations; it does not rate air temperature alone."
           }
         },
         "ja": {

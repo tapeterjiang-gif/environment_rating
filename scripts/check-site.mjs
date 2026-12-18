@@ -37,7 +37,7 @@ if (guide.includes('href="#standards">评级依据</a>')) {
   throw new Error("The guide navigation still links to standards");
 }
 const navigation = (page) => [...page.matchAll(/<div class="nav-links">([\s\S]*?)<\/div>/g)][0]?.[1].replace(/ aria-current="page"/g, "");
-if ((guide.match(/class="standard-metrics"/g) ?? []).length !== 15) throw new Error("A standard lacks metric associations");
+if ((guide.match(/class="standard-metrics"/g) ?? []).length !== 19) throw new Error("A standard lacks metric associations");
 const footer = (page) => page.match(/<footer class="page-footer">[\s\S]*?<\/footer>/)?.[0];
 const sharedNavigation = '<a href="index.html">评级方法</a><a href="indicators.html">指标解读</a><a href="design.html">设计参考</a><a href="developer.html">开发参考</a>';
 for (const [name, page] of [["guide", guide], ["detail", detail], ["design", design], ["developer", developer]]) {
@@ -55,7 +55,7 @@ includesAll(detail, "indicators.html", [
   "环境指标解读", "id=\"thermal\"", "id=\"air\"", "id=\"sound-light\"", "id=\"outdoor\"",
   "PMV 七点冷热感", "相对湿度三档提示", "CO₂ 评级与通风建议", "id=\"voc-index\"", "1–150", "151–250", "251–400", "401–500", "照度六档活动提示",
   "WHO 紫外线指数五档图示",
-  "id=\"uv-index\""
+  "id=\"outdoor-temperature\"", "id=\"outdoor-humidity\"", "id=\"uv-index\""
 ]);
 if (detail.includes('identity-card') || detail.includes('scale-colors') || detail.includes('class="material-icon"')) throw new Error("Duplicate design resources remain in metric interpretation");
 if (detail.includes('class="icon-source"') || detail.includes('id="icon-sources"')) {
@@ -98,12 +98,17 @@ for (const file of publishedIcons) {
 const heroIcons = [...guide.matchAll(/<svg class="material-icon"[^>]*>[\s\S]*?<\/svg>/g)];
 if (heroIcons.length !== heroNames.length) throw new Error("Guide category icons are missing");
 for (const [index, name] of heroNames.entries()) {
+  if (['aqi','uv-index','so2'].includes(name)) {
+    const card = cards.find(([html]) => html.includes('/'+name+'.svg"'))?.[0];
+    const color = card?.match(/--tone:(#[A-F0-9]{6})/i)?.[1];
+    if (!color || !heroIcons[index][0].includes('color:'+color)) throw Error('Outdoor icon color: '+name);
+  }
   if (!icons.has(name) || svgBody(heroIcons[index][0]) !== icons.get(name)) {
     throw new Error(`Outdated guide icon: ${name}`);
   }
 }
-if ((design.match(/class="color-resource"/g) ?? []).length !== 14) throw new Error("Design identity colors are incomplete");
-if ((design.match(/class="metric-description"/g) ?? []).length !== 16) throw new Error("Design rating copy is incomplete");
+if ((design.match(/class="color-resource"/g) ?? []).length !== 15) throw new Error("Design identity colors are incomplete");
+if ((design.match(/class="metric-description"/g) ?? []).length !== 18) throw new Error("Design rating copy is incomplete");
 for (const [group, options] of Object.entries({
   "outdoor-index": ["hj", "epa"],
   pm: ["eea", "hj", "epa"], hcho: ["who", "gbt", "oehha"],
@@ -159,14 +164,14 @@ function exerciseReferences(){
   if (select) {
     const {identity} = window.ENV_PALETTE;
     for (const swatch of document.querySelectorAll('.color-resource')) {
-      const palette = identity[swatch.dataset.metric];
+      const palette = identity[swatch.dataset.metric === 'aqi' ? 'aqi_hj' : swatch.dataset.metric];
       if (!palette || swatch.querySelector('code')?.textContent !== palette.primary ||
           swatch.querySelector('.soft-chip')?.textContent !== palette.background) return;
     }
     const grade = document.querySelector('#demo-grade');
     const panel=document.querySelector('#metric-panel');
     const choices=panel.querySelectorAll('button');
-    if(choices.length!==16 || grade.querySelector(':checked')?.value!=='moderate' || panel.querySelectorAll('[role=group]').length!==4) return;
+    if(choices.length!==18 || grade.querySelector(':checked')?.value!=='moderate' || panel.querySelectorAll('[role=group]').length!==4) return;
     select.click();
     if(panel.hidden || document.activeElement.value!=='co2') return;
     document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
@@ -179,15 +184,21 @@ function exerciseReferences(){
       metric.click();
       if(!panel.hidden || metric.getAttribute('aria-pressed')!=='true') return;
       const catalog = window.ENV_METRIC_COPY[document.documentElement.lang.replace('zh-CN','zh-Hans')];
-      const iconId = { pmv:'temperature', aqi_hj:'aqi', aqi_epa:'aqi' }[metric.value] ?? metric.value;
+      const iconId = { pmv:'temperature', outdoor_temperature:'temperature', outdoor_humidity:'humidity', aqi_hj:'aqi', aqi_epa:'aqi' }[metric.value] ?? metric.value;
       const source = document.querySelector('.resource-card[data-metric="' + iconId + '"] svg');
       const current = select.querySelector('svg');
       if (!source?.isEqualNode(current) || !source.isEqualNode(metric.querySelector('svg')) ||
           !source.isEqualNode(document.querySelector('.demo-reading svg'))) return;
+      const expectedColor = document.createElement('span');
+      expectedColor.style.color = identity[metric.value === 'pmv' ? 'temperature' : metric.value].primary;
+      if (current.parentElement.style.color !== expectedColor.style.color ||
+          metric.querySelector('.demo-icon').style.color !== expectedColor.style.color) return;
       const base = 'env_'+metric.value+'_';
       if (document.querySelector('.demo-description')?.textContent !== catalog[base+'description'] ||
           document.querySelector('.demo-interpretation')?.textContent !== catalog[base+'advice']) return;
       const options=grade.querySelectorAll('input');
+      if (metric.value === 'outdoor_temperature' && options.length !== 13) return;
+      if (metric.value === 'outdoor_humidity' && options.length !== 4) return;
       if(options.length<4 || document.querySelector('.metric-value b').textContent!==metric.querySelector("span:last-child").textContent) return;
       const completed = document.querySelector('.demo-periods')?.textContent;
       for(const level of options) {
@@ -205,11 +216,7 @@ function exerciseReferences(){
         for (const row of periods) {
           if (!row.querySelector('b') || row.textContent.includes('undefined')) return;
         }
-        if (iconId === 'aqi') {
-          const swatch = document.createElement('span');
-          swatch.style.color = window.ENV_PALETTE.ratings[metric.value][level.value].status;
-          if (preview.querySelector('.demo-icon')?.style.color !== swatch.style.color) return;
-        }
+        if (preview.querySelector('.demo-icon').style.color !== current.parentElement.style.color) return;
         const bands = preview.querySelectorAll('.demo-scale i');
         if (level.value === 'unknown' ? bands.length !== 0 :
             bands.length !== options.length-1 || bands[0].offsetTop <= bands[1].offsetTop) return;
@@ -293,6 +300,13 @@ try {
     if (url.startsWith('indicators.html') && !url.includes('#')) {
       const locale = new URL(url,'http://localhost').searchParams.get('lang') ?? 'zh-Hans';
       const {metrics} = JSON.parse(await read('../../content/'+locale+'.json'));
+      for (const metric of ['outdoor_temperature', 'outdoor_humidity']) {
+        for (const [key, {label}] of Object.entries(metrics[metric].ratings)) {
+          if (key !== 'unknown') includesAll(output.stdout, url, [
+            `data-copy-key="env_${metric}_rating_${key}_label">${label}</b>`
+          ]);
+        }
+      }
       for (const key of ['good','moderate','poor']) {
         const {label,summary} = metrics.co2.ratings[key];
         includesAll(output.stdout, url, [

@@ -4,6 +4,8 @@
 #include <stdint.h>
 
 #include "air_quality_rating.h"
+#include "outdoor_humidity_rating.h"
+#include "outdoor_temperature_rating.h"
 #include "outdoor_index_rating.h"
 #include "sound_light_rating.h"
 #include "thermal_comfort.h"
@@ -42,12 +44,14 @@ typedef enum {
     ENV_PARAM_SO2 = 11,
     /* Value 12 is retired; keep the remaining parameter IDs stable. */
     ENV_PARAM_UV_INDEX = 13,
-    ENV_PARAM_NO2 = 14 /* Appended to preserve existing numeric values. */
+    ENV_PARAM_NO2 = 14,
+    ENV_PARAM_AQI = 15 /* Shared by the HJ and EPA index scales. */
 } env_parameter_t;
 
 /* UI icon families. Apple platforms use SF Symbols; Android, Web, Linux,
  * and device UIs use Material Symbols Rounded. env_icon_name() returns a
- * static string owned by the library, or NULL for an invalid enum.
+ * static string owned by the library, or NULL for an invalid enum or AQI.
+ * For AQI use assets/icons/custom/aqi.svg.
  */
 typedef enum {
     ENV_ICON_SF_SYMBOLS = 0,
@@ -59,7 +63,7 @@ const char *env_icon_name(env_parameter_t parameter,
 
 /* Parameter identity colors support PRIMARY and BACKGROUND. Other roles,
  * invalid parameters, and invalid roles return ENV_RGB_INVALID.
- */
+ * Outdoor temperature, humidity and PM reuse their indoor identities. */
 env_rgb_t env_color_parameter(env_parameter_t parameter,
                               env_color_role_t role);
 
@@ -84,6 +88,10 @@ env_rgb_t env_color_air(env_parameter_t parameter,
 env_rgb_t env_color_index(outdoor_index_std_t standard,
                           outdoor_index_grade_t grade,
                           env_color_role_t role);
+env_rgb_t env_color_outdoor_temperature(outdoor_temperature_rating_t grade,
+                                        env_color_role_t role);
+env_rgb_t env_color_outdoor_humidity(outdoor_humidity_rating_t grade,
+                                     env_color_role_t role);
 env_rgb_t env_color_thermal(thermal_sensation_t sensation,
                             env_color_role_t role);
 env_rgb_t env_color_humidity(thermal_humidity_t humidity,

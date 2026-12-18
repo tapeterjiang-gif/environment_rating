@@ -6,6 +6,8 @@ set(rating_modules
     thermal_comfort
     sound_light_rating
     environment_color
+    outdoor_temperature_rating
+    outdoor_humidity_rating
     uv_index_rating
     outdoor_index_rating
 )

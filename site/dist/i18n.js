@@ -201,7 +201,7 @@
   "一页看懂热舒适度、空气质量、声光与室外环境的评级标准。": "Understand the rating standards for thermal comfort, air quality, sound and light, and outdoor conditions.",
   "室外环境": "Outdoor Environment",
   "第四类": "Category 4",
-  "AQI · 紫外线 · 污染物": "AQI · UV · Pollutants",
+  "温湿度 · AQI · 紫外线": "Temp. · RH · AQI · UV",
   "室外空气污染物": "Outdoor air pollutants",
   "O₃、CO、SO₂ 和 NO₂ 按各自的标准和平均时段单独评级。室外 PM2.5 和 PM10 可参考上方的颗粒物分档。室外读数不影响室内空气质量评级。": "O₃, CO, SO₂ and NO₂ each have their own standards and averaging periods. For outdoor PM2.5 and PM10, see the particle scales above. Outdoor readings don’t affect the indoor air quality rating.",
   "臭氧 O₃": "Ozone O₃",
@@ -270,7 +270,7 @@
   "示例 · AQI 125": "Example · AQI 125",
   "选择 AQI 标准": "Choose an AQI scale",
   "AQI 来自当地发布的室外空气质量报告。请按报告采用的标准查看等级，并确认地点和更新时间。即使指数相同，中美两套标准对应的污染物浓度也可能不同。": "Use the scale shown in your local outdoor air quality report. Check the location and update time. The same AQI can represent different pollutant concentrations in China and the U.S.",
-  "出门前，先看当地的 AQI，了解空气质量。想知道哪种污染物影响更大，或是否需要防晒，可以分别查看污染物浓度和紫外线指数。": "Check your local AQI before heading out. Look at individual pollutants to see what’s affecting the air, and use the UV index to plan sun protection.",
+  "出门前，可以先看气温、湿度、空气质量指数和紫外线指数。想了解哪些污染物影响了空气质量，再查看各项浓度。": "Check the temperature, humidity, AQI and UV index before heading out. Individual pollutant readings show what’s affecting air quality.",
   "关联指标": "Related metrics",
   "冷热感（PMV）": "Thermal sensation (PMV)",
   "热不满意率（PPD）": "Predicted percentage dissatisfied (PPD)",
@@ -280,7 +280,7 @@
   "说明": "Description",
   "解读": "Interpretation",
   "建议": "Advice",
-  "中国和美国 AQI 共用一个图标。展示读数时，图标可随等级变色。以下色值为产品设计用色。": "Both AQI scales share one icon. Beside a reading, the icon can use the grade color. These colors are chosen for the product."
+  "中国和美国 AQI 共用清风青图标，等级标签随读数变色。以下色值用于界面设计。": "Both AQI scales use the same teal icon. The label color follows the current rating. The colors below are for interface design."
 };
   const JA = {
   "实时数字的颜色跟随当前读数。各时段按各自的平均浓度评级。数据不足时显示“数据积累中”。": "現在値の色はその時点の測定値で決まります。期間ごとの評価にはその期間の平均濃度を使い、データが足りない間は「データ収集中」と表示します。",
@@ -292,7 +292,7 @@
   "设计资源": "デザインリソース",
   "环境指标": "環境指標",
   "环境评级": "環境評価",
-  "AQI · 紫外线 · 污染物": "AQI・紫外線・汚染物質",
+  "温湿度 · AQI · 紫外线": "温湿度・AQI・紫外線",
   "1 小时平均 · ppb": "1時間平均 · ppb",
   "略湿": "やや多湿",
   "照度": "照度",
@@ -553,7 +553,7 @@
   "示例 · AQI 125": "例 · AQI 125",
   "选择 AQI 标准": "AQIの基準を選択",
   "AQI 来自当地发布的室外空气质量报告。请按报告采用的标准查看等级，并确认地点和更新时间。即使指数相同，中美两套标准对应的污染物浓度也可能不同。": "地域の大気情報に記載された基準を選び、観測場所と更新時刻を確認してください。同じAQIでも、中国と米国では汚染物質の濃度が異なる場合があります。",
-  "出门前，先看当地的 AQI，了解空气质量。想知道哪种污染物影响更大，或是否需要防晒，可以分别查看污染物浓度和紫外线指数。": "外出前に地域のAQIで空気の状態を確認しましょう。何が空気を汚しているかは物質ごとの濃度で、日焼け対策が必要かどうかは紫外線指数で確認できます。",
+  "出门前，可以先看气温、湿度、空气质量指数和紫外线指数。想了解哪些污染物影响了空气质量，再查看各项浓度。": "外出前に気温、湿度、AQI、紫外線指数を確認しましょう。大気質に影響している物質は、それぞれの濃度から確認できます。",
   "关联指标": "関連指標",
   "冷热感（PMV）": "温冷感（PMV）",
   "热不满意率（PPD）": "予測不満足者率（PPD）",
@@ -563,7 +563,7 @@
   "说明": "説明",
   "解读": "解説",
   "建议": "アドバイス",
-  "中国和美国 AQI 共用一个图标。展示读数时，图标可随等级变色。以下色值为产品设计用色。": "中国と米国のAQIは同じアイコンを使います。数値と並べるときは、段階に合わせて色を変えられます。以下は製品用の配色です。"
+  "中国和美国 AQI 共用清风青图标，等级标签随读数变色。以下色值用于界面设计。": "中国と米国のAQIには同じ青緑色のアイコンを使い、ラベルの色は評価に応じて変わります。以下は画面表示用の配色です。"
 };
   Object.assign(EN, window.ENV_DESIGN_I18N?.en);
   Object.assign(JA, window.ENV_DESIGN_I18N?.ja);

@@ -225,7 +225,7 @@ RP-11-26 的目标值针对指定任务面和测量方向。设备的墙面单�
 
 ## 4. 室外环境
 
-室外 O₃、CO、SO₂、NO₂ 和紫外线指数分别评级，不合并成整体等级；外部中国或美国 AQI 单独接入，见 4.5。
+室外气温、相对湿度、O₃、CO、SO₂、NO₂ 和紫外线指数分别评级，不合并成整体等级；外部中国或美国 AQI 单独接入，见 4.5。
 
 ### 4.1 室外 O₃ 单项评级
 
@@ -311,7 +311,7 @@ outdoor_index_grade_t grade = outdoor_index_rate(OUTDOOR_INDEX_EPA_AQI_2026, 150
 const char *label = env_text_get_rating("zh-Hans", "aqi_epa", grade, "label");
 ```
 
-中国和美国分别使用文案 ID `aqi_hj`、`aqi_epa`，同档序号不表示相同浓度。该模块不返回 Matter `AirQuality` 或 `LevelValue`，也不参与室内整体评级。两套标准共用 [AQI 图标](../assets/icons/custom/aqi.svg)，不设置固定识别色。等级状态色使用 `env_color_index()` 按体系查询，见 [环境指标颜色说明](COLOR_STANDARD.md)。
+中国和美国分别使用文案 ID `aqi_hj`、`aqi_epa`，同档序号不表示相同浓度。该模块不返回 Matter `AirQuality` 或 `LevelValue`，也不参与室内整体评级。两套标准共用 [AQI 图标](../assets/icons/custom/aqi.svg)和清风青识别色 `#0F766E`。等级状态色使用 `env_color_index()` 按体系查询，见 [环境指标颜色说明](COLOR_STANDARD.md)。
 
 来源：[HJ 633—2026](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/t20260225_1144441.shtml)、[EPA AQI 技术指南](https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf)。
 
@@ -333,3 +333,45 @@ const char *label = env_text_get_rating("zh-Hans", "aqi_epa", grade, "label");
 Web 使用 `rating.air.no2Eea()`、`no2HjHourly()`、`no2HjDaily()`、`no2Epa()`，规则与 C 相同。六语言文案 ID 为 `no2`，评级映射沿用单项六档，状态色可复用污染物六档色表。
 
 来源：[EEA 指数](https://airindex.eea.europa.eu/AQI/)、[HJ 633—2026 表 3](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/W020260225366493492011.pdf)、[EPA AQI 分界](https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html)。
+
+### 4.7 室外气温
+
+使用当前室外空气温度 T（°C），不取整、不求时段平均。下表适用于所有地区和季节，独立于室内 PMV、体感温度、气象预警和空气质量。
+
+| 气温（°C） | 等级 | C 返回值 | Web 返回值 |
+| --- | --- | --- | --- |
+| T < −30 | 酷寒 | `OUTDOOR_TEMP_EXTREMELY_COLD` | `extremely-cold` |
+| −30 ≤ T < −20 | 严寒 | `OUTDOOR_TEMP_SEVERELY_COLD` | `severely-cold` |
+| −20 ≤ T < −10 | 寒冷 | `OUTDOOR_TEMP_VERY_COLD` | `very-cold` |
+| −10 ≤ T < 0 | 轻寒 | `OUTDOOR_TEMP_COLD` | `cold` |
+| 0 ≤ T < 10 | 偏冷 | `OUTDOOR_TEMP_CHILLY` | `chilly` |
+| 10 ≤ T < 15 | 凉爽 | `OUTDOOR_TEMP_COOL` | `cool` |
+| 15 ≤ T < 20 | 温和 | `OUTDOOR_TEMP_MILD` | `mild` |
+| 20 ≤ T < 25 | 温暖 | `OUTDOOR_TEMP_WARM` | `warm` |
+| 25 ≤ T < 30 | 偏热 | `OUTDOOR_TEMP_QUITE_WARM` | `quite-warm` |
+| 30 ≤ T < 35 | 炎热 | `OUTDOOR_TEMP_HOT` | `hot` |
+| 35 ≤ T < 40 | 酷热 | `OUTDOOR_TEMP_VERY_HOT` | `very-hot` |
+| T ≥ 40 | 极热 | `OUTDOOR_TEMP_EXTREMELY_HOT` | `extremely-hot` |
+
+C 调用 `outdoor_temperature_rate(T)`，Web 调用 `rating.outdoorTemperature.rate(T)`。温度应为有效观测值，负温正常参与分档。NaN 和无穷值返回 `OUTDOOR_TEMP_UNKNOWN` 或 `"unknown"`。
+
+#### 参考资料
+
+12 档由以下资料综合整理，分界和名称适用于本项目的即时读数。气象部门的预报、预警和日最高气温均有各自的时间条件。
+
+- 中国气象局（CMA）[寒冷程度等级表](https://news.weather.com.cn/2016/01/2446095.shtml)。《中国气象报》介绍了从凉到极寒的八个等级。这里保留 −30、−20、−10 和 0°C 等分界，合并部分相邻档位，便于比较冬季气温。
+- 中国气象局（CMA）[气象灾害预警信号发布与传播管理办法](https://www.cma.gov.cn/zfxxgk/gknr/flfgbz/gz/202005/P020220628619411458474.pdf#page=21)。高温预警依据预报的最高气温和持续时间等条件发布。这里只参考 35°C 和 40°C 两个分界，当前气温达到这些值不代表当地已发布预警。
+- 日本气象厅（JMA）[天气分布预报](https://www.jma.go.jp/jma/kishou/know/kurashi/bunpu.html)。日本气象厅在预报图上每隔 5°C 换一种颜色。这里借用这一间隔，从 10°C 起细分日常气温，方便看出从凉爽到炎热的变化。
+- 日本气象厅（JMA）[气象预报用语——气温、湿度](https://www.jma.go.jp/jma/kishou/know/yougo_hp/kion.html)。日本气象厅以日最高气温达到 25、30、35、40°C 区分不同炎热程度的日子。这里沿用这四个数值描述当前室外气温，不对全天作判断。
+
+### 4.8 室外相对湿度
+
+日本气象厅（JMA）[气象预报用语——气温、湿度](https://www.jma.go.jp/jma/kishou/know/yougo_hp/kion.html)将相对湿度约低于 50% 和约 80% 及以上分别作为干燥、潮湿的参考。本项目采用 50% 和 80% 作为精确分界，补充“适中”一档。这里的“适中”只描述相对湿度，不评价体感舒适度。
+
+| 当前相对湿度 | 等级 | C 返回值 | Web 返回值 |
+| --- | --- | --- | --- |
+| 0% ≤ RH < 50% | 干燥 | `OUTDOOR_HUMIDITY_DRY` | `dry` |
+| 50% ≤ RH < 80% | 适中 | `OUTDOOR_HUMIDITY_MODERATE` | `moderate` |
+| 80% ≤ RH ≤ 100% | 潮湿 | `OUTDOOR_HUMIDITY_HUMID` | `humid` |
+
+C 使用 `outdoor_humidity_rate(rh)`，Web 使用 `rating.outdoorHumidity.rate(rh)`。直接比较百分数，不取整、不求时段平均。100% 为饱和，归入潮湿。超出 0–100%、NaN 或无穷值返回 `OUTDOOR_HUMIDITY_UNKNOWN` 或 `"unknown"`。室内湿度、PMV 和 AQI 均独立计算。

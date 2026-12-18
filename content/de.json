@@ -633,6 +633,105 @@
           "detail": "Die aktuelle Konzentration liegt im höchsten Bewertungsbereich. Entfernen Sie sich von stark verschmutzten Standorten, befolgen Sie die örtlichen Hinweise und überprüfen Sie die Messwerte, wenn sich die Bedingungen verbessern."
         }
       }
+    },
+    "outdoor_temperature": {
+      "name": "Außentemperatur",
+      "description": "Die aktuelle Außenlufttemperatur wird in zwölf Stufen eingeteilt. Die Grenzen orientieren sich an Angaben von CMA und JMA und gelten überall und zu jeder Jahreszeit.",
+      "advice": "Der ungerundete Wert in °C zählt ab jeder Grenze zur wärmeren Stufe. Wind, Sonne und Luftfeuchte beeinflussen das Wärmeempfinden. Beachten Sie auch örtliche Wetterwarnungen.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "extremely_cold": {
+          "label": "Extrem kalt",
+          "summary": "Draußen ist es extrem kalt. Halten Sie Wege kurz und planen Sie Orte zum Aufwärmen ein.",
+          "detail": "Draußen ist es extrem kalt. Halten Sie Wege kurz und planen Sie Orte zum Aufwärmen ein."
+        },
+        "severely_cold": {
+          "label": "Eisig",
+          "summary": "Es ist gerade eisig. Tragen Sie winddichte Kleidung, Mütze und Handschuhe. Schützen Sie auch Ohren und Gesicht.",
+          "detail": "Es ist gerade eisig. Tragen Sie winddichte Kleidung, Mütze und Handschuhe. Schützen Sie auch Ohren und Gesicht."
+        },
+        "very_cold": {
+          "label": "Sehr kalt",
+          "summary": "Es ist sehr kalt draußen. Ziehen Sie eine zusätzliche Schicht an und planen Sie Pausen zum Aufwärmen ein.",
+          "detail": "Es ist sehr kalt draußen. Ziehen Sie eine zusätzliche Schicht an und planen Sie Pausen zum Aufwärmen ein."
+        },
+        "cold": {
+          "label": "Kalt",
+          "summary": "Es ist jetzt unter null. Ziehen Sie sich warm an und achten Sie auf Eis an feuchten oder schattigen Stellen.",
+          "detail": "Es ist jetzt unter null. Ziehen Sie sich warm an und achten Sie auf Eis an feuchten oder schattigen Stellen."
+        },
+        "chilly": {
+          "label": "Frisch",
+          "summary": "Draußen ist es frisch. Eine winddichte Jacke hilft, wenn Sie länger draußen warten.",
+          "detail": "Draußen ist es frisch. Eine winddichte Jacke hilft, wenn Sie länger draußen warten."
+        },
+        "cool": {
+          "label": "Kühl",
+          "summary": "Es ist gerade kühl. Eine leichte Jacke lässt sich beim Gehen einfach ausziehen.",
+          "detail": "Es ist gerade kühl. Eine leichte Jacke lässt sich beim Gehen einfach ausziehen."
+        },
+        "mild": {
+          "label": "Mild",
+          "summary": "Es ist derzeit mild. Mehrere dünne Schichten sind praktisch, falls der Wind auffrischt.",
+          "detail": "Es ist derzeit mild. Mehrere dünne Schichten sind praktisch, falls der Wind auffrischt."
+        },
+        "warm": {
+          "label": "Warm",
+          "summary": "Es ist jetzt warm. Leichte Kleidung reicht oft aus. Beachten Sie bei längerem Aufenthalt in der Sonne den UV-Index.",
+          "detail": "Es ist jetzt warm. Leichte Kleidung reicht oft aus. Beachten Sie bei längerem Aufenthalt in der Sonne den UV-Index."
+        },
+        "quite_warm": {
+          "label": "Sehr warm",
+          "summary": "Es ist gerade sehr warm. Wählen Sie luftige Kleidung und schattige Wege und nehmen Sie Wasser mit.",
+          "detail": "Es ist gerade sehr warm. Wählen Sie luftige Kleidung und schattige Wege und nehmen Sie Wasser mit."
+        },
+        "hot": {
+          "label": "Heiß",
+          "summary": "Draußen ist es heiß. Trinken Sie regelmäßig Wasser und machen Sie öfter Pausen im Schatten.",
+          "detail": "Draußen ist es heiß. Trinken Sie regelmäßig Wasser und machen Sie öfter Pausen im Schatten."
+        },
+        "very_hot": {
+          "label": "Sehr heiß",
+          "summary": "Es ist jetzt sehr heiß. Verschieben Sie anstrengende Aktivitäten auf kühlere Stunden und beachten Sie örtliche Warnungen.",
+          "detail": "Es ist jetzt sehr heiß. Verschieben Sie anstrengende Aktivitäten auf kühlere Stunden und beachten Sie örtliche Warnungen."
+        },
+        "extremely_hot": {
+          "label": "Extrem heiß",
+          "summary": "Es ist derzeit extrem heiß. Bleiben Sie möglichst im Kühlen, verschieben Sie unnötige Wege und beachten Sie Hitzewarnungen.",
+          "detail": "Es ist derzeit extrem heiß. Bleiben Sie möglichst im Kühlen, verschieben Sie unnötige Wege und beachten Sie Hitzewarnungen."
+        }
+      }
+    },
+    "outdoor_humidity": {
+      "name": "Relative Luftfeuchte im Freien",
+      "description": "Die relative Luftfeuchte zeigt, wie nahe die Außenluft bei der aktuellen Temperatur an der Sättigung ist. Als Grenzen dienen die Richtwerte des japanischen Wetterdienstes JMA von 50 und 80 %. Den Bereich dazwischen nennen wir „Mäßig“.",
+      "advice": "Bei gleicher Luftfeuchte kann sich ein kühler Morgen ganz anders anfühlen als ein heißer Nachmittag. Temperatur und Taupunkt helfen, die Schwüle einzuschätzen.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Es liegen keine verlässlichen Messwerte vor.",
+          "detail": "Es liegen keine verlässlichen Messwerte vor."
+        },
+        "dry": {
+          "label": "Trocken",
+          "summary": "Die Außenluft ist derzeit trocken. Steigt die Temperatur, kann die relative Luftfeuchte weiter sinken, auch wenn der Wasserdampfgehalt gleich bleibt.",
+          "detail": "Die Außenluft ist derzeit trocken. Steigt die Temperatur, kann die relative Luftfeuchte weiter sinken, auch wenn der Wasserdampfgehalt gleich bleibt."
+        },
+        "moderate": {
+          "label": "Mäßig",
+          "summary": "Die Luftfeuchte im Freien ist derzeit mäßig. Wenn Sie länger draußen bleiben, geben Temperatur und Windstärke weitere Hinweise darauf, wie es sich anfühlt.",
+          "detail": "Die Luftfeuchte im Freien ist derzeit mäßig. Wenn Sie länger draußen bleiben, geben Temperatur und Windstärke weitere Hinweise darauf, wie es sich anfühlt."
+        },
+        "humid": {
+          "label": "Feucht",
+          "summary": "Die Luftfeuchte ist derzeit hoch. Bei Hitze verdunstet Schweiß langsamer. Machen Sie dann öfter Pausen im Schatten. Bei kühlem Wetter muss es sich nicht schwül anfühlen.",
+          "detail": "Die Luftfeuchte ist derzeit hoch. Bei Hitze verdunstet Schweiß langsamer. Machen Sie dann öfter Pausen im Schatten. Bei kühlem Wetter muss es sich nicht schwül anfühlen."
+        }
+      }
     }
   },
   "standards": {
@@ -710,6 +809,26 @@
       "name": "Sensirion VOC Index",
       "description": "Sensirion setzt den typischen VOC-Wert der vergangenen rund 24 Stunden auf 100. Höhere Indexwerte zeigen eine höhere Belastung im Vergleich zu diesem Referenzwert an.",
       "organization": "Sensirion AG"
+    },
+    "cma_cold": {
+      "name": "Kältestufen",
+      "description": "Die Zeitung China Meteorological News beschreibt acht Kältestufen. Für den Vergleich im Winter fasst dieser Leitfaden einige Stufen zusammen und behält die Grenzen bei −30, −20, −10 und 0 °C bei.",
+      "organization": "Chinesische Meteorologiebehörde (CMA)"
+    },
+    "cma_heat": {
+      "name": "Regeln zur Ausgabe und Verbreitung von Wetterwarnungen",
+      "description": "Hitzewarnungen hängen von vorhergesagten Höchstwerten und Zeiträumen ab. Hier dienen 35 und 40 °C als Anhaltspunkte. Das Erreichen dieser Werte bedeutet keine amtliche Warnung.",
+      "organization": "Chinesische Meteorologiebehörde (CMA)"
+    },
+    "jma_distribution": {
+      "name": "Wettervorhersagekarten",
+      "description": "Die JMA wechselt auf ihren Vorhersagekarten alle 5 °C die Farbe. Ab 10 °C verwendet dieser Leitfaden dieselben Abstände, um den Übergang von kühl zu heiß zu zeigen.",
+      "organization": "Japanische Meteorologiebehörde (JMA)"
+    },
+    "jma_temperature": {
+      "name": "Vorhersagebegriffe für Temperatur und Luftfeuchtigkeit",
+      "description": "Die JMA unterscheidet Tage mit Höchstwerten ab 25, 30, 35 und 40 °C. Als trocken gilt Luft unter etwa 50 % relativer Feuchte, als feucht ab etwa 80 %. Dieser Leitfaden nutzt die Werte für aktuelle Messungen und nennt die mittlere Feuchtestufe „Mäßig“.",
+      "organization": "Japanische Meteorologiebehörde (JMA)"
     }
   }
 }

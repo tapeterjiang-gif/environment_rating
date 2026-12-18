@@ -103,7 +103,7 @@ for(const [locale,meta] of Object.entries(locales)){
     ['thermal','−40…80 °C · 0…100 %RH','thermal_pmv · thermal_rate_humidity','PMV / PPD · UBA'],
     ['air','CO₂ ppm · PM μg/m³ · HCHO mg/m³','air_rate_co2 · air_rate_pm25 · air_rate_hcho','PM → EEA · HCHO → WHO'],
     ['sound-light','dB(A) · lx','noise_rate · illuminance_rate','WHO · RP-11-26'],
-    ['outdoor','O₃ · CO · SO₂ · NO₂ · UVI · AQI 0…500','air_rate_o3_eea · uv_index_rate · outdoor_index_rate','AQI → HJ / EPA']
+    ['outdoor','°C · %RH · O₃ · CO · SO₂ · NO₂ · UVI · AQI 0…500','outdoor_temperature_rate · outdoor_humidity_rate · air_rate_o3_eea · uv_index_rate · outdoor_index_rate','AQI → HJ / EPA']
   ];
   const cards=modules.map(([id,units,api,standard],i)=>`<a href="indicators.html#${id}"><strong>${groups[i]} ↗</strong><span>${units}</span><code>${api}</code><small>${standard}</small></a>`).join('');
   const assetLabels = {'colors.json': t.colors+' JSON', 'colors.css': t.colors+' CSS', 'icons.zip': t.icons, 'design.zip': t.bundle};

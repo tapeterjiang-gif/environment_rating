@@ -36,6 +36,10 @@ static void test_parameter_colors(void)
 
     CHECK(env_color_parameter(ENV_PARAM_UV_INDEX, ENV_COLOR_BACKGROUND) ==
           UINT32_C(0xEEEAFB));
+    CHECK(env_color_parameter(ENV_PARAM_AQI, ENV_COLOR_PRIMARY) == UINT32_C(0x0F766E));
+    CHECK(env_color_parameter(ENV_PARAM_AQI, ENV_COLOR_BACKGROUND) == UINT32_C(0xD5F5EF));
+    CHECK(env_icon_name(ENV_PARAM_AQI, ENV_ICON_MATERIAL_SYMBOLS_ROUNDED) == NULL);
+    CHECK(env_icon_name(ENV_PARAM_AQI, ENV_ICON_SF_SYMBOLS) == NULL);
     CHECK(env_color_parameter(ENV_PARAM_CO2, ENV_COLOR_GRAPHIC) ==
           ENV_RGB_INVALID);
     CHECK(env_color_parameter((env_parameter_t)-1, ENV_COLOR_PRIMARY) ==
@@ -113,6 +117,18 @@ static void test_air_colors(void)
 
 static void test_other_state_colors(void)
 {
+    CHECK(env_color_outdoor_humidity(OUTDOOR_HUMIDITY_DRY, ENV_COLOR_PRIMARY) ==
+          UINT32_C(0xEA580C));
+    CHECK(env_color_outdoor_humidity((outdoor_humidity_rating_t)-1, ENV_COLOR_PRIMARY) ==
+          ENV_RGB_INVALID);
+    CHECK(env_color_outdoor_humidity((outdoor_humidity_rating_t)4, ENV_COLOR_PRIMARY) ==
+          ENV_RGB_INVALID);
+    CHECK(env_color_outdoor_temperature(OUTDOOR_TEMP_COLD, ENV_COLOR_PRIMARY) ==
+          UINT32_C(0x0284C7));
+    CHECK(env_color_outdoor_temperature((outdoor_temperature_rating_t)-1,
+          ENV_COLOR_PRIMARY) == ENV_RGB_INVALID);
+    CHECK(env_color_outdoor_temperature((outdoor_temperature_rating_t)13,
+          ENV_COLOR_PRIMARY) == ENV_RGB_INVALID);
     CHECK(env_color_thermal(THERMAL_COLD, ENV_COLOR_PRIMARY) ==
           UINT32_C(0x1D4ED8));
     CHECK(env_color_thermal(THERMAL_HOT, ENV_COLOR_GRAPHIC) ==

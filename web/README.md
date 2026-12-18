@@ -2,7 +2,7 @@
 
 浏览器、Web Worker 和 Node.js 的 WebAssembly 封装。评级计算直接使用项目根目录的 C99 源码，与 ESP32、Linux 和 iOS 保持一致。
 
-除 AQI 外，Web 接口提供随包发布的 Material Symbols Rounded SVG。调用 `materialIcon(parameter)` 可取得图标名称和相对于 Web 包的 SVG 地址；PM2.5 与 PM10 共用 `blur_on` 图标，并通过名称和参数识别色区分。O₃、CO、SO₂、NO₂ 和紫外线指数也有各自的图标和固定识别色，可用 `rating.colors.parameter()` 获取。
+除 AQI 外，Web 接口提供随包发布的 Material Symbols Rounded SVG。调用 `materialIcon(parameter)` 可取得图标名称和相对于 Web 包的 SVG 地址；PM2.5 与 PM10 共用 `blur_on` 图标，通过名称和识别色区分。AQI 图标由 `aqiIconUrl` 提供。
 
 当前仓库已包含可发布的 npm 包结构和预编译文件，但尚未发布到 npm registry。在仓库内可直接导入 `web/dist/index.js`，也可以执行 `npm pack --ignore-scripts` 生成本地安装包；发布后使用下面的包名导入。
 
@@ -88,11 +88,17 @@ const hcho = rating.period.formaldehyde(Array(30).fill(0.04), FormaldehydeStanda
 | SO₂ | `so2Eea`、`so2HjHourly`、`so2HjDaily`、`so2Epa` | EPA 需要 1 小时和 24 小时均值，任一缺失或无效均返回 `unknown`。 |
 | NO₂ | `no2Eea`、`no2HjHourly`、`no2HjDaily`、`no2Epa` | EEA 和 HJ 使用 μg/m³，美国 EPA 使用 ppb。详见 [NO₂ 分档](../README.md#46-室外-no₂-单项评级)。 |
 
+室外气温使用 `rating.outdoorTemperature.rate(celsius)`。直接传入当前摄氏度读数，保留小数。例如 22.5°C 返回 `OutdoorTemperatureRating.warm`，35°C 返回 `OutdoorTemperatureRating.veryHot`。缺测请传 `NaN`，得到 `unknown`。详见[12 档边界与参考资料](../docs/rating.md#47-室外气温)。气温不参与室内 PMV 或室外 AQI。
+
+室外相对湿度使用 `rating.outdoorHumidity.rate(rh)`，传入 0–100 的当前百分数。49.9、50、80 分别对应 `OutdoorHumidityRating.dry`、`moderate`、`humid`。100 仍为潮湿，超出范围或非有限值返回 `unknown`。参见[室外相对湿度分档表](../docs/rating.md#48-室外相对湿度)。室内继续使用 `rating.thermal.rateHumidity()`。
+
 紫外线指数使用 `rating.uvIndex.rate(uvi)`。输入为实测或预报的非负 UVI，按 WHO 五档评级，半整数向上取整。如 `rating.uvIndex.rate(7.5)` 返回 `UVIndexRating.veryHigh`。详见[紫外线指数](../README.md#44-室外紫外线指数uvi)。
 
 ## 界面颜色
 
-`rating.colors.parameter()` 返回固定识别色和浅色背景。`air()` 支持室内和室外单项污染物，`voc()`、`thermal()`、`humidity()`、`noise()`、`illuminance()`、`index()` 分别接收对应评级，返回状态色、标签背景、图示色和标签文字色。颜色值为大写 HEX 字符串，组合不支持时返回 `null`。紫外线的分档颜色见[设计资源](../site/dist/downloads/colors.json)。完整配色见[环境指标颜色说明](../docs/COLOR_STANDARD.md)。
+`rating.colors.parameter()` 提供固定识别色和浅色背景。室内外共用温度、相对湿度和颗粒物的识别色。两套 AQI 使用 `rating.colors.parameter(EnvironmentParameter.aqi)`，返回清风青 `#0F766E` 和浅青背景 `#D5F5EF`。等级色按标准和档位单独查询。
+
+`air()` 支持室内和室外单项污染物，`voc()`、`thermal()`、`outdoorTemperature()`、`outdoorHumidity()`、`humidity()`、`noise()`、`illuminance()`、`index()` 分别接收对应评级，返回状态色、标签背景、图示色和标签文字色。颜色值为大写 HEX 字符串，组合不支持时返回 `null`。紫外线的分档颜色见[设计资源](../site/dist/downloads/colors.json)。完整配色见[环境指标颜色说明](../docs/COLOR_STANDARD.md)。
 
 ## 构建与测试
 
@@ -124,7 +130,7 @@ Use matching copy metric IDs `aqi_hj` and `aqi_epa`. The Web value `grade-3` map
 
 ## Outdoor AQI icon and rating colors
 
-Both standards share the SVG exported as `aqiIconUrl`. Use the text color for the icon in a menu and the grade color beside a reading. AQI has no fixed identity color. The custom SVG is outside the code license. See [license scope](dist/LICENSE-SCOPE.md) before reuse.
+Both standards share the SVG exported as `aqiIconUrl`. Use `rating.colors.parameter(EnvironmentParameter.aqi)` for the shared icon palette and `rating.colors.index(standard, grade)` for the rating label. The custom SVG is outside the code license. See [license scope](dist/LICENSE-SCOPE.md) before reuse.
 
 ```js
 const grade = rating.outdoorIndex.rate(150, OutdoorIndexStandard.epaAQI2026);

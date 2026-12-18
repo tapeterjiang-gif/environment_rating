@@ -30,7 +30,7 @@
 
 ### PMV 冷热感状态色
 
-项目不按空气温度直接分七档。下表颜色对应 PMV 冷热感；空气温度只是 PMV 的输入之一。
+室内热舒适度不按空气温度直接分七档。下表颜色对应 PMV 冷热感；空气温度只是 PMV 的输入之一。
 
 | PMV 冷热感 | 有效区间 | 色样 | 状态色 | 标签背景 | 图示色 | 标签文字 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -175,25 +175,49 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 
 | 参数 | 图标预览 | Apple · SF Symbols | Material Symbols Rounded | 色样 | 识别色 | HEX | 浅色背景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 空气质量指数 AQI | ![AQI](../assets/icons/custom/aqi.svg) | 自定义 SVG | 自定义 SVG | — | 随文字或等级 | — | — |
+| 空气质量指数 AQI | ![AQI](../assets/icons/custom/aqi.svg) | 自定义 SVG | 自定义 SVG | ![#0F766E](../assets/colors/0F766E.svg) | 清风青 | `#0F766E` | `#D5F5EF` |
 | 臭氧 O₃ | ![臭氧](../assets/icons/custom/o3.svg) | `sun.haze.fill` | `dehaze` | ![#3A6EAA](../assets/colors/3A6EAA.svg) | 臭氧蓝 | `#3A6EAA` | `#E8F1FB` |
 | 一氧化碳 CO | ![一氧化碳](../assets/icons/custom/co.svg) | `smoke.fill` | `detector_smoke` | ![#56616D](../assets/colors/56616D.svg) | 石墨灰 | `#56616D` | `#EDF0F3` |
 | 二氧化硫 SO₂ | ![二氧化硫](../assets/icons/custom/so2.svg) | `cloud.fog.fill` | `foggy` | ![#9A6B0A](../assets/colors/9A6B0A.svg) | 硫磺金 | `#9A6B0A` | `#FAF1D8` |
 | 二氧化氮 NO₂ | ![二氧化氮](../assets/icons/custom/no2.svg) | `car.side.fill` | `directions_car` | ![#B4533C](../assets/colors/B4533C.svg) | 尾气赭红 | `#B4533C` | `#F8EAE5` |
 | 紫外线指数 | ![紫外线指数](../assets/icons/custom/uv-index.svg) | `sun.max.fill` | `flare` | ![#6853BE](../assets/colors/6853BE.svg) | 紫外紫 | `#6853BE` | `#EEEAFB` |
 
+室外气温、相对湿度和颗粒物的图标及识别色与室内共用。室外气温和相对湿度各有独立的分档色。室外污染物沿用第 3 节的六档等级色，通过 `env_color_air()` 或 `rating.colors.air()` 查询。
 
-室外 PM2.5、PM10 沿用第 3 节的颗粒物图标和识别色，不另设室外版本。
+### 室外气温等级状态色
 
-### NO₂ 图标与配色
+根据[当前气温分档](rating.md#47-室外气温)调用 `env_color_outdoor_temperature()` 或 `rating.colors.outdoorTemperature()`。冷暖配色只表达温度高低，不代表风险或舒适度。
 
-NO₂ 识别色为尾气赭红 `#B4533C`，浅背景 `#F8EAE5`；Apple 使用 `car.side.fill`，Material Symbols Rounded 使用 `directions_car`。汽车图形提示常见交通排放来源，不表示所有 NO₂ 都来自汽车。图标需与 NO₂ 名称同时呈现。
+| 等级 | 状态色 | 标签背景 | 图示色 | 标签文字 |
+| --- | --- | --- | --- | --- |
+| 未知 | `#64748B` | `#F1F5F9` | `#94A3B8` | `#334155` |
+| 酷寒 | `#4338CA` | `#E0E7FF` | `#818CF8` | `#312E81` |
+| 严寒 | `#1D4ED8` | `#DBEAFE` | `#60A5FA` | `#1E3A8A` |
+| 寒冷 | `#0369A1` | `#D8EEFF` | `#45A5EE` | `#0C4A6E` |
+| 轻寒 | `#0284C7` | `#E0F2FE` | `#38BDF8` | `#075985` |
+| 偏冷 | `#0891B2` | `#CFFAFE` | `#22D3EE` | `#155E75` |
+| 凉爽 | `#0D9488` | `#CCFBF1` | `#2DD4BF` | `#115E59` |
+| 温和 | `#16A34A` | `#DCFCE7` | `#4ADE80` | `#14532D` |
+| 温暖 | `#CA8A04` | `#FEF9C3` | `#FACC15` | `#713F12` |
+| 偏热 | `#D97706` | `#FEF3C7` | `#FBB746` | `#78350F` |
+| 炎热 | `#EA580C` | `#FFEDD5` | `#FB923C` | `#7C2D12` |
+| 酷热 | `#DC2626` | `#FEE2E2` | `#F87171` | `#7F1D1D` |
+| 极热 | `#BE123C` | `#FFE4E6` | `#FB7185` | `#881337` |
 
-复用现有污染物六档产品配色，不是 EEA、HJ 或 EPA 指定色。C 使用 `env_color_parameter(ENV_PARAM_NO2, role)` 和 `env_color_air(ENV_PARAM_NO2, quality, role)`；Web 使用 `colors.parameter(EnvironmentParameter.no2)` 和 `colors.air(EnvironmentParameter.no2, quality)`。该色表不用于外部 AQI 原生档序号。
+### 室外相对湿度等级状态色
+
+[室外三档](rating.md#48-室外相对湿度)使用独立的等级色，调用 `env_color_outdoor_humidity()` 或 `rating.colors.outdoorHumidity()`。
+
+| 等级 | 状态色 | 标签背景 | 图示色 | 标签文字 |
+| --- | --- | --- | --- | --- |
+| 未知 | `#64748B` | `#F1F5F9` | `#94A3B8` | `#334155` |
+| 干燥 | `#EA580C` | `#FFEDD5` | `#FB923C` | `#7C2D12` |
+| 适中 | `#16A34A` | `#DCFCE7` | `#4ADE80` | `#14532D` |
+| 潮湿 | `#1D4ED8` | `#DBEAFE` | `#60A5FA` | `#1E3A8A` |
 
 ### 紫外线指数等级状态色
 
-五档的**状态色与图示色**采用 [WHO 图形配色规范](https://www.who.int/docs/default-source/inaugural-who-partners-forum/the-uv-index-sun-protection-table-notes-on-supplied-clipart.pdf)给出的 RGB 原值，换算为 HEX。标签背景与文字色为产品可读性配色，未知状态使用产品灰色。固定指标识别色仍为紫外紫 `#6853BE`，与分级状态色用途不同。
+五档的**状态色与图示色**采用 [WHO 图形配色规范](https://www.who.int/docs/default-source/inaugural-who-partners-forum/the-uv-index-sun-protection-table-notes-on-supplied-clipart.pdf)给出的 RGB 原值，换算为 HEX。标签背景与文字色为产品可读性配色，未知状态使用产品灰色。
 
 | 等级 | 报告整数 UVI | 状态色 | 标签背景 | 图示色 | 标签文字 |
 | --- | --- | --- | --- | --- | --- |
@@ -212,7 +236,7 @@ WHO 同时规定基本颜色和具体 RGB 值；浅色背景、深色文字不�
 
 | 数据 | 参数识别部分 | 等级状态部分 | 图示色 |
 | --- | --- | --- | --- |
-| PM2.5，评级为 Fair | 图标和趋势线使用雾霾灰蓝 `#667A83` | 等级标签使用黄绿色 `#65A30D` | ![#A3E635](../assets/colors/A3E635.svg) `#A3E635` |
+| 室内 PM2.5，评级为 Fair | 图标和趋势线使用雾霾灰蓝 `#667A83` | 等级标签使用黄绿色 `#65A30D` | ![#A3E635](../assets/colors/A3E635.svg) `#A3E635` |
 | 温度对应 PMV=+2.0 | 温度图标和趋势线使用温暖橙 `#F97316` | Warm 标签使用深橙色 `#EA580C` | ![#FB923C](../assets/colors/FB923C.svg) `#FB923C` |
 | 噪声=Loud | 噪声图标和趋势线使用声波紫 `#9333EA` | Loud 标签使用橙色 `#EA580C` | ![#FB923C](../assets/colors/FB923C.svg) `#FB923C` |
 | 照度=DetailWork | 照度图标使用阳光金 `#F2C94C` | 活动提示标签使用等级表中的金色 `#CA8A04` | ![#FACC15](../assets/colors/FACC15.svg) `#FACC15` |
@@ -247,7 +271,7 @@ Swift 使用 `EnvironmentColors`，返回 `RGBColor`、`ParameterColors` 或 `St
 
 ### 外部 AQI
 
-中国 HJ 与美国 EPA 共用 [AQI 图标](../assets/icons/custom/aqi.svg)。菜单中图标随文字颜色显示，搭配读数时可使用当前等级的状态色。AQI 不设固定识别色和浅色背景。
+中国 HJ 与美国 EPA 共用 [AQI 图标](../assets/icons/custom/aqi.svg)和清风青识别色。C 使用 `env_color_parameter(ENV_PARAM_AQI, role)`，Web 使用 `rating.colors.parameter(EnvironmentParameter.aqi)`。图标保持固定颜色，标签和分档图示按等级变化。
 
 以下是产品 UI 配色，不是官方指定 RGB。状态色、标签背景、图示色和文字色分别列出；未知状态统一灰色。不能将外部档序号传给 `env_color_air()`。
 

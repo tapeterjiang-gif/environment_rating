@@ -220,6 +220,63 @@
   <string name="env_o3_rating_very_poor_detail" formatted="false">当前浓度很高，尽量减少停留，并关注当地提示或进一步排查来源。</string>
   <string name="env_o3_rating_very_poor_label" formatted="false">很差</string>
   <string name="env_o3_rating_very_poor_summary" formatted="false">当前浓度很高，尽量减少停留，并关注当地提示或进一步排查来源。</string>
+  <string name="env_outdoor_humidity_advice" formatted="false">相同的湿度，清晨和午后的感受可能很不一样。判断是否闷热时，请结合气温和露点一起看。</string>
+  <string name="env_outdoor_humidity_description" formatted="false">室外相对湿度表示当前气温下空气接近水汽饱和的程度。参考日本气象厅的用语，以 50% 和 80% 为分界，将两者之间的湿度标为“适中”。</string>
+  <string name="env_outdoor_humidity_name" formatted="false">室外相对湿度</string>
+  <string name="env_outdoor_humidity_rating_dry_detail" formatted="false">当前室外空气较干。如果气温升高，即使空气中的水汽没有减少，相对湿度也可能继续下降。</string>
+  <string name="env_outdoor_humidity_rating_dry_label" formatted="false">干燥</string>
+  <string name="env_outdoor_humidity_rating_dry_summary" formatted="false">当前室外空气较干。如果气温升高，即使空气中的水汽没有减少，相对湿度也可能继续下降。</string>
+  <string name="env_outdoor_humidity_rating_humid_detail" formatted="false">当前室外湿度较高。天气炎热时，汗水不容易蒸发，活动时可以多在阴凉处休息。天气凉时，湿度高也可能并不闷热。</string>
+  <string name="env_outdoor_humidity_rating_humid_label" formatted="false">潮湿</string>
+  <string name="env_outdoor_humidity_rating_humid_summary" formatted="false">当前室外湿度较高。天气炎热时，汗水不容易蒸发，活动时可以多在阴凉处休息。天气凉时，湿度高也可能并不闷热。</string>
+  <string name="env_outdoor_humidity_rating_moderate_detail" formatted="false">当前室外湿度适中。若准备长时间在户外活动，可以再看看气温和风速，了解实际体感。</string>
+  <string name="env_outdoor_humidity_rating_moderate_label" formatted="false">适中</string>
+  <string name="env_outdoor_humidity_rating_moderate_summary" formatted="false">当前室外湿度适中。若准备长时间在户外活动，可以再看看气温和风速，了解实际体感。</string>
+  <string name="env_outdoor_humidity_rating_unknown_detail" formatted="false">当前暂无可信读数。</string>
+  <string name="env_outdoor_humidity_rating_unknown_label" formatted="false">未知</string>
+  <string name="env_outdoor_humidity_rating_unknown_summary" formatted="false">当前暂无可信读数。</string>
+  <string name="env_outdoor_temperature_advice" formatted="false">读数直接按摄氏度分档，达到分界值就进入较暖一档。风、日晒和湿度会影响体感。出门前也请留意当地气象预警。</string>
+  <string name="env_outdoor_temperature_description" formatted="false">室外气温表示户外空气的冷热程度。这里参考中国气象局和日本气象厅的资料，将当前气温分为 12 档。各地全年使用相同的温度界限。</string>
+  <string name="env_outdoor_temperature_name" formatted="false">室外气温</string>
+  <string name="env_outdoor_temperature_rating_chilly_detail" formatted="false">目前室外偏冷，带件挡风的外套，早晚在外等车时尤其用得上。</string>
+  <string name="env_outdoor_temperature_rating_chilly_label" formatted="false">偏冷</string>
+  <string name="env_outdoor_temperature_rating_chilly_summary" formatted="false">目前室外偏冷，带件挡风的外套，早晚在外等车时尤其用得上。</string>
+  <string name="env_outdoor_temperature_rating_cold_detail" formatted="false">当前气温低于冰点，出门注意保暖，走过湿滑或背阴路面时留意结冰。</string>
+  <string name="env_outdoor_temperature_rating_cold_label" formatted="false">轻寒</string>
+  <string name="env_outdoor_temperature_rating_cold_summary" formatted="false">当前气温低于冰点，出门注意保暖，走过湿滑或背阴路面时留意结冰。</string>
+  <string name="env_outdoor_temperature_rating_cool_detail" formatted="false">当前天气凉爽，步行时可以穿件薄外套，活动起来后再按需增减。</string>
+  <string name="env_outdoor_temperature_rating_cool_label" formatted="false">凉爽</string>
+  <string name="env_outdoor_temperature_rating_cool_summary" formatted="false">当前天气凉爽，步行时可以穿件薄外套，活动起来后再按需增减。</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_detail" formatted="false">当前室外酷寒，尽量缩短在户外停留的时间，出门前确认沿途有可以取暖的地方。</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_label" formatted="false">酷寒</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_summary" formatted="false">当前室外酷寒，尽量缩短在户外停留的时间，出门前确认沿途有可以取暖的地方。</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_detail" formatted="false">当前气温极高，尽量留在凉爽处，推迟不必要的户外活动，并留意当地高温预警。</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_label" formatted="false">极热</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_summary" formatted="false">当前气温极高，尽量留在凉爽处，推迟不必要的户外活动，并留意当地高温预警。</string>
+  <string name="env_outdoor_temperature_rating_hot_detail" formatted="false">当前室外炎热，记得补水，户外活动时多安排几次阴凉处休息。</string>
+  <string name="env_outdoor_temperature_rating_hot_label" formatted="false">炎热</string>
+  <string name="env_outdoor_temperature_rating_hot_summary" formatted="false">当前室外炎热，记得补水，户外活动时多安排几次阴凉处休息。</string>
+  <string name="env_outdoor_temperature_rating_mild_detail" formatted="false">目前气温温和，出门可穿方便增减的衣物，起风时多留意体感变化。</string>
+  <string name="env_outdoor_temperature_rating_mild_label" formatted="false">温和</string>
+  <string name="env_outdoor_temperature_rating_mild_summary" formatted="false">目前气温温和，出门可穿方便增减的衣物，起风时多留意体感变化。</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_detail" formatted="false">目前气温偏热，外出时可穿透气衣物，带上饮用水，走路尽量选阴凉处。</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_label" formatted="false">偏热</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_summary" formatted="false">目前气温偏热，外出时可穿透气衣物，带上饮用水，走路尽量选阴凉处。</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_detail" formatted="false">目前室外严寒，外出时注意防风，戴好帽子和手套，遮护耳朵和面部。</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_label" formatted="false">严寒</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_summary" formatted="false">目前室外严寒，外出时注意防风，戴好帽子和手套，遮护耳朵和面部。</string>
+  <string name="env_outdoor_temperature_rating_unknown_detail" formatted="false">当前暂无可信读数。</string>
+  <string name="env_outdoor_temperature_rating_unknown_label" formatted="false">未知</string>
+  <string name="env_outdoor_temperature_rating_unknown_summary" formatted="false">当前暂无可信读数。</string>
+  <string name="env_outdoor_temperature_rating_very_cold_detail" formatted="false">当前气温很低，出门可多穿一层保暖衣物，长时间在外时留出取暖的时间。</string>
+  <string name="env_outdoor_temperature_rating_very_cold_label" formatted="false">寒冷</string>
+  <string name="env_outdoor_temperature_rating_very_cold_summary" formatted="false">当前气温很低，出门可多穿一层保暖衣物，长时间在外时留出取暖的时间。</string>
+  <string name="env_outdoor_temperature_rating_very_hot_detail" formatted="false">目前室外酷热，尽量把费力的户外活动安排在较凉快的时段，留意当地预警。</string>
+  <string name="env_outdoor_temperature_rating_very_hot_label" formatted="false">酷热</string>
+  <string name="env_outdoor_temperature_rating_very_hot_summary" formatted="false">目前室外酷热，尽量把费力的户外活动安排在较凉快的时段，留意当地预警。</string>
+  <string name="env_outdoor_temperature_rating_warm_detail" formatted="false">当前室外温暖，轻便衣着通常就够了。若在阳光下久留，也要留意紫外线指数。</string>
+  <string name="env_outdoor_temperature_rating_warm_label" formatted="false">温暖</string>
+  <string name="env_outdoor_temperature_rating_warm_summary" formatted="false">当前室外温暖，轻便衣着通常就够了。若在阳光下久留，也要留意紫外线指数。</string>
   <string name="env_pm10_advice" formatted="false">打扫、走动或扬尘天气都可能让 PM10 升高。可以用湿擦代替干扫，减少室内扬尘，并检查过滤设备；室外沙尘较大时，先减少开窗。</string>
   <string name="env_pm10_description" formatted="false">PM10 是空气中空气动力学直径通常不超过 10 微米的可吸入颗粒物，包含 PM2.5。扬尘、道路和施工活动都可能使读数升高；可结合室外情况减少扬尘并改善过滤。</string>
   <string name="env_pm10_name" formatted="false">PM10</string>
@@ -323,6 +380,14 @@
   <string name="env_standard_ashrae_55_scale_name" formatted="false">ASHRAE Standard 55 七点标尺</string>
   <string name="env_standard_ashrae_55_scale_organization" formatted="false">美国采暖、制冷与空调工程师学会（ASHRAE）</string>
   <string name="env_standard_ashrae_55_scale_organization_1" formatted="false">美国采暖、制冷与空调工程师学会（ASHRAE）</string>
+  <string name="env_standard_cma_cold_description" formatted="false">《中国气象报》介绍了从凉到极寒的八个等级。这里保留 −30、−20、−10 和 0°C 等分界，合并部分相邻档位，便于比较冬季气温。</string>
+  <string name="env_standard_cma_cold_name" formatted="false">寒冷程度等级表</string>
+  <string name="env_standard_cma_cold_organization" formatted="false">中国气象局（CMA）</string>
+  <string name="env_standard_cma_cold_organization_1" formatted="false">中国气象局（CMA）</string>
+  <string name="env_standard_cma_heat_description" formatted="false">高温预警依据预报的最高气温和持续时间等条件发布。这里只参考 35°C 和 40°C 两个分界，当前气温达到这些值不代表当地已发布预警。</string>
+  <string name="env_standard_cma_heat_name" formatted="false">气象灾害预警信号发布与传播管理办法</string>
+  <string name="env_standard_cma_heat_organization" formatted="false">中国气象局（CMA）</string>
+  <string name="env_standard_cma_heat_organization_1" formatted="false">中国气象局（CMA）</string>
   <string name="env_standard_eea_aqi_description" formatted="false">欧洲环境署的空气质量指数用六个等级描述污染物浓度，帮助公众理解短期空气状况。本项目默认用于 PM2.5 和 PM10，也提供臭氧与二氧化硫分档；显示的是单项污染物结果，并非完整的欧洲官方综合指数。</string>
   <string name="env_standard_eea_aqi_name" formatted="false">EEA European Air Quality Index</string>
   <string name="env_standard_eea_aqi_organization" formatted="false">欧洲环境署（EEA）</string>
@@ -353,6 +418,14 @@
   <string name="env_standard_iso_7730_2025_name" formatted="false">ISO 7730:2025</string>
   <string name="env_standard_iso_7730_2025_organization" formatted="false">国际标准化组织（ISO）</string>
   <string name="env_standard_iso_7730_2025_organization_1" formatted="false">国际标准化组织（ISO）</string>
+  <string name="env_standard_jma_distribution_description" formatted="false">日本气象厅在预报图上每隔 5°C 换一种颜色。这里借用这一间隔，从 10°C 起细分日常气温，方便看出从凉爽到炎热的变化。</string>
+  <string name="env_standard_jma_distribution_name" formatted="false">天气分布预报</string>
+  <string name="env_standard_jma_distribution_organization" formatted="false">日本气象厅（JMA）</string>
+  <string name="env_standard_jma_distribution_organization_1" formatted="false">日本气象厅（JMA）</string>
+  <string name="env_standard_jma_temperature_description" formatted="false">日本气象厅按日最高气温区分 25、30、35、40°C 四个界限，并以相对湿度约低于 50% 描述干燥、约 80% 及以上描述潮湿。本项目将这些参考值用于当前读数，另将中间湿度范围标为“适中”。</string>
+  <string name="env_standard_jma_temperature_name" formatted="false">气象预报用语——气温、湿度</string>
+  <string name="env_standard_jma_temperature_organization" formatted="false">日本气象厅（JMA）</string>
+  <string name="env_standard_jma_temperature_organization_1" formatted="false">日本气象厅（JMA）</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">加州 OEHHA 的参考暴露水平用于评估空气污染物的健康风险，甲醛的 1 小时急性参考值为 0.055 mg/m³。本项目提供这套可选依据；它不是全美通用的法规限值，六档提示也属于产品映射。</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">加州 OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">加利福尼亚州环境健康危害评估办公室（OEHHA）</string>
@@ -382,7 +455,7 @@
   <string name="env_standard_who_uv_index_organization" formatted="false">世界卫生组织（WHO）</string>
   <string name="env_standard_who_uv_index_organization_1" formatted="false">世界卫生组织（WHO）</string>
   <string name="env_temperature_advice" formatted="false">感觉冷或热时，可以先从衣着、空调和风扇做小幅调整，等一会儿再看体感是否改善。每个人的舒适点不同，不必为了追求“中性”反复调节。</string>
-  <string name="env_temperature_description" formatted="false">温度表示空气的冷热程度，但体感还受湿度、风速、衣着和活动量影响。本项目结合这些条件计算 PMV，以七档描述冷热感，不按温度读数直接分档。</string>
+  <string name="env_temperature_description" formatted="false">温度表示空气的冷热程度，但体感还受湿度、风速、衣着和活动量影响。室内评级结合这些条件计算 PMV，以七档描述冷热感，不按温度读数直接分档。</string>
   <string name="env_temperature_name" formatted="false">温度</string>
   <string name="env_uv_index_advice" formatted="false">出门前看看紫外线指数，准备遮阳帽、衣物或防晒用品；指数较高时，可以多走阴凉处，减少正午暴晒。天气凉爽或有云，也不一定代表紫外线很低。</string>
   <string name="env_uv_index_description" formatted="false">紫外线指数反映太阳紫外线对皮肤和眼睛产生损伤的潜在强度，与可见光照度不同。指数越高，越应留意防晒与遮蔽；查看时应区分当前值和当日最大值。</string>

@@ -11,6 +11,8 @@
 
 int main()
 {
+    if (outdoor_humidity_rate(50) != OUTDOOR_HUMIDITY_MODERATE) return 1;
+    if (outdoor_temperature_rate(20) != OUTDOOR_TEMP_WARM) return 1;
     const double minutes[60] = {};
     if (air_rate_pm25_period(AIR_PM_EEA_AQI_2024, AIR_PM_HOUR, minutes, 60, 0).quality != AIR_GOOD) return 1;
     const char *name = env_text_get("en", "env_co2_name");

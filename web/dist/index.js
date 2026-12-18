@@ -26,6 +26,24 @@ export const ConcentrationLevel = {
     high: "high",
     critical: "critical"
 };
+export const OutdoorTemperatureRating = {
+    unknown: "unknown",
+    extremelyCold: "extremely-cold",
+    severelyCold: "severely-cold",
+    veryCold: "very-cold",
+    cold: "cold",
+    chilly: "chilly",
+    cool: "cool",
+    mild: "mild",
+    warm: "warm",
+    quiteWarm: "quite-warm",
+    hot: "hot",
+    veryHot: "very-hot",
+    extremelyHot: "extremely-hot"
+};
+export const OutdoorHumidityRating = {
+    unknown: "unknown", dry: "dry", moderate: "moderate", humid: "humid"
+};
 export const UVIndexRating = {
     unknown: "unknown", low: "low", moderate: "moderate",
     high: "high", veryHigh: "very-high", extreme: "extreme"
@@ -107,7 +125,8 @@ export const EnvironmentParameter = {
     co: "co",
     so2: "so2",
     no2: "no2",
-    uvIndex: "uv-index"
+    uvIndex: "uv-index",
+    aqi: "aqi"
 };
 const materialIconNames = Object.freeze({
     [EnvironmentParameter.temperature]: "device_thermostat",
@@ -124,7 +143,8 @@ const materialIconNames = Object.freeze({
     [EnvironmentParameter.co]: "detector_smoke",
     [EnvironmentParameter.so2]: "foggy",
     [EnvironmentParameter.no2]: "directions_car",
-    [EnvironmentParameter.uvIndex]: "flare"
+    [EnvironmentParameter.uvIndex]: "flare",
+    [EnvironmentParameter.aqi]: null // Custom SVG available via aqiIconUrl.
 });
 /** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
 export const aqiIconUrl = new URL("./icons/custom/aqi.svg", import.meta.url).href;
@@ -154,6 +174,8 @@ const concentrationLevelValues = [
     ConcentrationLevel.high,
     ConcentrationLevel.critical
 ];
+const outdoorTemperatureValues = Object.values(OutdoorTemperatureRating);
+const outdoorHumidityValues = Object.values(OutdoorHumidityRating);
 const uvIndexRatingValues = [
     UVIndexRating.unknown, UVIndexRating.low, UVIndexRating.moderate,
     UVIndexRating.high, UVIndexRating.veryHigh, UVIndexRating.extreme
@@ -216,6 +238,7 @@ function environmentParameterValue(parameter) {
         case EnvironmentParameter.co: return 10;
         case EnvironmentParameter.so2: return 11;
         case EnvironmentParameter.no2: return 14;
+        case EnvironmentParameter.aqi: return 15;
         case EnvironmentParameter.uvIndex: return 13;
         default: return -1;
     }
@@ -401,6 +424,14 @@ function createColorsApi(native) {
             return stateColors((role) => native._env_color_air(parameterValue, qualityValue, role));
         },
         index: (standard, grade) => stateColors((role) => native._env_color_index(valueIndex(outdoorIndexStandards, standard), valueIndex(outdoorIndexGrades, grade), role)),
+        outdoorTemperature: (grade) => {
+            const value = valueIndex(outdoorTemperatureValues, grade);
+            return stateColors((role) => native._env_color_outdoor_temperature(value, role));
+        },
+        outdoorHumidity: (grade) => {
+            const value = valueIndex(outdoorHumidityValues, grade);
+            return stateColors((role) => native._env_color_outdoor_humidity(value, role));
+        },
         thermal: (sensation) => {
             const value = valueIndex(thermalSensationValues, sensation);
             return stateColors((role) => native._env_color_thermal(value, role));
@@ -438,6 +469,12 @@ export async function createEnvironmentRating(options = {}) {
         period: createPeriodApi(native, air),
         thermal: createThermalApi(native),
         soundLight: createSoundLightApi(native),
+        outdoorTemperature: Object.freeze({
+            rate: (celsius) => enumValue(outdoorTemperatureValues, native._outdoor_temperature_rate(numeric(celsius)))
+        }),
+        outdoorHumidity: Object.freeze({
+            rate: (rh) => enumValue(outdoorHumidityValues, native._outdoor_humidity_rate(numeric(rh)))
+        }),
         uvIndex: createUVIndexApi(native),
         outdoorIndex: Object.freeze({
             rate: (value, standard) => enumValue(outdoorIndexGrades, native._outdoor_index_rate(valueIndex(outdoorIndexStandards, standard), numeric(value)))

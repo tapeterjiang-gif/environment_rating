@@ -104,12 +104,12 @@
     "Оригинальный код, документация, тексты и определения цветов доступны по Apache 2.0, в том числе для коммерческого использования. При распространении приложите лицензию, сохраните применимые уведомления и отметьте изменённые файлы. Значки Material сохраняют лицензию Apache 2.0. Фирменные материалы Qingping и авторские значки исключены из лицензии проекта."
   ],
   "assets": [
-    "在浅色背景上使用识别色图标。用状态色标记等级，图示色绘制分档，标签背景与文字色配对使用。点击色值即可复制。",
-    "在淺色背景上使用識別色圖示。用狀態色標記等級，圖示色繪製分級，標籤背景與文字色配對使用。點選色值即可複製。",
-    "Place identity icons on light backgrounds. Use status colors for levels, graphic colors for scales, and pair each label background with its text color. Select a hex value to copy it.",
-    "明るい背景に識別色のアイコンを配置します。評価には状態色、目盛りには図示色を使い、ラベルの背景と文字色はペアで使用します。色コードを押すとコピーできます。",
-    "Nutzen Sie Kennfarben auf hellem Grund, Statusfarben für Stufen und Grafikfarben für Skalen. Kombinieren Sie Hintergrund und Schriftfarbe eines Labels. Hexwerte lassen sich anklicken und kopieren.",
-    "На светлом фоне используйте цвет показателя. Для уровня берите цвет состояния, для шкалы — цвет графика. Фон и текст метки берите парой. Нажмите HEX-код, чтобы скопировать."
+    "图标使用固定识别色和浅色背景，等级标签随读数变色。室内外温湿度共用配色，中国和美国 AQI 也共用一套。点击色值即可复制。",
+    "圖示使用固定識別色和淺色背景，等級標籤隨讀數變色。室內外溫濕度共用配色，中國和美國 AQI 也共用一套。點選色值即可複製。",
+    "Icons have fixed colors and light backgrounds. Rating labels change color with the reading. Indoor and outdoor temperature and humidity share their respective icon colors, as do both AQI scales. Select a color code to copy it.",
+    "アイコンは固定の識別色と淡い背景色を使い、ラベルの色は評価に応じて変わります。温度と湿度はそれぞれ屋内外で、中国と米国のAQIも共通の識別色を使います。色コードを押すとコピーできます。",
+    "Symbole behalten ihre Kennfarbe und den hellen Hintergrund. Die Farbe des Labels zeigt die aktuelle Stufe. Temperatur und Luftfeuchte haben innen und außen jeweils dieselbe Kennfarbe. Beide AQI-Skalen teilen sich eine Kennfarbe. Klicken Sie zum Kopieren auf den Farbcode.",
+    "У каждого значка свой цвет и светлый фон. Цвет метки зависит от оценки. Для температуры и влажности в помещении и на улице используются одни и те же цвета значков. Обе шкалы AQI также имеют общий цвет значка. Нажмите на код цвета, чтобы скопировать его."
   ],
   "dev": [
     "将传感器读数转换为等级、颜色和本地化建议。先选平台，再按需接入评级库和六种语言的文案。",

@@ -284,6 +284,7 @@ details > div { padding: 0 18px 18px; }
 .metrics-page .metric-scale > div, .metrics-page .pmv-scale > div, .metrics-page .humidity-scale > div { min-height: 70px; gap: 5px; font-variant-numeric: tabular-nums; }
 .metrics-page .note { font-size: .88rem; line-height: 1.75; background: #f5f9fa; }
 .metrics-page .outdoor-rule { font-size: .83rem; }
+.metrics-page .metric-scale + .outdoor-rule { margin-top: 12px; }
 @media (max-width: 850px) {
   .metrics-page .chapter { padding: 26px; }
 }
@@ -562,7 +563,7 @@ details > div { padding: 0 18px 18px; }
 #outdoor-index > h4 { display:flex; align-items:center; gap:8px; }
 .aqi-example { display:grid; gap:4px; color:var(--muted); font-size:.88rem; line-height:1.7; }
 .aqi-example b { color:var(--ink); }
-.aqi-symbol { width:2em; height:2em; flex:none; }
+.aqi-symbol { color:#0F766E; width:2em; height:2em; flex:none; }
 .index-native-bands { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:14px 0; }
 .index-native-bands > div { min-width:0; border:1px solid var(--line); border-radius:12px; padding:12px; background:#f7fafb; }
 .index-native-bands b,.index-native-bands > div > span { display:block; overflow-wrap:anywhere; }

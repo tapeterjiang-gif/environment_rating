@@ -1,15 +1,17 @@
 {
   "all": {
     "file": "environment-copy-all.zip",
-    "bytes": 2436311,
-    "sha256": "a6f79d509574d240ebed921007aef21168a862d428953d1f009035eed852446c",
+    "bytes": 2811511,
+    "sha256": "d6604c47e5cea0a30ff89b41406e1f63f67eae05a0bc8b257b4da6a84dd13949",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
       "c/air_quality_rating.h",
       "c/environment_text.c",
       "c/environment_text.h",
+      "c/outdoor_humidity_rating.h",
       "c/outdoor_index_rating.h",
+      "c/outdoor_temperature_rating.h",
       "c/sound_light_rating.h",
       "c/thermal_comfort.h",
       "c/uv_index_rating.h",
@@ -53,8 +55,8 @@
   },
   "ios": {
     "file": "environment-copy-ios.zip",
-    "bytes": 616435,
-    "sha256": "5e835f8b7ba56cfaf65e11ddd4119cbaf22b06372211a2b5ae9f9052bbfe4533",
+    "bytes": 714924,
+    "sha256": "f61a43cd47b6f9cdacf6af92c5d89c90268a91b7ebe243827476a6083998f185",
     "files": [
       "EnvironmentCopy.xcstrings",
       "LICENSE",
@@ -63,8 +65,8 @@
   },
   "android": {
     "file": "environment-copy-android.zip",
-    "bytes": 459403,
-    "sha256": "876fc18d5b33b4c0715a2354ed645119e4f088d0ab10ecd69645d102f4ddcbc3",
+    "bytes": 534526,
+    "sha256": "4a98aefa30320f737324f64459eb52724b8598f6d0f08b0160b1f87f496e6fe6",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -78,8 +80,8 @@
   },
   "web": {
     "file": "environment-copy-web.zip",
-    "bytes": 666807,
-    "sha256": "d5969298c4cfe0533aab5c036ba30d91f746480ee5727a776b409f2e89e2b15d",
+    "bytes": 765834,
+    "sha256": "8c078b207dbdcc9a923ee141586c73cb4bb11bc89bec4645d8d47a81d38f9c33",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -96,15 +98,17 @@
   },
   "lvgl": {
     "file": "environment-copy-lvgl.zip",
-    "bytes": 337398,
-    "sha256": "bb2b734b6c442741aa3c3557e01fc0fd1e410704d1c63f505dd906b6c7e52cd2",
+    "bytes": 385357,
+    "sha256": "6dac0e5f814d1fcaacf85959f62aefc0d2be88c33cc1467649f5ce836e3ae893",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
       "c/air_quality_rating.h",
       "c/environment_text.c",
       "c/environment_text.h",
+      "c/outdoor_humidity_rating.h",
       "c/outdoor_index_rating.h",
+      "c/outdoor_temperature_rating.h",
       "c/sound_light_rating.h",
       "c/thermal_comfort.h",
       "c/uv_index_rating.h",

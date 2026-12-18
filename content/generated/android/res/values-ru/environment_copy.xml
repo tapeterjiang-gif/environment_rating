@@ -220,6 +220,63 @@
   <string name="env_o3_rating_very_poor_detail" formatted="false">Сейчас концентрация очень высокая. Сократите время пребывания в этой зоне. Ознакомьтесь с местными рекомендациями или проверьте возможные источники.</string>
   <string name="env_o3_rating_very_poor_label" formatted="false">Очень плохо</string>
   <string name="env_o3_rating_very_poor_summary" formatted="false">Сейчас концентрация очень высокая.</string>
+  <string name="env_outdoor_humidity_advice" formatted="false">При одинаковой влажности прохладным утром и жарким днём ощущения могут различаться. Чтобы оценить духоту, учитывайте также температуру и точку росы.</string>
+  <string name="env_outdoor_humidity_description" formatted="false">Относительная влажность показывает, насколько воздух близок к насыщению водяным паром при текущей температуре. Ориентиры Японского метеорологического управления — 50 и 80 %. Промежуточный диапазон мы обозначаем как «Умеренно».</string>
+  <string name="env_outdoor_humidity_name" formatted="false">Относительная влажность на улице</string>
+  <string name="env_outdoor_humidity_rating_dry_detail" formatted="false">Сейчас на улице сухо. При потеплении относительная влажность может ещё снизиться, даже если количество водяного пара в воздухе не изменится.</string>
+  <string name="env_outdoor_humidity_rating_dry_label" formatted="false">Сухо</string>
+  <string name="env_outdoor_humidity_rating_dry_summary" formatted="false">Сейчас на улице сухо. При потеплении относительная влажность может ещё снизиться, даже если количество водяного пара в воздухе не изменится.</string>
+  <string name="env_outdoor_humidity_rating_humid_detail" formatted="false">Сейчас влажность высокая. В жару пот испаряется медленнее, поэтому чаще отдыхайте в тени. В прохладную погоду даже при высокой влажности может не быть душно.</string>
+  <string name="env_outdoor_humidity_rating_humid_label" formatted="false">Влажно</string>
+  <string name="env_outdoor_humidity_rating_humid_summary" formatted="false">Сейчас влажность высокая. В жару пот испаряется медленнее, поэтому чаще отдыхайте в тени. В прохладную погоду даже при высокой влажности может не быть душно.</string>
+  <string name="env_outdoor_humidity_rating_moderate_detail" formatted="false">Сейчас влажность на улице умеренная. Если собираетесь надолго выйти из дома, учтите также температуру и скорость ветра.</string>
+  <string name="env_outdoor_humidity_rating_moderate_label" formatted="false">Умеренно</string>
+  <string name="env_outdoor_humidity_rating_moderate_summary" formatted="false">Сейчас влажность на улице умеренная. Если собираетесь надолго выйти из дома, учтите также температуру и скорость ветра.</string>
+  <string name="env_outdoor_humidity_rating_unknown_detail" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_outdoor_humidity_rating_unknown_label" formatted="false">Неизвестно</string>
+  <string name="env_outdoor_humidity_rating_unknown_summary" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_outdoor_temperature_advice" formatted="false">Показания в °C не округляются. На границе выбирается более тёплая ступень. На ощущения влияют ветер, солнце и влажность. Перед выходом проверьте местные предупреждения о погоде.</string>
+  <string name="env_outdoor_temperature_description" formatted="false">Для текущей температуры воздуха на улице предусмотрено 12 градаций по материалам CMA и JMA. Границы одинаковы для всех регионов и времён года.</string>
+  <string name="env_outdoor_temperature_name" formatted="false">Температура на улице</string>
+  <string name="env_outdoor_temperature_rating_chilly_detail" formatted="false">Сейчас на улице холодно. Если предстоит долго ждать на улице, пригодится куртка, защищающая от ветра.</string>
+  <string name="env_outdoor_temperature_rating_chilly_label" formatted="false">Холодно</string>
+  <string name="env_outdoor_temperature_rating_chilly_summary" formatted="false">Сейчас на улице холодно. Если предстоит долго ждать на улице, пригодится куртка, защищающая от ветра.</string>
+  <string name="env_outdoor_temperature_rating_cold_detail" formatted="false">Сейчас температура ниже нуля. Оденьтесь теплее и следите за наледью на влажных участках и в тени.</string>
+  <string name="env_outdoor_temperature_rating_cold_label" formatted="false">Лёгкий мороз</string>
+  <string name="env_outdoor_temperature_rating_cold_summary" formatted="false">Сейчас температура ниже нуля. Оденьтесь теплее и следите за наледью на влажных участках и в тени.</string>
+  <string name="env_outdoor_temperature_rating_cool_detail" formatted="false">Сейчас прохладно. Возьмите лёгкую куртку, которую можно снять, когда согреетесь на ходу.</string>
+  <string name="env_outdoor_temperature_rating_cool_label" formatted="false">Прохладно</string>
+  <string name="env_outdoor_temperature_rating_cool_summary" formatted="false">Сейчас прохладно. Возьмите лёгкую куртку, которую можно снять, когда согреетесь на ходу.</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_detail" formatted="false">Сейчас на улице экстремальный мороз. Сократите время на улице и заранее продумайте, где можно согреться.</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_label" formatted="false">Экстремальный мороз</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_summary" formatted="false">Сейчас на улице экстремальный мороз. Сократите время на улице и заранее продумайте, где можно согреться.</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_detail" formatted="false">Сейчас сильная жара. Оставайтесь в прохладе, отложите необязательные выходы на улицу и следите за предупреждениями о жаре.</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_label" formatted="false">Сильная жара</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_summary" formatted="false">Сейчас сильная жара. Оставайтесь в прохладе, отложите необязательные выходы на улицу и следите за предупреждениями о жаре.</string>
+  <string name="env_outdoor_temperature_rating_hot_detail" formatted="false">Сейчас жарко. Регулярно пейте воду и чаще отдыхайте в тени.</string>
+  <string name="env_outdoor_temperature_rating_hot_label" formatted="false">Жарко</string>
+  <string name="env_outdoor_temperature_rating_hot_summary" formatted="false">Сейчас жарко. Регулярно пейте воду и чаще отдыхайте в тени.</string>
+  <string name="env_outdoor_temperature_rating_mild_detail" formatted="false">Сейчас умеренно тепло. Выберите одежду, которую легко накинуть, если поднимется ветер.</string>
+  <string name="env_outdoor_temperature_rating_mild_label" formatted="false">Умеренно тепло</string>
+  <string name="env_outdoor_temperature_rating_mild_summary" formatted="false">Сейчас умеренно тепло. Выберите одежду, которую легко накинуть, если поднимется ветер.</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_detail" formatted="false">Сейчас очень тепло. Возьмите воду, наденьте лёгкую одежду и выбирайте маршрут в тени.</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_label" formatted="false">Очень тепло</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_summary" formatted="false">Сейчас очень тепло. Возьмите воду, наденьте лёгкую одежду и выбирайте маршрут в тени.</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_detail" formatted="false">Сейчас сильный мороз. Наденьте непродуваемую одежду, шапку и варежки, закройте уши и лицо.</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_label" formatted="false">Сильный мороз</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_summary" formatted="false">Сейчас сильный мороз. Наденьте непродуваемую одежду, шапку и варежки, закройте уши и лицо.</string>
+  <string name="env_outdoor_temperature_rating_unknown_detail" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_outdoor_temperature_rating_unknown_label" formatted="false">Неизвестно</string>
+  <string name="env_outdoor_temperature_rating_unknown_summary" formatted="false">Достоверных показаний нет.</string>
+  <string name="env_outdoor_temperature_rating_very_cold_detail" formatted="false">Сейчас морозно. Наденьте ещё один тёплый слой и делайте перерывы, чтобы согреться.</string>
+  <string name="env_outdoor_temperature_rating_very_cold_label" formatted="false">Морозно</string>
+  <string name="env_outdoor_temperature_rating_very_cold_summary" formatted="false">Сейчас морозно. Наденьте ещё один тёплый слой и делайте перерывы, чтобы согреться.</string>
+  <string name="env_outdoor_temperature_rating_very_hot_detail" formatted="false">Сейчас очень жарко. Отложите физические нагрузки до прохлады и следите за местными предупреждениями.</string>
+  <string name="env_outdoor_temperature_rating_very_hot_label" formatted="false">Очень жарко</string>
+  <string name="env_outdoor_temperature_rating_very_hot_summary" formatted="false">Сейчас очень жарко. Отложите физические нагрузки до прохлады и следите за местными предупреждениями.</string>
+  <string name="env_outdoor_temperature_rating_warm_detail" formatted="false">Сейчас тепло. Обычно достаточно лёгкой одежды. Если будете долго на солнце, проверьте УФ-индекс.</string>
+  <string name="env_outdoor_temperature_rating_warm_label" formatted="false">Тепло</string>
+  <string name="env_outdoor_temperature_rating_warm_summary" formatted="false">Сейчас тепло. Обычно достаточно лёгкой одежды. Если будете долго на солнце, проверьте УФ-индекс.</string>
   <string name="env_pm10_advice" formatted="false">Уборка, движение или пыльная погода могут повысить уровень PM10. Влажная протирка вместо сухой может уменьшить количество пыли. Проверьте фильтрацию и ограничьте открытые окна, если на улице много пыли.</string>
   <string name="env_pm10_description" formatted="false">PM10 — это вдыхаемые твердые частицы, аэродинамический диаметр которых обычно не превышает 10 микрометров, включая PM2.5. Пыль, дороги и строительство могут повысить показания. Учитывайте условия на открытом воздухе при борьбе с пылью и улучшении фильтрации.</string>
   <string name="env_pm10_name" formatted="false">PM10</string>
@@ -323,6 +380,14 @@
   <string name="env_standard_ashrae_55_scale_name" formatted="false">Семибалльная шкала ASHRAE Standard 55</string>
   <string name="env_standard_ashrae_55_scale_organization" formatted="false">Американское общество инженеров по отоплению, охлаждению и кондиционированию воздуха (ASHRAE)</string>
   <string name="env_standard_ashrae_55_scale_organization_1" formatted="false">Американское общество инженеров по отоплению, охлаждению и кондиционированию воздуха (ASHRAE)</string>
+  <string name="env_standard_cma_cold_description" formatted="false">В газете China Meteorological News описаны восемь градаций холода. Для сравнения зимних температур мы объединили часть соседних градаций, сохранив границы −30, −20, −10 и 0 °C.</string>
+  <string name="env_standard_cma_cold_name" formatted="false">Шкала интенсивности холода</string>
+  <string name="env_standard_cma_cold_organization" formatted="false">Метеорологическое управление Китая (CMA)</string>
+  <string name="env_standard_cma_cold_organization_1" formatted="false">Метеорологическое управление Китая (CMA)</string>
+  <string name="env_standard_cma_heat_description" formatted="false">Предупреждения о жаре зависят от прогноза максимальной температуры и сроков. Здесь 35 и 40 °C служат ориентирами. Достижение этих значений не означает, что объявлено предупреждение.</string>
+  <string name="env_standard_cma_heat_name" formatted="false">Правила выпуска и распространения предупреждений об опасной погоде</string>
+  <string name="env_standard_cma_heat_organization" formatted="false">Метеорологическое управление Китая (CMA)</string>
+  <string name="env_standard_cma_heat_organization_1" formatted="false">Метеорологическое управление Китая (CMA)</string>
   <string name="env_standard_eea_aqi_description" formatted="false">Индекс качества воздуха Европейского агентства по охране окружающей среды описывает краткосрочное загрязнение по шести уровням. Это значение по умолчанию для PM2.5 и PM10, также доступны полосы озона и диоксида серы. Результаты описывают отдельные загрязнители, а не полный официальный европейский совокупный индекс.</string>
   <string name="env_standard_eea_aqi_name" formatted="false">Европейский индекс качества воздуха EEA</string>
   <string name="env_standard_eea_aqi_organization" formatted="false">Европейское агентство по окружающей среде (ЕАОС)</string>
@@ -353,6 +418,14 @@
   <string name="env_standard_iso_7730_2025_name" formatted="false">ISO 7730:2025</string>
   <string name="env_standard_iso_7730_2025_organization" formatted="false">Международная организация по стандартизации (ISO)</string>
   <string name="env_standard_iso_7730_2025_organization_1" formatted="false">Международная организация по стандартизации (ISO)</string>
+  <string name="env_standard_jma_distribution_description" formatted="false">На картах прогноза JMA цвет меняется через каждые 5 °C. Начиная с 10 °C мы используем такой же шаг, чтобы показать переход от прохлады к жаре.</string>
+  <string name="env_standard_jma_distribution_name" formatted="false">Карты прогноза погоды</string>
+  <string name="env_standard_jma_distribution_organization" formatted="false">Метеорологическое управление Японии (JMA)</string>
+  <string name="env_standard_jma_distribution_organization_1" formatted="false">Метеорологическое управление Японии (JMA)</string>
+  <string name="env_standard_jma_temperature_description" formatted="false">JMA классифицирует дни по суточному максимуму температуры с порогами 25, 30, 35 и 40 °C. Сухим считается воздух с влажностью ниже примерно 50 %, влажным — от 80 % ориентировочно. Здесь эти пороги применяются к текущим показаниям, а средняя ступень влажности названа «Умеренно».</string>
+  <string name="env_standard_jma_temperature_name" formatted="false">Термины прогноза погоды для температуры и влажности</string>
+  <string name="env_standard_jma_temperature_organization" formatted="false">Метеорологическое управление Японии (JMA)</string>
+  <string name="env_standard_jma_temperature_organization_1" formatted="false">Метеорологическое управление Японии (JMA)</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">Эталонные уровни воздействия OEHHA штата Калифорния подтверждают оценку риска для здоровья. Его часовая концентрация острого формальдегида составляет 0,055 мг/м³. Проект предлагает этот вариант с шестью диапазонами, определяемыми продуктом. Это медицинский справочник штата Калифорния, а не общенациональный законный предел США.</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">Калифорния OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">Калифорнийское управление по оценке опасностей для здоровья окружающей среды (OEHHA)</string>

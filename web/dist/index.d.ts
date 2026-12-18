@@ -24,6 +24,29 @@ export declare const ConcentrationLevel: {
     readonly critical: "critical";
 };
 export type ConcentrationLevel = typeof ConcentrationLevel[keyof typeof ConcentrationLevel];
+export declare const OutdoorTemperatureRating: {
+    readonly unknown: "unknown";
+    readonly extremelyCold: "extremely-cold";
+    readonly severelyCold: "severely-cold";
+    readonly veryCold: "very-cold";
+    readonly cold: "cold";
+    readonly chilly: "chilly";
+    readonly cool: "cool";
+    readonly mild: "mild";
+    readonly warm: "warm";
+    readonly quiteWarm: "quite-warm";
+    readonly hot: "hot";
+    readonly veryHot: "very-hot";
+    readonly extremelyHot: "extremely-hot";
+};
+export type OutdoorTemperatureRating = typeof OutdoorTemperatureRating[keyof typeof OutdoorTemperatureRating];
+export declare const OutdoorHumidityRating: {
+    readonly unknown: "unknown";
+    readonly dry: "dry";
+    readonly moderate: "moderate";
+    readonly humid: "humid";
+};
+export type OutdoorHumidityRating = typeof OutdoorHumidityRating[keyof typeof OutdoorHumidityRating];
 export declare const UVIndexRating: {
     readonly unknown: "unknown";
     readonly low: "low";
@@ -130,6 +153,7 @@ export declare const EnvironmentParameter: {
     readonly so2: "so2";
     readonly no2: "no2";
     readonly uvIndex: "uv-index";
+    readonly aqi: "aqi";
 };
 export type EnvironmentParameter = typeof EnvironmentParameter[keyof typeof EnvironmentParameter];
 /** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
@@ -240,6 +264,14 @@ export interface SoundLightRatingApi {
     noise(decibels: number, scene: NoiseScene): NoiseRating;
     illuminance(lux: number): IlluminanceRating;
 }
+export interface OutdoorTemperatureApi {
+    /** Current outdoor air temperature in °C. No rounding or averaging. */
+    rate(celsius: number): OutdoorTemperatureRating;
+}
+export interface OutdoorHumidityApi {
+    /** Current outdoor relative humidity (0–100 %RH). No rounding. */
+    rate(rh: number): OutdoorHumidityRating;
+}
 export interface UVIndexRatingApi {
     /** Global Solar UVI, rounded to the nearest integer for WHO categories. */
     rate(uvi: number): UVIndexRating;
@@ -255,11 +287,14 @@ export interface StateColors {
     readonly text: string;
 }
 export interface EnvironmentColorsApi {
+    /** Fixed identity and background. Both AQI scales use EnvironmentParameter.aqi. */
     parameter(parameter: EnvironmentParameter): ParameterColors | null;
     voc(grade: VocRating): StateColors | null;
     air(parameter: AirColorParameter, quality: AirQuality): StateColors | null;
     /** Product palette for the selected external index scheme and native ordinal. */
     index(standard: OutdoorIndexStandard, grade: OutdoorIndexGrade): StateColors | null;
+    outdoorTemperature(grade: OutdoorTemperatureRating): StateColors | null;
+    outdoorHumidity(grade: OutdoorHumidityRating): StateColors | null;
     thermal(sensation: ThermalSensation): StateColors | null;
     humidity(rating: HumidityRating): StateColors | null;
     noise(rating: NoiseRating): StateColors | null;
@@ -270,6 +305,8 @@ export interface EnvironmentRating {
     readonly period: AirPeriodApi;
     readonly thermal: ThermalComfortApi;
     readonly soundLight: SoundLightRatingApi;
+    readonly outdoorTemperature: OutdoorTemperatureApi;
+    readonly outdoorHumidity: OutdoorHumidityApi;
     readonly uvIndex: UVIndexRatingApi;
     readonly outdoorIndex: OutdoorIndexApi;
     readonly colors: EnvironmentColorsApi;

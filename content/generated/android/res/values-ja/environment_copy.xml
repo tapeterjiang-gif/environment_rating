@@ -220,6 +220,63 @@
   <string name="env_o3_rating_very_poor_detail" formatted="false">現在の測定値では、濃度が非常に高い状態です。その場所での滞在を減らし、地域の案内や発生源を確認しましょう。</string>
   <string name="env_o3_rating_very_poor_label" formatted="false">非常に悪い</string>
   <string name="env_o3_rating_very_poor_summary" formatted="false">現在の測定値では、濃度が非常に高い状態です。</string>
+  <string name="env_outdoor_humidity_advice" formatted="false">同じ湿度でも、涼しい朝と暑い午後では感じ方が変わります。蒸し暑さの目安には気温と露点温度も確認しましょう。</string>
+  <string name="env_outdoor_humidity_description" formatted="false">屋外の相対湿度は、現在の気温で空気がどれほど水蒸気の飽和に近いかを示します。気象庁の目安を参考に50％と80％で区切り、その間を「中程度」としています。</string>
+  <string name="env_outdoor_humidity_name" formatted="false">屋外の相対湿度</string>
+  <string name="env_outdoor_humidity_rating_dry_detail" formatted="false">今は屋外の空気が乾燥しています。空気中の水蒸気量が同じでも、気温が上がると相対湿度はさらに下がることがあります。</string>
+  <string name="env_outdoor_humidity_rating_dry_label" formatted="false">乾燥</string>
+  <string name="env_outdoor_humidity_rating_dry_summary" formatted="false">今は屋外の空気が乾燥しています。空気中の水蒸気量が同じでも、気温が上がると相対湿度はさらに下がることがあります。</string>
+  <string name="env_outdoor_humidity_rating_humid_detail" formatted="false">今は屋外の湿度が高めです。暑い日は汗が蒸発しにくいので、日陰で休憩を取りましょう。涼しい日は湿度が高くても蒸し暑いとは限りません。</string>
+  <string name="env_outdoor_humidity_rating_humid_label" formatted="false">湿潤</string>
+  <string name="env_outdoor_humidity_rating_humid_summary" formatted="false">今は屋外の湿度が高めです。暑い日は汗が蒸発しにくいので、日陰で休憩を取りましょう。涼しい日は湿度が高くても蒸し暑いとは限りません。</string>
+  <string name="env_outdoor_humidity_rating_moderate_detail" formatted="false">現在の屋外の湿度は中程度です。長く外にいる場合は、体感の目安として気温や風の強さも確認しましょう。</string>
+  <string name="env_outdoor_humidity_rating_moderate_label" formatted="false">中程度</string>
+  <string name="env_outdoor_humidity_rating_moderate_summary" formatted="false">現在の屋外の湿度は中程度です。長く外にいる場合は、体感の目安として気温や風の強さも確認しましょう。</string>
+  <string name="env_outdoor_humidity_rating_unknown_detail" formatted="false">現在、信頼できる測定値がありません。</string>
+  <string name="env_outdoor_humidity_rating_unknown_label" formatted="false">不明</string>
+  <string name="env_outdoor_humidity_rating_unknown_summary" formatted="false">現在、信頼できる測定値がありません。</string>
+  <string name="env_outdoor_temperature_advice" formatted="false">摂氏の値を丸めずに使い、境界値は暖かい側に含めます。体感は風や日差し、湿度で変わります。外出前に地元の気象情報も確認しましょう。</string>
+  <string name="env_outdoor_temperature_description" formatted="false">屋外の現在の気温を、中国気象局と日本の気象庁の資料を参考に12段階で表します。地域や季節にかかわらず、区切りは共通です。</string>
+  <string name="env_outdoor_temperature_name" formatted="false">屋外気温</string>
+  <string name="env_outdoor_temperature_rating_chilly_detail" formatted="false">今は肌寒いので、外で待つ時間が長ければ風を防ぐ上着が役立ちます。</string>
+  <string name="env_outdoor_temperature_rating_chilly_label" formatted="false">肌寒い</string>
+  <string name="env_outdoor_temperature_rating_chilly_summary" formatted="false">今は肌寒いので、外で待つ時間が長ければ風を防ぐ上着が役立ちます。</string>
+  <string name="env_outdoor_temperature_rating_cold_detail" formatted="false">現在は氷点下です。暖かくして、ぬれた道や日陰では凍結に注意しましょう。</string>
+  <string name="env_outdoor_temperature_rating_cold_label" formatted="false">寒い</string>
+  <string name="env_outdoor_temperature_rating_cold_summary" formatted="false">現在は氷点下です。暖かくして、ぬれた道や日陰では凍結に注意しましょう。</string>
+  <string name="env_outdoor_temperature_rating_cool_detail" formatted="false">今は涼しいので、歩いて体が温まったら脱げる薄手の上着が便利です。</string>
+  <string name="env_outdoor_temperature_rating_cool_label" formatted="false">涼しい</string>
+  <string name="env_outdoor_temperature_rating_cool_summary" formatted="false">今は涼しいので、歩いて体が温まったら脱げる薄手の上着が便利です。</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_detail" formatted="false">現在は極寒です。外にいる時間を短くし、途中で暖を取れる場所を確認しましょう。</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_label" formatted="false">極寒</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_summary" formatted="false">現在は極寒です。外にいる時間を短くし、途中で暖を取れる場所を確認しましょう。</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_detail" formatted="false">今は猛烈な暑さです。涼しい場所で過ごし、不要な外出を控えて、地域の警戒情報を確認しましょう。</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_label" formatted="false">猛烈な暑さ</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_summary" formatted="false">今は猛烈な暑さです。涼しい場所で過ごし、不要な外出を控えて、地域の警戒情報を確認しましょう。</string>
+  <string name="env_outdoor_temperature_rating_hot_detail" formatted="false">今は暑いので、こまめに水分を取り、日陰で休憩しましょう。</string>
+  <string name="env_outdoor_temperature_rating_hot_label" formatted="false">暑い</string>
+  <string name="env_outdoor_temperature_rating_hot_summary" formatted="false">今は暑いので、こまめに水分を取り、日陰で休憩しましょう。</string>
+  <string name="env_outdoor_temperature_rating_mild_detail" formatted="false">現在は穏やかな気温です。風が出たときに調節できる服装がおすすめです。</string>
+  <string name="env_outdoor_temperature_rating_mild_label" formatted="false">穏やか</string>
+  <string name="env_outdoor_temperature_rating_mild_summary" formatted="false">現在は穏やかな気温です。風が出たときに調節できる服装がおすすめです。</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_detail" formatted="false">今はやや暑いので、通気性のよい服を選び、水を持って日陰を歩きましょう。</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_label" formatted="false">やや暑い</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_summary" formatted="false">今はやや暑いので、通気性のよい服を選び、水を持って日陰を歩きましょう。</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_detail" formatted="false">現在は厳しい寒さです。風を通しにくい服に帽子と手袋を合わせ、耳や顔も覆いましょう。</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_label" formatted="false">厳寒</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_summary" formatted="false">現在は厳しい寒さです。風を通しにくい服に帽子と手袋を合わせ、耳や顔も覆いましょう。</string>
+  <string name="env_outdoor_temperature_rating_unknown_detail" formatted="false">現在、信頼できる測定値がありません。</string>
+  <string name="env_outdoor_temperature_rating_unknown_label" formatted="false">不明</string>
+  <string name="env_outdoor_temperature_rating_unknown_summary" formatted="false">現在、信頼できる測定値がありません。</string>
+  <string name="env_outdoor_temperature_rating_very_cold_detail" formatted="false">今はとても寒いので、保温性のある服を重ね、長時間の外出では途中で暖を取りましょう。</string>
+  <string name="env_outdoor_temperature_rating_very_cold_label" formatted="false">とても寒い</string>
+  <string name="env_outdoor_temperature_rating_very_cold_summary" formatted="false">今はとても寒いので、保温性のある服を重ね、長時間の外出では途中で暖を取りましょう。</string>
+  <string name="env_outdoor_temperature_rating_very_hot_detail" formatted="false">今はとても暑いので、激しい運動は涼しい時間帯に移し、地域の気象情報も確認しましょう。</string>
+  <string name="env_outdoor_temperature_rating_very_hot_label" formatted="false">とても暑い</string>
+  <string name="env_outdoor_temperature_rating_very_hot_summary" formatted="false">今はとても暑いので、激しい運動は涼しい時間帯に移し、地域の気象情報も確認しましょう。</string>
+  <string name="env_outdoor_temperature_rating_warm_detail" formatted="false">今は暖かく、軽い服装で過ごしやすい気温です。日なたに長くいるなら紫外線指数も確認しましょう。</string>
+  <string name="env_outdoor_temperature_rating_warm_label" formatted="false">暖かい</string>
+  <string name="env_outdoor_temperature_rating_warm_summary" formatted="false">今は暖かく、軽い服装で過ごしやすい気温です。日なたに長くいるなら紫外線指数も確認しましょう。</string>
   <string name="env_pm10_advice" formatted="false">掃除、人の動き、砂ぼこりでPM10が上がることがあります。乾いたほうきより湿った布で拭くと、ほこりを抑えられます。ろ過設備を確認し、屋外の粉じんが多いときは窓の開放を控えましょう。</string>
   <string name="env_pm10_description" formatted="false">PM10は空気力学径が通常10マイクロメートル以下の吸入性粒子で、PM2.5も含みます。ほこり、道路、工事などで増加することがあり、屋外の状況に応じて粉じんの抑制やろ過を検討します。</string>
   <string name="env_pm10_name" formatted="false">PM10</string>
@@ -323,6 +380,14 @@
   <string name="env_standard_ashrae_55_scale_name" formatted="false">ASHRAE Standard 55 7段階尺度</string>
   <string name="env_standard_ashrae_55_scale_organization" formatted="false">米国暖房冷凍空調学会（ASHRAE）</string>
   <string name="env_standard_ashrae_55_scale_organization_1" formatted="false">米国暖房冷凍空調学会（ASHRAE）</string>
+  <string name="env_standard_cma_cold_description" formatted="false">『中国気象報』は寒さを8段階で紹介しています。ここでは冬の気温を比べやすくするため、−30、−20、−10、0°Cなどの境界を残し、一部の段階をまとめています。</string>
+  <string name="env_standard_cma_cold_name" formatted="false">寒さの段階表</string>
+  <string name="env_standard_cma_cold_organization" formatted="false">中国気象局（CMA）</string>
+  <string name="env_standard_cma_cold_organization_1" formatted="false">中国気象局（CMA）</string>
+  <string name="env_standard_cma_heat_description" formatted="false">高温の警報には予想最高気温や継続時間などの条件があります。ここでは35°Cと40°Cを区切りに使い、現在の気温だけで警報の有無は判断しません。</string>
+  <string name="env_standard_cma_heat_name" formatted="false">気象災害警報の発表・伝達に関する規則</string>
+  <string name="env_standard_cma_heat_organization" formatted="false">中国気象局（CMA）</string>
+  <string name="env_standard_cma_heat_organization_1" formatted="false">中国気象局（CMA）</string>
   <string name="env_standard_eea_aqi_description" formatted="false">欧州環境庁の大気質指数は、汚染物質濃度を6段階で示し、短期的な大気の状況を伝えます。本製品ではPM2.5とPM10の既定基準とし、オゾンと二酸化硫黄の区分も提供します。個別物質の結果であり、欧州公式の総合指数ではありません。</string>
   <string name="env_standard_eea_aqi_name" formatted="false">EEA European Air Quality Index</string>
   <string name="env_standard_eea_aqi_organization" formatted="false">欧州環境機関（EEA）</string>
@@ -353,6 +418,14 @@
   <string name="env_standard_iso_7730_2025_name" formatted="false">ISO 7730:2025</string>
   <string name="env_standard_iso_7730_2025_organization" formatted="false">国際標準化機構（ISO）</string>
   <string name="env_standard_iso_7730_2025_organization_1" formatted="false">国際標準化機構（ISO）</string>
+  <string name="env_standard_jma_distribution_description" formatted="false">気象庁の予報図は5°Cごとに色分けされています。ここでは10°Cから同じ間隔で区切り、涼しさから暑さへの変化を示します。</string>
+  <string name="env_standard_jma_distribution_name" formatted="false">天気分布予報</string>
+  <string name="env_standard_jma_distribution_organization" formatted="false">気象庁（JMA）</string>
+  <string name="env_standard_jma_distribution_organization_1" formatted="false">気象庁（JMA）</string>
+  <string name="env_standard_jma_temperature_description" formatted="false">気象庁は日最高気温が25、30、35、40°Cに達した日を区別し、乾燥した空気の目安を湿度約50％未満、湿った空気を約80％以上としています。ここでは現在の測定値に適用し、その間の湿度を「中程度」と呼びます。</string>
+  <string name="env_standard_jma_temperature_name" formatted="false">予報用語「気温、湿度」</string>
+  <string name="env_standard_jma_temperature_organization" formatted="false">気象庁（JMA）</string>
+  <string name="env_standard_jma_temperature_organization_1" formatted="false">気象庁（JMA）</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">カリフォルニア州OEHHAの参考曝露レベルは健康リスク評価に用いられ、ホルムアルデヒドの1時間急性参考値は0.055 mg/m³です。本製品は選択肢として提供します。米国全体の法的限度値ではなく、6段階も製品の対応付けです。</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">カリフォルニア OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">カリフォルニア州環境健康有害性評価局（OEHHA）</string>

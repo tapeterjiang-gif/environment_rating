@@ -220,6 +220,63 @@
   <string name="env_o3_rating_very_poor_detail" formatted="false">At this reading, the concentration is very high. Limit time in the affected area and check local guidance or investigate sources.</string>
   <string name="env_o3_rating_very_poor_label" formatted="false">Very poor</string>
   <string name="env_o3_rating_very_poor_summary" formatted="false">At this reading, the concentration is very high.</string>
+  <string name="env_outdoor_humidity_advice" formatted="false">The same humidity reading can feel different on a cool morning and a hot afternoon. Check the temperature and dew point to judge how muggy it may feel.</string>
+  <string name="env_outdoor_humidity_description" formatted="false">Outdoor relative humidity shows how close the air is to saturation at the current temperature. We use the Japan Meteorological Agency’s reference values of 50% and 80% as boundaries and call the middle band “Moderate”.</string>
+  <string name="env_outdoor_humidity_name" formatted="false">Outdoor relative humidity</string>
+  <string name="env_outdoor_humidity_rating_dry_detail" formatted="false">The air outside is dry right now. As the day warms up, relative humidity may fall further even if the amount of water vapor stays the same.</string>
+  <string name="env_outdoor_humidity_rating_dry_label" formatted="false">Dry</string>
+  <string name="env_outdoor_humidity_rating_dry_summary" formatted="false">The air outside is dry right now. As the day warms up, relative humidity may fall further even if the amount of water vapor stays the same.</string>
+  <string name="env_outdoor_humidity_rating_humid_detail" formatted="false">Humidity is high right now. In hot weather, sweat evaporates more slowly, so take breaks in the shade. In cool weather, high humidity may not feel muggy.</string>
+  <string name="env_outdoor_humidity_rating_humid_label" formatted="false">Humid</string>
+  <string name="env_outdoor_humidity_rating_humid_summary" formatted="false">Humidity is high right now. In hot weather, sweat evaporates more slowly, so take breaks in the shade. In cool weather, high humidity may not feel muggy.</string>
+  <string name="env_outdoor_humidity_rating_moderate_detail" formatted="false">Outdoor humidity is moderate right now. If you’ll be outside for a while, check the temperature and wind speed to get a better idea of how it will feel.</string>
+  <string name="env_outdoor_humidity_rating_moderate_label" formatted="false">Moderate</string>
+  <string name="env_outdoor_humidity_rating_moderate_summary" formatted="false">Outdoor humidity is moderate right now. If you’ll be outside for a while, check the temperature and wind speed to get a better idea of how it will feel.</string>
+  <string name="env_outdoor_humidity_rating_unknown_detail" formatted="false">No reliable reading is available.</string>
+  <string name="env_outdoor_humidity_rating_unknown_label" formatted="false">Unknown</string>
+  <string name="env_outdoor_humidity_rating_unknown_summary" formatted="false">No reliable reading is available.</string>
+  <string name="env_outdoor_temperature_advice" formatted="false">Use the reading in °C without rounding. Each boundary starts the warmer band. Wind, sunshine and humidity affect how it feels. Check local weather alerts before heading out.</string>
+  <string name="env_outdoor_temperature_description" formatted="false">The 12 bands describe the current outdoor air temperature. They draw on CMA and JMA references and use the same thresholds everywhere, year-round.</string>
+  <string name="env_outdoor_temperature_name" formatted="false">Outdoor temperature</string>
+  <string name="env_outdoor_temperature_rating_chilly_detail" formatted="false">It’s chilly outside. A windproof jacket can help if you’ll be waiting outdoors.</string>
+  <string name="env_outdoor_temperature_rating_chilly_label" formatted="false">Chilly</string>
+  <string name="env_outdoor_temperature_rating_chilly_summary" formatted="false">It’s chilly outside. A windproof jacket can help if you’ll be waiting outdoors.</string>
+  <string name="env_outdoor_temperature_rating_cold_detail" formatted="false">It’s below freezing now. Wrap up and watch for ice on damp or shaded paths.</string>
+  <string name="env_outdoor_temperature_rating_cold_label" formatted="false">Cold</string>
+  <string name="env_outdoor_temperature_rating_cold_summary" formatted="false">It’s below freezing now. Wrap up and watch for ice on damp or shaded paths.</string>
+  <string name="env_outdoor_temperature_rating_cool_detail" formatted="false">It’s cool out. A light jacket is easy to take off once you start moving.</string>
+  <string name="env_outdoor_temperature_rating_cool_label" formatted="false">Cool</string>
+  <string name="env_outdoor_temperature_rating_cool_summary" formatted="false">It’s cool out. A light jacket is easy to take off once you start moving.</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_detail" formatted="false">It’s extremely cold outside. Keep trips short and plan where you can warm up along the way.</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_label" formatted="false">Extremely cold</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_summary" formatted="false">It’s extremely cold outside. Keep trips short and plan where you can warm up along the way.</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_detail" formatted="false">It’s extremely hot outside. Stay somewhere cool, postpone nonessential trips and follow local heat alerts.</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_label" formatted="false">Extremely hot</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_summary" formatted="false">It’s extremely hot outside. Stay somewhere cool, postpone nonessential trips and follow local heat alerts.</string>
+  <string name="env_outdoor_temperature_rating_hot_detail" formatted="false">It’s hot outside. Drink water regularly and take frequent breaks in the shade.</string>
+  <string name="env_outdoor_temperature_rating_hot_label" formatted="false">Hot</string>
+  <string name="env_outdoor_temperature_rating_hot_summary" formatted="false">It’s hot outside. Drink water regularly and take frequent breaks in the shade.</string>
+  <string name="env_outdoor_temperature_rating_mild_detail" formatted="false">It’s mild right now. Wear layers you can adjust if the wind picks up.</string>
+  <string name="env_outdoor_temperature_rating_mild_label" formatted="false">Mild</string>
+  <string name="env_outdoor_temperature_rating_mild_summary" formatted="false">It’s mild right now. Wear layers you can adjust if the wind picks up.</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_detail" formatted="false">It’s quite warm now. Wear breathable clothes, bring water and choose a shady route.</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_label" formatted="false">Quite warm</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_summary" formatted="false">It’s quite warm now. Wear breathable clothes, bring water and choose a shady route.</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_detail" formatted="false">It’s bitterly cold now. Wear a windproof layer, a hat and gloves, and cover your ears and face.</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_label" formatted="false">Severely cold</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_summary" formatted="false">It’s bitterly cold now. Wear a windproof layer, a hat and gloves, and cover your ears and face.</string>
+  <string name="env_outdoor_temperature_rating_unknown_detail" formatted="false">No reliable reading is available.</string>
+  <string name="env_outdoor_temperature_rating_unknown_label" formatted="false">Unknown</string>
+  <string name="env_outdoor_temperature_rating_unknown_summary" formatted="false">No reliable reading is available.</string>
+  <string name="env_outdoor_temperature_rating_very_cold_detail" formatted="false">It’s very cold outside. Add an insulating layer and plan warming breaks on longer trips.</string>
+  <string name="env_outdoor_temperature_rating_very_cold_label" formatted="false">Very cold</string>
+  <string name="env_outdoor_temperature_rating_very_cold_summary" formatted="false">It’s very cold outside. Add an insulating layer and plan warming breaks on longer trips.</string>
+  <string name="env_outdoor_temperature_rating_very_hot_detail" formatted="false">It’s very hot now. Move strenuous activities to a cooler time and check local alerts.</string>
+  <string name="env_outdoor_temperature_rating_very_hot_label" formatted="false">Very hot</string>
+  <string name="env_outdoor_temperature_rating_very_hot_summary" formatted="false">It’s very hot now. Move strenuous activities to a cooler time and check local alerts.</string>
+  <string name="env_outdoor_temperature_rating_warm_detail" formatted="false">It’s warm outside. Light clothing may be enough. Check the UV index if you’ll be in direct sun.</string>
+  <string name="env_outdoor_temperature_rating_warm_label" formatted="false">Warm</string>
+  <string name="env_outdoor_temperature_rating_warm_summary" formatted="false">It’s warm outside. Light clothing may be enough. Check the UV index if you’ll be in direct sun.</string>
   <string name="env_pm10_advice" formatted="false">Cleaning, movement, or dusty weather can raise PM10. Damp wiping instead of dry sweeping can reduce dust. Check filtration, and limit open windows when outdoor dust is heavy.</string>
   <string name="env_pm10_description" formatted="false">PM10 is inhalable particulate matter generally no more than 10 micrometers in aerodynamic diameter, including PM2.5. Dust, roads, and construction can raise readings. Consider outdoor conditions when controlling dust and improving filtration.</string>
   <string name="env_pm10_name" formatted="false">PM10</string>
@@ -323,6 +380,14 @@
   <string name="env_standard_ashrae_55_scale_name" formatted="false">ASHRAE Standard 55 seven-point scale</string>
   <string name="env_standard_ashrae_55_scale_organization" formatted="false">American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)</string>
   <string name="env_standard_ashrae_55_scale_organization_1" formatted="false">American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)</string>
+  <string name="env_standard_cma_cold_description" formatted="false">China Meteorological News describes eight degrees of cold. This guide combines adjacent bands while retaining boundaries at −30, −20, −10 and 0°C to distinguish winter temperatures.</string>
+  <string name="env_standard_cma_cold_name" formatted="false">Cold severity scale</string>
+  <string name="env_standard_cma_cold_organization" formatted="false">China Meteorological Administration (CMA)</string>
+  <string name="env_standard_cma_cold_organization_1" formatted="false">China Meteorological Administration (CMA)</string>
+  <string name="env_standard_cma_heat_description" formatted="false">Heat warnings depend on forecast highs and timing. The guide uses 35°C and 40°C as reference points. Reaching either temperature does not mean a warning is in effect.</string>
+  <string name="env_standard_cma_heat_name" formatted="false">Rules for issuing and communicating weather hazard warnings</string>
+  <string name="env_standard_cma_heat_organization" formatted="false">China Meteorological Administration (CMA)</string>
+  <string name="env_standard_cma_heat_organization_1" formatted="false">China Meteorological Administration (CMA)</string>
   <string name="env_standard_eea_aqi_description" formatted="false">The European Environment Agency’s Air Quality Index describes short-term pollution in six levels. It is the default for PM2.5 and PM10, with ozone and sulfur dioxide bands also available. Results describe individual pollutants, rather than a complete official European aggregate index.</string>
   <string name="env_standard_eea_aqi_name" formatted="false">EEA European Air Quality Index</string>
   <string name="env_standard_eea_aqi_organization" formatted="false">European Environment Agency (EEA)</string>
@@ -353,6 +418,14 @@
   <string name="env_standard_iso_7730_2025_name" formatted="false">ISO 7730:2025</string>
   <string name="env_standard_iso_7730_2025_organization" formatted="false">International Organization for Standardization (ISO)</string>
   <string name="env_standard_iso_7730_2025_organization_1" formatted="false">International Organization for Standardization (ISO)</string>
+  <string name="env_standard_jma_distribution_description" formatted="false">JMA forecast maps change color every 5°C. Starting at 10°C, the guide uses the same spacing to show changes from cool to hot weather.</string>
+  <string name="env_standard_jma_distribution_name" formatted="false">Weather distribution forecasts</string>
+  <string name="env_standard_jma_distribution_organization" formatted="false">Japan Meteorological Agency (JMA)</string>
+  <string name="env_standard_jma_distribution_organization_1" formatted="false">Japan Meteorological Agency (JMA)</string>
+  <string name="env_standard_jma_temperature_description" formatted="false">JMA uses daily highs of 25, 30, 35 and 40°C to classify hot days. It describes air below about 50% relative humidity as dry and air at about 80% or above as humid. This guide applies those values to current readings and labels the middle humidity band “Moderate”.</string>
+  <string name="env_standard_jma_temperature_name" formatted="false">Forecast terms for temperature and humidity</string>
+  <string name="env_standard_jma_temperature_organization" formatted="false">Japan Meteorological Agency (JMA)</string>
+  <string name="env_standard_jma_temperature_organization_1" formatted="false">Japan Meteorological Agency (JMA)</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">California OEHHA’s reference exposure levels support health risk assessment. Its one-hour acute formaldehyde reference is 0.055 mg/m³. The project offers this option with six product-defined bands. It is a California health reference, not a nationwide US legal limit.</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">California OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">California Office of Environmental Health Hazard Assessment (OEHHA)</string>
@@ -382,7 +455,7 @@
   <string name="env_standard_who_uv_index_organization" formatted="false">World Health Organization (WHO)</string>
   <string name="env_standard_who_uv_index_organization_1" formatted="false">World Health Organization (WHO)</string>
   <string name="env_temperature_advice" formatted="false">If you feel cold or warm, try a small change to clothing, air conditioning, or a fan, then give it time. Comfort varies, so there is no need to keep adjusting just to reach Neutral.</string>
-  <string name="env_temperature_description" formatted="false">Temperature describes how warm or cold the air is. Humidity, air movement, clothing, and activity also affect how it feels. The project combines these conditions in PMV to describe seven thermal sensations; it does not rate air temperature alone.</string>
+  <string name="env_temperature_description" formatted="false">Temperature describes how warm or cold the air is. Humidity, air movement, clothing, and activity also affect how it feels. The indoor rating combines these conditions in PMV to describe seven thermal sensations; it does not rate air temperature alone.</string>
   <string name="env_temperature_name" formatted="false">Temperature</string>
   <string name="env_uv_index_advice" formatted="false">Check the UV Index before heading out and prepare a hat, covering clothing, or sunscreen. At higher levels, use shade and limit midday exposure. Cool or cloudy weather does not always mean low UV.</string>
   <string name="env_uv_index_description" formatted="false">The UV Index describes the potential strength of solar UV damage to skin and eyes, not visible illuminance. Higher values call for greater attention to sun protection and shade. Distinguish a current reading from the daily maximum.</string>

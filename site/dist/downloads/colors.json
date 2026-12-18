@@ -4,7 +4,15 @@
       "primary": "#F97316",
       "background": "#FFEDD5"
     },
+    "outdoor_temperature": {
+      "primary": "#F97316",
+      "background": "#FFEDD5"
+    },
     "humidity": {
+      "primary": "#0891B2",
+      "background": "#CFFAFE"
+    },
+    "outdoor_humidity": {
       "primary": "#0891B2",
       "background": "#CFFAFE"
     },
@@ -55,6 +63,14 @@
     "uv_index": {
       "primary": "#6853BE",
       "background": "#EEEAFB"
+    },
+    "aqi_hj": {
+      "primary": "#0F766E",
+      "background": "#D5F5EF"
+    },
+    "aqi_epa": {
+      "primary": "#0F766E",
+      "background": "#D5F5EF"
     }
   },
   "ratings": {
@@ -398,6 +414,112 @@
         "background": "#F3E8FF",
         "graphic": "#6B49C8",
         "text": "#581C87"
+      }
+    },
+    "outdoor_temperature": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "extremely_cold": {
+        "status": "#4338CA",
+        "background": "#E0E7FF",
+        "graphic": "#818CF8",
+        "text": "#312E81"
+      },
+      "severely_cold": {
+        "status": "#1D4ED8",
+        "background": "#DBEAFE",
+        "graphic": "#60A5FA",
+        "text": "#1E3A8A"
+      },
+      "very_cold": {
+        "status": "#0369A1",
+        "background": "#D8EEFF",
+        "graphic": "#45A5EE",
+        "text": "#0C4A6E"
+      },
+      "cold": {
+        "status": "#0284C7",
+        "background": "#E0F2FE",
+        "graphic": "#38BDF8",
+        "text": "#075985"
+      },
+      "chilly": {
+        "status": "#0891B2",
+        "background": "#CFFAFE",
+        "graphic": "#22D3EE",
+        "text": "#155E75"
+      },
+      "cool": {
+        "status": "#0D9488",
+        "background": "#CCFBF1",
+        "graphic": "#2DD4BF",
+        "text": "#115E59"
+      },
+      "mild": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "warm": {
+        "status": "#CA8A04",
+        "background": "#FEF9C3",
+        "graphic": "#FACC15",
+        "text": "#713F12"
+      },
+      "quite_warm": {
+        "status": "#D97706",
+        "background": "#FEF3C7",
+        "graphic": "#FBB746",
+        "text": "#78350F"
+      },
+      "hot": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "very_hot": {
+        "status": "#DC2626",
+        "background": "#FEE2E2",
+        "graphic": "#F87171",
+        "text": "#7F1D1D"
+      },
+      "extremely_hot": {
+        "status": "#BE123C",
+        "background": "#FFE4E6",
+        "graphic": "#FB7185",
+        "text": "#881337"
+      }
+    },
+    "outdoor_humidity": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "dry": {
+        "status": "#EA580C",
+        "background": "#FFEDD5",
+        "graphic": "#FB923C",
+        "text": "#7C2D12"
+      },
+      "moderate": {
+        "status": "#16A34A",
+        "background": "#DCFCE7",
+        "graphic": "#4ADE80",
+        "text": "#14532D"
+      },
+      "humid": {
+        "status": "#1D4ED8",
+        "background": "#DBEAFE",
+        "graphic": "#60A5FA",
+        "text": "#1E3A8A"
       }
     },
     "pm10": {

@@ -12,6 +12,8 @@ import {
   IlluminanceRating,
   NoiseRating,
   NoiseScene,
+  OutdoorHumidityRating,
+  OutdoorTemperatureRating,
   OutdoorIndexStandard,
   PMStandard,
   UVIndexRating,
@@ -309,10 +311,6 @@ test("colors expose parameter and rating palettes from C", () => {
     primary: "#F97316",
     background: "#FFEDD5"
   });
-  assert.deepEqual(rating.colors.parameter(EnvironmentParameter.o3), { primary: "#3A6EAA", background: "#E8F1FB" });
-  assert.deepEqual(rating.colors.parameter(EnvironmentParameter.co), { primary: "#56616D", background: "#EDF0F3" });
-  assert.deepEqual(rating.colors.parameter(EnvironmentParameter.so2), { primary: "#9A6B0A", background: "#FAF1D8" });
-  assert.deepEqual(rating.colors.parameter(EnvironmentParameter.uvIndex), { primary: "#6853BE", background: "#EEEAFB" });
   assert.deepEqual(
     rating.colors.air(EnvironmentParameter.pm25, AirQuality.fair),
     {
@@ -420,8 +418,7 @@ test("NO2 uses native hourly/daily units and invalid-input rules",()=>{
   assert.equal(rating.air.no2Epa(54),AirQuality.fair);
 });
 
-test("NO2 identity, icons and all rating color roles are available", async()=>{
-  assert.deepEqual(rating.colors.parameter(EnvironmentParameter.no2),{primary:'#B4533C',background:'#F8EAE5'});
+test("NO2 icons and all rating color roles are available", async()=>{
   const icon=materialIcon(EnvironmentParameter.no2);
   assert.equal(icon.name,'directions_car');
   assert.match(await readFile(new URL(icon.svgUrl),'utf8'),/^<svg/);
@@ -456,17 +453,38 @@ test("air Moderate uses a transition palette while native AQI retains yellow",()
   }
 });
 
+test("outdoor parameters have fixed icon colors independent of grade", () => {
+  for (const name of ["o3", "co", "so2", "no2", "uvIndex"]) {
+    const parameter = EnvironmentParameter[name];
+    assert.ok(materialIcon(parameter));
+    assert.ok(rating.colors.parameter(parameter));
+  }
+  assert.equal(materialIcon(EnvironmentParameter.aqi), null);
+  assert.deepEqual(rating.colors.parameter(EnvironmentParameter.aqi), {
+    primary: "#0F766E", background: "#D5F5EF"
+  });
+});
+
 test("WebAssembly colors agree with every published identity and supported grade", async () => {
   const {identity, ratings} = JSON.parse(await readFile(
     new URL("../../site/dist/downloads/colors.json", import.meta.url), "utf8"
   ));
   const {colors} = rating;
-  const parameter = id => ({hcho: EnvironmentParameter.formaldehyde, uv_index: EnvironmentParameter.uvIndex})[id] ?? id;
+  const parameter = id => ({
+    hcho: EnvironmentParameter.formaldehyde,
+    uv_index: EnvironmentParameter.uvIndex,
+    outdoor_temperature: EnvironmentParameter.temperature,
+    outdoor_humidity: EnvironmentParameter.humidity,
+    aqi_hj: EnvironmentParameter.aqi,
+    aqi_epa: EnvironmentParameter.aqi
+  })[id] ?? id;
   for (const [id, expected] of Object.entries(identity)) {
     assert.deepEqual(colors.parameter(parameter(id)), expected, id);
   }
 
   const lookup = {
+    outdoor_humidity: colors.outdoorHumidity,
+    outdoor_temperature: colors.outdoorTemperature,
     pmv: colors.thermal,
     humidity: colors.humidity,
     noise: colors.noise,
@@ -524,4 +542,30 @@ test("rolling HCHO follows the selected window and recovers when gaps leave it",
     assert.equal(formaldehyde([sample, ...a]).value, 0.1);
   }
   assert.equal(formaldehyde(Array(30).fill(0)).quality, AirQuality.good);
+});
+
+test("outdoor air temperature uses exact Celsius boundaries independently of PMV", () => {
+  const {rate} = rating.outdoorTemperature;
+  const edges = [-30, -20, -10, 0, 10, 15, 20, 25, 30, 35, 40];
+  const [unknown, ...levels] = Object.values(OutdoorTemperatureRating);
+  assert.equal(levels.length, 12);
+  edges.forEach((edge, i) => {
+    assert.equal(rate(edge - 0.01), levels[i]);
+    assert.equal(rate(edge), levels[i + 1]);
+  });
+  for (const x of [NaN, Infinity, -Infinity, null, undefined, "0"]) assert.equal(rate(x), unknown);
+  assert.equal(rating.colors.outdoorTemperature("invalid"), null);
+});
+
+test("outdoor humidity uses the current percentage independently of indoor comfort", () => {
+  const {rate} = rating.outdoorHumidity;
+  const {unknown, dry, moderate, humid} = OutdoorHumidityRating;
+  for (const rh of [0, 45, 49.99]) assert.equal(rate(rh), dry);
+  for (const rh of [50, 70, 79.99]) assert.equal(rate(rh), moderate);
+  for (const rh of [80, 99.9, 100]) assert.equal(rate(rh), humid);
+  for (const rh of [-0.01, 100.01, NaN, Infinity, -Infinity, null, undefined, "50"]) {
+    assert.equal(rate(rh), unknown);
+  }
+  assert.equal(rating.thermal.rateHumidity(45), HumidityRating.suitable);
+  assert.equal(rating.colors.outdoorHumidity("invalid"), null);
 });

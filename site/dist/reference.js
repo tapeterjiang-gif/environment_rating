@@ -69,6 +69,8 @@
     co:['ppm','EPA · 8 h',[2,7,11,14,20,35]],
     so2:['μg/m³','EEA · 1 h',[10,30,80,160,210,300]],
     no2:['μg/m³','EEA · 1 h',[5,18,40,80,125,170]],
+    outdoor_temperature:['°C','CMA · JMA',[-35,-25,-15,-5,5,12,17,22,27,32,37,42]],
+    outdoor_humidity:['%RH','JMA',[35,65,90]],
     uv_index:['UVI','WHO',[1,4,7,9,12]],
     aqi_hj:['','HJ 633—2026',[25,75,125,175,250,350]],
     aqi_epa:['','US EPA',[25,75,125,175,250,350]]
@@ -94,13 +96,13 @@
   const metric=$('#demo-metric'), grade=$('#demo-grade');
   const categories=[
     ['pmv','humidity'], ['co2','pm25','pm10','hcho','voc_index'], ['noise','illuminance'],
-    ['o3','co','so2','no2','uv_index','aqi_hj','aqi_epa']
+    ['outdoor_temperature','outdoor_humidity','o3','co','so2','no2','uv_index','aqi_hj','aqi_epa']
   ];
   const panel=$('#metric-panel'), picker=$('.metric-picker');
-  const sharedIcons = {pmv:'temperature', aqi_hj:'aqi', aqi_epa:'aqi'};
-  function symbolFor(id, fallback='currentColor'){
+  const sharedIcons = {pmv:'temperature', outdoor_temperature:'temperature', outdoor_humidity:'humidity', aqi_hj:'aqi', aqi_epa:'aqi'};
+  function symbolFor(id){
     const icon=sharedIcons[id] ?? id;
-    return iconFor[icon]?`<span class="demo-icon" style="color:${identity[icon]?.primary ?? fallback}">${iconFor[icon].outerHTML}</span>`:'';
+    return iconFor[icon]?`<span class="demo-icon" style="color:${identity[id === 'pmv' ? 'temperature' : id].primary}">${iconFor[icon].outerHTML}</span>`:'';
   }
   panel.innerHTML=t.groups.split(' / ').map((name,i)=>`
     <div role="group" aria-label="${name}">
@@ -155,7 +157,7 @@
     const history = window.ENV_PERIOD_PREVIEWS[id];
     const live = history ? `<small class="reading-time">${t.liveReading}</small>` : '';
     const value=`<div class="demo-number"${history ? ` style="color:${palette.status}"` : ''}>${live}${num} <small>${unit}</small></div>`;
-    const symbol=symbolFor(id, palette.status);
+    const symbol=symbolFor(id);
     const scale=levels.map(k=>`<i class="${k===key?'selected':''}" style="background:${ratings[id][k].graphic}"></i>`).join('');
     let periods = '';
     if (history) {

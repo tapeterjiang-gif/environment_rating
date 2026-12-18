@@ -3,7 +3,7 @@
   "metrics": {
     "temperature": {
       "name": "Temperature",
-      "description": "Temperature describes how warm or cold the air is. Humidity, air movement, clothing, and activity also affect how it feels. The project combines these conditions in PMV to describe seven thermal sensations; it does not rate air temperature alone.",
+      "description": "Temperature describes how warm or cold the air is. Humidity, air movement, clothing, and activity also affect how it feels. The indoor rating combines these conditions in PMV to describe seven thermal sensations; it does not rate air temperature alone.",
       "advice": "If you feel cold or warm, try a small change to clothing, air conditioning, or a fan, then give it time. Comfort varies, so there is no need to keep adjusting just to reach Neutral.",
       "ratings": {}
     },
@@ -633,6 +633,105 @@
           "detail": "The current concentration is in the highest rating band. Move away from heavily polluted locations, follow local advisories, and check readings as conditions improve."
         }
       }
+    },
+    "outdoor_temperature": {
+      "name": "Outdoor temperature",
+      "description": "The 12 bands describe the current outdoor air temperature. They draw on CMA and JMA references and use the same thresholds everywhere, year-round.",
+      "advice": "Use the reading in °C without rounding. Each boundary starts the warmer band. Wind, sunshine and humidity affect how it feels. Check local weather alerts before heading out.",
+      "ratings": {
+        "unknown": {
+          "label": "Unknown",
+          "summary": "No reliable reading is available.",
+          "detail": "No reliable reading is available."
+        },
+        "extremely_cold": {
+          "label": "Extremely cold",
+          "summary": "It’s extremely cold outside. Keep trips short and plan where you can warm up along the way.",
+          "detail": "It’s extremely cold outside. Keep trips short and plan where you can warm up along the way."
+        },
+        "severely_cold": {
+          "label": "Severely cold",
+          "summary": "It’s bitterly cold now. Wear a windproof layer, a hat and gloves, and cover your ears and face.",
+          "detail": "It’s bitterly cold now. Wear a windproof layer, a hat and gloves, and cover your ears and face."
+        },
+        "very_cold": {
+          "label": "Very cold",
+          "summary": "It’s very cold outside. Add an insulating layer and plan warming breaks on longer trips.",
+          "detail": "It’s very cold outside. Add an insulating layer and plan warming breaks on longer trips."
+        },
+        "cold": {
+          "label": "Cold",
+          "summary": "It’s below freezing now. Wrap up and watch for ice on damp or shaded paths.",
+          "detail": "It’s below freezing now. Wrap up and watch for ice on damp or shaded paths."
+        },
+        "chilly": {
+          "label": "Chilly",
+          "summary": "It’s chilly outside. A windproof jacket can help if you’ll be waiting outdoors.",
+          "detail": "It’s chilly outside. A windproof jacket can help if you’ll be waiting outdoors."
+        },
+        "cool": {
+          "label": "Cool",
+          "summary": "It’s cool out. A light jacket is easy to take off once you start moving.",
+          "detail": "It’s cool out. A light jacket is easy to take off once you start moving."
+        },
+        "mild": {
+          "label": "Mild",
+          "summary": "It’s mild right now. Wear layers you can adjust if the wind picks up.",
+          "detail": "It’s mild right now. Wear layers you can adjust if the wind picks up."
+        },
+        "warm": {
+          "label": "Warm",
+          "summary": "It’s warm outside. Light clothing may be enough. Check the UV index if you’ll be in direct sun.",
+          "detail": "It’s warm outside. Light clothing may be enough. Check the UV index if you’ll be in direct sun."
+        },
+        "quite_warm": {
+          "label": "Quite warm",
+          "summary": "It’s quite warm now. Wear breathable clothes, bring water and choose a shady route.",
+          "detail": "It’s quite warm now. Wear breathable clothes, bring water and choose a shady route."
+        },
+        "hot": {
+          "label": "Hot",
+          "summary": "It’s hot outside. Drink water regularly and take frequent breaks in the shade.",
+          "detail": "It’s hot outside. Drink water regularly and take frequent breaks in the shade."
+        },
+        "very_hot": {
+          "label": "Very hot",
+          "summary": "It’s very hot now. Move strenuous activities to a cooler time and check local alerts.",
+          "detail": "It’s very hot now. Move strenuous activities to a cooler time and check local alerts."
+        },
+        "extremely_hot": {
+          "label": "Extremely hot",
+          "summary": "It’s extremely hot outside. Stay somewhere cool, postpone nonessential trips and follow local heat alerts.",
+          "detail": "It’s extremely hot outside. Stay somewhere cool, postpone nonessential trips and follow local heat alerts."
+        }
+      }
+    },
+    "outdoor_humidity": {
+      "name": "Outdoor relative humidity",
+      "description": "Outdoor relative humidity shows how close the air is to saturation at the current temperature. We use the Japan Meteorological Agency’s reference values of 50% and 80% as boundaries and call the middle band “Moderate”.",
+      "advice": "The same humidity reading can feel different on a cool morning and a hot afternoon. Check the temperature and dew point to judge how muggy it may feel.",
+      "ratings": {
+        "unknown": {
+          "label": "Unknown",
+          "summary": "No reliable reading is available.",
+          "detail": "No reliable reading is available."
+        },
+        "dry": {
+          "label": "Dry",
+          "summary": "The air outside is dry right now. As the day warms up, relative humidity may fall further even if the amount of water vapor stays the same.",
+          "detail": "The air outside is dry right now. As the day warms up, relative humidity may fall further even if the amount of water vapor stays the same."
+        },
+        "moderate": {
+          "label": "Moderate",
+          "summary": "Outdoor humidity is moderate right now. If you’ll be outside for a while, check the temperature and wind speed to get a better idea of how it will feel.",
+          "detail": "Outdoor humidity is moderate right now. If you’ll be outside for a while, check the temperature and wind speed to get a better idea of how it will feel."
+        },
+        "humid": {
+          "label": "Humid",
+          "summary": "Humidity is high right now. In hot weather, sweat evaporates more slowly, so take breaks in the shade. In cool weather, high humidity may not feel muggy.",
+          "detail": "Humidity is high right now. In hot weather, sweat evaporates more slowly, so take breaks in the shade. In cool weather, high humidity may not feel muggy."
+        }
+      }
     }
   },
   "standards": {
@@ -710,6 +809,26 @@
       "name": "Sensirion VOC Index",
       "description": "Sensirion assigns an index of 100 to the typical VOC level over the past 24 hours or so. Higher readings indicate higher levels relative to that baseline.",
       "organization": "Sensirion AG"
+    },
+    "cma_cold": {
+      "name": "Cold severity scale",
+      "description": "China Meteorological News describes eight degrees of cold. This guide combines adjacent bands while retaining boundaries at −30, −20, −10 and 0°C to distinguish winter temperatures.",
+      "organization": "China Meteorological Administration (CMA)"
+    },
+    "cma_heat": {
+      "name": "Rules for issuing and communicating weather hazard warnings",
+      "description": "Heat warnings depend on forecast highs and timing. The guide uses 35°C and 40°C as reference points. Reaching either temperature does not mean a warning is in effect.",
+      "organization": "China Meteorological Administration (CMA)"
+    },
+    "jma_distribution": {
+      "name": "Weather distribution forecasts",
+      "description": "JMA forecast maps change color every 5°C. Starting at 10°C, the guide uses the same spacing to show changes from cool to hot weather.",
+      "organization": "Japan Meteorological Agency (JMA)"
+    },
+    "jma_temperature": {
+      "name": "Forecast terms for temperature and humidity",
+      "description": "JMA uses daily highs of 25, 30, 35 and 40°C to classify hot days. It describes air below about 50% relative humidity as dry and air at about 80% or above as humid. This guide applies those values to current readings and labels the middle humidity band “Moderate”.",
+      "organization": "Japan Meteorological Agency (JMA)"
     }
   }
 }

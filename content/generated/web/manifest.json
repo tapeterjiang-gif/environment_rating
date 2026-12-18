@@ -624,6 +624,103 @@
           "value": 6
         }
       ]
+    },
+    "outdoor_temperature": {
+      "group": "outdoor",
+      "enumType": "outdoor_temperature_rating_t",
+      "ratings": [
+        {
+          "id": "unknown",
+          "enum": "OUTDOOR_TEMP_UNKNOWN",
+          "value": 0
+        },
+        {
+          "id": "extremely_cold",
+          "enum": "OUTDOOR_TEMP_EXTREMELY_COLD",
+          "value": 1
+        },
+        {
+          "id": "severely_cold",
+          "enum": "OUTDOOR_TEMP_SEVERELY_COLD",
+          "value": 2
+        },
+        {
+          "id": "very_cold",
+          "enum": "OUTDOOR_TEMP_VERY_COLD",
+          "value": 3
+        },
+        {
+          "id": "cold",
+          "enum": "OUTDOOR_TEMP_COLD",
+          "value": 4
+        },
+        {
+          "id": "chilly",
+          "enum": "OUTDOOR_TEMP_CHILLY",
+          "value": 5
+        },
+        {
+          "id": "cool",
+          "enum": "OUTDOOR_TEMP_COOL",
+          "value": 6
+        },
+        {
+          "id": "mild",
+          "enum": "OUTDOOR_TEMP_MILD",
+          "value": 7
+        },
+        {
+          "id": "warm",
+          "enum": "OUTDOOR_TEMP_WARM",
+          "value": 8
+        },
+        {
+          "id": "quite_warm",
+          "enum": "OUTDOOR_TEMP_QUITE_WARM",
+          "value": 9
+        },
+        {
+          "id": "hot",
+          "enum": "OUTDOOR_TEMP_HOT",
+          "value": 10
+        },
+        {
+          "id": "very_hot",
+          "enum": "OUTDOOR_TEMP_VERY_HOT",
+          "value": 11
+        },
+        {
+          "id": "extremely_hot",
+          "enum": "OUTDOOR_TEMP_EXTREMELY_HOT",
+          "value": 12
+        }
+      ]
+    },
+    "outdoor_humidity": {
+      "group": "outdoor",
+      "enumType": "outdoor_humidity_rating_t",
+      "ratings": [
+        {
+          "id": "unknown",
+          "enum": "OUTDOOR_HUMIDITY_UNKNOWN",
+          "value": 0
+        },
+        {
+          "id": "dry",
+          "enum": "OUTDOOR_HUMIDITY_DRY",
+          "value": 1
+        },
+        {
+          "id": "moderate",
+          "enum": "OUTDOOR_HUMIDITY_MODERATE",
+          "value": 2
+        },
+        {
+          "id": "humid",
+          "enum": "OUTDOOR_HUMIDITY_HUMID",
+          "value": 3
+        }
+      ]
     }
   },
   "standards": {
@@ -782,6 +879,46 @@
         {
           "name": "Sensirion AG",
           "url": "https://sensirion.com/"
+        }
+      ]
+    },
+    "cma_cold": {
+      "group": "outdoor",
+      "url": "https://news.weather.com.cn/2016/01/2446095.shtml",
+      "organizations": [
+        {
+          "name": "中国气象局（CMA）",
+          "url": "https://www.cma.gov.cn/"
+        }
+      ]
+    },
+    "cma_heat": {
+      "group": "outdoor",
+      "url": "https://www.cma.gov.cn/zfxxgk/gknr/flfgbz/gz/202005/P020220628619411458474.pdf#page=21",
+      "organizations": [
+        {
+          "name": "中国气象局（CMA）",
+          "url": "https://www.cma.gov.cn/"
+        }
+      ]
+    },
+    "jma_distribution": {
+      "group": "outdoor",
+      "url": "https://www.jma.go.jp/jma/kishou/know/kurashi/bunpu.html",
+      "organizations": [
+        {
+          "name": "日本气象厅（JMA）",
+          "url": "https://www.jma.go.jp/"
+        }
+      ]
+    },
+    "jma_temperature": {
+      "group": "outdoor",
+      "url": "https://www.jma.go.jp/jma/kishou/know/yougo_hp/kion.html",
+      "organizations": [
+        {
+          "name": "日本气象厅（JMA）",
+          "url": "https://www.jma.go.jp/"
         }
       ]
     }

@@ -2,6 +2,8 @@
 #include "air_quality_rating.h"
 #include "thermal_comfort.h"
 #include "sound_light_rating.h"
+#include "outdoor_humidity_rating.h"
+#include "outdoor_temperature_rating.h"
 #include "uv_index_rating.h"
 /* Keep the checks active in Release builds too. */
 #ifdef NDEBUG
@@ -14,6 +16,8 @@
 int main(void)
 {
     const char *name = env_text_get("zh-Hans", "env_co2_name");
+    assert(strcmp(env_text_get_rating("zh-Hans", "outdoor_temperature", OUTDOOR_TEMP_WARM, "label"), "温暖") == 0);
+    assert(strcmp(env_text_get_rating("zh-Hans", "outdoor_humidity", OUTDOOR_HUMIDITY_MODERATE, "label"), "适中") == 0);
     assert(name && strcmp(name, "CO₂") == 0);
     assert(strcmp(env_text_get("zh_TW", "env_humidity_name"), "相對濕度") == 0);
     assert(strcmp(env_text_get("ja-JP", "env_humidity_name"), "相対湿度") == 0);

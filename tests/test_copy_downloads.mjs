@@ -63,7 +63,7 @@ test('design downloads match the SVG masters, six catalogs and published colors'
     for(const name of ['LICENSE','LICENSE-SCOPE.md'])assert.deepEqual(archive.get(name),await read(name));
   }
   const mapping=JSON.parse(icons.get('icons.json'));
-  assert.equal(Object.keys(mapping).length,16);
+  assert.equal(Object.keys(mapping).length,18);
   for(const file of [...Object.values(mapping),'icons/material/LICENSE']){
     assert.deepEqual(icons.get(file),await read('assets/'+file));
     assert.deepEqual(design.get(file),icons.get(file));
@@ -74,7 +74,19 @@ test('design downloads match the SVG masters, six catalogs and published colors'
   }
   for(const name of ['colors.css','colors.json'])assert.deepEqual(design.get(name),await read(base+name));
   const {identity,ratings}=JSON.parse(design.get('colors.json'));
-  assert.deepEqual(Object.keys(mapping),[...Object.keys(identity),'aqi_hj','aqi_epa']);
+  assert.deepEqual(Object.keys(mapping).sort(),Object.keys(manifest.metrics).filter(id=>id!=='pmv').sort());
+  assert.equal(mapping.outdoor_humidity,mapping.humidity);
+  assert.equal(mapping.outdoor_temperature,mapping.temperature);
+  assert.deepEqual(Object.keys(identity).sort(), Object.keys(mapping).sort());
+  assert.deepEqual(identity.outdoor_temperature,identity.temperature);
+  assert.deepEqual(identity.outdoor_humidity,identity.humidity);
+  assert.deepEqual(identity.aqi_hj,identity.aqi_epa);
+  const css=design.get('colors.css').toString();
+  for (const [id, colors] of Object.entries(identity)) {
+    for (const role of ['primary','background']) {
+      assert.ok(css.includes('--env-'+id.replaceAll('_','-')+'-'+role+': '+colors[role]+';'), id);
+    }
+  }
   assert.equal(mapping.aqi_hj,'icons/custom/aqi.svg');
   assert.equal(mapping.aqi_epa,mapping.aqi_hj);
   for(const [id,metric] of Object.entries(manifest.metrics)){

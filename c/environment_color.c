@@ -21,6 +21,22 @@ static const palette_t air_palettes[] = {
     PALETTE(7E22CE, F3E8FF, C084FC, 581C87)  /* Extremely poor */
 };
 
+static const palette_t outdoor_temperature_palettes[] = {
+    [OUTDOOR_TEMP_UNKNOWN] = PALETTE(64748B, F1F5F9, 94A3B8, 334155),
+    [OUTDOOR_TEMP_EXTREMELY_COLD] = PALETTE(4338CA, E0E7FF, 818CF8, 312E81),
+    [OUTDOOR_TEMP_SEVERELY_COLD] = PALETTE(1D4ED8, DBEAFE, 60A5FA, 1E3A8A),
+    [OUTDOOR_TEMP_VERY_COLD] = PALETTE(0369A1, D8EEFF, 45A5EE, 0C4A6E),
+    [OUTDOOR_TEMP_COLD] = PALETTE(0284C7, E0F2FE, 38BDF8, 075985),
+    [OUTDOOR_TEMP_CHILLY] = PALETTE(0891B2, CFFAFE, 22D3EE, 155E75),
+    [OUTDOOR_TEMP_COOL] = PALETTE(0D9488, CCFBF1, 2DD4BF, 115E59),
+    [OUTDOOR_TEMP_MILD] = PALETTE(16A34A, DCFCE7, 4ADE80, 14532D),
+    [OUTDOOR_TEMP_WARM] = PALETTE(CA8A04, FEF9C3, FACC15, 713F12),
+    [OUTDOOR_TEMP_QUITE_WARM] = PALETTE(D97706, FEF3C7, FBB746, 78350F),
+    [OUTDOOR_TEMP_HOT] = PALETTE(EA580C, FFEDD5, FB923C, 7C2D12),
+    [OUTDOOR_TEMP_VERY_HOT] = PALETTE(DC2626, FEE2E2, F87171, 7F1D1D),
+    [OUTDOOR_TEMP_EXTREMELY_HOT] = PALETTE(BE123C, FFE4E6, FB7185, 881337)
+};
+
 static const palette_t thermal_palettes[] = {
     PALETTE(64748B, F1F5F9, 94A3B8, 334155), /* Unknown */
     PALETTE(1D4ED8, DBEAFE, 60A5FA, 1E3A8A), /* Cold */
@@ -30,6 +46,13 @@ static const palette_t thermal_palettes[] = {
     PALETTE(CA8A04, FEF9C3, FACC15, 713F12), /* Slightly warm */
     PALETTE(EA580C, FFEDD5, FB923C, 7C2D12), /* Warm */
     PALETTE(DC2626, FEE2E2, F87171, 7F1D1D)  /* Hot */
+};
+
+static const palette_t outdoor_humidity_palettes[] = {
+    [OUTDOOR_HUMIDITY_UNKNOWN]  = PALETTE(64748B, F1F5F9, 94A3B8, 334155),
+    [OUTDOOR_HUMIDITY_DRY]      = PALETTE(EA580C, FFEDD5, FB923C, 7C2D12),
+    [OUTDOOR_HUMIDITY_MODERATE] = PALETTE(16A34A, DCFCE7, 4ADE80, 14532D),
+    [OUTDOOR_HUMIDITY_HUMID]    = PALETTE(1D4ED8, DBEAFE, 60A5FA, 1E3A8A)
 };
 
 static const palette_t humidity_palettes[] = {
@@ -94,13 +117,17 @@ static const parameter_info_t parameters[] = {
     [ENV_PARAM_SO2]         = { "cloud.fog.fill",      "foggy",                RGB(9A6B0A), RGB(FAF1D8) },
     [ENV_PARAM_UV_INDEX]    = { "sun.max.fill",        "flare",                RGB(6853BE), RGB(EEEAFB) },
     [ENV_PARAM_NO2]         = { "car.side.fill",       "directions_car",       RGB(B4533C), RGB(F8EAE5) },
+    [ENV_PARAM_AQI]         = { 0,                     0,                      RGB(0F766E), RGB(D5F5EF) },
 };
 
 static const parameter_info_t *parameter_info(env_parameter_t parameter)
 {
     if ((unsigned)parameter >= sizeof(parameters) / sizeof(parameters[0]))
         return 0;
-    return parameters[parameter].material_symbol ? &parameters[parameter] : 0;
+    /* AQI uses the bundled custom SVG, independent of the icon families. */
+    if (parameter == ENV_PARAM_AQI || parameters[parameter].material_symbol)
+        return &parameters[parameter];
+    return 0;
 }
 
 const char *env_icon_name(env_parameter_t parameter,
@@ -179,6 +206,22 @@ env_rgb_t env_color_index(outdoor_index_std_t standard,
         palette = &maroon;
     else palette = &air_palettes[AIR_EXTREMELY_POOR];
     return palette_color(palette, role);
+}
+
+env_rgb_t env_color_outdoor_temperature(outdoor_temperature_rating_t grade,
+                                        env_color_role_t role)
+{
+    if ((unsigned)grade > OUTDOOR_TEMP_EXTREMELY_HOT)
+        return ENV_RGB_INVALID;
+    return palette_color(&outdoor_temperature_palettes[grade], role);
+}
+
+env_rgb_t env_color_outdoor_humidity(outdoor_humidity_rating_t grade,
+                                     env_color_role_t role)
+{
+    if ((unsigned)grade > OUTDOOR_HUMIDITY_HUMID)
+        return ENV_RGB_INVALID;
+    return palette_color(&outdoor_humidity_palettes[grade], role);
 }
 
 env_rgb_t env_color_thermal(thermal_sensation_t sensation,

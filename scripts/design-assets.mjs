@@ -23,10 +23,9 @@ function tones(card, id) {
 export async function designAssets(read, zip) {
   const page = await read('site/dist/design.html');
   const manifest = JSON.parse(await read('content/manifest.json'));
-  const names = ['temperature','humidity','co2','pm25','pm10','hcho','voc_index','noise','illuminance','o3','co','so2','no2','uv_index'];
-  const iconIds = [...names, 'aqi'];
+  const iconIds = ['temperature','humidity','co2','pm25','pm10','hcho','voc_index','noise','illuminance','o3','co','so2','no2','uv_index','aqi'];
   const icons = byId(page, /<article class="resource-card"[^>]*>/g, 'metric', iconIds, 'icon');
-  const swatches = byId(page, /<div class="color-resource"[^>]*>/g, 'metric', names, 'swatch');
+  const swatches = byId(page, /<div class="color-resource"[^>]*>/g, 'metric', iconIds, 'swatch');
   const identity = {}, ratings = {}, iconMap = {};
   const css = [':root {'];
   const add = (key,values) => {
@@ -37,17 +36,18 @@ export async function designAssets(read, zip) {
     const card = icons.get(id);
     const src = card?.match(/data-icon-src="(assets\/icons\/[\w-]+\/[\w-]+\.svg)"/)?.[1];
     if (!src) throw Error('Missing icon: ' + id);
-    // Both regional AQIs use a single symbol and have grade colors only.
-    for (const metric of id === 'aqi' ? ['aqi_hj','aqi_epa'] : [id]) {
-      if (!manifest.metrics[metric]) throw Error('Missing metric: ' + metric);
-      iconMap[metric] = src.slice('assets/'.length);
-    }
-    if (id === 'aqi') continue;
     const [primary, background] = tones(swatches.get(id), id);
     if (tones(card, id).join() !== [primary, background].join()) throw Error('Icon color mismatch: ' + id);
-    identity[id] = add(id, {primary, background});
+    // Shared resources are shown once, then exported under each metric ID.
+    const metrics = id === 'aqi' ? ['aqi_hj', 'aqi_epa'] :
+      ['temperature', 'humidity'].includes(id) ? [id, 'outdoor_' + id] : [id];
+    for (const metric of metrics) {
+      if (!manifest.metrics[metric]) throw Error('Missing metric: ' + metric);
+      iconMap[metric] = src.slice('assets/'.length);
+      identity[metric] = add(metric, {primary, background});
+    }
   }
-  const groups = ['aqi_hj','pmv','humidity','co2','pm25','voc_index','noise','illuminance','uv_index'];
+  const groups = ['aqi_hj','pmv','humidity','co2','pm25','voc_index','noise','illuminance','uv_index','outdoor_temperature','outdoor_humidity'];
   const tables = byId(page, /<table class="resource-table"[^>]*>.*?<\/table>/gs, 'metric', groups, 'palette');
   for (const id of groups) {
     const body = tables.get(id)?.match(/<tbody>(.*?)<\/tbody>/s)?.[1];

@@ -9,7 +9,7 @@
 
 資料結構為 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。指標名稱下先顯示說明（`description`），有解讀（`advice`）時接著顯示第二段。兩段均直接顯示，採用相同的內文樣式。各檔位的 `summary` / `detail` 稱為「建議」，分別提供簡短與完整版本。小螢幕優先使用獨立編寫的簡短建議。不要在執行時截斷長段落來製作短文字。
 
-溫度與 PMV 使用不同 ID：`temperature` 只有讀數說明，`pmv` 才有七點冷熱感評級。`voc_index` 使用四級相對評級。所有已評級指標都有未知文字。
+溫度與 PMV 使用不同 ID：`temperature` 只有讀數說明，`pmv` 才有七點冷熱感評級。`outdoor_temperature` 依目前室外氣溫分為 12 級。`outdoor_humidity` 依目前室外相對濕度分為 3 級。`voc_index` 使用四級相對評級。所有已評級指標都有未知文字。
 
 ## 更新與產生
 
@@ -48,7 +48,7 @@ env_co2_rating_moderate_detail
 
 ## 評級標準說明
 
-六個語言來源檔案的 `standards` 節點提供15 套標準的 `name`（名稱）、`description`（簡介）、`organization`（發布組織）。固定ID、出處與組織官網連結見 `manifest.json` 的 `standards`。
+六個語言來源檔案的 `standards` 節點提供 19 項標準與參考資料的 `name`（名稱）、`description`（簡介）、`organization`（發布組織）。固定ID、出處與組織官網連結見 `manifest.json` 的 `standards`。
 
 文字鍵包括 `env_standard_who_uv_index_name`、`env_standard_who_uv_index_description`、`env_standard_who_uv_index_organization`。多組織標準另產生 `organization_1`、`organization_2`，方便分別連結官網。Web 可用 `getStandard('zh-Hant', 'who_uv_index')` 取得文字；韌體可用 `env_text_get()` 查詢相同鍵。
 

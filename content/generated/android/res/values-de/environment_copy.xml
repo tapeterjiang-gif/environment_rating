@@ -220,6 +220,63 @@
   <string name="env_o3_rating_very_poor_detail" formatted="false">Die Konzentration ist derzeit sehr hoch. Verkürzen Sie den Aufenthalt im betroffenen Bereich. Beachten Sie die örtlichen Hinweise oder prüfen Sie mögliche Quellen.</string>
   <string name="env_o3_rating_very_poor_label" formatted="false">Sehr schlecht</string>
   <string name="env_o3_rating_very_poor_summary" formatted="false">Die Konzentration ist derzeit sehr hoch.</string>
+  <string name="env_outdoor_humidity_advice" formatted="false">Bei gleicher Luftfeuchte kann sich ein kühler Morgen ganz anders anfühlen als ein heißer Nachmittag. Temperatur und Taupunkt helfen, die Schwüle einzuschätzen.</string>
+  <string name="env_outdoor_humidity_description" formatted="false">Die relative Luftfeuchte zeigt, wie nahe die Außenluft bei der aktuellen Temperatur an der Sättigung ist. Als Grenzen dienen die Richtwerte des japanischen Wetterdienstes JMA von 50 und 80 %. Den Bereich dazwischen nennen wir „Mäßig“.</string>
+  <string name="env_outdoor_humidity_name" formatted="false">Relative Luftfeuchte im Freien</string>
+  <string name="env_outdoor_humidity_rating_dry_detail" formatted="false">Die Außenluft ist derzeit trocken. Steigt die Temperatur, kann die relative Luftfeuchte weiter sinken, auch wenn der Wasserdampfgehalt gleich bleibt.</string>
+  <string name="env_outdoor_humidity_rating_dry_label" formatted="false">Trocken</string>
+  <string name="env_outdoor_humidity_rating_dry_summary" formatted="false">Die Außenluft ist derzeit trocken. Steigt die Temperatur, kann die relative Luftfeuchte weiter sinken, auch wenn der Wasserdampfgehalt gleich bleibt.</string>
+  <string name="env_outdoor_humidity_rating_humid_detail" formatted="false">Die Luftfeuchte ist derzeit hoch. Bei Hitze verdunstet Schweiß langsamer. Machen Sie dann öfter Pausen im Schatten. Bei kühlem Wetter muss es sich nicht schwül anfühlen.</string>
+  <string name="env_outdoor_humidity_rating_humid_label" formatted="false">Feucht</string>
+  <string name="env_outdoor_humidity_rating_humid_summary" formatted="false">Die Luftfeuchte ist derzeit hoch. Bei Hitze verdunstet Schweiß langsamer. Machen Sie dann öfter Pausen im Schatten. Bei kühlem Wetter muss es sich nicht schwül anfühlen.</string>
+  <string name="env_outdoor_humidity_rating_moderate_detail" formatted="false">Die Luftfeuchte im Freien ist derzeit mäßig. Wenn Sie länger draußen bleiben, geben Temperatur und Windstärke weitere Hinweise darauf, wie es sich anfühlt.</string>
+  <string name="env_outdoor_humidity_rating_moderate_label" formatted="false">Mäßig</string>
+  <string name="env_outdoor_humidity_rating_moderate_summary" formatted="false">Die Luftfeuchte im Freien ist derzeit mäßig. Wenn Sie länger draußen bleiben, geben Temperatur und Windstärke weitere Hinweise darauf, wie es sich anfühlt.</string>
+  <string name="env_outdoor_humidity_rating_unknown_detail" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_outdoor_humidity_rating_unknown_label" formatted="false">Unbekannt</string>
+  <string name="env_outdoor_humidity_rating_unknown_summary" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_outdoor_temperature_advice" formatted="false">Der ungerundete Wert in °C zählt ab jeder Grenze zur wärmeren Stufe. Wind, Sonne und Luftfeuchte beeinflussen das Wärmeempfinden. Beachten Sie auch örtliche Wetterwarnungen.</string>
+  <string name="env_outdoor_temperature_description" formatted="false">Die aktuelle Außenlufttemperatur wird in zwölf Stufen eingeteilt. Die Grenzen orientieren sich an Angaben von CMA und JMA und gelten überall und zu jeder Jahreszeit.</string>
+  <string name="env_outdoor_temperature_name" formatted="false">Außentemperatur</string>
+  <string name="env_outdoor_temperature_rating_chilly_detail" formatted="false">Draußen ist es frisch. Eine winddichte Jacke hilft, wenn Sie länger draußen warten.</string>
+  <string name="env_outdoor_temperature_rating_chilly_label" formatted="false">Frisch</string>
+  <string name="env_outdoor_temperature_rating_chilly_summary" formatted="false">Draußen ist es frisch. Eine winddichte Jacke hilft, wenn Sie länger draußen warten.</string>
+  <string name="env_outdoor_temperature_rating_cold_detail" formatted="false">Es ist jetzt unter null. Ziehen Sie sich warm an und achten Sie auf Eis an feuchten oder schattigen Stellen.</string>
+  <string name="env_outdoor_temperature_rating_cold_label" formatted="false">Kalt</string>
+  <string name="env_outdoor_temperature_rating_cold_summary" formatted="false">Es ist jetzt unter null. Ziehen Sie sich warm an und achten Sie auf Eis an feuchten oder schattigen Stellen.</string>
+  <string name="env_outdoor_temperature_rating_cool_detail" formatted="false">Es ist gerade kühl. Eine leichte Jacke lässt sich beim Gehen einfach ausziehen.</string>
+  <string name="env_outdoor_temperature_rating_cool_label" formatted="false">Kühl</string>
+  <string name="env_outdoor_temperature_rating_cool_summary" formatted="false">Es ist gerade kühl. Eine leichte Jacke lässt sich beim Gehen einfach ausziehen.</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_detail" formatted="false">Draußen ist es extrem kalt. Halten Sie Wege kurz und planen Sie Orte zum Aufwärmen ein.</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_label" formatted="false">Extrem kalt</string>
+  <string name="env_outdoor_temperature_rating_extremely_cold_summary" formatted="false">Draußen ist es extrem kalt. Halten Sie Wege kurz und planen Sie Orte zum Aufwärmen ein.</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_detail" formatted="false">Es ist derzeit extrem heiß. Bleiben Sie möglichst im Kühlen, verschieben Sie unnötige Wege und beachten Sie Hitzewarnungen.</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_label" formatted="false">Extrem heiß</string>
+  <string name="env_outdoor_temperature_rating_extremely_hot_summary" formatted="false">Es ist derzeit extrem heiß. Bleiben Sie möglichst im Kühlen, verschieben Sie unnötige Wege und beachten Sie Hitzewarnungen.</string>
+  <string name="env_outdoor_temperature_rating_hot_detail" formatted="false">Draußen ist es heiß. Trinken Sie regelmäßig Wasser und machen Sie öfter Pausen im Schatten.</string>
+  <string name="env_outdoor_temperature_rating_hot_label" formatted="false">Heiß</string>
+  <string name="env_outdoor_temperature_rating_hot_summary" formatted="false">Draußen ist es heiß. Trinken Sie regelmäßig Wasser und machen Sie öfter Pausen im Schatten.</string>
+  <string name="env_outdoor_temperature_rating_mild_detail" formatted="false">Es ist derzeit mild. Mehrere dünne Schichten sind praktisch, falls der Wind auffrischt.</string>
+  <string name="env_outdoor_temperature_rating_mild_label" formatted="false">Mild</string>
+  <string name="env_outdoor_temperature_rating_mild_summary" formatted="false">Es ist derzeit mild. Mehrere dünne Schichten sind praktisch, falls der Wind auffrischt.</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_detail" formatted="false">Es ist gerade sehr warm. Wählen Sie luftige Kleidung und schattige Wege und nehmen Sie Wasser mit.</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_label" formatted="false">Sehr warm</string>
+  <string name="env_outdoor_temperature_rating_quite_warm_summary" formatted="false">Es ist gerade sehr warm. Wählen Sie luftige Kleidung und schattige Wege und nehmen Sie Wasser mit.</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_detail" formatted="false">Es ist gerade eisig. Tragen Sie winddichte Kleidung, Mütze und Handschuhe. Schützen Sie auch Ohren und Gesicht.</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_label" formatted="false">Eisig</string>
+  <string name="env_outdoor_temperature_rating_severely_cold_summary" formatted="false">Es ist gerade eisig. Tragen Sie winddichte Kleidung, Mütze und Handschuhe. Schützen Sie auch Ohren und Gesicht.</string>
+  <string name="env_outdoor_temperature_rating_unknown_detail" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_outdoor_temperature_rating_unknown_label" formatted="false">Unbekannt</string>
+  <string name="env_outdoor_temperature_rating_unknown_summary" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
+  <string name="env_outdoor_temperature_rating_very_cold_detail" formatted="false">Es ist sehr kalt draußen. Ziehen Sie eine zusätzliche Schicht an und planen Sie Pausen zum Aufwärmen ein.</string>
+  <string name="env_outdoor_temperature_rating_very_cold_label" formatted="false">Sehr kalt</string>
+  <string name="env_outdoor_temperature_rating_very_cold_summary" formatted="false">Es ist sehr kalt draußen. Ziehen Sie eine zusätzliche Schicht an und planen Sie Pausen zum Aufwärmen ein.</string>
+  <string name="env_outdoor_temperature_rating_very_hot_detail" formatted="false">Es ist jetzt sehr heiß. Verschieben Sie anstrengende Aktivitäten auf kühlere Stunden und beachten Sie örtliche Warnungen.</string>
+  <string name="env_outdoor_temperature_rating_very_hot_label" formatted="false">Sehr heiß</string>
+  <string name="env_outdoor_temperature_rating_very_hot_summary" formatted="false">Es ist jetzt sehr heiß. Verschieben Sie anstrengende Aktivitäten auf kühlere Stunden und beachten Sie örtliche Warnungen.</string>
+  <string name="env_outdoor_temperature_rating_warm_detail" formatted="false">Es ist jetzt warm. Leichte Kleidung reicht oft aus. Beachten Sie bei längerem Aufenthalt in der Sonne den UV-Index.</string>
+  <string name="env_outdoor_temperature_rating_warm_label" formatted="false">Warm</string>
+  <string name="env_outdoor_temperature_rating_warm_summary" formatted="false">Es ist jetzt warm. Leichte Kleidung reicht oft aus. Beachten Sie bei längerem Aufenthalt in der Sonne den UV-Index.</string>
   <string name="env_pm10_advice" formatted="false">Reinigung, Bewegung oder staubiges Wetter können die PM10-Konzentration erhöhen. Feuchtes Wischen statt trockenes Kehren kann Staub reduzieren. Überprüfen Sie die Filterung und beschränken Sie das Öffnen von Fenstern, wenn im Freien viel Staub herrscht.</string>
   <string name="env_pm10_description" formatted="false">Bei PM10 handelt es sich um einatembare Partikel mit einem aerodynamischen Durchmesser von im Allgemeinen nicht mehr als 10 Mikrometern, einschließlich PM2.5. Staub, Straßen und Bauarbeiten können die Messwerte erhöhen. Berücksichtigen Sie die Außenbedingungen, wenn Sie Staub kontrollieren und die Filterung verbessern.</string>
   <string name="env_pm10_name" formatted="false">PM10</string>
@@ -323,6 +380,14 @@
   <string name="env_standard_ashrae_55_scale_name" formatted="false">ASHRAE Standard 55 Sieben-Punkte-Skala</string>
   <string name="env_standard_ashrae_55_scale_organization" formatted="false">American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)</string>
   <string name="env_standard_ashrae_55_scale_organization_1" formatted="false">American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)</string>
+  <string name="env_standard_cma_cold_description" formatted="false">Die Zeitung China Meteorological News beschreibt acht Kältestufen. Für den Vergleich im Winter fasst dieser Leitfaden einige Stufen zusammen und behält die Grenzen bei −30, −20, −10 und 0 °C bei.</string>
+  <string name="env_standard_cma_cold_name" formatted="false">Kältestufen</string>
+  <string name="env_standard_cma_cold_organization" formatted="false">Chinesische Meteorologiebehörde (CMA)</string>
+  <string name="env_standard_cma_cold_organization_1" formatted="false">Chinesische Meteorologiebehörde (CMA)</string>
+  <string name="env_standard_cma_heat_description" formatted="false">Hitzewarnungen hängen von vorhergesagten Höchstwerten und Zeiträumen ab. Hier dienen 35 und 40 °C als Anhaltspunkte. Das Erreichen dieser Werte bedeutet keine amtliche Warnung.</string>
+  <string name="env_standard_cma_heat_name" formatted="false">Regeln zur Ausgabe und Verbreitung von Wetterwarnungen</string>
+  <string name="env_standard_cma_heat_organization" formatted="false">Chinesische Meteorologiebehörde (CMA)</string>
+  <string name="env_standard_cma_heat_organization_1" formatted="false">Chinesische Meteorologiebehörde (CMA)</string>
   <string name="env_standard_eea_aqi_description" formatted="false">Der Luftqualitätsindex der Europäischen Umweltagentur beschreibt die kurzfristige Verschmutzung in sechs Stufen. Dies ist die Standardeinstellung für PM2.5 und PM10, wobei auch Ozon- und Schwefeldioxidbänder verfügbar sind. Die Ergebnisse beschreiben einzelne Schadstoffe und keinen vollständigen offiziellen europäischen Gesamtindex.</string>
   <string name="env_standard_eea_aqi_name" formatted="false">Europäischer Luftqualitätsindex der EEA</string>
   <string name="env_standard_eea_aqi_organization" formatted="false">Europäische Umweltagentur (EUA)</string>
@@ -353,6 +418,14 @@
   <string name="env_standard_iso_7730_2025_name" formatted="false">ISO 7730:2025</string>
   <string name="env_standard_iso_7730_2025_organization" formatted="false">Internationale Organisation für Normung (ISO)</string>
   <string name="env_standard_iso_7730_2025_organization_1" formatted="false">Internationale Organisation für Normung (ISO)</string>
+  <string name="env_standard_jma_distribution_description" formatted="false">Die JMA wechselt auf ihren Vorhersagekarten alle 5 °C die Farbe. Ab 10 °C verwendet dieser Leitfaden dieselben Abstände, um den Übergang von kühl zu heiß zu zeigen.</string>
+  <string name="env_standard_jma_distribution_name" formatted="false">Wettervorhersagekarten</string>
+  <string name="env_standard_jma_distribution_organization" formatted="false">Japanische Meteorologiebehörde (JMA)</string>
+  <string name="env_standard_jma_distribution_organization_1" formatted="false">Japanische Meteorologiebehörde (JMA)</string>
+  <string name="env_standard_jma_temperature_description" formatted="false">Die JMA unterscheidet Tage mit Höchstwerten ab 25, 30, 35 und 40 °C. Als trocken gilt Luft unter etwa 50 % relativer Feuchte, als feucht ab etwa 80 %. Dieser Leitfaden nutzt die Werte für aktuelle Messungen und nennt die mittlere Feuchtestufe „Mäßig“.</string>
+  <string name="env_standard_jma_temperature_name" formatted="false">Vorhersagebegriffe für Temperatur und Luftfeuchtigkeit</string>
+  <string name="env_standard_jma_temperature_organization" formatted="false">Japanische Meteorologiebehörde (JMA)</string>
+  <string name="env_standard_jma_temperature_organization_1" formatted="false">Japanische Meteorologiebehörde (JMA)</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">Die Referenzexpositionswerte der kalifornischen OEHHA unterstützen die Bewertung des Gesundheitsrisikos. Der einstündige akute Formaldehyd-Referenzwert beträgt 0,055 mg/m³. Das Projekt bietet diese Option mit sechs produktdefinierten Bändern. Es handelt sich um eine kalifornische Gesundheitsreferenz, nicht um einen landesweiten gesetzlichen Grenzwert in den USA.</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">Kalifornien OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">California Office of Environmental Health Hazard Assessment (OEHHA)</string>

@@ -12,6 +12,8 @@
     OutdoorIndexGrade,
     EnvironmentParameter,
     IlluminanceRating,
+    OutdoorHumidityRating,
+    OutdoorTemperatureRating,
     UVIndexRating,
     ThermalSensation,
     createEnvironmentRating
@@ -39,11 +41,14 @@
       && rating.air.no2Epa(54) === AirQuality.fair
       && rating.air.so2Eea(276) === AirQuality.extremelyPoor
       && rating.air.so2Epa(305, 304) === AirQuality.poor
+      && rating.outdoorHumidity.rate(80) === OutdoorHumidityRating.humid
+      && rating.outdoorTemperature.rate(-0.1) === OutdoorTemperatureRating.cold
       && rating.uvIndex.rate(7.5) === UVIndexRating.veryHigh
       && rating.soundLight.illuminance(540) === IlluminanceRating.detailWork
       && comfort?.sensation === ThermalSensation.neutral
       && rating.colors.parameter(EnvironmentParameter.temperature)?.primary === "#F97316"
       && rating.colors.parameter(EnvironmentParameter.uvIndex)?.primary === "#6853BE"
+      && rating.colors.parameter(EnvironmentParameter.aqi)?.primary === "#0F766E"
       && rating.colors.air(EnvironmentParameter.co2, AirQuality.moderate)?.graphic === "#DAD621";
     document.body.dataset.result = passed ? "pass" : "fail";
     document.body.textContent = passed ? "PASS" : "FAIL";

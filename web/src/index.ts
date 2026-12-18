@@ -35,6 +35,28 @@ export const ConcentrationLevel = {
 export type ConcentrationLevel =
   typeof ConcentrationLevel[keyof typeof ConcentrationLevel];
 
+export const OutdoorTemperatureRating = {
+  unknown: "unknown",
+  extremelyCold: "extremely-cold",
+  severelyCold: "severely-cold",
+  veryCold: "very-cold",
+  cold: "cold",
+  chilly: "chilly",
+  cool: "cool",
+  mild: "mild",
+  warm: "warm",
+  quiteWarm: "quite-warm",
+  hot: "hot",
+  veryHot: "very-hot",
+  extremelyHot: "extremely-hot"
+} as const;
+export type OutdoorTemperatureRating = typeof OutdoorTemperatureRating[keyof typeof OutdoorTemperatureRating];
+
+export const OutdoorHumidityRating = {
+  unknown: "unknown", dry: "dry", moderate: "moderate", humid: "humid"
+} as const;
+export type OutdoorHumidityRating = typeof OutdoorHumidityRating[keyof typeof OutdoorHumidityRating];
+
 export const UVIndexRating = {
   unknown: "unknown", low: "low", moderate: "moderate",
   high: "high", veryHigh: "very-high", extreme: "extreme"
@@ -147,12 +169,13 @@ export const EnvironmentParameter = {
   co: "co",
   so2: "so2",
   no2: "no2",
-  uvIndex: "uv-index"
+  uvIndex: "uv-index",
+  aqi: "aqi"
 } as const;
 export type EnvironmentParameter =
   typeof EnvironmentParameter[keyof typeof EnvironmentParameter];
 
-const materialIconNames: Readonly<Record<EnvironmentParameter, string>> =
+const materialIconNames: Readonly<Record<EnvironmentParameter, string | null>> =
   Object.freeze({
     [EnvironmentParameter.temperature]: "device_thermostat",
     [EnvironmentParameter.humidity]: "humidity_percentage",
@@ -168,7 +191,8 @@ const materialIconNames: Readonly<Record<EnvironmentParameter, string>> =
     [EnvironmentParameter.co]: "detector_smoke",
     [EnvironmentParameter.so2]: "foggy",
     [EnvironmentParameter.no2]: "directions_car",
-    [EnvironmentParameter.uvIndex]: "flare"
+    [EnvironmentParameter.uvIndex]: "flare",
+    [EnvironmentParameter.aqi]: null // Custom SVG available via aqiIconUrl.
   });
 
 /** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
@@ -219,6 +243,10 @@ const concentrationLevelValues = [
   ConcentrationLevel.critical
 ] as const;
 
+const outdoorTemperatureValues = Object.values(OutdoorTemperatureRating);
+
+const outdoorHumidityValues = Object.values(OutdoorHumidityRating);
+
 const uvIndexRatingValues = [
   UVIndexRating.unknown, UVIndexRating.low, UVIndexRating.moderate,
   UVIndexRating.high, UVIndexRating.veryHigh, UVIndexRating.extreme
@@ -268,6 +296,10 @@ interface NativeModule {
   _air_pm_period_value(standard: number, period: number, data: number, length: number, endMinute: number): number;
   _air_hcho_period_value(standard: number, data: number, length: number): number;
   _outdoor_index_rate(standard: number, value: number): number;
+  _outdoor_temperature_rate(celsius: number): number;
+  _env_color_outdoor_temperature(grade: number, role: number): number;
+  _outdoor_humidity_rate(rh: number): number;
+  _env_color_outdoor_humidity(grade: number, role: number): number;
   _uv_index_rate(uvi: number): number;
   _air_rate_voc(index: number): number;
   _air_level_voc(index: number): number;
@@ -452,6 +484,16 @@ export interface SoundLightRatingApi {
   illuminance(lux: number): IlluminanceRating;
 }
 
+export interface OutdoorTemperatureApi {
+  /** Current outdoor air temperature in °C. No rounding or averaging. */
+  rate(celsius: number): OutdoorTemperatureRating;
+}
+
+export interface OutdoorHumidityApi {
+  /** Current outdoor relative humidity (0–100 %RH). No rounding. */
+  rate(rh: number): OutdoorHumidityRating;
+}
+
 export interface UVIndexRatingApi {
   /** Global Solar UVI, rounded to the nearest integer for WHO categories. */
   rate(uvi: number): UVIndexRating;
@@ -470,11 +512,14 @@ export interface StateColors {
 }
 
 export interface EnvironmentColorsApi {
+  /** Fixed identity and background. Both AQI scales use EnvironmentParameter.aqi. */
   parameter(parameter: EnvironmentParameter): ParameterColors | null;
   voc(grade: VocRating): StateColors | null;
   air(parameter: AirColorParameter, quality: AirQuality): StateColors | null;
   /** Product palette for the selected external index scheme and native ordinal. */
   index(standard: OutdoorIndexStandard, grade: OutdoorIndexGrade): StateColors | null;
+  outdoorTemperature(grade: OutdoorTemperatureRating): StateColors | null;
+  outdoorHumidity(grade: OutdoorHumidityRating): StateColors | null;
   thermal(sensation: ThermalSensation): StateColors | null;
   humidity(rating: HumidityRating): StateColors | null;
   noise(rating: NoiseRating): StateColors | null;
@@ -486,6 +531,8 @@ export interface EnvironmentRating {
   readonly period: AirPeriodApi;
   readonly thermal: ThermalComfortApi;
   readonly soundLight: SoundLightRatingApi;
+  readonly outdoorTemperature: OutdoorTemperatureApi;
+  readonly outdoorHumidity: OutdoorHumidityApi;
   readonly uvIndex: UVIndexRatingApi;
   readonly outdoorIndex: OutdoorIndexApi;
   readonly colors: EnvironmentColorsApi;
@@ -519,6 +566,7 @@ function environmentParameterValue(parameter: EnvironmentParameter): number {
     case EnvironmentParameter.co: return 10;
     case EnvironmentParameter.so2: return 11;
     case EnvironmentParameter.no2: return 14;
+    case EnvironmentParameter.aqi: return 15;
     case EnvironmentParameter.uvIndex: return 13;
     default: return -1;
   }
@@ -814,6 +862,14 @@ function createColorsApi(native: NativeModule): EnvironmentColorsApi {
     index: (standard: OutdoorIndexStandard, grade: OutdoorIndexGrade) => stateColors(
       (role) => native._env_color_index(valueIndex(outdoorIndexStandards, standard), valueIndex(outdoorIndexGrades, grade), role)
     ),
+    outdoorTemperature: (grade: OutdoorTemperatureRating) => {
+      const value = valueIndex(outdoorTemperatureValues, grade);
+      return stateColors((role) => native._env_color_outdoor_temperature(value, role));
+    },
+    outdoorHumidity: (grade: OutdoorHumidityRating) => {
+      const value = valueIndex(outdoorHumidityValues, grade);
+      return stateColors((role) => native._env_color_outdoor_humidity(value, role));
+    },
     thermal: (sensation: ThermalSensation) => {
       const value = valueIndex(thermalSensationValues, sensation);
       return stateColors((role) => native._env_color_thermal(value, role));
@@ -856,6 +912,14 @@ export async function createEnvironmentRating(
     period: createPeriodApi(native, air),
     thermal: createThermalApi(native),
     soundLight: createSoundLightApi(native),
+    outdoorTemperature: Object.freeze({
+      rate: (celsius: number) =>
+        enumValue(outdoorTemperatureValues, native._outdoor_temperature_rate(numeric(celsius)))
+    }),
+    outdoorHumidity: Object.freeze({
+      rate: (rh: number) =>
+        enumValue(outdoorHumidityValues, native._outdoor_humidity_rate(numeric(rh)))
+    }),
     uvIndex: createUVIndexApi(native),
     outdoorIndex: Object.freeze({
       rate: (value: number, standard: OutdoorIndexStandard) => enumValue(

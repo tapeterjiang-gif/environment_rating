@@ -9,7 +9,7 @@ The `content/` directory is the single source for metric descriptions and rating
 
 Fields follow `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`. Under the metric name, display `description` followed by `advice` when present. Both are visible paragraphs with the same styling. Each rating has its own advice in `summary` and `detail`. The latter provide short and full versions respectively; write the short version independently for small screens. Do not truncate a long paragraph to create a short message at runtime.
 
-Temperature and PMV have separate IDs: `temperature` provides reading information; `pmv` has the seven thermal sensation ratings. `voc_index` has four relative levels. Every rated metric includes Unknown copy.
+Temperature and PMV have separate IDs: `temperature` provides reading information; `pmv` has the seven thermal sensation ratings. `outdoor_temperature` uses 12 bands for the current outdoor reading. `outdoor_humidity` uses three bands for current outdoor relative humidity. `voc_index` has four relative levels. Every rated metric includes Unknown copy.
 
 ## Updating and generating
 
@@ -48,7 +48,7 @@ The supplied Web and C helpers fall back to English for unsupported languages. T
 
 ## Rating reference copy
 
-The `standards` node in each locale catalog provides `name`, `description`, and `organization` for 15 references. Stable IDs, source URLs, and organization websites are listed under `standards` in `manifest.json`.
+The `standards` node in each locale catalog provides `name`, `description`, and `organization` for 19 references. Stable IDs, source URLs, and organization websites are listed under `standards` in `manifest.json`.
 
 Keys include `env_standard_who_uv_index_name`, `env_standard_who_uv_index_description`, and `env_standard_who_uv_index_organization`. Numbered `organization_1` and `organization_2` keys support separate links for references with multiple organizations. Web can use `getStandard('en', 'who_uv_index')`; firmware can use `env_text_get()` with the same keys.
 
