@@ -52,15 +52,15 @@
   <string name="env_co2_advice" formatted="false">Ein hoher CO₂-Gehalt deutet oft auf eine unzureichende Belüftung hin. Wenn die Außenluft geeignet ist, öffnen Sie ein Fenster oder lassen Sie Frischluft mechanisch herein. Das Öffnen einer Tür kann die Zirkulation fördern, es muss jedoch trotzdem frische Luft eindringen. Seien Sie aufmerksamer, wenn mehr Personen anwesend sind oder Fenster geschlossen bleiben.</string>
   <string name="env_co2_description" formatted="false">CO₂ kann sich beim Atmen von Menschen in Innenräumen ansammeln und hilft dabei, die Belüftungsbedingungen anzuzeigen. Ein anhaltender Anstieg deutet auf einen Bedarf an mehr Frischluft hin. Es stellt nicht jeden Schadstoff dar und ersetzt nicht einen Kohlenmonoxidmelder.</string>
   <string name="env_co2_name" formatted="false">CO₂</string>
-  <string name="env_co2_rating_good_detail" formatted="false">Die aktuelle CO₂-Konzentration ist niedrig. Behalten Sie Ihre Lüftungsroutine bei und achten Sie auf die Anzeige, wenn mehr Leute ankommen oder die Fenster geschlossen bleiben.</string>
-  <string name="env_co2_rating_good_label" formatted="false">Normal</string>
-  <string name="env_co2_rating_good_summary" formatted="false">Die aktuelle CO₂-Konzentration ist niedrig. Behalten Sie Ihre Lüftungsroutine bei und achten Sie auf die Anzeige, wenn mehr Leute ankommen oder die Fenster geschlossen bleiben.</string>
-  <string name="env_co2_rating_moderate_detail" formatted="false">Der aktuelle CO₂-Wert deutet auf zu wenig Luftaustausch hin. Lüften Sie, wenn die Außenluft geeignet ist, oder erhöhen Sie die Frischluftzufuhr.</string>
-  <string name="env_co2_rating_moderate_label" formatted="false">Lüften</string>
-  <string name="env_co2_rating_moderate_summary" formatted="false">Der aktuelle CO₂-Wert deutet auf zu wenig Luftaustausch hin. Lüften Sie, wenn die Außenluft geeignet ist, oder erhöhen Sie die Frischluftzufuhr.</string>
-  <string name="env_co2_rating_poor_detail" formatted="false">Der CO₂-Wert ist aktuell hoch. Sorgen Sie bald für mehr Frischluft und prüfen Sie anschließend, ob der Wert sinkt.</string>
-  <string name="env_co2_rating_poor_label" formatted="false">Stärker lüften</string>
-  <string name="env_co2_rating_poor_summary" formatted="false">Der CO₂-Wert ist aktuell hoch. Sorgen Sie bald für mehr Frischluft und prüfen Sie anschließend, ob der Wert sinkt.</string>
+  <string name="env_co2_rating_good_detail" formatted="false">Der aktuelle CO₂-Wert ist niedrig. Lüften Sie wie gewohnt und prüfen Sie den Wert erneut, wenn mehr Menschen im Raum sind oder die Fenster länger geschlossen bleiben.</string>
+  <string name="env_co2_rating_good_label" formatted="false">Gut</string>
+  <string name="env_co2_rating_good_summary" formatted="false">Wie gewohnt lüften</string>
+  <string name="env_co2_rating_moderate_detail" formatted="false">Der aktuelle CO₂-Wert ist etwas erhöht. Wenn die Außenluft sauber ist, öffnen Sie ein Fenster oder erhöhen Sie die Frischluftzufuhr. Prüfen Sie nach einer Weile, ob der Wert sinkt.</string>
+  <string name="env_co2_rating_moderate_label" formatted="false">Mäßig</string>
+  <string name="env_co2_rating_moderate_summary" formatted="false">Etwas mehr lüften</string>
+  <string name="env_co2_rating_poor_detail" formatted="false">Der CO₂-Wert ist aktuell hoch. Lüften Sie möglichst bald kräftig. Wenn viele Menschen im Raum sind, verteilen Sie sich nach Möglichkeit auf mehrere Räume. Prüfen Sie danach den Wert erneut.</string>
+  <string name="env_co2_rating_poor_label" formatted="false">Schlecht</string>
+  <string name="env_co2_rating_poor_summary" formatted="false">Möglichst bald kräftig lüften</string>
   <string name="env_co2_rating_unknown_detail" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
   <string name="env_co2_rating_unknown_label" formatted="false">Unbekannt</string>
   <string name="env_co2_rating_unknown_summary" formatted="false">Es liegen keine verlässlichen Messwerte vor.</string>
@@ -361,7 +361,7 @@
   <string name="env_standard_sensirion_voc_name" formatted="false">Sensirion VOC Index</string>
   <string name="env_standard_sensirion_voc_organization" formatted="false">Sensirion AG</string>
   <string name="env_standard_sensirion_voc_organization_1" formatted="false">Sensirion AG</string>
-  <string name="env_standard_uba_co2_2008_description" formatted="false">Das Umweltbundesamt unterscheidet anhand von 1.000 und 2.000 ppm drei Bereiche für CO₂ in Innenräumen. Dazu zeigt die Anwendung „Normal“, „Lüften“ oder „Stärker lüften“ an.</string>
+  <string name="env_standard_uba_co2_2008_description" formatted="false">Das Umweltbundesamt (UBA) nutzt 1.000 und 2.000 ppm als Richtwerte für die Lüftung von Innenräumen. Der Leitfaden bewertet den CO₂-Wert als „Gut“, „Mäßig“ oder „Schlecht“ und gibt für jede Stufe Tipps zum Lüften.</string>
   <string name="env_standard_uba_co2_2008_name" formatted="false">UBA-Leitfaden zu CO₂ in Innenräumen (2008)</string>
   <string name="env_standard_uba_co2_2008_organization" formatted="false">Umweltbundesamt (UBA)</string>
   <string name="env_standard_uba_co2_2008_organization_1" formatted="false">Umweltbundesamt (UBA)</string>

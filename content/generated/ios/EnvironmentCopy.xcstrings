@@ -2046,37 +2046,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前 CO₂ 浓度较低，可保持现有换气习惯。人员增加或门窗长时间关闭时，再留意读数变化。"
+            "value": "当前 CO₂ 浓度较低，保持现有通风习惯即可。房间里的人多起来，或门窗长时间关闭时，可以再看看读数。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前 CO₂ 濃度較低，可保持現有換氣習慣。人員增加或門窗長時間關閉時，再留意讀數變化。"
+            "value": "目前 CO₂ 濃度較低，維持現有的通風習慣即可。房間裡的人變多，或門窗長時間關閉時，可以再看看讀數。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current CO₂ concentration is low. Keep your ventilation routine and watch the reading when more people arrive or windows stay closed."
+            "value": "The current CO₂ level is low. Keep your usual ventilation routine and check again if more people come in or the windows stay closed for a while."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在のCO₂濃度は低めです。今の換気習慣を保ち、人が増えたり窓を長く閉めたりした際は値を確認しましょう。"
+            "value": "現在のCO₂濃度は低めです。今の換気を続け、人が増えたり窓を長く閉めたりしたときは、もう一度数値を確認しましょう。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die aktuelle CO₂-Konzentration ist niedrig. Behalten Sie Ihre Lüftungsroutine bei und achten Sie auf die Anzeige, wenn mehr Leute ankommen oder die Fenster geschlossen bleiben."
+            "value": "Der aktuelle CO₂-Wert ist niedrig. Lüften Sie wie gewohnt und prüfen Sie den Wert erneut, wenn mehr Menschen im Raum sind oder die Fenster länger geschlossen bleiben."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Текущая концентрация CO₂ низкая. Соблюдайте режим вентиляции и следите за показаниями, когда приходит больше людей или окна остаются закрытыми."
+            "value": "Сейчас уровень CO₂ низкий. Проветривайте как обычно. Проверьте показания ещё раз, если в комнате станет больше людей или окна будут долго закрыты."
           }
         }
       }
@@ -2086,37 +2086,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正常"
+            "value": "好"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "正常"
+            "value": "好"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Normal"
+            "value": "Good"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "正常"
+            "value": "良い"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Normal"
+            "value": "Gut"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Норма"
+            "value": "Хорошо"
           }
         }
       }
@@ -2126,37 +2126,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前 CO₂ 浓度较低，可保持现有换气习惯。人员增加或门窗长时间关闭时，再留意读数变化。"
+            "value": "保持当前通风习惯"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前 CO₂ 濃度較低，可保持現有換氣習慣。人員增加或門窗長時間關閉時，再留意讀數變化。"
+            "value": "維持目前的通風習慣"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current CO₂ concentration is low. Keep your ventilation routine and watch the reading when more people arrive or windows stay closed."
+            "value": "Keep your usual ventilation routine"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在のCO₂濃度は低めです。今の換気習慣を保ち、人が増えたり窓を長く閉めたりした際は値を確認しましょう。"
+            "value": "今の換気を続けましょう"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die aktuelle CO₂-Konzentration ist niedrig. Behalten Sie Ihre Lüftungsroutine bei und achten Sie auf die Anzeige, wenn mehr Leute ankommen oder die Fenster geschlossen bleiben."
+            "value": "Wie gewohnt lüften"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Текущая концентрация CO₂ низкая. Соблюдайте режим вентиляции и следите за показаниями, когда приходит больше людей или окна остаются закрытыми."
+            "value": "Проветривайте как обычно"
           }
         }
       }
@@ -2166,37 +2166,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前 CO₂ 浓度提示可以增加通风。室外空气合适时，试试开窗或开启新风，再看看读数是否回落。"
+            "value": "当前 CO₂ 浓度偏高，建议适当增加通风。室外空气合适时，可以开窗或开启新风，过一会儿再看看读数是否回落。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前 CO₂ 濃度提示可以增加通風。室外空氣合適時，試試開窗或開啟新風，再看看讀數是否回落。"
+            "value": "目前 CO₂ 濃度偏高，建議適度增加通風。室外空氣品質良好時，可以開窗或開啟新風系統，過一會兒再看看讀數是否下降。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current CO₂ reading suggests more ventilation. If outdoor air is suitable, open a window or use fresh-air ventilation, then check whether the reading falls."
+            "value": "The current CO₂ level is elevated. If the outdoor air is clean, open a window or increase the fresh air supply. Check again in a little while to see if the level drops."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在のCO₂値は換気を増やす目安です。屋外の空気が適していれば窓開けや外気導入を行い、値が下がるか確認しましょう。"
+            "value": "現在のCO₂濃度はやや高めです。外の空気がきれいなら、窓を開けるか換気量を増やし、しばらくしてから数値が下がったか確認しましょう。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der aktuelle CO₂-Wert deutet auf zu wenig Luftaustausch hin. Lüften Sie, wenn die Außenluft geeignet ist, oder erhöhen Sie die Frischluftzufuhr."
+            "value": "Der aktuelle CO₂-Wert ist etwas erhöht. Wenn die Außenluft sauber ist, öffnen Sie ein Fenster oder erhöhen Sie die Frischluftzufuhr. Prüfen Sie nach einer Weile, ob der Wert sinkt."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Текущий уровень CO₂ указывает на недостаточный воздухообмен. Если воздух на улице чистый, откройте окно или увеличьте подачу свежего воздуха."
+            "value": "Сейчас уровень CO₂ немного повышен. Если воздух на улице чистый, откройте окно или увеличьте подачу свежего воздуха. Через некоторое время проверьте, снизился ли показатель."
           }
         }
       }
@@ -2206,37 +2206,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "建议通风"
+            "value": "中等"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "建議通風"
+            "value": "中等"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ventilate"
+            "value": "Moderate"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "換気を推奨"
+            "value": "中程度"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lüften"
+            "value": "Mäßig"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проветрить"
+            "value": "Умеренно"
           }
         }
       }
@@ -2246,37 +2246,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前 CO₂ 浓度提示可以增加通风。室外空气合适时，试试开窗或开启新风，再看看读数是否回落。"
+            "value": "建议适当增加通风"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前 CO₂ 濃度提示可以增加通風。室外空氣合適時，試試開窗或開啟新風，再看看讀數是否回落。"
+            "value": "建議適度增加通風"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current CO₂ reading suggests more ventilation. If outdoor air is suitable, open a window or use fresh-air ventilation, then check whether the reading falls."
+            "value": "Let in a little more fresh air"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在のCO₂値は換気を増やす目安です。屋外の空気が適していれば窓開けや外気導入を行い、値が下がるか確認しましょう。"
+            "value": "換気を少し増やしましょう"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der aktuelle CO₂-Wert deutet auf zu wenig Luftaustausch hin. Lüften Sie, wenn die Außenluft geeignet ist, oder erhöhen Sie die Frischluftzufuhr."
+            "value": "Etwas mehr lüften"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Текущий уровень CO₂ указывает на недостаточный воздухообмен. Если воздух на улице чистый, откройте окно или увеличьте подачу свежего воздуха."
+            "value": "Немного увеличьте приток воздуха"
           }
         }
       }
@@ -2286,37 +2286,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前 CO₂ 浓度较高，应尽快增加新鲜空气补入。人多时可适当分散活动，换气后继续观察读数。"
+            "value": "当前 CO₂ 浓度较高，建议尽快加强通风。如果房间里人多，可以分散到其他房间，换气后再看看读数是否下降。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前 CO₂ 濃度較高，應盡快增加新鮮空氣補入。人多時可適當分散活動，換氣後繼續觀察讀數。"
+            "value": "目前 CO₂ 濃度較高，建議儘快加強通風。如果房間裡人多，可以分散到其他房間，換氣後再看看讀數是否下降。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current CO₂ concentration is high. Increase fresh-air supply soon; if crowded, spread activities across spaces and check readings after ventilation."
+            "value": "The current CO₂ level is high. Increase ventilation promptly. If the room is crowded, consider spreading out into other rooms, then check whether the reading drops."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在のCO₂濃度は高めです。早めに外気を取り入れ、混雑時は活動場所を分散するなどして、換気後も値を確認しましょう。"
+            "value": "現在のCO₂濃度は高めです。早めに換気を強めてください。混み合っているときは別の部屋にも分かれ、換気後に数値を確認しましょう。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der CO₂-Wert ist aktuell hoch. Sorgen Sie bald für mehr Frischluft und prüfen Sie anschließend, ob der Wert sinkt."
+            "value": "Der CO₂-Wert ist aktuell hoch. Lüften Sie möglichst bald kräftig. Wenn viele Menschen im Raum sind, verteilen Sie sich nach Möglichkeit auf mehrere Räume. Prüfen Sie danach den Wert erneut."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сейчас уровень CO₂ высокий. Увеличьте приток свежего воздуха и проверьте, снижается ли показатель."
+            "value": "Сейчас уровень CO₂ высокий. Как можно скорее усильте вентиляцию. Если в комнате много людей, по возможности перейдите в другие помещения. После проветривания снова проверьте показания."
           }
         }
       }
@@ -2326,37 +2326,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "应加强通风"
+            "value": "差"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "應加強通風"
+            "value": "差"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Increase ventilation"
+            "value": "Poor"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "換気を強化"
+            "value": "悪い"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stärker lüften"
+            "value": "Schlecht"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Усилить вентиляцию"
+            "value": "Плохо"
           }
         }
       }
@@ -2366,37 +2366,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前 CO₂ 浓度较高，应尽快增加新鲜空气补入。人多时可适当分散活动，换气后继续观察读数。"
+            "value": "建议尽快加强通风"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前 CO₂ 濃度較高，應盡快增加新鮮空氣補入。人多時可適當分散活動，換氣後繼續觀察讀數。"
+            "value": "建議儘快加強通風"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current CO₂ concentration is high. Increase fresh-air supply soon; if crowded, spread activities across spaces and check readings after ventilation."
+            "value": "Increase ventilation promptly"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在のCO₂濃度は高めです。早めに外気を取り入れ、混雑時は活動場所を分散するなどして、換気後も値を確認しましょう。"
+            "value": "早めに換気を強めましょう"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der CO₂-Wert ist aktuell hoch. Sorgen Sie bald für mehr Frischluft und prüfen Sie anschließend, ob der Wert sinkt."
+            "value": "Möglichst bald kräftig lüften"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сейчас уровень CO₂ высокий. Увеличьте приток свежего воздуха и проверьте, снижается ли показатель."
+            "value": "Усильте вентиляцию как можно скорее"
           }
         }
       }
@@ -14406,37 +14406,37 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "德国联邦环境署的 CO₂ 指导值用于提示室内换气状况，以 1000 ppm 和 2000 ppm 划分三个区间。本项目据此提供“正常、建议通风、应加强通风”提示，帮助你判断何时开窗或增加新风。"
+            "value": "德国联邦环境署（UBA）以 1000 ppm 和 2000 ppm 为分界，帮助判断室内通风是否充足。本项目将 CO₂ 浓度分为“好”“中等”“差”三档，并为每一档提供通风建议。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "德國聯邦環境署的 CO₂ 指導值用於提示室內換氣狀況，以 1000 ppm 與 2000 ppm 劃分三個區間。本專案據此提供「正常、建議通風、應加強通風」提示，協助判斷何時開窗或增加新風。"
+            "value": "德國聯邦環境署（UBA）以 1000 ppm 和 2000 ppm 為分界，協助判斷室內通風是否充足。本專案將 CO₂ 濃度分為「好」「中等」「差」三個等級，並提供相應的通風建議。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The German Environment Agency’s CO₂ guidance uses 1000 and 2000 ppm to divide indoor ventilation conditions into three ranges. The project presents these as Normal, Ventilate, and Increase Ventilation, helping you decide when to open windows or introduce more fresh air."
+            "value": "The German Environment Agency (UBA) uses 1,000 and 2,000 ppm as reference points for indoor ventilation. The guide rates CO₂ as Good, Moderate or Poor and gives ventilation advice for each level."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ドイツ連邦環境庁のCO₂指針は、室内換気の状況を1000 ppmと2000 ppmで3区分に分けます。本製品は正常・換気を推奨・換気を強化と表示し、窓開けや外気導入のタイミングを考える目安にします。"
+            "value": "ドイツ連邦環境庁（UBA）は、室内の換気の目安として 1000 ppm と 2000 ppm を示しています。このガイドでは CO₂ 濃度を「良い」「中程度」「悪い」の3段階で評価し、それぞれに応じた換気の方法を案内します。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Umweltbundesamt unterscheidet anhand von 1.000 und 2.000 ppm drei Bereiche für CO₂ in Innenräumen. Dazu zeigt die Anwendung „Normal“, „Lüften“ oder „Stärker lüften“ an."
+            "value": "Das Umweltbundesamt (UBA) nutzt 1.000 und 2.000 ppm als Richtwerte für die Lüftung von Innenräumen. Der Leitfaden bewertet den CO₂-Wert als „Gut“, „Mäßig“ oder „Schlecht“ und gibt für jede Stufe Tipps zum Lüften."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Для оценки вентиляции помещений UBA выделяет три диапазона концентрации CO₂ с границами 1 000 и 2 000 ppm. Им соответствуют подсказки «Норма», «Проветрить» и «Усилить вентиляцию»."
+            "value": "Федеральное ведомство Германии по охране окружающей среды (UBA) использует значения 1 000 и 2 000 ppm для оценки вентиляции в помещении. В руководстве для CO₂ предусмотрены три оценки «Хорошо», «Умеренно» и «Плохо». Для каждой есть рекомендации по проветриванию."
           }
         }
       }

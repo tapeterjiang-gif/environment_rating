@@ -129,11 +129,11 @@ EEA 列的 C 为按 EEA 时间口径计算的有效浓度；HJ 列为相应平�
 
 浓度单位：**ppm**。统一参考德国 UBA 2008 室内 CO₂ 卫生指导值，作为通风提示；无需选择标准参数。
 
-| AirQuality | LevelValue | 有效浓度 C | 产品提示 |
-| --- | --- | --- | --- |
-| Good（1） | Low（1） | 0 ≤ C < 1000 | 正常 |
-| Moderate（3） | Medium（2） | 1000 ≤ C ≤ 2000 | 建议通风 |
-| Poor（4） | High（3） | C > 2000 | 应加强通风 |
+| AirQuality | LevelValue | 有效浓度 C | 评级 | 通风建议 |
+| --- | --- | --- | --- | --- |
+| Good（1） | Low（1） | 0 ≤ C < 1000 | 好 | 保持当前通风习惯 |
+| Moderate（3） | Medium（2） | 1000 ≤ C ≤ 2000 | 中等 | 建议适当增加通风 |
+| Poor（4） | High（3） | C > 2000 | 差 | 建议尽快加强通风 |
 
 CO₂ 只有三个有效档位，不输出 Critical；1000、2000 均归入 Medium。接口为 `air_rate_co2()` 和 `air_level_co2()`。
 

@@ -30,7 +30,10 @@ int main(void)
     assert(strcmp(env_text_rating_id("noise", NOISE_VERY_LOUD), "very_loud") == 0);
     assert(strcmp(env_text_rating_id("illuminance", ILLUMINANCE_READING), "reading") == 0);
     assert(strcmp(env_text_rating_id("uv_index", UV_INDEX_EXTREME), "extreme") == 0);
-    assert(strcmp(env_text_get_rating("en", "co2", AIR_MODERATE, "label"), "Ventilate") == 0);
+    assert(strcmp(env_text_get_rating("en", "co2", AIR_MODERATE, "label"), "Moderate") == 0);
+    assert(strcmp(env_text_get_rating("zh-Hans", "co2", AIR_GOOD, "label"), "好") == 0);
+    assert(strcmp(env_text_get_rating("zh-Hans", "co2", AIR_MODERATE, "label"), "中等") == 0);
+    assert(strcmp(env_text_get_rating("zh-Hans", "co2", AIR_POOR, "label"), "差") == 0);
     assert(strcmp(env_text_get_rating("en", "co2", -99, "label"), "Unknown") == 0);
     assert(strcmp(env_text_get_rating("en", "voc_index", 1, "label"), "Normal") == 0);
     assert(env_text_get_rating("en", "temperature", 1, "label") == NULL);

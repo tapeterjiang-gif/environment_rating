@@ -97,19 +97,19 @@
           "detail": "Es liegen keine verlässlichen Messwerte vor."
         },
         "good": {
-          "label": "Normal",
-          "summary": "Die aktuelle CO₂-Konzentration ist niedrig. Behalten Sie Ihre Lüftungsroutine bei und achten Sie auf die Anzeige, wenn mehr Leute ankommen oder die Fenster geschlossen bleiben.",
-          "detail": "Die aktuelle CO₂-Konzentration ist niedrig. Behalten Sie Ihre Lüftungsroutine bei und achten Sie auf die Anzeige, wenn mehr Leute ankommen oder die Fenster geschlossen bleiben."
+          "label": "Gut",
+          "summary": "Wie gewohnt lüften",
+          "detail": "Der aktuelle CO₂-Wert ist niedrig. Lüften Sie wie gewohnt und prüfen Sie den Wert erneut, wenn mehr Menschen im Raum sind oder die Fenster länger geschlossen bleiben."
         },
         "moderate": {
-          "label": "Lüften",
-          "summary": "Der aktuelle CO₂-Wert deutet auf zu wenig Luftaustausch hin. Lüften Sie, wenn die Außenluft geeignet ist, oder erhöhen Sie die Frischluftzufuhr.",
-          "detail": "Der aktuelle CO₂-Wert deutet auf zu wenig Luftaustausch hin. Lüften Sie, wenn die Außenluft geeignet ist, oder erhöhen Sie die Frischluftzufuhr."
+          "label": "Mäßig",
+          "summary": "Etwas mehr lüften",
+          "detail": "Der aktuelle CO₂-Wert ist etwas erhöht. Wenn die Außenluft sauber ist, öffnen Sie ein Fenster oder erhöhen Sie die Frischluftzufuhr. Prüfen Sie nach einer Weile, ob der Wert sinkt."
         },
         "poor": {
-          "label": "Stärker lüften",
-          "summary": "Der CO₂-Wert ist aktuell hoch. Sorgen Sie bald für mehr Frischluft und prüfen Sie anschließend, ob der Wert sinkt.",
-          "detail": "Der CO₂-Wert ist aktuell hoch. Sorgen Sie bald für mehr Frischluft und prüfen Sie anschließend, ob der Wert sinkt."
+          "label": "Schlecht",
+          "summary": "Möglichst bald kräftig lüften",
+          "detail": "Der CO₂-Wert ist aktuell hoch. Lüften Sie möglichst bald kräftig. Wenn viele Menschen im Raum sind, verteilen Sie sich nach Möglichkeit auf mehrere Räume. Prüfen Sie danach den Wert erneut."
         }
       }
     },
@@ -673,7 +673,7 @@
     },
     "uba_co2_2008": {
       "name": "UBA-Leitfaden zu CO₂ in Innenräumen (2008)",
-      "description": "Das Umweltbundesamt unterscheidet anhand von 1.000 und 2.000 ppm drei Bereiche für CO₂ in Innenräumen. Dazu zeigt die Anwendung „Normal“, „Lüften“ oder „Stärker lüften“ an.",
+      "description": "Das Umweltbundesamt (UBA) nutzt 1.000 und 2.000 ppm als Richtwerte für die Lüftung von Innenräumen. Der Leitfaden bewertet den CO₂-Wert als „Gut“, „Mäßig“ oder „Schlecht“ und gibt für jede Stufe Tipps zum Lüften.",
       "organization": "Umweltbundesamt (UBA)"
     },
     "who_hcho_2010": {

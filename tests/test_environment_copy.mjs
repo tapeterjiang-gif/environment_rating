@@ -46,7 +46,7 @@ test('locale aliases, invalid input and algorithm enum mapping',()=>{
   assert.equal(resolveLocale('DE_at'),'de');
   assert.equal(resolveLocale('ru-RU'),'ru');
   assert.equal(resolveLocale('fr'),'en');
-  assert.equal(getRating('en','co2',3).label,'Ventilate');
+  assert.equal(getRating('en','co2',3).label,'Moderate');
   assert.equal(getRating('en','co2',2).label,'Unknown');
   assert.equal(getRating('en','pmv',5).label,'Slightly warm');
   assert.equal(getRating('en','voc_index',4).label,'Very high');
@@ -61,6 +61,16 @@ test('locale aliases, invalid input and algorithm enum mapping',()=>{
   assert.equal(getStandard('en','__proto__'),null);
   assert.ok(getStandard('en','who_uv_index').organization.includes('WHO'));
   assert.throws(()=>{getMetric('en','co2').name='Changed';},TypeError);
+});
+test('CO₂ uses air quality labels and keeps ventilation advice separate',()=>{
+  for(const locale of manifest.locales){
+    for(const grade of ['good','moderate','poor']){
+      const {label,summary,detail}=getRating(locale,'co2',grade);
+      assert.equal(label,getRating(locale,'pm25',grade).label);
+      assert.notEqual(label,summary);
+      assert.ok(summary.length>0 && summary.length<detail.length);
+    }
+  }
 });
 test('font character sets cover every localized text',async()=>{
   for(const locale of manifest.locales){

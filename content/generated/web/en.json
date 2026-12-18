@@ -97,19 +97,19 @@
           "detail": "No reliable reading is available."
         },
         "good": {
-          "label": "Normal",
-          "summary": "The current CO₂ concentration is low. Keep your ventilation routine and watch the reading when more people arrive or windows stay closed.",
-          "detail": "The current CO₂ concentration is low. Keep your ventilation routine and watch the reading when more people arrive or windows stay closed."
+          "label": "Good",
+          "summary": "Keep your usual ventilation routine",
+          "detail": "The current CO₂ level is low. Keep your usual ventilation routine and check again if more people come in or the windows stay closed for a while."
         },
         "moderate": {
-          "label": "Ventilate",
-          "summary": "The current CO₂ reading suggests more ventilation. If outdoor air is suitable, open a window or use fresh-air ventilation, then check whether the reading falls.",
-          "detail": "The current CO₂ reading suggests more ventilation. If outdoor air is suitable, open a window or use fresh-air ventilation, then check whether the reading falls."
+          "label": "Moderate",
+          "summary": "Let in a little more fresh air",
+          "detail": "The current CO₂ level is elevated. If the outdoor air is clean, open a window or increase the fresh air supply. Check again in a little while to see if the level drops."
         },
         "poor": {
-          "label": "Increase ventilation",
-          "summary": "The current CO₂ concentration is high. Increase fresh-air supply soon; if crowded, spread activities across spaces and check readings after ventilation.",
-          "detail": "The current CO₂ concentration is high. Increase fresh-air supply soon; if crowded, spread activities across spaces and check readings after ventilation."
+          "label": "Poor",
+          "summary": "Increase ventilation promptly",
+          "detail": "The current CO₂ level is high. Increase ventilation promptly. If the room is crowded, consider spreading out into other rooms, then check whether the reading drops."
         }
       }
     },
@@ -673,7 +673,7 @@
     },
     "uba_co2_2008": {
       "name": "German UBA 2008 CO₂ guidance",
-      "description": "The German Environment Agency’s CO₂ guidance uses 1000 and 2000 ppm to divide indoor ventilation conditions into three ranges. The project presents these as Normal, Ventilate, and Increase Ventilation, helping you decide when to open windows or introduce more fresh air.",
+      "description": "The German Environment Agency (UBA) uses 1,000 and 2,000 ppm as reference points for indoor ventilation. The guide rates CO₂ as Good, Moderate or Poor and gives ventilation advice for each level.",
       "organization": "German Environment Agency (UBA)"
     },
     "who_hcho_2010": {

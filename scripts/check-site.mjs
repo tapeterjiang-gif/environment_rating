@@ -53,7 +53,7 @@ if ([...guide.matchAll(/<span class="standard-org">([\s\S]*?)<\/span>/g)].some((
 
 includesAll(detail, "indicators.html", [
   "环境指标解读", "id=\"thermal\"", "id=\"air\"", "id=\"sound-light\"", "id=\"outdoor\"",
-  "PMV 七点冷热感", "相对湿度三档提示", "CO₂ 三档通风提示", "id=\"voc-index\"", "1–150", "151–250", "251–400", "401–500", "照度六档活动提示",
+  "PMV 七点冷热感", "相对湿度三档提示", "CO₂ 评级与通风建议", "id=\"voc-index\"", "1–150", "151–250", "251–400", "401–500", "照度六档活动提示",
   "WHO 紫外线指数五档图示",
   "id=\"uv-index\""
 ]);
@@ -193,6 +193,11 @@ function exerciseReferences(){
       for(const level of options) {
         level.click();
         const preview = document.querySelector('.demo-grid');
+        if (metric.value === 'co2') {
+          const label = catalog[base+'rating_'+level.value+'_label'];
+          const row = document.querySelector('table[data-metric="co2"] tr[data-rating="'+level.value+'"] th');
+          if (row?.textContent !== label || preview.querySelector('.demo-label')?.textContent !== label) return;
+        }
         const periods = preview.querySelectorAll('.demo-periods > div');
         const expectedPeriods = ['pm25','pm10'].includes(metric.value) ? 2 : metric.value === 'hcho' ? 1 : 0;
         if (periods.length !== expectedPeriods) return;
@@ -286,6 +291,15 @@ try {
       child.on("close", (code) => done({ code, stdout }));
     });
     if (url.startsWith('indicators.html') && !url.includes('#')) {
+      const locale = new URL(url,'http://localhost').searchParams.get('lang') ?? 'zh-Hans';
+      const {metrics} = JSON.parse(await read('../../content/'+locale+'.json'));
+      for (const key of ['good','moderate','poor']) {
+        const {label,summary} = metrics.co2.ratings[key];
+        includesAll(output.stdout, url, [
+          `data-copy-key="env_co2_rating_${key}_label">${label}</b>`,
+          `data-copy-key="env_co2_rating_${key}_summary">${summary}</small>`
+        ]);
+      }
       const notes = [...output.stdout.matchAll(/<p class="period-note">([^<]+)<\/p>/g)].map(m => m[1]);
       if (notes.length !== 6 || !notes[2].includes('NowCast') || !notes[3].includes('30') ||
           notes[4] !== notes[5] || (url.includes('?lang=') && !url.includes('zh-Hant') &&
@@ -293,8 +307,8 @@ try {
         throw Error('Missing period guidance: ' + url);
       }
     }
-    if (url.startsWith("design.html?lang=de")) includesAll(output.stdout, url, ["Die Konzentration ist derzeit hoch.", "Stärker lüften"]);
-    if (url.startsWith("design.html?lang=ru")) includesAll(output.stdout, url, ["Сейчас концентрация высокая.", "Усилить вентиляцию"]);
+    if (url.startsWith("design.html?lang=de")) includesAll(output.stdout, url, ["Die Konzentration ist derzeit hoch.", 'data-copy-key="env_co2_rating_poor_label">Schlecht<']);
+    if (url.startsWith("design.html?lang=ru")) includesAll(output.stdout, url, ["Сейчас концентрация высокая.", 'data-copy-key="env_co2_rating_poor_label">Плохо<']);
     if (/^(design|developer)\.html/.test(url)) includesAll(output.stdout,url,['data-controls="passed"']);
     if (url.startsWith('design.html')) {
       const section = output.stdout.match(/id="icon-resources"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';

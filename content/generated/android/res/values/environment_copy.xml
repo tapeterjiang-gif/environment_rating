@@ -52,15 +52,15 @@
   <string name="env_co2_advice" formatted="false">High CO₂ often points to insufficient ventilation. When outdoor air is suitable, open a window or bring in fresh air mechanically. Opening a door may help circulation, but fresh air still needs to enter. Pay closer attention when more people are present or windows stay closed.</string>
   <string name="env_co2_description" formatted="false">CO₂ can build up indoors as people breathe and helps indicate ventilation conditions. A sustained rise suggests a need for more fresh air. It does not represent every pollutant or replace a carbon monoxide alarm.</string>
   <string name="env_co2_name" formatted="false">CO₂</string>
-  <string name="env_co2_rating_good_detail" formatted="false">The current CO₂ concentration is low. Keep your ventilation routine and watch the reading when more people arrive or windows stay closed.</string>
-  <string name="env_co2_rating_good_label" formatted="false">Normal</string>
-  <string name="env_co2_rating_good_summary" formatted="false">The current CO₂ concentration is low. Keep your ventilation routine and watch the reading when more people arrive or windows stay closed.</string>
-  <string name="env_co2_rating_moderate_detail" formatted="false">The current CO₂ reading suggests more ventilation. If outdoor air is suitable, open a window or use fresh-air ventilation, then check whether the reading falls.</string>
-  <string name="env_co2_rating_moderate_label" formatted="false">Ventilate</string>
-  <string name="env_co2_rating_moderate_summary" formatted="false">The current CO₂ reading suggests more ventilation. If outdoor air is suitable, open a window or use fresh-air ventilation, then check whether the reading falls.</string>
-  <string name="env_co2_rating_poor_detail" formatted="false">The current CO₂ concentration is high. Increase fresh-air supply soon; if crowded, spread activities across spaces and check readings after ventilation.</string>
-  <string name="env_co2_rating_poor_label" formatted="false">Increase ventilation</string>
-  <string name="env_co2_rating_poor_summary" formatted="false">The current CO₂ concentration is high. Increase fresh-air supply soon; if crowded, spread activities across spaces and check readings after ventilation.</string>
+  <string name="env_co2_rating_good_detail" formatted="false">The current CO₂ level is low. Keep your usual ventilation routine and check again if more people come in or the windows stay closed for a while.</string>
+  <string name="env_co2_rating_good_label" formatted="false">Good</string>
+  <string name="env_co2_rating_good_summary" formatted="false">Keep your usual ventilation routine</string>
+  <string name="env_co2_rating_moderate_detail" formatted="false">The current CO₂ level is elevated. If the outdoor air is clean, open a window or increase the fresh air supply. Check again in a little while to see if the level drops.</string>
+  <string name="env_co2_rating_moderate_label" formatted="false">Moderate</string>
+  <string name="env_co2_rating_moderate_summary" formatted="false">Let in a little more fresh air</string>
+  <string name="env_co2_rating_poor_detail" formatted="false">The current CO₂ level is high. Increase ventilation promptly. If the room is crowded, consider spreading out into other rooms, then check whether the reading drops.</string>
+  <string name="env_co2_rating_poor_label" formatted="false">Poor</string>
+  <string name="env_co2_rating_poor_summary" formatted="false">Increase ventilation promptly</string>
   <string name="env_co2_rating_unknown_detail" formatted="false">No reliable reading is available.</string>
   <string name="env_co2_rating_unknown_label" formatted="false">Unknown</string>
   <string name="env_co2_rating_unknown_summary" formatted="false">No reliable reading is available.</string>
@@ -361,7 +361,7 @@
   <string name="env_standard_sensirion_voc_name" formatted="false">Sensirion VOC Index</string>
   <string name="env_standard_sensirion_voc_organization" formatted="false">Sensirion AG</string>
   <string name="env_standard_sensirion_voc_organization_1" formatted="false">Sensirion AG</string>
-  <string name="env_standard_uba_co2_2008_description" formatted="false">The German Environment Agency’s CO₂ guidance uses 1000 and 2000 ppm to divide indoor ventilation conditions into three ranges. The project presents these as Normal, Ventilate, and Increase Ventilation, helping you decide when to open windows or introduce more fresh air.</string>
+  <string name="env_standard_uba_co2_2008_description" formatted="false">The German Environment Agency (UBA) uses 1,000 and 2,000 ppm as reference points for indoor ventilation. The guide rates CO₂ as Good, Moderate or Poor and gives ventilation advice for each level.</string>
   <string name="env_standard_uba_co2_2008_name" formatted="false">German UBA 2008 CO₂ guidance</string>
   <string name="env_standard_uba_co2_2008_organization" formatted="false">German Environment Agency (UBA)</string>
   <string name="env_standard_uba_co2_2008_organization_1" formatted="false">German Environment Agency (UBA)</string>

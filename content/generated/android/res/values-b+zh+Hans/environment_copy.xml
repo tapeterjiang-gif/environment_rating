@@ -52,15 +52,15 @@
   <string name="env_co2_advice" formatted="false">CO₂ 偏高通常提示通风不足。室外空气合适时，可以开窗或开启新风；开门也可能改善空气流通，但仍要有新鲜空气补入。人越多、门窗关闭越久，越值得留意。</string>
   <string name="env_co2_description" formatted="false">二氧化碳会随人员呼吸在室内积累，可用来观察通风是否充足。浓度持续升高时，可考虑增加新风；它不能代表所有空气污染物，也不能代替一氧化碳报警。</string>
   <string name="env_co2_name" formatted="false">CO₂</string>
-  <string name="env_co2_rating_good_detail" formatted="false">当前 CO₂ 浓度较低，可保持现有换气习惯。人员增加或门窗长时间关闭时，再留意读数变化。</string>
-  <string name="env_co2_rating_good_label" formatted="false">正常</string>
-  <string name="env_co2_rating_good_summary" formatted="false">当前 CO₂ 浓度较低，可保持现有换气习惯。人员增加或门窗长时间关闭时，再留意读数变化。</string>
-  <string name="env_co2_rating_moderate_detail" formatted="false">当前 CO₂ 浓度提示可以增加通风。室外空气合适时，试试开窗或开启新风，再看看读数是否回落。</string>
-  <string name="env_co2_rating_moderate_label" formatted="false">建议通风</string>
-  <string name="env_co2_rating_moderate_summary" formatted="false">当前 CO₂ 浓度提示可以增加通风。室外空气合适时，试试开窗或开启新风，再看看读数是否回落。</string>
-  <string name="env_co2_rating_poor_detail" formatted="false">当前 CO₂ 浓度较高，应尽快增加新鲜空气补入。人多时可适当分散活动，换气后继续观察读数。</string>
-  <string name="env_co2_rating_poor_label" formatted="false">应加强通风</string>
-  <string name="env_co2_rating_poor_summary" formatted="false">当前 CO₂ 浓度较高，应尽快增加新鲜空气补入。人多时可适当分散活动，换气后继续观察读数。</string>
+  <string name="env_co2_rating_good_detail" formatted="false">当前 CO₂ 浓度较低，保持现有通风习惯即可。房间里的人多起来，或门窗长时间关闭时，可以再看看读数。</string>
+  <string name="env_co2_rating_good_label" formatted="false">好</string>
+  <string name="env_co2_rating_good_summary" formatted="false">保持当前通风习惯</string>
+  <string name="env_co2_rating_moderate_detail" formatted="false">当前 CO₂ 浓度偏高，建议适当增加通风。室外空气合适时，可以开窗或开启新风，过一会儿再看看读数是否回落。</string>
+  <string name="env_co2_rating_moderate_label" formatted="false">中等</string>
+  <string name="env_co2_rating_moderate_summary" formatted="false">建议适当增加通风</string>
+  <string name="env_co2_rating_poor_detail" formatted="false">当前 CO₂ 浓度较高，建议尽快加强通风。如果房间里人多，可以分散到其他房间，换气后再看看读数是否下降。</string>
+  <string name="env_co2_rating_poor_label" formatted="false">差</string>
+  <string name="env_co2_rating_poor_summary" formatted="false">建议尽快加强通风</string>
   <string name="env_co2_rating_unknown_detail" formatted="false">当前暂无可信读数。</string>
   <string name="env_co2_rating_unknown_label" formatted="false">未知</string>
   <string name="env_co2_rating_unknown_summary" formatted="false">当前暂无可信读数。</string>
@@ -361,7 +361,7 @@
   <string name="env_standard_sensirion_voc_name" formatted="false">Sensirion VOC Index</string>
   <string name="env_standard_sensirion_voc_organization" formatted="false">Sensirion AG</string>
   <string name="env_standard_sensirion_voc_organization_1" formatted="false">Sensirion AG</string>
-  <string name="env_standard_uba_co2_2008_description" formatted="false">德国联邦环境署的 CO₂ 指导值用于提示室内换气状况，以 1000 ppm 和 2000 ppm 划分三个区间。本项目据此提供“正常、建议通风、应加强通风”提示，帮助你判断何时开窗或增加新风。</string>
+  <string name="env_standard_uba_co2_2008_description" formatted="false">德国联邦环境署（UBA）以 1000 ppm 和 2000 ppm 为分界，帮助判断室内通风是否充足。本项目将 CO₂ 浓度分为“好”“中等”“差”三档，并为每一档提供通风建议。</string>
   <string name="env_standard_uba_co2_2008_name" formatted="false">德国 UBA 2008 CO₂ 指导值</string>
   <string name="env_standard_uba_co2_2008_organization" formatted="false">德国联邦环境署（UBA）</string>
   <string name="env_standard_uba_co2_2008_organization_1" formatted="false">德国联邦环境署（UBA）</string>

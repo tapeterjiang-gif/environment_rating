@@ -52,15 +52,15 @@
   <string name="env_co2_advice" formatted="false">Высокий уровень CO₂ часто указывает на недостаточную вентиляцию. Если наружный воздух подходит, откройте окно или механически введите свежий воздух. Открытие двери может улучшить циркуляцию, но свежий воздух все равно должен поступать. Будьте внимательнее, когда присутствует больше людей или окна остаются закрытыми.</string>
   <string name="env_co2_description" formatted="false">CO₂ может накапливаться в помещении при дыхании людей и помогает определить условия вентиляции. Устойчивый рост предполагает потребность в большем количестве свежего воздуха. Он не отражает все загрязняющие вещества и не заменяет сигнализацию угарного газа.</string>
   <string name="env_co2_name" formatted="false">CO₂</string>
-  <string name="env_co2_rating_good_detail" formatted="false">Текущая концентрация CO₂ низкая. Соблюдайте режим вентиляции и следите за показаниями, когда приходит больше людей или окна остаются закрытыми.</string>
-  <string name="env_co2_rating_good_label" formatted="false">Норма</string>
-  <string name="env_co2_rating_good_summary" formatted="false">Текущая концентрация CO₂ низкая. Соблюдайте режим вентиляции и следите за показаниями, когда приходит больше людей или окна остаются закрытыми.</string>
-  <string name="env_co2_rating_moderate_detail" formatted="false">Текущий уровень CO₂ указывает на недостаточный воздухообмен. Если воздух на улице чистый, откройте окно или увеличьте подачу свежего воздуха.</string>
-  <string name="env_co2_rating_moderate_label" formatted="false">Проветрить</string>
-  <string name="env_co2_rating_moderate_summary" formatted="false">Текущий уровень CO₂ указывает на недостаточный воздухообмен. Если воздух на улице чистый, откройте окно или увеличьте подачу свежего воздуха.</string>
-  <string name="env_co2_rating_poor_detail" formatted="false">Сейчас уровень CO₂ высокий. Увеличьте приток свежего воздуха и проверьте, снижается ли показатель.</string>
-  <string name="env_co2_rating_poor_label" formatted="false">Усилить вентиляцию</string>
-  <string name="env_co2_rating_poor_summary" formatted="false">Сейчас уровень CO₂ высокий. Увеличьте приток свежего воздуха и проверьте, снижается ли показатель.</string>
+  <string name="env_co2_rating_good_detail" formatted="false">Сейчас уровень CO₂ низкий. Проветривайте как обычно. Проверьте показания ещё раз, если в комнате станет больше людей или окна будут долго закрыты.</string>
+  <string name="env_co2_rating_good_label" formatted="false">Хорошо</string>
+  <string name="env_co2_rating_good_summary" formatted="false">Проветривайте как обычно</string>
+  <string name="env_co2_rating_moderate_detail" formatted="false">Сейчас уровень CO₂ немного повышен. Если воздух на улице чистый, откройте окно или увеличьте подачу свежего воздуха. Через некоторое время проверьте, снизился ли показатель.</string>
+  <string name="env_co2_rating_moderate_label" formatted="false">Умеренно</string>
+  <string name="env_co2_rating_moderate_summary" formatted="false">Немного увеличьте приток воздуха</string>
+  <string name="env_co2_rating_poor_detail" formatted="false">Сейчас уровень CO₂ высокий. Как можно скорее усильте вентиляцию. Если в комнате много людей, по возможности перейдите в другие помещения. После проветривания снова проверьте показания.</string>
+  <string name="env_co2_rating_poor_label" formatted="false">Плохо</string>
+  <string name="env_co2_rating_poor_summary" formatted="false">Усильте вентиляцию как можно скорее</string>
   <string name="env_co2_rating_unknown_detail" formatted="false">Достоверных показаний нет.</string>
   <string name="env_co2_rating_unknown_label" formatted="false">Неизвестно</string>
   <string name="env_co2_rating_unknown_summary" formatted="false">Достоверных показаний нет.</string>
@@ -361,7 +361,7 @@
   <string name="env_standard_sensirion_voc_name" formatted="false">Sensirion VOC Index</string>
   <string name="env_standard_sensirion_voc_organization" formatted="false">Sensirion AG</string>
   <string name="env_standard_sensirion_voc_organization_1" formatted="false">Sensirion AG</string>
-  <string name="env_standard_uba_co2_2008_description" formatted="false">Для оценки вентиляции помещений UBA выделяет три диапазона концентрации CO₂ с границами 1 000 и 2 000 ppm. Им соответствуют подсказки «Норма», «Проветрить» и «Усилить вентиляцию».</string>
+  <string name="env_standard_uba_co2_2008_description" formatted="false">Федеральное ведомство Германии по охране окружающей среды (UBA) использует значения 1 000 и 2 000 ppm для оценки вентиляции в помещении. В руководстве для CO₂ предусмотрены три оценки «Хорошо», «Умеренно» и «Плохо». Для каждой есть рекомендации по проветриванию.</string>
   <string name="env_standard_uba_co2_2008_name" formatted="false">Рекомендации UBA по уровню CO₂ в помещениях (2008)</string>
   <string name="env_standard_uba_co2_2008_organization" formatted="false">Немецкое агентство по охране окружающей среды (UBA)</string>
   <string name="env_standard_uba_co2_2008_organization_1" formatted="false">Немецкое агентство по охране окружающей среды (UBA)</string>

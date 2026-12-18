@@ -52,15 +52,15 @@
   <string name="env_co2_advice" formatted="false">CO₂が高いときは換気が不足していることがあります。屋外の空気が適切なら窓を開けたり、新鮮な空気を取り入れましょう。ドアを開けると空気は流れやすくなりますが、外気の供給も必要です。人数が多いときや窓を長く閉めているときほど注意しましょう。</string>
   <string name="env_co2_description" formatted="false">CO₂は人の呼吸によって室内に蓄積し、換気の状況を知る目安になります。上昇が続く場合は新鮮な空気の導入を検討します。すべての汚染物質を表すものではなく、一酸化炭素警報の代わりにはなりません。</string>
   <string name="env_co2_name" formatted="false">CO₂</string>
-  <string name="env_co2_rating_good_detail" formatted="false">現在のCO₂濃度は低めです。今の換気習慣を保ち、人が増えたり窓を長く閉めたりした際は値を確認しましょう。</string>
-  <string name="env_co2_rating_good_label" formatted="false">正常</string>
-  <string name="env_co2_rating_good_summary" formatted="false">現在のCO₂濃度は低めです。今の換気習慣を保ち、人が増えたり窓を長く閉めたりした際は値を確認しましょう。</string>
-  <string name="env_co2_rating_moderate_detail" formatted="false">現在のCO₂値は換気を増やす目安です。屋外の空気が適していれば窓開けや外気導入を行い、値が下がるか確認しましょう。</string>
-  <string name="env_co2_rating_moderate_label" formatted="false">換気を推奨</string>
-  <string name="env_co2_rating_moderate_summary" formatted="false">現在のCO₂値は換気を増やす目安です。屋外の空気が適していれば窓開けや外気導入を行い、値が下がるか確認しましょう。</string>
-  <string name="env_co2_rating_poor_detail" formatted="false">現在のCO₂濃度は高めです。早めに外気を取り入れ、混雑時は活動場所を分散するなどして、換気後も値を確認しましょう。</string>
-  <string name="env_co2_rating_poor_label" formatted="false">換気を強化</string>
-  <string name="env_co2_rating_poor_summary" formatted="false">現在のCO₂濃度は高めです。早めに外気を取り入れ、混雑時は活動場所を分散するなどして、換気後も値を確認しましょう。</string>
+  <string name="env_co2_rating_good_detail" formatted="false">現在のCO₂濃度は低めです。今の換気を続け、人が増えたり窓を長く閉めたりしたときは、もう一度数値を確認しましょう。</string>
+  <string name="env_co2_rating_good_label" formatted="false">良い</string>
+  <string name="env_co2_rating_good_summary" formatted="false">今の換気を続けましょう</string>
+  <string name="env_co2_rating_moderate_detail" formatted="false">現在のCO₂濃度はやや高めです。外の空気がきれいなら、窓を開けるか換気量を増やし、しばらくしてから数値が下がったか確認しましょう。</string>
+  <string name="env_co2_rating_moderate_label" formatted="false">中程度</string>
+  <string name="env_co2_rating_moderate_summary" formatted="false">換気を少し増やしましょう</string>
+  <string name="env_co2_rating_poor_detail" formatted="false">現在のCO₂濃度は高めです。早めに換気を強めてください。混み合っているときは別の部屋にも分かれ、換気後に数値を確認しましょう。</string>
+  <string name="env_co2_rating_poor_label" formatted="false">悪い</string>
+  <string name="env_co2_rating_poor_summary" formatted="false">早めに換気を強めましょう</string>
   <string name="env_co2_rating_unknown_detail" formatted="false">現在、信頼できる測定値がありません。</string>
   <string name="env_co2_rating_unknown_label" formatted="false">不明</string>
   <string name="env_co2_rating_unknown_summary" formatted="false">現在、信頼できる測定値がありません。</string>
@@ -361,7 +361,7 @@
   <string name="env_standard_sensirion_voc_name" formatted="false">Sensirion VOC Index</string>
   <string name="env_standard_sensirion_voc_organization" formatted="false">Sensirion AG</string>
   <string name="env_standard_sensirion_voc_organization_1" formatted="false">Sensirion AG</string>
-  <string name="env_standard_uba_co2_2008_description" formatted="false">ドイツ連邦環境庁のCO₂指針は、室内換気の状況を1000 ppmと2000 ppmで3区分に分けます。本製品は正常・換気を推奨・換気を強化と表示し、窓開けや外気導入のタイミングを考える目安にします。</string>
+  <string name="env_standard_uba_co2_2008_description" formatted="false">ドイツ連邦環境庁（UBA）は、室内の換気の目安として 1000 ppm と 2000 ppm を示しています。このガイドでは CO₂ 濃度を「良い」「中程度」「悪い」の3段階で評価し、それぞれに応じた換気の方法を案内します。</string>
   <string name="env_standard_uba_co2_2008_name" formatted="false">ドイツUBA 2008 CO₂指針値</string>
   <string name="env_standard_uba_co2_2008_organization" formatted="false">ドイツ連邦環境庁（UBA）</string>
   <string name="env_standard_uba_co2_2008_organization_1" formatted="false">ドイツ連邦環境庁（UBA）</string>
