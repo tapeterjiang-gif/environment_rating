@@ -164,6 +164,18 @@ function exerciseReferences(){
   const select = document.querySelector('#demo-metric');
   if (select) {
     const {identity} = window.ENV_PALETTE;
+    const groups = selector => [...document.querySelectorAll(selector)].map(group => [
+      group.firstElementChild.textContent,
+      ...[...group.querySelectorAll('[data-metric]')].map(item => item.dataset.metric)
+    ]);
+    const colors = groups('.color-gallery .color-resource-group');
+    if (colors.length !== 4 || JSON.stringify(colors) !== JSON.stringify(groups('.icon-resource-group'))) return;
+    const statuses = groups('.status-gallery .color-resource-group');
+    const expected = [
+      ['pmv', 'humidity'], ['co2', 'pm25', 'voc_index'], ['noise', 'illuminance'],
+      ['aqi_hj', 'outdoor_temperature', 'outdoor_humidity', 'uv_index']
+    ].map((ids, i) => [colors[i][0], ...ids]);
+    if (JSON.stringify(statuses) !== JSON.stringify(expected)) return;
     for (const swatch of document.querySelectorAll('.color-resource')) {
       const palette = identity[swatch.dataset.metric === 'aqi' ? 'aqi_hj' : swatch.dataset.metric];
       if (!palette || swatch.querySelector('code')?.textContent !== palette.primary ||
@@ -173,6 +185,10 @@ function exerciseReferences(){
       const group = table.closest('details');
       const toggle = group?.querySelector('summary');
       if (!toggle || group.open) return;
+      const caption = toggle.querySelector('span')?.textContent ?? '';
+      const count = table.querySelectorAll('tr[data-rating]:not([data-rating="unknown"])').length;
+      if (parseInt(caption, 10) !== count ||
+          /[+＋]/.test(caption) !== !!table.querySelector('tr[data-rating="unknown"]')) return;
       toggle.click();
       if (!group.open) return;
       toggle.click();
