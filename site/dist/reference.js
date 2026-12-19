@@ -58,109 +58,120 @@
   const samples={
     voc_index:['','Sensirion',[100,200,320,450]],
     co2:['ppm','UBA',[650,1200,2400]],
-    pmv:['PMV','ISO 7730',[-3,-2,-1,0,1,2,3]],
-    humidity:['%RH','EPA',[20,45,55,70]],
-    pm25:['μg/m³','EEA',[4,10,32,70,110,160]],
-    pm10:['μg/m³','EEA',[10,30,70,150,230,300]],
-    hcho:['mg/m³','WHO',[0.01,0.04,0.08,0.15,0.35,0.6]],
-    noise:['dB(A)','WHO · 35 dB(A)',[30,40,50,60]],
+    pmv:['PMV','ISO 7730 · ASHRAE',[-3,-2,-1,0,1,2,3]],
     illuminance:['lx','RP-11-26',[20,80,150,300,450,600]],
-    o3:['μg/m³','EEA · 1 h',[40,80,110,140,170,200]],
-    co:['ppm','EPA · 8 h',[2,7,11,14,20,35]],
-    so2:['μg/m³','EEA · 1 h',[10,30,80,160,210,300]],
-    no2:['μg/m³','EEA · 1 h',[5,18,40,80,125,170]],
     outdoor_temperature:['°C','CMA · JMA',[-35,-25,-15,-5,5,12,17,22,27,32,37,42]],
     outdoor_humidity:['%RH','JMA',[35,65,90]],
     uv_index:['UVI','WHO',[1,4,7,9,12]],
-    aqi_hj:['','HJ 633—2026',[25,75,125,175,250,350]],
-    aqi_epa:['','US EPA',[25,75,125,175,250,350]]
   };
-  samples.outdoor_pm25 = samples.pm25;
-  samples.outdoor_pm10 = samples.pm10;
+  const schemes={...window.ENV_PREVIEWS};
+  for (const [id,[unit,title,values]] of Object.entries(samples)) {
+    const levels=Object.keys(ratings[id]).filter(key=>key!=='unknown');
+    schemes[id]=[{id,unit,title,values,levels}];
+  }
   $('#preview .design-chapter').innerHTML=`
     <div class="preview-top">
       <h2>${t.preview}</h2>
-      <div class="metric-picker">
-        <button id="demo-metric" type="button" aria-expanded="false" aria-controls="metric-panel" aria-labelledby="metric-title metric-current">
-          <span id="metric-title" hidden>${t.metric}</span><span id="metric-current" class="metric-value"></span>
-        </button>
-        <div id="metric-panel" hidden></div>
+      <div class="preview-controls">
+        ${['metric','scheme'].map(type=>`
+          <div class="metric-picker">
+            <button class="picker-toggle" id="demo-${type}" type="button" aria-expanded="false" aria-controls="${type}-panel" aria-labelledby="${type}-title ${type}-current">
+              <span id="${type}-title" hidden>${t[type]}</span><span id="${type}-current" class="metric-value"></span>
+            </button>
+            <div class="picker-panel" id="${type}-panel" hidden></div>
+          </div>`).join('')}
       </div>
     </div>
-    <div class="grade-picker">
-      <span id="grade-title" hidden>${t.grade}</span>
-      <div id="demo-grade" role="radiogroup" aria-labelledby="grade-title"></div>
-    </div>
-    <div class="demo-content">
-      <div class="demo-grid" aria-live="polite"></div>
-      <div class="demo-copy"><p class="demo-description"></p><p class="demo-interpretation"></p></div>
+    <div class="demo-grid">
+      <div class="demo-panel"></div>
+      <div class="demo-copy"><p class="demo-suggestion" aria-live="polite"></p><p class="demo-description"></p><p class="demo-interpretation"></p></div>
     </div>`;
-  const metric=$('#demo-metric'), grade=$('#demo-grade');
+  const metric=$('#demo-metric');
   const categories=[
     ['pmv','humidity'], ['co2','pm25','pm10','hcho','voc_index'], ['noise','illuminance'],
-    ['outdoor_temperature','outdoor_humidity','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','aqi_hj','aqi_epa','uv_index']
+    ['outdoor_temperature','outdoor_humidity','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','aqi_hj','uv_index']
   ];
-  const panel=$('#metric-panel'), picker=$('.metric-picker');
+  const panel=$('#metric-panel'), standards=$('#scheme-panel');
   const sharedIcons = {pmv:'temperature', outdoor_temperature:'temperature', outdoor_humidity:'humidity', outdoor_pm25:'pm25', outdoor_pm10:'pm10', aqi_hj:'aqi', aqi_epa:'aqi'};
   function symbolFor(id){
     const icon=sharedIcons[id] ?? id;
     return iconFor[icon]?`<span class="demo-icon" style="color:${identity[id === 'pmv' ? 'temperature' : id].primary}">${iconFor[icon].outerHTML}</span>`:'';
   }
+  const metricName=id=>id==='aqi_hj'?'AQI':copy['env_'+id+'_name'];
   panel.innerHTML=t.groups.split(' / ').map((name,i)=>`
     <div role="group" aria-label="${name}">
       <strong>${name}</strong>
-      ${categories[i].map(id=>`<button type="button" value="${id}" aria-pressed="false">${symbolFor(id)}<span>${copy['env_'+id+'_name']}</span></button>`).join('')}
+      ${categories[i].map(id=>`<button type="button" value="${id}" aria-pressed="false">${symbolFor(id)}<span>${metricName(id)}</span></button>`).join('')}
     </div>`).join('');
   const choices=[...panel.querySelectorAll('button')];
-  function closePicker(restoreFocus=false){
-    panel.hidden=true;
-    metric.setAttribute('aria-expanded','false');
-    if(restoreFocus)metric.focus({preventScroll:true});
+  function bindPicker(trigger,panel,choose){
+    const picker=trigger.parentElement;
+    function closePicker(restoreFocus=false){
+      panel.hidden=true;
+      trigger.setAttribute('aria-expanded','false');
+      if(restoreFocus)trigger.focus({preventScroll:true});
+    }
+    function openPicker(){
+      panel.hidden=false;
+      trigger.setAttribute('aria-expanded','true');
+      const current=panel.querySelector('[aria-pressed=true]');
+      current.focus({preventScroll:true});
+      panel.scrollTop=current.offsetTop-(panel.clientHeight-current.offsetHeight)/2;
+    }
+    trigger.onclick=()=>panel.hidden?openPicker():closePicker(true);
+    panel.onclick=event=>{
+      const choice=event.target.closest('button');
+      if(!choice)return;
+      if(choice.getAttribute('aria-pressed')!=='true')choose(choice.value);
+      closePicker(true);
+    };
+    picker.addEventListener('keydown',event=>{
+      const choices=[...panel.querySelectorAll('button')];
+      const index=choices.indexOf(event.target);
+      if(event.key==='Escape' && !panel.hidden)closePicker(true);
+      else if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
+        if(panel.hidden)openPicker();
+        else {
+          const next=event.key==='Home'?0:event.key==='End'?choices.length-1:
+            (index+(event.key==='ArrowDown'?1:-1)+choices.length)%choices.length;
+          choices[next].focus();
+        }
+      }else return;
+      event.preventDefault();
+    });
+    document.addEventListener('pointerdown',event=>{
+      if(!panel.hidden && !picker.contains(event.target))closePicker();
+    });
+    document.addEventListener('focusin',event=>{
+      if(!panel.hidden && !picker.contains(event.target))closePicker();
+    });
   }
-  function openPicker(){
-    panel.hidden=false;
-    metric.setAttribute('aria-expanded','true');
-    const current=panel.querySelector('[aria-pressed=true]');
-    current.focus({preventScroll:true});
-    panel.scrollTop=current.offsetTop-(panel.clientHeight-current.offsetHeight)/2;
-  }
-  metric.onclick=()=>panel.hidden?openPicker():closePicker(true);
-  for(const choice of choices)choice.onclick=()=>{
-    if(metric.value!==choice.value)chooseMetric(choice.value);
-    closePicker(true);
-  };
-  picker.addEventListener('keydown',event=>{
-    const index=choices.indexOf(event.target);
-    if(event.key==='Escape' && !panel.hidden)closePicker(true);
-    else if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
-      if(panel.hidden)openPicker();
-      else {
-        const next=event.key==='Home'?0:event.key==='End'?choices.length-1:
-          (index+(event.key==='ArrowDown'?1:-1)+choices.length)%choices.length;
-        choices[next].focus();
-      }
-    }else return;
-    event.preventDefault();
-  });
-  document.addEventListener('pointerdown',event=>{
-    if(!panel.hidden && !picker.contains(event.target))closePicker();
-  });
-  document.addEventListener('focusin',event=>{
-    if(!panel.hidden && !picker.contains(event.target))closePicker();
-  });
-  const keys=id=>Object.keys(ratings[id]).filter(k=>k!=='unknown');
-  function paint(){
-    const id=metric.value, key=grade.querySelector(':checked').value, levels=keys(id);
-    const palette=ratings[id][key], base='env_'+id+'_', prefix=base+'rating_'+key+'_';
-    const [unit,source,values]=samples[id];
-    const num=values[levels.indexOf(key)]?.toLocaleString(lang)??'—';
+  bindPicker(metric,panel,chooseMetric);
+  bindPicker($('#demo-scheme'),standards,chooseScheme);
+  const title=option=>t[option.title] ?? option.title;
+  const schemeName=option=>title(option)+(option.basis?.includes(' h')?' · '+option.basis:'');
+  let active, reading;
+  function paint(option){
+    const {id,unit,levels,values,history,basis}=option;
+    const base='env_'+id+'_';
     const name=copy[base+'name'];
-    const badge=`<b class="demo-label" style="background:${palette.background};color:${palette.text}">${copy[prefix+'label']}</b>`;
-    const history = window.ENV_PERIOD_PREVIEWS[id];
-    const live = history ? `<small class="reading-time">${t.liveReading}</small>` : '';
-    const value=`<div class="demo-number"${history ? ` style="color:${palette.status}"` : ''}>${live}${num} <small>${unit}</small></div>`;
-    const symbol=symbolFor(id);
-    const scale=levels.map(k=>`<i class="${k===key?'selected':''}" style="background:${ratings[id][k].graphic}"></i>`).join('');
+    $('.demo-description').textContent=copy[base+'description'];
+    $('.demo-interpretation').textContent=copy[base+'advice'];
+    const paired=Array.isArray(values[0]);
+    const caption=history?t.liveReading:(!paired && basis?.includes(' h')?basis:'');
+    const live=caption ? `<small class="reading-time">${caption}</small>` : '';
+    const sameBasis=active && active.unit===unit && active.basis===basis;
+    const matched=sameBasis ? option.compare?.[reading] : null;
+    const initial=matched ?? levels[Math.floor(levels.length/2)];
+    active=option;
+    // Keep the DOM in visual order so native radio arrow keys follow the scale.
+    const bands=[...levels].reverse().map(key=>{
+      const label=copy[base+'rating_'+key+'_label'];
+      return `<label title="${label}" style="--band:${ratings[id][key].graphic}">
+        <input type="radio" name="preview-grade" value="${key}" aria-label="${label}" ${key===initial?'checked':''}>
+        <i aria-hidden="true"></i>
+      </label>`;
+    }).join('');
     let periods = '';
     if (history) {
       const rows = Object.entries(history).map(([time, result]) => {
@@ -175,31 +186,49 @@
       });
       periods = `<div class="demo-periods">${rows.join('')}</div>`;
     }
-    $('.demo-grid').innerHTML=`
-        ${key==='unknown'?'':`<div class="demo-scale" aria-hidden="true">${scale}</div>`}
-      <div class="demo-reading">
-        <div class="demo-line">${symbol}<strong>${name}</strong><small>${source}</small></div>
-        <div class="demo-line">${value}${badge}</div>
-        <p class="demo-suggestion">${copy[prefix+'detail']}</p>
-        ${periods}
-      </div>`;
+    const tone=identity[id==='pmv'?'temperature':id];
+    $('.demo-panel').innerHTML=`
+      <div class="demo-current">
+        <div class="demo-scale" role="radiogroup" aria-label="${name} · ${t.grade}" aria-orientation="vertical">${bands}</div>
+        <div class="demo-reading">
+          <div class="demo-heading">
+            <span class="demo-symbol" style="background:${tone.background}">${symbolFor(id)}</span>
+            <strong>${name}</strong>${live}
+          </div>
+          <div class="demo-line demo-result" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </div>
+      ${periods}`;
+    function showGrade(key, sample=values[levels.indexOf(key)]){
+      const palette=ratings[id][key], prefix=base+'rating_'+key+'_';
+      reading=sample;
+      const number=paired ? sample.map((v,i)=>
+        `<span><small>${basis.split(' / ')[i]}</small> ${v.toLocaleString(lang)} <small>${unit}</small></span>`
+      ).join('') : `${sample.toLocaleString(lang)} <small>${unit}</small>`;
+      $('.demo-result').innerHTML=`
+        <div class="demo-number${paired?' paired':''}"${history ? ` style="color:${palette.status}"` : ''}>${number}</div>
+        <b class="demo-label" style="background:${palette.background};color:${palette.text}">${copy[prefix+'label']}</b>`;
+      $('.demo-suggestion').textContent=copy[prefix+'detail'];
+    }
+    $('.demo-scale').onchange=event=>showGrade(event.target.value);
+    showGrade(initial,matched ? reading : undefined);
   }
   function chooseMetric(id){
     metric.value=id;
-    $('.demo-description').textContent=copy['env_'+id+'_description'];
-    $('.demo-interpretation').textContent=copy['env_'+id+'_advice'];
-    $('.metric-value').innerHTML=symbolFor(id)+`<b>${copy['env_'+id+'_name']}</b>`;
+    active=null;
+    $('#metric-current').innerHTML=symbolFor(id)+`<b>${metricName(id)}</b>`;
     for(const choice of choices)choice.setAttribute('aria-pressed',String(choice.value===id));
-    const levels=keys(id);
-    const selected=id==='co2'?'moderate':levels[Math.floor(levels.length/2)];
-    grade.innerHTML=[...levels,'unknown'].map(key=>`
-      <label style="--level:${ratings[id][key].status}">
-        <input type="radio" name="preview-grade" value="${key}" ${key===selected?'checked':''}>
-        <span>${copy['env_'+id+'_rating_'+key+'_label']}</span>
-      </label>`).join('');
-    paint();
-  };
-  grade.onchange=paint;
+    const options=schemes[id];
+    standards.innerHTML=options.map((option,i)=>`
+      <button type="button" value="${i}"><span>${schemeName(option)}</span></button>`).join('');
+    chooseScheme(0);
+  }
+  function chooseScheme(index){
+    const option=schemes[metric.value][index];
+    $('#scheme-current').innerHTML=`<b>${schemeName(option)}</b>`;
+    for(const button of standards.children)button.setAttribute('aria-pressed',String(button.value===String(index)));
+    paint(option);
+  }
   chooseMetric('co2');
   $('#preview').hidden=false;
 })();

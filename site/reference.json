@@ -1,11 +1,11 @@
 {
   "design": [
-    "切换指标和等级，预览读数、配色和建议。",
-    "切換指標和等級，預覽讀數、配色與建議。",
-    "Select a metric and rating to preview the reading, colors and advice.",
-    "項目と評価を切り替えて、測定値、配色、アドバイスを確認できます。",
-    "Wählen Sie Messgröße und Stufe, um Messwert, Farben und Hinweise zu sehen.",
-    "Выберите показатель и уровень, чтобы увидеть значение, цвета и рекомендации."
+    "选择指标和适用标准，点击竖向评级条查看各档读数和建议。",
+    "選擇指標和適用標準，點選直向評級條查看各級讀數和建議。",
+    "Choose a metric and an applicable standard. Select a color on the vertical scale to explore readings and advice.",
+    "項目と適用する基準を選び、縦のバーの色を押すと各段階の測定例とアドバイスを確認できます。",
+    "Wählen Sie eine Messgröße und den passenden Standard. Tippen Sie auf die Skala, um Beispielwerte und Hinweise zu sehen.",
+    "Выберите показатель и применимый стандарт. Нажмите на цветной сегмент шкалы, чтобы увидеть пример показания и рекомендации."
   ],
   "preview": [
     "读数示例",
@@ -22,14 +22,6 @@
     "項目",
     "Messgröße",
     "Показатель"
-  ],
-  "grade": [
-    "等级",
-    "等級",
-    "Rating",
-    "評価",
-    "Stufe",
-    "Уровень"
   ],
   "downloadIcons": [
     "下载全部图标（SVG）",
@@ -326,5 +318,61 @@
     "各項目について、終了した1分ごとの平均値を古い順に渡し、欠測は NaN で残します。PM は正時区切りの1時間と暦日で評価し、EPA では NowCast も使えます。ホルムアルデヒドは直近30分または60分の移動平均です。データ不足時は「データ収集中」と表示し、現在値の色は現在の測定値で決めます。",
     "Für jede Messgröße die Mittelwerte abgeschlossener Minuten in zeitlicher Reihenfolge übergeben. Fehlende Minuten als NaN belassen. Für PM zählen volle Stunden und Kalendertage, bei der EPA auch NowCast. Für Formaldehyd gelten die letzten 30 oder 60 Minuten. Bei zu wenigen Werten „Daten werden gesammelt“ anzeigen. Die Farbe des Live-Werts folgt dem aktuellen Messwert.",
     "Передавайте средние значения за каждую полную минуту по порядку от старых к новым. Пропуски отмечайте NaN. Для PM используются полные часы и календарные сутки, для EPA также доступен NowCast. Для формальдегида берутся последние 30 или 60 минут. Если данных мало, показывайте «Сбор данных». Цвет текущего показания зависит от его значения."
+  ],
+  "grade": [
+    "等级",
+    "等級",
+    "Rating",
+    "評価",
+    "Stufe",
+    "Уровень"
+  ],
+  "scheme": [
+    "评级标准",
+    "評級標準",
+    "Rating standard",
+    "評価基準",
+    "Bewertungsgrundlage",
+    "Стандарт оценки"
+  ],
+  "homeNoise": [
+    "WHO · 住宅",
+    "WHO · 住宅",
+    "WHO · Home",
+    "WHO · 住宅",
+    "WHO · Wohnraum",
+    "ВОЗ · Жильё"
+  ],
+  "sleepNoise": [
+    "WHO · 睡眠",
+    "WHO · 睡眠",
+    "WHO · Sleep",
+    "WHO · 睡眠",
+    "WHO · Schlaf",
+    "ВОЗ · Сон"
+  ],
+  "yesterday": [
+    "昨日均值",
+    "昨日平均",
+    "Yesterday",
+    "前日平均",
+    "Vortag",
+    "Вчера"
+  ],
+  "rollingHour": [
+    "最近 1 小时",
+    "最近 1 小時",
+    "Last 60 minutes",
+    "直近60分",
+    "Letzte 60 Minuten",
+    "Последние 60 минут"
+  ],
+  "nowCast": [
+    "NowCast",
+    "NowCast",
+    "NowCast",
+    "NowCast",
+    "NowCast",
+    "NowCast"
   ]
 }

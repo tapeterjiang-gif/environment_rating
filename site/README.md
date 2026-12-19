@@ -16,7 +16,7 @@
 
 室内外颗粒物的标准切换互相独立。修改分档图时只编辑 `indicators.html` 的 `SHARED PM` 区域，运行 `node scripts/generate-copy.mjs` 同步室外区域。
 
-设计参考页的 PM 和甲醛时段示例在生成时调用 `web/dist` 中的实际评级接口。修改算法后先重新构建 Web 包，再生成网页。网页仍可离线打开。
+设计参考的读数示例由 `scripts/preview-standards.mjs` 在生成开发参考时调用 `web/dist` 计算多标准分档和时段数据。切换标准时，单位和时段相同则沿用当前示例读数，否则使用新标准的示例。AQI 合并为一个入口，按标准切换对应文案。单一标准的示例保留在 `dist/reference.js`。修改算法后先重新构建 Web 包，再生成网页。网页仍可离线打开。
 
 两页共用的六语言说明位于 `site/reference.json`，顺序为简中、繁中、英、日、德、俄。平台代码示例由开发参考生成器维护。`content/README.md` 与 `content/guides/` 保留维护流程，随完整文案包发布。更新后运行 `node scripts/generate-developer-page.mjs`；使用 `--check` 检查网页是否同步。
 

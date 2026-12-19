@@ -280,7 +280,7 @@
   "说明": "Description",
   "解读": "Interpretation",
   "建议": "Advice",
-  "中国和美国 AQI 共用清风青图标，等级标签随读数变色。以下色值用于界面设计。": "Both AQI scales use the same teal icon. The label color follows the current rating. The colors below are for interface design."
+  "以下色值用于界面设计。": "The colors below are for interface design."
 };
   const JA = {
   "实时数字的颜色跟随当前读数。各时段按各自的平均浓度评级。数据不足时显示“数据积累中”。": "現在値の色はその時点の測定値で決まります。期間ごとの評価にはその期間の平均濃度を使い、データが足りない間は「データ収集中」と表示します。",
@@ -563,7 +563,7 @@
   "说明": "説明",
   "解读": "解説",
   "建议": "アドバイス",
-  "中国和美国 AQI 共用清风青图标，等级标签随读数变色。以下色值用于界面设计。": "中国と米国のAQIには同じ青緑色のアイコンを使い、ラベルの色は評価に応じて変わります。以下は画面表示用の配色です。"
+  "以下色值用于界面设计。": "以下は画面表示用の配色です。"
 };
   Object.assign(EN, window.ENV_DESIGN_I18N?.en);
   Object.assign(JA, window.ENV_DESIGN_I18N?.ja);

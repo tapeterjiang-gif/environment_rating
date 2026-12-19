@@ -169,13 +169,22 @@ function exerciseReferences(){
       if (!palette || swatch.querySelector('code')?.textContent !== palette.primary ||
           swatch.querySelector('.soft-chip')?.textContent !== palette.background) return;
     }
-    const grade = document.querySelector('#demo-grade');
+    for (const table of document.querySelectorAll('#color-resources .resource-table')) {
+      const group = table.closest('details');
+      const toggle = group?.querySelector('summary');
+      if (!toggle || group.open) return;
+      toggle.click();
+      if (!group.open) return;
+      toggle.click();
+      if (group.open) return;
+    }
+    if (document.querySelector('#demo-grade, .grade-picker')) return;
     const panel=document.querySelector('#metric-panel');
     const choices=panel.querySelectorAll('button');
     if (choices[choices.length - 1]?.value !== 'uv_index' ||
         !document.querySelector('#rating-copy .metric-explainer:last-child [data-copy-key="env_uv_index_name"]') ||
         !document.querySelector('#standard-copy .standard-copy-card:last-child [data-copy-key="env_standard_who_uv_index_name"]')) return;
-    if(choices.length!==20 || grade.querySelector(':checked')?.value!=='moderate' || panel.querySelectorAll('[role=group]').length!==4) return;
+    if(choices.length!==19 || panel.querySelectorAll('[role=group]').length!==4) return;
     select.click();
     if(panel.hidden || document.activeElement.value!=='co2') return;
     document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
@@ -192,42 +201,59 @@ function exerciseReferences(){
       const source = document.querySelector('.resource-card[data-metric="' + iconId + '"] svg');
       const current = select.querySelector('svg');
       if (!source?.isEqualNode(current) || !source.isEqualNode(metric.querySelector('svg')) ||
-          !source.isEqualNode(document.querySelector('.demo-reading svg'))) return;
+          !source.isEqualNode(document.querySelector('.demo-heading svg'))) return;
       const expectedColor = document.createElement('span');
       expectedColor.style.color = identity[metric.value === 'pmv' ? 'temperature' : metric.value].primary;
       if (current.parentElement.style.color !== expectedColor.style.color ||
           metric.querySelector('.demo-icon').style.color !== expectedColor.style.color) return;
-      const base = 'env_'+metric.value+'_';
-      if (document.querySelector('.demo-description')?.textContent !== catalog[base+'description'] ||
-          document.querySelector('.demo-interpretation')?.textContent !== catalog[base+'advice']) return;
-      const options=grade.querySelectorAll('input');
-      if (metric.value === 'outdoor_temperature' && options.length !== 13) return;
-      if (metric.value === 'outdoor_humidity' && options.length !== 4) return;
-      if(options.length<4 || document.querySelector('.metric-value b').textContent!==metric.querySelector("span:last-child").textContent) return;
-      const completed = document.querySelector('.demo-periods')?.textContent;
-      for(const level of options) {
-        level.click();
-        const preview = document.querySelector('.demo-grid');
-        if (metric.value === 'co2') {
-          const label = catalog[base+'rating_'+level.value+'_label'];
-          const row = document.querySelector('table[data-metric="co2"] tr[data-rating="'+level.value+'"] th');
-          if (row?.textContent !== label || preview.querySelector('.demo-label')?.textContent !== label) return;
+      const options = window.ENV_PREVIEWS[metric.value];
+      const scheme = document.querySelector('#demo-scheme');
+      const menu = document.querySelector('#scheme-panel');
+      const buttons = menu.querySelectorAll('button');
+      scheme.click();
+      const counts = {humidity:2,noise:2,pm25:3,pm10:3,outdoor_pm25:3,outdoor_pm10:3,hcho:3,o3:3,co:2,so2:4,no2:4,aqi_hj:2};
+      if (buttons.length !== (counts[metric.value] ?? 1) || menu.hidden || document.activeElement !== buttons[0] ||
+          !buttons[0].offsetWidth || !buttons[0].textContent.trim()) return;
+      for (const [i, option] of (options ?? [null]).entries()) {
+        const id = option?.id ?? metric.value;
+        if (i) {
+          scheme.click();
+          const previous = document.querySelector('.demo-number').textContent;
+          buttons[i].click();
+          if (option.compare && options[i-1].basis === option.basis &&
+              previous !== document.querySelector('.demo-number').textContent) return;
         }
+        if (!i) buttons[0].click();
+        if (!menu.hidden || buttons[i].getAttribute('aria-pressed') !== 'true' ||
+            scheme.querySelector('b').textContent !== buttons[i].textContent) return;
+        const base = 'env_'+id+'_';
+        if (document.querySelector('.demo-description')?.textContent !== catalog[base+'description'] ||
+            document.querySelector('.demo-interpretation')?.textContent !== catalog[base+'advice']) return;
+        const preview = document.querySelector('.demo-grid');
+        const levels = option?.levels ?? Object.keys(window.ENV_PALETTE.ratings[metric.value]).filter(k=>k!=='unknown');
+        const bands = [...preview.querySelectorAll('.demo-scale input[type=radio]')];
+        if (bands.length !== levels.length || bands[0].getBoundingClientRect().top >= bands[1].getBoundingClientRect().top ||
+            (i===0 && preview.querySelector(':checked')?.value !== levels[Math.floor(levels.length/2)]) ||
+            document.querySelector('.metric-value b').textContent !== metric.querySelector('span:last-child').textContent ||
+            document.querySelector('.demo-heading .demo-icon').style.color !== current.parentElement.style.color) return;
+        const history = preview.querySelector('.demo-periods')?.textContent;
+        const readings = new Set();
+        for (const [index, band] of bands.entries()) {
+          band.click();
+          const key = levels[levels.length - 1 - index];
+          const prefix = base+'rating_'+key+'_';
+          if (!band.checked || band.value !== key || preview.querySelectorAll(':checked').length !== 1 ||
+              preview.querySelectorAll('.demo-number').length !== 1 || preview.textContent.includes('undefined') ||
+              preview.querySelector('.demo-periods')?.textContent !== history ||
+              preview.querySelector('.demo-suggestion')?.textContent !== catalog[prefix+'detail'] ||
+              preview.querySelector('.demo-label')?.textContent !== catalog[prefix+'label']) return;
+          readings.add(preview.querySelector('.demo-number').textContent);
+        }
+        if (readings.size !== levels.length) return;
         const periods = preview.querySelectorAll('.demo-periods > div');
         const expectedPeriods = ['pm25','pm10','outdoor_pm25','outdoor_pm10'].includes(metric.value) ? 2 : metric.value === 'hcho' ? 1 : 0;
         if (periods.length !== expectedPeriods) return;
-        if (preview.querySelector('.demo-periods')?.textContent !== completed) return;
-        for (const row of periods) {
-          if (!row.querySelector('b') || row.textContent.includes('undefined')) return;
-        }
-        if (preview.querySelector('.demo-icon').style.color !== current.parentElement.style.color) return;
-        const bands = preview.querySelectorAll('.demo-scale i');
-        if (level.value === 'unknown' ? bands.length !== 0 :
-            bands.length !== options.length-1 || bands[0].offsetTop <= bands[1].offsetTop) return;
-        if (preview.querySelectorAll('.demo-number').length !== 1 || preview.textContent.includes('undefined') ||
-            preview.querySelector('.demo-suggestion')?.textContent !== catalog[base+'rating_'+level.value+'_detail'] ||
-            preview.querySelector('.demo-label')?.textContent !== level.nextElementSibling.textContent ||
-            preview.querySelectorAll('.selected').length !== Number(level.value !== 'unknown')) return;
+        for (const row of periods) if (!row.querySelector('b')) return;
       }
     }
     select.click();
