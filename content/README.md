@@ -2,16 +2,16 @@
 
 项目根目录下的 `content/` 是指标说明与评级解读的唯一维护来源。六种语言使用相同的指标 ID 和评级 ID：`zh-Hans`、`zh-Hant`、`en`、`ja`、`de`、`ru`。UTF-8、纯文本，不写 HTML、颜色值或用于排版的换行。
 
-- `zh-Hans.json` 等六个 JSON：人工维护的名称、说明、解读、分档标签、简短建议与完整建议。
+- `zh-Hans.json` 等六个 JSON：人工维护的名称、含义、解读、分档标签、简短建议与完整建议。
 - `manifest.json`：指标分类、适用评级及对应的 **C 枚举符号和数值**。
 - `generated/`：自动生成的 iOS、Android、Web 和字库资源。
 - `c/environment_text.h/.c`：自动生成的固件文案查询接口。
 
-JSON 结构为 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。指标名称下先显示说明（`description`），有解读（`advice`）时紧接着显示第二段。两段均直接可见，采用相同正文样式。各档位后的 `summary` / `detail` 称为“建议”，分别用于简短与完整展示。小屏优先使用简短建议，详情界面显示说明、解读及完整建议。不要在运行时截断长段落来制作短文案。
+JSON 结构为 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。指标名称下先显示含义（`description`），有解读（`advice`）时紧接着显示第二段。两段均直接可见，采用相同正文样式。各档位后的 `summary` / `detail` 称为“建议”，分别用于简短与完整展示。小屏优先使用简短建议，详情界面显示含义、解读及完整建议。不要在运行时截断长段落来制作短文案。
 
 温度与 PMV 使用不同 ID：`temperature` 只有读数说明，`pmv` 才有七点冷热感评级。`outdoor_temperature` 按当前室外气温分为 12 档。`outdoor_humidity` 按当前室外相对湿度分为 3 档。`voc_index` 使用四档相对评级。所有有效评级均有 `unknown` 文案。
 
-室外颗粒物使用 `outdoor_pm25` 和 `outdoor_pm10`。室内外共用分档、图标和配色，分别提供说明、解读和建议。
+室外颗粒物使用 `outdoor_pm25` 和 `outdoor_pm10`。室内外共用分档、图标和配色，分别提供含义、解读和建议。
 
 ## 更新和生成
 

@@ -240,11 +240,11 @@ for(const [group,ids]of Object.entries(displayGroups)){
     html+=`<article class="copy-group metric-explainer"><h4>${text(`env_${metric}_name`)}</h4><p class="metric-description">${text(`env_${metric}_description`)}</p>`;
     if(catalogs['zh-Hans'].metrics[metric].advice)html+=`<p class="friendly-advice">${text(`env_${metric}_advice`)}</p>`;
     if(manifest.metrics[ratingMetric].ratings.length){
-      html+='<details class="copy-levels"><summary>分档提示<span aria-hidden="true">＋</span></summary>';
+      html+='<details class="copy-levels"><summary>建议<span aria-hidden="true">＋</span></summary>';
       html+='<div class="copy-rows">';
       for(const rule of manifest.metrics[ratingMetric].ratings){
         const prefix=`env_${ratingMetric}_rating_${rule.id}`;
-        html+=`<div class="copy-row"><strong>${text(prefix+'_label')}</strong><p><span class="copy-field-label">建议</span>${text(prefix+'_detail')}</p></div>`;
+        html+=`<div class="copy-row"><strong>${text(prefix+'_label')}</strong><p>${text(prefix+'_detail')}</p></div>`;
       }
       html+='</div></details>';
     }
