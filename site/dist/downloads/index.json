@@ -1,8 +1,8 @@
 {
   "all": {
     "file": "environment-copy-all.zip",
-    "bytes": 3030746,
-    "sha256": "a96330edd5d303d599ed2a35bd948a8c04e2dc95619df0056c7933b4a4f7da44",
+    "bytes": 3030963,
+    "sha256": "df7d5baf6a93c6cbe16aefcfae77b3fbb08c60f0890a02261fbd3bf8aa6239e6",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",

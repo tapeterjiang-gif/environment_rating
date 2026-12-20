@@ -2,7 +2,7 @@
 
 Im Verzeichnis `content/` liegen die Beschreibungen der Messgrößen und die Texte zu den Bewertungsstufen. Die sechs Sprachdateien (`zh-Hans`, `zh-Hant`, `en`, `ja`, `de`, `ru`) verwenden dieselben Schlüssel. Speichern Sie Texte als UTF-8 ohne HTML oder feste Zeilenumbrüche für das Layout.
 
-- `description` beschreibt die Messgröße. `advice` erklärt, wie Messwerte einzuordnen sind. Beide Texte stehen direkt unter dem Namen der Messgröße als gleich formatierte Absätze. Ein leeres Feld entfällt.
+- Zeigen Sie die Bedeutung direkt unter dem Namen der Messgröße in einem Absatz an. Verbinden Sie `description` und das nicht leere Feld `advice` im Deutschen, Englischen und Russischen mit einem Leerzeichen, im Chinesischen und Japanischen ohne Leerzeichen.
 - Unter `ratings` steht für jede Stufe ein Name (`label`) sowie ein kurzer (`summary`) und ein ausführlicher Hinweis (`detail`). Formulieren Sie die Kurzfassung so, dass sie auf kleinen Displays für sich verständlich ist.
 - `manifest.json` ordnet Messgrößen und Stufen den C-Enumerationen zu. `temperature` beschreibt die Lufttemperatur, `pmv` die sieben Stufen des Wärmeempfindens. `outdoor_temperature` beschreibt die aktuelle Außentemperatur in zwölf Stufen. `outdoor_humidity` beschreibt die relative Außenluftfeuchte in drei Stufen. `voc_index` hat vier relative Stufen.
 

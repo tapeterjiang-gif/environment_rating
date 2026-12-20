@@ -2,16 +2,16 @@
 
 `content/` 是指標說明與評級解讀的統一維護來源。六種語言使用相同的指標 ID 與評級 ID：`zh-Hans`、`zh-Hant`、`en`、`ja`、`de`、`ru`。使用 UTF-8 純文字，不寫 HTML、顏色值或用於排版的換行。
 
-- 六個語言 JSON：維護名稱、說明、解讀、分檔標籤、簡短建議與完整建議。
+- 六個語言 JSON：維護名稱、含義、分檔標籤、簡短建議與完整建議。
 - `manifest.json`：指標分類、適用評級及對應的 C 列舉符號與數值。
 - `generated/`：自動產生的 iOS、Android、Web 與字庫資源。
 - `c/environment_text.h/.c`：韌體文字查詢介面。
 
-資料結構為 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。指標名稱下先顯示說明（`description`），有解讀（`advice`）時接著顯示第二段。兩段均直接顯示，採用相同的內文樣式。各檔位的 `summary` / `detail` 稱為「建議」，分別提供簡短與完整版本。小螢幕優先使用獨立編寫的簡短建議。不要在執行時截斷長段落來製作短文字。
+資料結構為 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。將 `description` 和非空的 `advice` 依序合併為一段「含義」，直接顯示在指標名稱下。中文和日文直接串接，英文、德文和俄文則以一個空格分隔。各檔位的 `summary` / `detail` 稱為「建議」，分別提供簡短與完整版本。小螢幕優先使用獨立編寫的簡短建議。不要在執行時截斷長段落來製作短文字。
 
 溫度與 PMV 使用不同 ID：`temperature` 只有讀數說明，`pmv` 才有七點冷熱感評級。`outdoor_temperature` 依目前室外氣溫分為 12 級。`outdoor_humidity` 依目前室外相對濕度分為 3 級。`voc_index` 使用四級相對評級。所有已評級指標都有未知文字。
 
-室外懸浮微粒使用 `outdoor_pm25` 和 `outdoor_pm10`。室內外共用分級、圖示和配色，分別提供說明、解讀和建議。
+室外懸浮微粒使用 `outdoor_pm25` 和 `outdoor_pm10`。室內外共用分級、圖示和配色，分別提供含義和建議。
 
 ## 更新與產生
 

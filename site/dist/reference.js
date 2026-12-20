@@ -84,7 +84,7 @@
     </div>
     <div class="demo-grid">
       <div class="demo-panel"></div>
-      <div class="demo-copy"><p class="demo-suggestion" aria-live="polite"></p><p class="demo-description"></p><p class="demo-interpretation"></p></div>
+      <div class="demo-copy"><p class="demo-suggestion" aria-live="polite"></p><p class="demo-description"></p></div>
     </div>`;
   const metric=$('#demo-metric');
   const categories=[
@@ -155,8 +155,7 @@
     const {id,unit,levels,values,history,basis}=option;
     const base='env_'+id+'_';
     const name=copy[base+'name'];
-    $('.demo-description').textContent=copy[base+'description'];
-    $('.demo-interpretation').textContent=copy[base+'advice'];
+    $('.demo-description').textContent=copy[base+'meaning'];
     const paired=Array.isArray(values[0]);
     const caption=history?t.liveReading:(!paired && basis?.includes(' h')?basis:'');
     const live=caption ? `<small class="reading-time">${caption}</small>` : '';
