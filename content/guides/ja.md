@@ -7,7 +7,7 @@
 - `generated/`：iOS、Android、Web、フォント用文字一覧の生成結果です。
 - `c/environment_text.h/.c`：ファームウェア用の生成されたテキスト取得関数です。
 
-構造は `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail` です。指標名の下に、`description` と空でない `advice` をつなげて「意味」を一段落で表示します。日本語と中国語ではそのままつなげ、英語・ドイツ語・ロシア語では間に空白を一つ入れます。各区分のアドバイスには `summary` と `detail` を使います。後者は短い版と詳しい版に対応し、小さい画面向けの短い版は独立して編集します。長文を実行時に切り詰めて短文にしないでください。
+構造は `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail` です。指標名の下に「意味」として `description` を表示し、`advice` が空でなければ改行して続けます。各区分のアドバイスには `summary` と `detail` を使います。後者は短い版と詳しい版に対応し、小さい画面向けの短い版は独立して編集します。長文を実行時に切り詰めて短文にしないでください。
 
 温度とPMVは別のIDです。`temperature` は測定値の説明のみ、`pmv` は7段階の温冷感を持ちます。`outdoor_temperature` は現在の屋外気温を12段階で表します。`outdoor_humidity` は現在の屋外の相対湿度を3段階で表します。`voc_index` は相対的な4段階評価です。評価するすべての指標に不明の文言があります。
 

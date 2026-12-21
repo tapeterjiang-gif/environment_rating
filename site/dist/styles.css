@@ -498,6 +498,7 @@ details > div { padding: 0 18px 18px; }
 .copy-category > h3 { margin: 0 0 14px; font-size: 1.12rem; }
 .design-page .metric-explainer { padding: 18px; background: #fafcfc; }
 .metric-explainer h4 { margin: 0 0 10px; font-size: 1.02rem; }
+.metric-description, .demo-description { white-space: pre-line; }
 .metric-description { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.85; }
 .copy-levels { margin-top: 16px; border: 0; border-top: 1px solid rgba(5,100,160,.12); border-radius: 0; background: transparent; }
 .copy-levels summary { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0 0; color: var(--brand-dark); font-size: .8rem; }

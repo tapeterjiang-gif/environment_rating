@@ -219,9 +219,8 @@ const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 // Combine the two source fields only for the design page and its preview.
 const designCopy = Object.fromEntries(manifest.locales.map(locale => {
   const copy = {...flat[locale]};
-  const separator = ['ja', 'zh-Hans', 'zh-Hant'].includes(locale) ? '' : ' ';
   for (const [id, metric] of Object.entries(catalogs[locale].metrics)) {
-    copy[`env_${id}_meaning`] = [metric.description, metric.advice].filter(Boolean).join(separator);
+    copy[`env_${id}_meaning`] = [metric.description, metric.advice].filter(Boolean).join('\n');
     delete copy[`env_${id}_description`];
     delete copy[`env_${id}_advice`];
   }

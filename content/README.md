@@ -7,7 +7,7 @@
 - `generated/`：自动生成的 iOS、Android、Web 和字库资源。
 - `c/environment_text.h/.c`：自动生成的固件文案查询接口。
 
-JSON 结构为 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。将 `description` 和非空的 `advice` 依次合并为一段“含义”，直接显示在指标名称下。中文和日文直接拼接，英文、德文和俄文之间加一个空格。各档位后的 `summary` / `detail` 称为“建议”，分别用于简短与完整展示。小屏优先使用简短建议，详情界面显示含义及完整建议。不要在运行时截断长段落来制作短文案。
+JSON 结构为 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。在指标名称下展示“含义”。先显示 `description`，若 `advice` 非空，换行显示其内容。各档位后的 `summary` / `detail` 称为“建议”，分别用于简短与完整展示。小屏优先使用简短建议，详情界面显示含义及完整建议。不要在运行时截断长段落来制作短文案。
 
 温度与 PMV 使用不同 ID：`temperature` 只有读数说明，`pmv` 才有七点冷热感评级。`outdoor_temperature` 按当前室外气温分为 12 档。`outdoor_humidity` 按当前室外相对湿度分为 3 档。`voc_index` 使用四档相对评级。所有有效评级均有 `unknown` 文案。
 

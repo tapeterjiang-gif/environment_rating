@@ -7,7 +7,7 @@ The `content/` directory is the single source for metric descriptions and rating
 - `generated/` contains generated iOS, Android, Web, and font character resources.
 - `c/environment_text.h/.c` provides generated firmware lookup functions.
 
-Fields follow `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`. Show the meaning as one paragraph under the metric name. Join `description` and nonempty `advice` with a space in English, German and Russian, and without a space in Chinese and Japanese. Each rating has its own advice in `summary` and `detail`. The latter provide short and full versions respectively; write the short version independently for small screens. Do not truncate a long paragraph to create a short message at runtime.
+Fields follow `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`. Show the meaning below the metric name. Display `description` first, followed by `advice` on a new line if present. Each rating has its own advice in `summary` and `detail`. The latter provide short and full versions respectively; write the short version independently for small screens. Do not truncate a long paragraph to create a short message at runtime.
 
 Temperature and PMV have separate IDs: `temperature` provides reading information; `pmv` has the seven thermal sensation ratings. `outdoor_temperature` uses 12 bands for the current outdoor reading. `outdoor_humidity` uses three bands for current outdoor relative humidity. `voc_index` has four relative levels. Every rated metric includes Unknown copy.
 

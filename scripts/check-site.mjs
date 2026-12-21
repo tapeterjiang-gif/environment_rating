@@ -165,6 +165,7 @@ function exerciseReferences(){
   if (select) {
     const meanings = document.querySelectorAll('#rating-copy .metric-description [data-copy-key$="_meaning"]');
     if (meanings.length !== 20 || document.querySelector('.friendly-advice, .demo-interpretation')) return;
+    if ([...meanings].some(node => !node.innerText.includes('\n'))) return;
     const {identity} = window.ENV_PALETTE;
     const groups = selector => [...document.querySelectorAll(selector)].map(group => [
       group.firstElementChild.textContent,
@@ -246,7 +247,7 @@ function exerciseReferences(){
             scheme.querySelector('b').textContent !== buttons[i].textContent) return;
         const base = 'env_'+id+'_';
         if (document.querySelector('.demo-description')?.textContent !== catalog[base+'meaning'] ||
-            !catalog[base+'meaning']) return;
+            !document.querySelector('.demo-description').innerText.includes('\n')) return;
         const preview = document.querySelector('.demo-grid');
         const levels = option?.levels ?? Object.keys(window.ENV_PALETTE.ratings[metric.value]).filter(k=>k!=='unknown');
         const bands = [...preview.querySelectorAll('.demo-scale input[type=radio]')];
