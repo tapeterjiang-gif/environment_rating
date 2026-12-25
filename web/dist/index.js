@@ -154,7 +154,7 @@ const materialIconNames = Object.freeze({
 });
 /** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
 export const aqiIconUrl = new URL("./icons/custom/aqi.svg", import.meta.url).href;
-/** Double-ring barometer with eight tick marks and a lower-right needle. */
+/** Single-ring barometer with eight tick marks and a lower-right needle. */
 export const pressureIconUrl = new URL("./icons/custom/pressure.svg", import.meta.url).href;
 /** Material Symbols Rounded icon used by Web and other non-Apple UIs. */
 export function materialIcon(parameter) {

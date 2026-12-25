@@ -206,7 +206,7 @@ const materialIconNames: Readonly<Record<EnvironmentParameter, string | null>> =
 /** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
 export const aqiIconUrl = new URL("./icons/custom/aqi.svg", import.meta.url).href;
 
-/** Double-ring barometer with eight tick marks and a lower-right needle. */
+/** Single-ring barometer with eight tick marks and a lower-right needle. */
 export const pressureIconUrl = new URL("./icons/custom/pressure.svg", import.meta.url).href;
 
 export interface MaterialIcon {

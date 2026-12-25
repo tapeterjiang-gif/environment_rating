@@ -168,7 +168,7 @@ export declare const EnvironmentParameter: {
 export type EnvironmentParameter = typeof EnvironmentParameter[keyof typeof EnvironmentParameter];
 /** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
 export declare const aqiIconUrl: string;
-/** Double-ring barometer with eight tick marks and a lower-right needle. */
+/** Single-ring barometer with eight tick marks and a lower-right needle. */
 export declare const pressureIconUrl: string;
 export interface MaterialIcon {
     readonly name: string;
