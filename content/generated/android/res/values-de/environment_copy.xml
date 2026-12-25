@@ -283,6 +283,27 @@
   <string name="env_outdoor_pm25_rating_very_poor_detail" formatted="false">Der PM2.5-Wert ist derzeit sehr hoch. Trainieren Sie möglichst in Innenräumen mit sauberer Luft und beachten Sie örtliche Hinweise zur Luftqualität.</string>
   <string name="env_outdoor_pm25_rating_very_poor_label" formatted="false">Sehr schlecht</string>
   <string name="env_outdoor_pm25_rating_very_poor_summary" formatted="false">Sehr hoch. Trainieren Sie drinnen bei sauberer Luft.</string>
+  <string name="env_outdoor_pressure_advice" formatted="false">Die Tendenz ergibt sich aus der Änderung ΔP in drei Stunden. Vom aktuellen Druck wird der Wert vor drei Stunden abgezogen. Beide Werte müssen vom selben Ort und derselben Höhe stammen und denselben Bezug haben. Die Differenz wird auf 0,1 hPa gerundet.</string>
+  <string name="env_outdoor_pressure_description" formatted="false">Der Luftdruck ist die Kraft der Luft pro Fläche. Er nimmt mit der Höhe meist ab. Weder der Stationsdruck noch der auf Meereshöhe reduzierte Druck erhält eine eigene Bewertung.</string>
+  <string name="env_outdoor_pressure_name" formatted="false">Luftdruck</string>
+  <string name="env_outdoor_pressure_rating_falling_detail" formatted="false">Der Luftdruck ist niedriger als vor drei Stunden. Beachten Sie vor dem Aufbruch die Wind- und Regenvorhersage.</string>
+  <string name="env_outdoor_pressure_rating_falling_label" formatted="false">Fallend</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_detail" formatted="false">Der Luftdruck ist in drei Stunden rasch gefallen. Prüfen Sie vor Aktivitäten im Freien die örtlichen Wettervorhersagen und Warnungen.</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_label" formatted="false">Rasch fallend</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_summary" formatted="false">Der Luftdruck ist in drei Stunden rasch gefallen. Prüfen Sie vor Aktivitäten im Freien die örtlichen Wettervorhersagen und Warnungen.</string>
+  <string name="env_outdoor_pressure_rating_falling_summary" formatted="false">Der Luftdruck ist niedriger als vor drei Stunden. Beachten Sie vor dem Aufbruch die Wind- und Regenvorhersage.</string>
+  <string name="env_outdoor_pressure_rating_rising_detail" formatted="false">Der Luftdruck ist höher als vor drei Stunden. Beobachten Sie den Verlauf weiter, denn steigender Druck garantiert keinen klaren Himmel.</string>
+  <string name="env_outdoor_pressure_rating_rising_label" formatted="false">Steigend</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_detail" formatted="false">Der Luftdruck ist in drei Stunden rasch gestiegen. Prüfen Sie vor dem Aufbruch den lokalen Wetterbericht.</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_label" formatted="false">Rasch steigend</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_summary" formatted="false">Der Luftdruck ist in drei Stunden rasch gestiegen. Prüfen Sie vor dem Aufbruch den lokalen Wetterbericht.</string>
+  <string name="env_outdoor_pressure_rating_rising_summary" formatted="false">Der Luftdruck ist höher als vor drei Stunden. Beobachten Sie den Verlauf weiter, denn steigender Druck garantiert keinen klaren Himmel.</string>
+  <string name="env_outdoor_pressure_rating_steady_detail" formatted="false">Der Luftdruck ist etwa so hoch wie vor drei Stunden. Der Verlauf zeigt mögliche Schwankungen dazwischen.</string>
+  <string name="env_outdoor_pressure_rating_steady_label" formatted="false">Gleichbleibend</string>
+  <string name="env_outdoor_pressure_rating_steady_summary" formatted="false">Der Luftdruck ist etwa so hoch wie vor drei Stunden. Der Verlauf zeigt mögliche Schwankungen dazwischen.</string>
+  <string name="env_outdoor_pressure_rating_unknown_detail" formatted="false">Vergleichbare Werte fehlen. Prüfen Sie den Standort des Geräts sowie die Messwerte von jetzt und vor drei Stunden.</string>
+  <string name="env_outdoor_pressure_rating_unknown_label" formatted="false">Unbekannt</string>
+  <string name="env_outdoor_pressure_rating_unknown_summary" formatted="false">Vergleichbare Werte fehlen. Prüfen Sie den Standort des Geräts sowie die Messwerte von jetzt und vor drei Stunden.</string>
   <string name="env_outdoor_temperature_advice" formatted="false">Der ungerundete Wert in °C zählt ab jeder Grenze zur wärmeren Stufe. Wind, Sonne und Luftfeuchte beeinflussen das Wärmeempfinden. Beachten Sie auch örtliche Wetterwarnungen.</string>
   <string name="env_outdoor_temperature_description" formatted="false">Die aktuelle Außenlufttemperatur wird in zwölf Stufen eingeteilt. Die Grenzen orientieren sich an Angaben von CMA und JMA und gelten überall und zu jeder Jahreszeit.</string>
   <string name="env_outdoor_temperature_name" formatted="false">Außentemperatur</string>
@@ -474,6 +495,10 @@
   <string name="env_standard_jma_temperature_name" formatted="false">Vorhersagebegriffe für Temperatur und Luftfeuchtigkeit</string>
   <string name="env_standard_jma_temperature_organization" formatted="false">Japanische Meteorologiebehörde (JMA)</string>
   <string name="env_standard_jma_temperature_organization_1" formatted="false">Japanische Meteorologiebehörde (JMA)</string>
+  <string name="env_standard_met_office_pressure_description" formatted="false">Das Met Office beschreibt im Seewetterbericht die Druckänderung über drei Stunden. Dieser Leitfaden verwendet fünf Stufen. Bei einer Differenz von null bleibt der Druck gleich, ab 3,6 hPa gilt die Änderung als rasch. Die Tendenz allein ist keine Wettervorhersage.</string>
+  <string name="env_standard_met_office_pressure_name" formatted="false">Luftdrucktendenz in Stationsmeldungen</string>
+  <string name="env_standard_met_office_pressure_organization" formatted="false">Britischer Wetterdienst Met Office</string>
+  <string name="env_standard_met_office_pressure_organization_1" formatted="false">Britischer Wetterdienst Met Office</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">Die Referenzexpositionswerte der kalifornischen OEHHA unterstützen die Bewertung des Gesundheitsrisikos. Der einstündige akute Formaldehyd-Referenzwert beträgt 0,055 mg/m³. Das Projekt bietet diese Option mit sechs produktdefinierten Bändern. Es handelt sich um eine kalifornische Gesundheitsreferenz, nicht um einen landesweiten gesetzlichen Grenzwert in den USA.</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">Kalifornien OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">California Office of Environmental Health Hazard Assessment (OEHHA)</string>

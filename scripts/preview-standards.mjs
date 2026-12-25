@@ -2,7 +2,7 @@
 import {createEnvironmentRating, PMStandard, FormaldehydeStandard, OutdoorIndexStandard} from '../web/dist/index.js';
 
 export async function previewStandards(palette) {
-  const {air, period, thermal, soundLight, outdoorIndex} = await createEnvironmentRating();
+  const {air, period, thermal, soundLight, outdoorIndex, outdoorPressure} = await createEnvironmentRating();
   const schemes = {};
   const add = (id, title, unit, basis, values, rate, history) => {
     const grade = value => rate(...[value].flat()).replaceAll('-', '_');
@@ -60,6 +60,10 @@ export async function previewStandards(palette) {
   }
   schemes.aqi_hj.push(...schemes.aqi_epa);
   delete schemes.aqi_epa;
+  const previous = 1013.2;
+  add('outdoor_pressure','Met Office','hPa','3 h',[1008.4,1010.8,1013.2,1015.6,1018],
+    current => outdoorPressure.rate(current, previous));
+  schemes.outdoor_pressure[0].previous = previous;
   // Only compare readings with matching units and time bases.
   for (const options of Object.values(schemes)) {
     for (const scheme of options) {

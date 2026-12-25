@@ -11,6 +11,7 @@
 
 int main()
 {
+    if (outdoor_pressure_rate(1013.2, 1015.6) != OUTDOOR_PRESSURE_FALLING) return 1;
     if (outdoor_humidity_rate(50) != OUTDOOR_HUMIDITY_MODERATE) return 1;
     if (outdoor_temperature_rate(20) != OUTDOOR_TEMP_WARM) return 1;
     const double minutes[60] = {};

@@ -387,3 +387,18 @@ C 使用 `outdoor_humidity_rate(rh)`，Web 使用 `rating.outdoorHumidity.rate(r
 | 美国 EPA AQI | PM NowCast | 自然日均值 |
 
 时段数据不足时显示“数据积累中”，不以瞬时读数替代。室外颗粒物不参与室内整体评级。当地 AQI 单独展示，见第 4.5 节。
+
+### 4.10 气压趋势
+
+ΔP = 当前气压 − 3 小时前的气压。同地点、同海拔、同口径比较，先求差，再四舍五入至 0.1 hPa，恰好居中时向远离零的方向取整。
+
+| 变化量 ΔP（hPa） | 趋势 | C 枚举 |
+| --- | --- | --- |
+| ≥ +3.6 | 快速上升 | `OUTDOOR_PRESSURE_RISING_QUICKLY` |
+| +0.1 至 +3.5 | 上升 | `OUTDOOR_PRESSURE_RISING` |
+| 0.0 | 平稳 | `OUTDOOR_PRESSURE_STEADY` |
+| −3.5 至 −0.1 | 下降 | `OUTDOOR_PRESSURE_FALLING` |
+| ≤ −3.6 | 快速下降 | `OUTDOOR_PRESSURE_FALLING_QUICKLY` |
+| 任一读数缺失、非有限或不大于零 | 未知 | `OUTDOOR_PRESSURE_UNKNOWN` |
+
+[英国气象局航运预报资料，第 23 页](https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/library-and-archive/library/publications/factsheets/factsheet_8_shipping_forecast_2025.pdf#page=23)将 0.1–1.5、1.6–3.5、3.6–6.0 hPa 分别描述为缓慢、一般、快速变化。项目合并前两档，将快速档延伸到 6.0 hPa 以上，并将舍入后零变化定义为平稳。不能从两个端点推断中间走势，也不按绝对气压评价好坏。

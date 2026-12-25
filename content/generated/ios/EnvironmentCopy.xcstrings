@@ -11281,6 +11281,846 @@
         }
       }
     },
+    "env_outdoor_pressure_advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "趋势看过去 3 小时的变化量 ΔP。用当前气压减去 3 小时前的气压，两次读数须来自同一地点和高度，并采用同一种气压。差值四舍五入到 0.1 hPa 后分档。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "趨勢取決於過去 3 小時的變化量 ΔP。以目前氣壓減去 3 小時前的氣壓，兩次讀值須來自同一地點和高度，並採用同一種氣壓。差值四捨五入至 0.1 hPa 後分級。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The trend uses the three-hour change ΔP. Subtract the reading three hours ago from the current one, using the same location, elevation and pressure type. Round the change to the nearest 0.1 hPa before classifying it."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の気圧から3時間前の気圧を引いた変化量 ΔP で傾向を示します。同じ場所、同じ高さで同じ種類の気圧を比較し、差を小数第1位に四捨五入して判定します。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Tendenz ergibt sich aus der Änderung ΔP in drei Stunden. Vom aktuellen Druck wird der Wert vor drei Stunden abgezogen. Beide Werte müssen vom selben Ort und derselben Höhe stammen und denselben Bezug haben. Die Differenz wird auf 0,1 hPa gerundet."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тенденцию определяют по изменению ΔP за три часа. Из текущего значения вычитают показание трёхчасовой давности. Сравнивают один тип давления в одной точке на одной высоте. Разность округляют до 0,1 гПа."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "气压是空气对单位面积施加的压力，通常随海拔升高而降低。当地实测气压和海平面气压只显示数值，不评价高低好坏。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "氣壓是空氣對單位面積施加的壓力，通常隨海拔升高而降低。當地實測氣壓和海平面氣壓只顯示數值，不評價高低好壞。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atmospheric pressure is the force of air per unit area. It generally decreases with altitude. Neither station nor sea-level pressure is rated on its own."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気圧は単位面積にかかる空気の力で、一般に標高が高いほど低くなります。現地気圧も海面気圧も、値自体は評価しません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist die Kraft der Luft pro Fläche. Er nimmt mit der Höhe meist ab. Weder der Stationsdruck noch der auf Meereshöhe reduzierte Druck erhält eine eigene Bewertung."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Атмосферное давление — это сила, с которой воздух действует на единицу площади. Обычно оно снижается с высотой. Само давление на станции или на уровне моря не оценивается."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "气压"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "氣壓"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atmospheric pressure"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気圧"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luftdruck"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Атмосферное давление"
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_falling_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前气压比 3 小时前有所下降。出门前可留意当地的降雨和风力预报。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣壓比 3 小時前有所下降。出門前可留意當地降雨和風力預報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure is lower than three hours ago. Check local wind and rain forecasts before going out."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の気圧は3時間前より低くなっています。外出前に雨や風の予報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist niedriger als vor drei Stunden. Beachten Sie vor dem Aufbruch die Wind- und Regenvorhersage."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Давление ниже, чем три часа назад. Перед выходом уточните прогноз ветра и осадков."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_falling_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下降"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下降"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falling"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下降"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fallend"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Падает"
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_falling_quickly_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去 3 小时气压快速下降。请留意当地天气预报和预警，再安排户外活动。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去 3 小時氣壓快速下降。請留意當地天氣預報與警報，再安排戶外活動。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure has fallen quickly over the past three hours. Check local forecasts and warnings before planning outdoor activities."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去3時間で気圧が急下降しました。屋外での活動を計画する前に、天気予報や警報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist in drei Stunden rasch gefallen. Prüfen Sie vor Aktivitäten im Freien die örtlichen Wettervorhersagen und Warnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За последние три часа давление быстро упало. Перед выходом проверьте местный прогноз и предупреждения о непогоде."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_falling_quickly_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速下降"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速下降"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falling quickly"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "急下降"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rasch fallend"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстро падает"
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_falling_quickly_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去 3 小时气压快速下降。请留意当地天气预报和预警，再安排户外活动。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去 3 小時氣壓快速下降。請留意當地天氣預報與警報，再安排戶外活動。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure has fallen quickly over the past three hours. Check local forecasts and warnings before planning outdoor activities."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去3時間で気圧が急下降しました。屋外での活動を計画する前に、天気予報や警報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist in drei Stunden rasch gefallen. Prüfen Sie vor Aktivitäten im Freien die örtlichen Wettervorhersagen und Warnungen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За последние три часа давление быстро упало. Перед выходом проверьте местный прогноз и предупреждения о непогоде."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_falling_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前气压比 3 小时前有所下降。出门前可留意当地的降雨和风力预报。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣壓比 3 小時前有所下降。出門前可留意當地降雨和風力預報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure is lower than three hours ago. Check local wind and rain forecasts before going out."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の気圧は3時間前より低くなっています。外出前に雨や風の予報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist niedriger als vor drei Stunden. Beachten Sie vor dem Aufbruch die Wind- und Regenvorhersage."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Давление ниже, чем три часа назад. Перед выходом уточните прогноз ветра и осадков."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_rising_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前气压比 3 小时前有所上升。可继续观察，气压上升并不一定意味着放晴。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣壓比 3 小時前略有上升。可繼續觀察，氣壓上升不一定代表放晴。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure is higher than three hours ago. Keep an eye on the trend, as rising pressure alone does not guarantee clear skies."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の気圧は3時間前より高くなっています。必ずしも晴れるとは限らないので、変化を見守りましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist höher als vor drei Stunden. Beobachten Sie den Verlauf weiter, denn steigender Druck garantiert keinen klaren Himmel."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Давление выше, чем три часа назад. Следите за изменениями, поскольку рост давления не гарантирует ясную погоду."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_rising_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上升"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上升"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rising"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上昇"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steigend"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Растёт"
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_rising_quickly_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去 3 小时气压快速上升。若计划外出，可查看当地最新天气预报。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去 3 小時氣壓快速上升。若計畫外出，可查看當地最新天氣預報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure has risen quickly over the past three hours. Check the local forecast before heading out."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去3時間で気圧が急上昇しました。外出前に最新の天気予報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist in drei Stunden rasch gestiegen. Prüfen Sie vor dem Aufbruch den lokalen Wetterbericht."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За последние три часа давление быстро выросло. Перед выходом проверьте местный прогноз погоды."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_rising_quickly_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速上升"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速上升"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rising quickly"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "急上昇"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rasch steigend"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстро растёт"
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_rising_quickly_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去 3 小时气压快速上升。若计划外出，可查看当地最新天气预报。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去 3 小時氣壓快速上升。若計畫外出，可查看當地最新天氣預報。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure has risen quickly over the past three hours. Check the local forecast before heading out."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去3時間で気圧が急上昇しました。外出前に最新の天気予報を確認しましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist in drei Stunden rasch gestiegen. Prüfen Sie vor dem Aufbruch den lokalen Wetterbericht."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За последние три часа давление быстро выросло. Перед выходом проверьте местный прогноз погоды."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_rising_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前气压比 3 小时前有所上升。可继续观察，气压上升并不一定意味着放晴。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣壓比 3 小時前略有上升。可繼續觀察，氣壓上升不一定代表放晴。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure is higher than three hours ago. Keep an eye on the trend, as rising pressure alone does not guarantee clear skies."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の気圧は3時間前より高くなっています。必ずしも晴れるとは限らないので、変化を見守りましょう。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist höher als vor drei Stunden. Beobachten Sie den Verlauf weiter, denn steigender Druck garantiert keinen klaren Himmel."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Давление выше, чем три часа назад. Следите за изменениями, поскольку рост давления не гарантирует ясную погоду."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_steady_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前气压与 3 小时前基本相同。期间仍可能有波动，可查看历史曲线。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣壓與 3 小時前大致相同。期間仍可能有波動，可查看歷史曲線。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure is about the same as three hours ago. Check the history for fluctuations in between."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の気圧は3時間前とほぼ同じです。途中の変動は履歴で確認できます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist etwa so hoch wie vor drei Stunden. Der Verlauf zeigt mögliche Schwankungen dazwischen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Давление почти такое же, как три часа назад. Возможные колебания видны на графике."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_steady_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平稳"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平穩"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steady"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "横ばい"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gleichbleibend"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стабильно"
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_steady_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前气压与 3 小时前基本相同。期间仍可能有波动，可查看历史曲线。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前氣壓與 3 小時前大致相同。期間仍可能有波動，可查看歷史曲線。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure is about the same as three hours ago. Check the history for fluctuations in between."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の気圧は3時間前とほぼ同じです。途中の変動は履歴で確認できます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Luftdruck ist etwa so hoch wie vor drei Stunden. Der Verlauf zeigt mögliche Schwankungen dazwischen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Давление почти такое же, как три часа назад. Возможные колебания видны на графике."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_unknown_detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前缺少可比较的读数。请确认设备位置未变，并检查当前和 3 小时前的记录。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前缺少可比較的讀值。請確認裝置位置未變，並檢查目前及 3 小時前的紀錄。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparable readings are missing. Check that the device stayed in place and that readings are available now and three hours ago."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比較できる記録がありません。設置場所が変わっていないことと、現在および3時間前の記録を確認してください。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleichbare Werte fehlen. Prüfen Sie den Standort des Geräts sowie die Messwerte von jetzt und vor drei Stunden."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет сопоставимых данных. Проверьте, оставался ли прибор на месте и есть ли показания сейчас и три часа назад."
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_unknown_label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет данных"
+          }
+        }
+      }
+    },
+    "env_outdoor_pressure_rating_unknown_summary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前缺少可比较的读数。请确认设备位置未变，并检查当前和 3 小时前的记录。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前缺少可比較的讀值。請確認裝置位置未變，並檢查目前及 3 小時前的紀錄。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparable readings are missing. Check that the device stayed in place and that readings are available now and three hours ago."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比較できる記録がありません。設置場所が変わっていないことと、現在および3時間前の記録を確認してください。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleichbare Werte fehlen. Prüfen Sie den Standort des Geräts sowie die Messwerte von jetzt und vor drei Stunden."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет сопоставимых данных. Проверьте, оставался ли прибор на месте и есть ли показания сейчас и три часа назад."
+          }
+        }
+      }
+    },
     "env_outdoor_temperature_advice": {
       "localizations": {
         "zh-Hans": {
@@ -18917,6 +19757,166 @@
           "stringUnit": {
             "state": "translated",
             "value": "Метеорологическое управление Японии (JMA)"
+          }
+        }
+      }
+    },
+    "env_standard_met_office_pressure_description": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英国气象局在航运预报中按过去 3 小时的气压变化描述趋势。本项目简化为五档，变化量为零记为平稳，升降幅度达到 3.6 hPa 记为快速变化。趋势不能单独用来预测天气。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英國氣象局在航運預報中依過去 3 小時的氣壓變化描述趨勢。本專案簡化為五級，變化量為零表示平穩，升降幅度達 3.6 hPa 表示快速變化。無法單憑趨勢預測天氣。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Met Office describes three-hour pressure changes in its shipping forecast. This guide simplifies them into five bands. Zero change is steady and a change of 3.6 hPa or more in either direction is quick. A trend alone cannot predict the weather."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英国気象庁の海上予報は過去3時間の気圧変化を示します。本ガイドでは5段階に簡略化し、変化がゼロなら横ばい、上下いずれも3.6 hPa以上なら急な変化とします。傾向だけで天気は予測できません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Met Office beschreibt im Seewetterbericht die Druckänderung über drei Stunden. Dieser Leitfaden verwendet fünf Stufen. Bei einer Differenz von null bleibt der Druck gleich, ab 3,6 hPa gilt die Änderung als rasch. Die Tendenz allein ist keine Wettervorhersage."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В морском прогнозе Met Office описано изменение давления за три часа. В руководстве используется пять категорий. При нулевой разности давление считается стабильным, а изменение на 3,6 гПа и более в любую сторону — быстрым. По одной тенденции нельзя предсказать погоду."
+          }
+        }
+      }
+    },
+    "env_standard_met_office_pressure_name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "气象站报告中的气压变化趋势"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "氣象站報告中的氣壓變化趨勢"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure tendency in station reports"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "観測所の報告における気圧変化傾向"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luftdrucktendenz in Stationsmeldungen"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Барическая тенденция в сводках метеостанций"
+          }
+        }
+      }
+    },
+    "env_standard_met_office_pressure_organization": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英国气象局（Met Office）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英國氣象局（Met Office）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UK Met Office"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英国気象庁（Met Office）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Britischer Wetterdienst Met Office"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метеорологическая служба Великобритании (Met Office)"
+          }
+        }
+      }
+    },
+    "env_standard_met_office_pressure_organization_1": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英国气象局（Met Office）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英國氣象局（Met Office）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UK Met Office"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英国気象庁（Met Office）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Britischer Wetterdienst Met Office"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метеорологическая служба Великобритании (Met Office)"
           }
         }
       }

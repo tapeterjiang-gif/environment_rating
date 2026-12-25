@@ -283,6 +283,27 @@
   <string name="env_outdoor_pm25_rating_very_poor_detail" formatted="false">Fine particle levels are very high now. Exercise indoors where the air is cleaner and check local air quality advice.</string>
   <string name="env_outdoor_pm25_rating_very_poor_label" formatted="false">Very poor</string>
   <string name="env_outdoor_pm25_rating_very_poor_summary" formatted="false">Levels are very high. Exercise indoors in cleaner air.</string>
+  <string name="env_outdoor_pressure_advice" formatted="false">The trend uses the three-hour change ΔP. Subtract the reading three hours ago from the current one, using the same location, elevation and pressure type. Round the change to the nearest 0.1 hPa before classifying it.</string>
+  <string name="env_outdoor_pressure_description" formatted="false">Atmospheric pressure is the force of air per unit area. It generally decreases with altitude. Neither station nor sea-level pressure is rated on its own.</string>
+  <string name="env_outdoor_pressure_name" formatted="false">Atmospheric pressure</string>
+  <string name="env_outdoor_pressure_rating_falling_detail" formatted="false">Pressure is lower than three hours ago. Check local wind and rain forecasts before going out.</string>
+  <string name="env_outdoor_pressure_rating_falling_label" formatted="false">Falling</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_detail" formatted="false">Pressure has fallen quickly over the past three hours. Check local forecasts and warnings before planning outdoor activities.</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_label" formatted="false">Falling quickly</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_summary" formatted="false">Pressure has fallen quickly over the past three hours. Check local forecasts and warnings before planning outdoor activities.</string>
+  <string name="env_outdoor_pressure_rating_falling_summary" formatted="false">Pressure is lower than three hours ago. Check local wind and rain forecasts before going out.</string>
+  <string name="env_outdoor_pressure_rating_rising_detail" formatted="false">Pressure is higher than three hours ago. Keep an eye on the trend, as rising pressure alone does not guarantee clear skies.</string>
+  <string name="env_outdoor_pressure_rating_rising_label" formatted="false">Rising</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_detail" formatted="false">Pressure has risen quickly over the past three hours. Check the local forecast before heading out.</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_label" formatted="false">Rising quickly</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_summary" formatted="false">Pressure has risen quickly over the past three hours. Check the local forecast before heading out.</string>
+  <string name="env_outdoor_pressure_rating_rising_summary" formatted="false">Pressure is higher than three hours ago. Keep an eye on the trend, as rising pressure alone does not guarantee clear skies.</string>
+  <string name="env_outdoor_pressure_rating_steady_detail" formatted="false">Pressure is about the same as three hours ago. Check the history for fluctuations in between.</string>
+  <string name="env_outdoor_pressure_rating_steady_label" formatted="false">Steady</string>
+  <string name="env_outdoor_pressure_rating_steady_summary" formatted="false">Pressure is about the same as three hours ago. Check the history for fluctuations in between.</string>
+  <string name="env_outdoor_pressure_rating_unknown_detail" formatted="false">Comparable readings are missing. Check that the device stayed in place and that readings are available now and three hours ago.</string>
+  <string name="env_outdoor_pressure_rating_unknown_label" formatted="false">Unknown</string>
+  <string name="env_outdoor_pressure_rating_unknown_summary" formatted="false">Comparable readings are missing. Check that the device stayed in place and that readings are available now and three hours ago.</string>
   <string name="env_outdoor_temperature_advice" formatted="false">Use the reading in °C without rounding. Each boundary starts the warmer band. Wind, sunshine and humidity affect how it feels. Check local weather alerts before heading out.</string>
   <string name="env_outdoor_temperature_description" formatted="false">The 12 bands describe the current outdoor air temperature. They draw on CMA and JMA references and use the same thresholds everywhere, year-round.</string>
   <string name="env_outdoor_temperature_name" formatted="false">Outdoor temperature</string>
@@ -474,6 +495,10 @@
   <string name="env_standard_jma_temperature_name" formatted="false">Forecast terms for temperature and humidity</string>
   <string name="env_standard_jma_temperature_organization" formatted="false">Japan Meteorological Agency (JMA)</string>
   <string name="env_standard_jma_temperature_organization_1" formatted="false">Japan Meteorological Agency (JMA)</string>
+  <string name="env_standard_met_office_pressure_description" formatted="false">The Met Office describes three-hour pressure changes in its shipping forecast. This guide simplifies them into five bands. Zero change is steady and a change of 3.6 hPa or more in either direction is quick. A trend alone cannot predict the weather.</string>
+  <string name="env_standard_met_office_pressure_name" formatted="false">Pressure tendency in station reports</string>
+  <string name="env_standard_met_office_pressure_organization" formatted="false">UK Met Office</string>
+  <string name="env_standard_met_office_pressure_organization_1" formatted="false">UK Met Office</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">California OEHHA’s reference exposure levels support health risk assessment. Its one-hour acute formaldehyde reference is 0.055 mg/m³. The project offers this option with six product-defined bands. It is a California health reference, not a nationwide US legal limit.</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">California OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">California Office of Environmental Health Hazard Assessment (OEHHA)</string>

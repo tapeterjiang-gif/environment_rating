@@ -89,7 +89,7 @@
   const metric=$('#demo-metric');
   const categories=[
     ['pmv','humidity'], ['co2','pm25','pm10','hcho','voc_index'], ['noise','illuminance'],
-    ['outdoor_temperature','outdoor_humidity','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','aqi_hj','uv_index']
+    ['outdoor_temperature','outdoor_humidity','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','aqi_hj','outdoor_pressure','uv_index']
   ];
   const panel=$('#metric-panel'), standards=$('#scheme-panel');
   const sharedIcons = {pmv:'temperature', outdoor_temperature:'temperature', outdoor_humidity:'humidity', outdoor_pm25:'pm25', outdoor_pm10:'pm10', aqi_hj:'aqi', aqi_epa:'aqi'};
@@ -157,7 +157,7 @@
     const name=copy[base+'name'];
     $('.demo-description').textContent=copy[base+'meaning'];
     const paired=Array.isArray(values[0]);
-    const caption=history?t.liveReading:(!paired && basis?.includes(' h')?basis:'');
+    const caption=option.previous !== undefined ? '' : history?t.liveReading:(!paired && basis?.includes(' h')?basis:'');
     const live=caption ? `<small class="reading-time">${caption}</small>` : '';
     const sameBasis=active && active.unit===unit && active.basis===basis;
     const matched=sameBasis ? option.compare?.[reading] : null;
@@ -203,10 +203,20 @@
       reading=sample;
       const number=paired ? sample.map((v,i)=>
         `<span><small>${basis.split(' / ')[i]}</small> ${v.toLocaleString(lang)} <small>${unit}</small></span>`
-      ).join('') : `${sample.toLocaleString(lang)} <small>${unit}</small>`;
+      ).join('') : `${sample.toLocaleString(lang, option.previous === undefined ? undefined : {minimumFractionDigits:1, useGrouping:false})} <small>${unit}</small>`;
       $('.demo-result').innerHTML=`
         <div class="demo-number${paired?' paired':''}"${history ? ` style="color:${palette.status}"` : ''}>${number}</div>
         <b class="demo-label" style="background:${palette.background};color:${palette.text}">${copy[prefix+'label']}</b>`;
+      if (option.previous !== undefined) {
+        const change = (sample - option.previous).toLocaleString(lang, {
+          minimumFractionDigits:1, maximumFractionDigits:1, signDisplay:'exceptZero'
+        });
+        const delta = document.createElement('small');
+        delta.className = 'pressure-change';
+        const arrow = {falling_quickly:'↓↓', falling:'↓', steady:'→', rising:'↑', rising_quickly:'↑↑'};
+        delta.textContent = `${arrow[key]}  ΔP · ${basis}   ${change} ${unit}`;
+        $('.demo-result').append(delta);
+      }
       $('.demo-suggestion').textContent=copy[prefix+'detail'];
     }
     $('.demo-scale').onchange=event=>showGrade(event.target.value);

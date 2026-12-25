@@ -17,7 +17,7 @@
 - [1. 热舒适度](#1-热舒适度)：PMV、PPD、冷热与湿度提示。
 - [2. 空气质量](#2-空气质量)：室内 CO₂、PM、甲醛及整体评级，另含独立的 VOC 指数。
 - [3. 声光](#3-声光)：噪声提示与照度活动参考。
-- [4. 室外环境](#4-室外环境)：室外气温、相对湿度、PM2.5、PM10、O₃、CO、SO₂、NO₂、紫外线指数和外部 AQI。
+- [4. 室外环境](#4-室外环境)：室外气温、相对湿度、PM2.5、PM10、O₃、CO、SO₂、NO₂、气压趋势、紫外线指数和外部 AQI。
 
 | 模块 | 文件 |
 | --- | --- |
@@ -26,6 +26,7 @@
 | PM、甲醛时段评级 | [air_period_rating.h](c/air_period_rating.h) / [air_period_rating.c](c/air_period_rating.c) |
 | 室外气温 | [outdoor_temperature_rating.h](c/outdoor_temperature_rating.h) / [outdoor_temperature_rating.c](c/outdoor_temperature_rating.c) |
 | 室外相对湿度 | [outdoor_humidity_rating.h](c/outdoor_humidity_rating.h) / [outdoor_humidity_rating.c](c/outdoor_humidity_rating.c) |
+| 气压趋势 | [outdoor_pressure_rating.h](c/outdoor_pressure_rating.h) / [outdoor_pressure_rating.c](c/outdoor_pressure_rating.c) |
 | 紫外线指数 | [uv_index_rating.h](c/uv_index_rating.h) / [uv_index_rating.c](c/uv_index_rating.c) |
 | 外部 AQI | [outdoor_index_rating.h](c/outdoor_index_rating.h) / [outdoor_index_rating.c](c/outdoor_index_rating.c) |
 | 多语言文案 | [environment_text.h](c/environment_text.h) / [environment_text.c](c/environment_text.c) |
@@ -92,6 +93,7 @@ node scripts/version-site-assets.mjs
 | 室外 O₃ | EEA/HJ：μg/m³；EPA：ppm | 按对应时段和标准单项评级，不参与整体评级 |
 | 室外 CO | HJ：mg/m³；EPA：ppm | 按对应时段和标准单项评级，不参与整体评级 |
 | 室外 SO₂ | EEA/HJ：μg/m³；EPA：ppb | 按对应时段和标准单项评级，不参与整体评级 |
+| 气压 | hPa | 仅按同地点、同高度、同口径的 3 小时变化量分档 |
 | 紫外线指数 | 无量纲 | 按 WHO 五档评价太阳紫外线暴露，不参与整体评级 |
 | 甲醛（hcho） | mg/m³ | 按指定甲醛标准分档 |
 | 噪声（noise） | dB(A) | 当前 A 计权 Fast 声级，按住宅或睡眠场景分档 |
@@ -119,11 +121,12 @@ AQI 在各平台共用自定义 SVG。其余指标的原生接口在 Apple 平�
 | 室外环境 | 一氧化碳 CO | ![一氧化碳](assets/icons/custom/co.svg) | `smoke.fill` | `detector_smoke` |
 | 室外环境 | 二氧化硫 SO₂ | ![二氧化硫](assets/icons/custom/so2.svg) | `cloud.fog.fill` | `foggy` |
 | 室外环境 | 二氧化氮 NO₂ | ![二氧化氮](assets/icons/custom/no2.svg) | `car.side.fill` | `directions_car` |
+| 室外环境 | 气压 | ![气压](assets/icons/custom/pressure.svg) | 自定义 SVG | 自定义 SVG |
 | 室外环境 | 紫外线指数 | ![紫外线指数](assets/icons/custom/uv-index.svg) | `sun.max.fill` | `flare` |
 
 C/C++ 使用 `env_icon_name()` 查询两套名称；Swift 使用 `EnvironmentParameter.sfSymbolName`；Android 使用 `EnvironmentParameter.materialSymbolName` 和 `iconResource`；Web 使用 `materialIcon()` 取得名称及随包发布的 SVG 地址。Material SVG 原文件位于 [`assets/icons/material`](assets/icons/material)，采用 Apache 2.0 许可。
 
-AQI 的两套标准共用 `assets/icons/custom/aqi.svg`，Web 可直接导入 `aqiIconUrl`。所有室外指标都有固定识别色和浅色背景。AQI 使用 `ENV_PARAM_AQI` 或 `EnvironmentParameter.aqi` 查询识别色，等级色按各自标准查询。室外参数的 Apple 与 Android 原生接口尚未接入。
+气压使用圆形气压计图标 `assets/icons/custom/pressure.svg`，Web 可直接导入 `pressureIconUrl`。AQI 的两套标准共用 `assets/icons/custom/aqi.svg`，Web 可直接导入 `aqiIconUrl`。所有室外指标都有固定识别色和浅色背景。AQI 使用 `ENV_PARAM_AQI` 或 `EnvironmentParameter.aqi` 查询识别色，等级色按各自标准查询。室外参数的 Apple 与 Android 原生接口尚未接入。
 
 ### 构建与验证
 
@@ -169,7 +172,7 @@ cd android
 按需将上表中模块的 `.c` 文件加入工程，把 `c/` 加入头文件搜索路径，包含对应 `.h` 即可调用。接口和参数说明以头文件注释为准。
 
 - **ESP-IDF**：将项目放入 `components/environment_rating`，在调用组件中添加 `REQUIRES environment_rating`，会编译全部评级模块和颜色模块。
-- **Linux**：使用本项目 CMake，按需链接 `air_quality_rating`、`air_period_rating`、`thermal_comfort`、`sound_light_rating`、`outdoor_temperature_rating`、`outdoor_humidity_rating`、`uv_index_rating`、`environment_color`；也可直接编译所需源文件，使用数学函数的模块需链接 `-lm`。只构建库可设置 `-DBUILD_TESTING=OFF`，无需 C++ 编译器。
+- **Linux**：使用本项目 CMake，按需链接 `air_quality_rating`、`air_period_rating`、`thermal_comfort`、`sound_light_rating`、`outdoor_temperature_rating`、`outdoor_humidity_rating`、`outdoor_pressure_rating`、`uv_index_rating`、`environment_color`；也可直接编译所需源文件，使用数学函数的模块需链接 `-lm`。只构建库可设置 `-DBUILD_TESTING=OFF`，无需 C++ 编译器。
 - **iOS / Swift**：支持 iOS 26 及以上。在 Xcode 的 Add Package Dependencies 中添加 `https://github.com/tapeterjiang-gif/environment_rating`，版本选择 0.58.0 或更新，产品选择 `EnvironmentRating`，然后在 Swift 文件中 `import EnvironmentRating`。
 - **Android / Kotlin/Java**：支持 Android 13（API 33）及以上。使用 `android/environment-rating` 构建 AAR，提供 `arm64-v8a`、`armeabi-v7a` 和 `x86_64`，Kotlin/Java 通过 JNI 调用同一套 C 源码；完整示例见 [Android 使用指南](android/README.md)。
 - **Web / TypeScript**：使用 `web/dist` 中的 ES Module 和 Wasm，先异步调用 `createEnvironmentRating()`，再复用返回的无状态 API。支持浏览器、Web Worker 和 Node.js 18 及以上，完整示例见 [Web 使用指南](web/README.md)。
@@ -706,7 +709,7 @@ IES 照度目标通常是指定任务面上的维持照度，并可能分别规�
 
 ## 4. 室外环境
 
-室外气温、相对湿度、PM2.5、PM10、O₃、CO、SO₂、NO₂ 和紫外线指数分别评级，不合并成室外整体等级。另可接收外部已发布的中国或美国 AQI，见 4.5。紫外线指数使用独立模块；室外污染物的 C 接口仍位于 `air_quality_rating.h/.c`。
+室外气温、相对湿度、PM2.5、PM10、O₃、CO、SO₂、NO₂、气压趋势和紫外线指数分别评级，不合并成室外整体等级。另可接收外部已发布的中国或美国 AQI，见 4.5。紫外线指数使用独立模块；室外污染物的 C 接口仍位于 `air_quality_rating.h/.c`。
 
 ### 4.1 室外 O₃ 单项评级
 
@@ -859,6 +862,14 @@ C 调用 `outdoor_humidity_rate(65.0)`，返回 `OUTDOOR_HUMIDITY_MODERATE`。We
 
 界面用 `outdoor_pm25`、`outdoor_pm10` 读取室外说明和分档建议。图标、识别色和等级色与对应的室内颗粒物共用，C 端使用 `ENV_PARAM_PM25` 和 `ENV_PARAM_PM10`。
 
+### 4.10 气压趋势
+
+显示当前气压，单位 hPa，保留一位小数。当地实测气压和海平面气压均可使用，绝对值不分档。调用方负责保存历史、校验时间戳，并确保两次读数来自同一地点、高度和气压类型。设备移动或切换数据源后，等到有可比的历史记录再判断趋势。
+
+C 调用 `outdoor_pressure_rate(1013.2, 1015.6)`，Web 调用 `rating.outdoorPressure.rate(1013.2, 1015.6)`。第一个参数为当前气压，第二个为 3 小时前的气压。示例变化量为 −2.4 hPa，返回 `OUTDOOR_PRESSURE_FALLING` 或 `"falling"`。历史缺失时 C 传入 `NAN`，Web 可省略第二个参数。仍可展示有效的当前气压，趋势为未知。
+
+[五档规则](docs/rating.md#410-气压趋势)参考英国气象局的航运预报用语。文案 ID 为 `outdoor_pressure`。该趋势仅反映两个时点的差异，不能单独预测天气。
+
 ## 5. 代码引用的标准与指南
 
 下表列出代码计算、分级和枚举映射所参考的标准、指南及气象资料。部分中英文标题为便于查阅所作的译名。
@@ -885,3 +896,4 @@ C 调用 `outdoor_humidity_rate(65.0)`，返回 `OUTDOOR_HUMIDITY_MODERATE`。We
 | CMA | [气象灾害预警信号发布与传播管理办法](https://www.cma.gov.cn/zfxxgk/gknr/flfgbz/gz/202005/P020220628619411458474.pdf#page=21) | *Rules for issuing and communicating weather hazard warnings* |
 | JMA | [天气分布预报](https://www.jma.go.jp/jma/kishou/know/kurashi/bunpu.html) | *Weather distribution forecasts* |
 | JMA | [气象预报用语——气温、湿度](https://www.jma.go.jp/jma/kishou/know/yougo_hp/kion.html) | *Forecast terms for temperature and humidity* |
+| Met Office | [气象站报告中的气压变化趋势](https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/library-and-archive/library/publications/factsheets/factsheet_8_shipping_forecast_2025.pdf#page=23) | *Pressure tendency in station reports* |

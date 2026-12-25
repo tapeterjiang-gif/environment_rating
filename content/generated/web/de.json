@@ -816,6 +816,43 @@
           "detail": "Der PM10-Wert liegt derzeit in der höchsten Stufe. Verschieben Sie Aktivitäten im Freien und richten Sie Ihre Pläne nach den örtlichen Warnungen."
         }
       }
+    },
+    "outdoor_pressure": {
+      "name": "Luftdruck",
+      "description": "Der Luftdruck ist die Kraft der Luft pro Fläche. Er nimmt mit der Höhe meist ab. Weder der Stationsdruck noch der auf Meereshöhe reduzierte Druck erhält eine eigene Bewertung.",
+      "advice": "Die Tendenz ergibt sich aus der Änderung ΔP in drei Stunden. Vom aktuellen Druck wird der Wert vor drei Stunden abgezogen. Beide Werte müssen vom selben Ort und derselben Höhe stammen und denselben Bezug haben. Die Differenz wird auf 0,1 hPa gerundet.",
+      "ratings": {
+        "unknown": {
+          "label": "Unbekannt",
+          "summary": "Vergleichbare Werte fehlen. Prüfen Sie den Standort des Geräts sowie die Messwerte von jetzt und vor drei Stunden.",
+          "detail": "Vergleichbare Werte fehlen. Prüfen Sie den Standort des Geräts sowie die Messwerte von jetzt und vor drei Stunden."
+        },
+        "rising_quickly": {
+          "label": "Rasch steigend",
+          "summary": "Der Luftdruck ist in drei Stunden rasch gestiegen. Prüfen Sie vor dem Aufbruch den lokalen Wetterbericht.",
+          "detail": "Der Luftdruck ist in drei Stunden rasch gestiegen. Prüfen Sie vor dem Aufbruch den lokalen Wetterbericht."
+        },
+        "rising": {
+          "label": "Steigend",
+          "summary": "Der Luftdruck ist höher als vor drei Stunden. Beobachten Sie den Verlauf weiter, denn steigender Druck garantiert keinen klaren Himmel.",
+          "detail": "Der Luftdruck ist höher als vor drei Stunden. Beobachten Sie den Verlauf weiter, denn steigender Druck garantiert keinen klaren Himmel."
+        },
+        "steady": {
+          "label": "Gleichbleibend",
+          "summary": "Der Luftdruck ist etwa so hoch wie vor drei Stunden. Der Verlauf zeigt mögliche Schwankungen dazwischen.",
+          "detail": "Der Luftdruck ist etwa so hoch wie vor drei Stunden. Der Verlauf zeigt mögliche Schwankungen dazwischen."
+        },
+        "falling": {
+          "label": "Fallend",
+          "summary": "Der Luftdruck ist niedriger als vor drei Stunden. Beachten Sie vor dem Aufbruch die Wind- und Regenvorhersage.",
+          "detail": "Der Luftdruck ist niedriger als vor drei Stunden. Beachten Sie vor dem Aufbruch die Wind- und Regenvorhersage."
+        },
+        "falling_quickly": {
+          "label": "Rasch fallend",
+          "summary": "Der Luftdruck ist in drei Stunden rasch gefallen. Prüfen Sie vor Aktivitäten im Freien die örtlichen Wettervorhersagen und Warnungen.",
+          "detail": "Der Luftdruck ist in drei Stunden rasch gefallen. Prüfen Sie vor Aktivitäten im Freien die örtlichen Wettervorhersagen und Warnungen."
+        }
+      }
     }
   },
   "standards": {
@@ -913,6 +950,11 @@
       "name": "Vorhersagebegriffe für Temperatur und Luftfeuchtigkeit",
       "description": "Die JMA unterscheidet Tage mit Höchstwerten ab 25, 30, 35 und 40 °C. Als trocken gilt Luft unter etwa 50 % relativer Feuchte, als feucht ab etwa 80 %. Dieser Leitfaden nutzt die Werte für aktuelle Messungen und nennt die mittlere Feuchtestufe „Mäßig“.",
       "organization": "Japanische Meteorologiebehörde (JMA)"
+    },
+    "met_office_pressure": {
+      "name": "Luftdrucktendenz in Stationsmeldungen",
+      "organization": "Britischer Wetterdienst Met Office",
+      "description": "Das Met Office beschreibt im Seewetterbericht die Druckänderung über drei Stunden. Dieser Leitfaden verwendet fünf Stufen. Bei einer Differenz von null bleibt der Druck gleich, ab 3,6 hPa gilt die Änderung als rasch. Die Tendenz allein ist keine Wettervorhersage."
     }
   }
 }

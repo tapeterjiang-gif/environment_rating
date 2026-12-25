@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #include "air_quality_rating.h"
+#include "outdoor_pressure_rating.h"
 #include "outdoor_humidity_rating.h"
 #include "outdoor_temperature_rating.h"
 #include "outdoor_index_rating.h"
@@ -45,13 +46,14 @@ typedef enum {
     /* Value 12 is retired; keep the remaining parameter IDs stable. */
     ENV_PARAM_UV_INDEX = 13,
     ENV_PARAM_NO2 = 14,
-    ENV_PARAM_AQI = 15 /* Shared by the HJ and EPA index scales. */
+    ENV_PARAM_AQI = 15, /* Shared by the HJ and EPA index scales. */
+    ENV_PARAM_OUTDOOR_PRESSURE = 16
 } env_parameter_t;
 
 /* UI icon families. Apple platforms use SF Symbols; Android, Web, Linux,
  * and device UIs use Material Symbols Rounded. env_icon_name() returns a
- * static string owned by the library, or NULL for an invalid enum or AQI.
- * For AQI use assets/icons/custom/aqi.svg.
+ * static string owned by the library, or NULL for an invalid enum or custom SVG.
+ * For AQI and pressure use assets/icons/custom/{aqi,pressure}.svg.
  */
 typedef enum {
     ENV_ICON_SF_SYMBOLS = 0,
@@ -90,6 +92,7 @@ env_rgb_t env_color_index(outdoor_index_std_t standard,
                           env_color_role_t role);
 env_rgb_t env_color_outdoor_temperature(outdoor_temperature_rating_t grade,
                                         env_color_role_t role);
+env_rgb_t env_color_outdoor_pressure(outdoor_pressure_rating_t grade, env_color_role_t role);
 env_rgb_t env_color_outdoor_humidity(outdoor_humidity_rating_t grade,
                                      env_color_role_t role);
 env_rgb_t env_color_thermal(thermal_sensation_t sensation,

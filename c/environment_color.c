@@ -48,6 +48,15 @@ static const palette_t thermal_palettes[] = {
     PALETTE(DC2626, FEE2E2, F87171, 7F1D1D)  /* Hot */
 };
 
+static const palette_t outdoor_pressure_palettes[] = {
+    [OUTDOOR_PRESSURE_UNKNOWN] = PALETTE(64748B, F1F5F9, 94A3B8, 334155),
+    [OUTDOOR_PRESSURE_RISING_QUICKLY] = PALETTE(2563EB, DBEAFE, 60A5FA, 1E40AF),
+    [OUTDOOR_PRESSURE_RISING] = PALETTE(0EA5E9, E0F2FE, 7DD3FC, 075985),
+    [OUTDOOR_PRESSURE_STEADY] = PALETTE(64748B, F1F5F9, 94A3B8, 475569),
+    [OUTDOOR_PRESSURE_FALLING] = PALETTE(8B5CF6, EDE9FE, C4B5FD, 5B21B6),
+    [OUTDOOR_PRESSURE_FALLING_QUICKLY] = PALETTE(6D28D9, EDE9FE, A78BFA, 4C1D95),
+};
+
 static const palette_t outdoor_humidity_palettes[] = {
     [OUTDOOR_HUMIDITY_UNKNOWN]  = PALETTE(64748B, F1F5F9, 94A3B8, 334155),
     [OUTDOOR_HUMIDITY_DRY]      = PALETTE(EA580C, FFEDD5, FB923C, 7C2D12),
@@ -117,6 +126,7 @@ static const parameter_info_t parameters[] = {
     [ENV_PARAM_SO2]         = { "cloud.fog.fill",      "foggy",                RGB(9A6B0A), RGB(FAF1D8) },
     [ENV_PARAM_UV_INDEX]    = { "sun.max.fill",        "flare",                RGB(6853BE), RGB(EEEAFB) },
     [ENV_PARAM_NO2]         = { "car.side.fill",       "directions_car",       RGB(B4533C), RGB(F8EAE5) },
+    [ENV_PARAM_OUTDOOR_PRESSURE] = { 0, 0, RGB(0284C7), RGB(E0F2FE) },
     [ENV_PARAM_AQI]         = { 0,                     0,                      RGB(0F766E), RGB(D5F5EF) },
 };
 
@@ -124,8 +134,9 @@ static const parameter_info_t *parameter_info(env_parameter_t parameter)
 {
     if ((unsigned)parameter >= sizeof(parameters) / sizeof(parameters[0]))
         return 0;
-    /* AQI uses the bundled custom SVG, independent of the icon families. */
-    if (parameter == ENV_PARAM_AQI || parameters[parameter].material_symbol)
+    /* Bundled custom SVGs have no system symbol name. */
+    if (parameter == ENV_PARAM_AQI || parameter == ENV_PARAM_OUTDOOR_PRESSURE ||
+        parameters[parameter].material_symbol)
         return &parameters[parameter];
     return 0;
 }
@@ -214,6 +225,13 @@ env_rgb_t env_color_outdoor_temperature(outdoor_temperature_rating_t grade,
     if ((unsigned)grade > OUTDOOR_TEMP_EXTREMELY_HOT)
         return ENV_RGB_INVALID;
     return palette_color(&outdoor_temperature_palettes[grade], role);
+}
+
+env_rgb_t env_color_outdoor_pressure(outdoor_pressure_rating_t grade, env_color_role_t role)
+{
+    if ((unsigned)grade > OUTDOOR_PRESSURE_FALLING_QUICKLY)
+        return ENV_RGB_INVALID;
+    return palette_color(&outdoor_pressure_palettes[grade], role);
 }
 
 env_rgb_t env_color_outdoor_humidity(outdoor_humidity_rating_t grade,

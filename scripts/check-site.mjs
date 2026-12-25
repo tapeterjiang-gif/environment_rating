@@ -37,7 +37,7 @@ if (guide.includes('href="#standards">评级依据</a>')) {
   throw new Error("The guide navigation still links to standards");
 }
 const navigation = (page) => [...page.matchAll(/<div class="nav-links">([\s\S]*?)<\/div>/g)][0]?.[1].replace(/ aria-current="page"/g, "");
-if ((guide.match(/class="standard-metrics"/g) ?? []).length !== 19) throw new Error("A standard lacks metric associations");
+if ((guide.match(/class="standard-metrics"/g) ?? []).length !== 20) throw new Error("A standard lacks metric associations");
 const footer = (page) => page.match(/<footer class="page-footer">[\s\S]*?<\/footer>/)?.[0];
 const sharedNavigation = '<a href="index.html">评级方法</a><a href="indicators.html">指标解读</a><a href="design.html">设计参考</a><a href="developer.html">开发参考</a>';
 for (const [name, page] of [["guide", guide], ["detail", detail], ["design", design], ["developer", developer]]) {
@@ -67,13 +67,13 @@ if (design.includes("<dt>Apple SF</dt>") || design.includes("developer.apple.com
 }
 if ((design.match(/data-icon-src="assets\/icons\/material\//g) ?? []).length !== 6) throw new Error("Material icon references are incomplete");
 const customCards = [...design.matchAll(/<article class="resource-card" data-icon-resource="custom"[\s\S]*?<\/article>/g)];
-if (customCards.length !== 9 || customCards.some(([card]) => /<dt>|PNG|Apple SF|<dt>Material<|device_thermostat|humidity_percentage|thermometer.medium|humidity.fill/.test(card))) {
+if (customCards.length !== 10 || customCards.some(([card]) => /<dt>|PNG|Apple SF|<dt>Material<|device_thermostat|humidity_percentage|thermometer.medium|humidity.fill/.test(card))) {
   throw new Error("Custom metric icons must provide SVG previews and downloads only");
 }
 // Compare the actual download, inline preview and hero against the same master.
 const svgBody = (markup) => markup.match(/<svg\b[^>]*>([\s\S]*?)<\/svg>/)?.[1].trim();
 const cards = [...design.matchAll(/<article class="resource-card"[^>]*>[\s\S]*?<\/article>/g)];
-if (cards.length !== 15) throw new Error("Design icon assets are incomplete");
+if (cards.length !== 16) throw new Error("Design icon assets are incomplete");
 const publishedIcons = new Set(await readdir(resolve(root, "assets/icons"), { recursive: true }));
 const icons = new Map();
 for (const [card] of cards) {
@@ -107,8 +107,8 @@ for (const [index, name] of heroNames.entries()) {
     throw new Error(`Outdated guide icon: ${name}`);
   }
 }
-if ((design.match(/class="color-resource"/g) ?? []).length !== 15) throw new Error("Design identity colors are incomplete");
-if ((design.match(/class="metric-description"/g) ?? []).length !== 20) throw new Error("Design rating copy is incomplete");
+if ((design.match(/class="color-resource"/g) ?? []).length !== 16) throw new Error("Design identity colors are incomplete");
+if ((design.match(/class="metric-description"/g) ?? []).length !== 21) throw new Error("Design rating copy is incomplete");
 for (const [group, options] of Object.entries({
   "outdoor-index": ["hj", "epa"],
   "outdoor-pm": ["eea", "hj", "epa"],
@@ -164,7 +164,7 @@ function exerciseReferences(){
   const select = document.querySelector('#demo-metric');
   if (select) {
     const meanings = document.querySelectorAll('#rating-copy .metric-description [data-copy-key$="_meaning"]');
-    if (meanings.length !== 20 || document.querySelector('.friendly-advice, .demo-interpretation')) return;
+    if (meanings.length !== 21 || document.querySelector('.friendly-advice, .demo-interpretation')) return;
     if ([...meanings].some(node => !node.innerText.includes('\n'))) return;
     const {identity} = window.ENV_PALETTE;
     const groups = selector => [...document.querySelectorAll(selector)].map(group => [
@@ -176,7 +176,7 @@ function exerciseReferences(){
     const statuses = groups('.status-gallery .color-resource-group');
     const expected = [
       ['pmv', 'humidity'], ['co2', 'pm25', 'voc_index'], ['noise', 'illuminance'],
-      ['aqi_hj', 'outdoor_temperature', 'outdoor_humidity', 'uv_index']
+      ['aqi_hj', 'outdoor_temperature', 'outdoor_humidity', 'outdoor_pressure', 'uv_index']
     ].map((ids, i) => [colors[i][0], ...ids]);
     if (JSON.stringify(statuses) !== JSON.stringify(expected)) return;
     for (const swatch of document.querySelectorAll('.color-resource')) {
@@ -203,7 +203,7 @@ function exerciseReferences(){
     if (choices[choices.length - 1]?.value !== 'uv_index' ||
         !document.querySelector('#rating-copy .metric-explainer:last-child [data-copy-key="env_uv_index_name"]') ||
         !document.querySelector('#standard-copy .standard-copy-card:last-child [data-copy-key="env_standard_who_uv_index_name"]')) return;
-    if(choices.length!==19 || panel.querySelectorAll('[role=group]').length!==4) return;
+    if(choices.length!==20 || panel.querySelectorAll('[role=group]').length!==4) return;
     select.click();
     if(panel.hidden || document.activeElement.value!=='co2') return;
     document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
@@ -266,6 +266,10 @@ function exerciseReferences(){
               preview.querySelector('.demo-periods')?.textContent !== history ||
               preview.querySelector('.demo-suggestion')?.textContent !== catalog[prefix+'detail'] ||
               preview.querySelector('.demo-label')?.textContent !== catalog[prefix+'label']) return;
+          if (id === 'outdoor_pressure') {
+            const change = preview.querySelector('.pressure-change')?.textContent;
+            if (!change?.includes('ΔP · 3 h') || !change.endsWith('hPa')) return;
+          }
           readings.add(preview.querySelector('.demo-number').textContent);
         }
         if (readings.size !== levels.length) return;
@@ -369,7 +373,7 @@ try {
     if (url.startsWith('indicators.html') && !url.includes('#')) {
       const locale = new URL(url,'http://localhost').searchParams.get('lang') ?? 'zh-Hans';
       const {metrics} = JSON.parse(await read('../../content/'+locale+'.json'));
-      for (const metric of ['outdoor_temperature', 'outdoor_humidity']) {
+      for (const metric of ['outdoor_temperature', 'outdoor_humidity', 'outdoor_pressure']) {
         for (const [key, {label}] of Object.entries(metrics[metric].ratings)) {
           if (key !== 'unknown') includesAll(output.stdout, url, [
             `data-copy-key="env_${metric}_rating_${key}_label">${label}</b>`

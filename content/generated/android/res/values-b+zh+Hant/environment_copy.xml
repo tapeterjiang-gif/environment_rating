@@ -283,6 +283,27 @@
   <string name="env_outdoor_pm25_rating_very_poor_detail" formatted="false">目前細懸浮微粒濃度很高。盡量改在空氣較好的室內運動，並留意當地空氣品質提醒。</string>
   <string name="env_outdoor_pm25_rating_very_poor_label" formatted="false">很差</string>
   <string name="env_outdoor_pm25_rating_very_poor_summary" formatted="false">目前濃度很高，盡量改在室內運動。</string>
+  <string name="env_outdoor_pressure_advice" formatted="false">趨勢取決於過去 3 小時的變化量 ΔP。以目前氣壓減去 3 小時前的氣壓，兩次讀值須來自同一地點和高度，並採用同一種氣壓。差值四捨五入至 0.1 hPa 後分級。</string>
+  <string name="env_outdoor_pressure_description" formatted="false">氣壓是空氣對單位面積施加的壓力，通常隨海拔升高而降低。當地實測氣壓和海平面氣壓只顯示數值，不評價高低好壞。</string>
+  <string name="env_outdoor_pressure_name" formatted="false">氣壓</string>
+  <string name="env_outdoor_pressure_rating_falling_detail" formatted="false">目前氣壓比 3 小時前有所下降。出門前可留意當地降雨和風力預報。</string>
+  <string name="env_outdoor_pressure_rating_falling_label" formatted="false">下降</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_detail" formatted="false">過去 3 小時氣壓快速下降。請留意當地天氣預報與警報，再安排戶外活動。</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_label" formatted="false">快速下降</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_summary" formatted="false">過去 3 小時氣壓快速下降。請留意當地天氣預報與警報，再安排戶外活動。</string>
+  <string name="env_outdoor_pressure_rating_falling_summary" formatted="false">目前氣壓比 3 小時前有所下降。出門前可留意當地降雨和風力預報。</string>
+  <string name="env_outdoor_pressure_rating_rising_detail" formatted="false">目前氣壓比 3 小時前略有上升。可繼續觀察，氣壓上升不一定代表放晴。</string>
+  <string name="env_outdoor_pressure_rating_rising_label" formatted="false">上升</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_detail" formatted="false">過去 3 小時氣壓快速上升。若計畫外出，可查看當地最新天氣預報。</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_label" formatted="false">快速上升</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_summary" formatted="false">過去 3 小時氣壓快速上升。若計畫外出，可查看當地最新天氣預報。</string>
+  <string name="env_outdoor_pressure_rating_rising_summary" formatted="false">目前氣壓比 3 小時前略有上升。可繼續觀察，氣壓上升不一定代表放晴。</string>
+  <string name="env_outdoor_pressure_rating_steady_detail" formatted="false">目前氣壓與 3 小時前大致相同。期間仍可能有波動，可查看歷史曲線。</string>
+  <string name="env_outdoor_pressure_rating_steady_label" formatted="false">平穩</string>
+  <string name="env_outdoor_pressure_rating_steady_summary" formatted="false">目前氣壓與 3 小時前大致相同。期間仍可能有波動，可查看歷史曲線。</string>
+  <string name="env_outdoor_pressure_rating_unknown_detail" formatted="false">目前缺少可比較的讀值。請確認裝置位置未變，並檢查目前及 3 小時前的紀錄。</string>
+  <string name="env_outdoor_pressure_rating_unknown_label" formatted="false">未知</string>
+  <string name="env_outdoor_pressure_rating_unknown_summary" formatted="false">目前缺少可比較的讀值。請確認裝置位置未變，並檢查目前及 3 小時前的紀錄。</string>
   <string name="env_outdoor_temperature_advice" formatted="false">直接依攝氏讀數分級，達到分界值就進入較暖一級。風、日曬與濕度會影響體感。出門前也請留意當地氣象警報。</string>
   <string name="env_outdoor_temperature_description" formatted="false">室外氣溫表示戶外空氣的冷熱程度。這裡參考中國氣象局與日本氣象廳的資料，將目前氣溫分為 12 個等級。各地全年採用相同的溫度界線。</string>
   <string name="env_outdoor_temperature_name" formatted="false">室外氣溫</string>
@@ -474,6 +495,10 @@
   <string name="env_standard_jma_temperature_name" formatted="false">氣象預報用語——氣溫、濕度</string>
   <string name="env_standard_jma_temperature_organization" formatted="false">日本氣象廳（JMA）</string>
   <string name="env_standard_jma_temperature_organization_1" formatted="false">日本氣象廳（JMA）</string>
+  <string name="env_standard_met_office_pressure_description" formatted="false">英國氣象局在航運預報中依過去 3 小時的氣壓變化描述趨勢。本專案簡化為五級，變化量為零表示平穩，升降幅度達 3.6 hPa 表示快速變化。無法單憑趨勢預測天氣。</string>
+  <string name="env_standard_met_office_pressure_name" formatted="false">氣象站報告中的氣壓變化趨勢</string>
+  <string name="env_standard_met_office_pressure_organization" formatted="false">英國氣象局（Met Office）</string>
+  <string name="env_standard_met_office_pressure_organization_1" formatted="false">英國氣象局（Met Office）</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">加州 OEHHA 的參考暴露水平用於評估空氣污染物的健康風險，甲醛的 1 小時急性參考值為 0.055 mg/m³。本專案提供此可選依據；它並非全美通用的法規限值，六檔提示也屬於產品映射。</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">加州 OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">加利福尼亞州環境健康危害評估辦公室（OEHHA）</string>

@@ -57,6 +57,12 @@ export const OutdoorHumidityRating = {
 } as const;
 export type OutdoorHumidityRating = typeof OutdoorHumidityRating[keyof typeof OutdoorHumidityRating];
 
+export const OutdoorPressureRating = {
+  unknown: "unknown", risingQuickly: "rising-quickly", rising: "rising",
+  steady: "steady", falling: "falling", fallingQuickly: "falling-quickly"
+} as const;
+export type OutdoorPressureRating = typeof OutdoorPressureRating[keyof typeof OutdoorPressureRating];
+
 export const UVIndexRating = {
   unknown: "unknown", low: "low", moderate: "moderate",
   high: "high", veryHigh: "very-high", extreme: "extreme"
@@ -169,6 +175,7 @@ export const EnvironmentParameter = {
   co: "co",
   so2: "so2",
   no2: "no2",
+  outdoorPressure: "outdoor-pressure",
   uvIndex: "uv-index",
   aqi: "aqi"
 } as const;
@@ -191,12 +198,16 @@ const materialIconNames: Readonly<Record<EnvironmentParameter, string | null>> =
     [EnvironmentParameter.co]: "detector_smoke",
     [EnvironmentParameter.so2]: "foggy",
     [EnvironmentParameter.no2]: "directions_car",
+    [EnvironmentParameter.outdoorPressure]: null, // Custom SVG available via pressureIconUrl.
     [EnvironmentParameter.uvIndex]: "flare",
     [EnvironmentParameter.aqi]: null // Custom SVG available via aqiIconUrl.
   });
 
 /** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
 export const aqiIconUrl = new URL("./icons/custom/aqi.svg", import.meta.url).href;
+
+/** Double-ring barometer with eight tick marks and a lower-right needle. */
+export const pressureIconUrl = new URL("./icons/custom/pressure.svg", import.meta.url).href;
 
 export interface MaterialIcon {
   readonly name: string;
@@ -245,6 +256,7 @@ const concentrationLevelValues = [
 
 const outdoorTemperatureValues = Object.values(OutdoorTemperatureRating);
 
+const outdoorPressureValues = Object.values(OutdoorPressureRating);
 const outdoorHumidityValues = Object.values(OutdoorHumidityRating);
 
 const uvIndexRatingValues = [
@@ -298,6 +310,8 @@ interface NativeModule {
   _outdoor_index_rate(standard: number, value: number): number;
   _outdoor_temperature_rate(celsius: number): number;
   _env_color_outdoor_temperature(grade: number, role: number): number;
+  _outdoor_pressure_rate(pressure: number, pressure3hAgo: number): number;
+  _env_color_outdoor_pressure(grade: number, role: number): number;
   _outdoor_humidity_rate(rh: number): number;
   _env_color_outdoor_humidity(grade: number, role: number): number;
   _uv_index_rate(uvi: number): number;
@@ -489,6 +503,11 @@ export interface OutdoorTemperatureApi {
   rate(celsius: number): OutdoorTemperatureRating;
 }
 
+export interface OutdoorPressureApi {
+  /** Same location and pressure basis, hPa, three hours apart. Missing history yields unknown. */
+  rate(pressure: number, pressure3hAgo?: number): OutdoorPressureRating;
+}
+
 export interface OutdoorHumidityApi {
   /** Current outdoor relative humidity (0–100 %RH). No rounding. */
   rate(rh: number): OutdoorHumidityRating;
@@ -519,6 +538,7 @@ export interface EnvironmentColorsApi {
   /** Product palette for the selected external index scheme and native ordinal. */
   index(standard: OutdoorIndexStandard, grade: OutdoorIndexGrade): StateColors | null;
   outdoorTemperature(grade: OutdoorTemperatureRating): StateColors | null;
+  outdoorPressure(grade: OutdoorPressureRating): StateColors | null;
   outdoorHumidity(grade: OutdoorHumidityRating): StateColors | null;
   thermal(sensation: ThermalSensation): StateColors | null;
   humidity(rating: HumidityRating): StateColors | null;
@@ -532,6 +552,7 @@ export interface EnvironmentRating {
   readonly thermal: ThermalComfortApi;
   readonly soundLight: SoundLightRatingApi;
   readonly outdoorTemperature: OutdoorTemperatureApi;
+  readonly outdoorPressure: OutdoorPressureApi;
   readonly outdoorHumidity: OutdoorHumidityApi;
   readonly uvIndex: UVIndexRatingApi;
   readonly outdoorIndex: OutdoorIndexApi;
@@ -567,6 +588,7 @@ function environmentParameterValue(parameter: EnvironmentParameter): number {
     case EnvironmentParameter.so2: return 11;
     case EnvironmentParameter.no2: return 14;
     case EnvironmentParameter.aqi: return 15;
+    case EnvironmentParameter.outdoorPressure: return 16;
     case EnvironmentParameter.uvIndex: return 13;
     default: return -1;
   }
@@ -866,6 +888,10 @@ function createColorsApi(native: NativeModule): EnvironmentColorsApi {
       const value = valueIndex(outdoorTemperatureValues, grade);
       return stateColors((role) => native._env_color_outdoor_temperature(value, role));
     },
+    outdoorPressure: (grade: OutdoorPressureRating) => {
+      const value = valueIndex(outdoorPressureValues, grade);
+      return stateColors((role) => native._env_color_outdoor_pressure(value, role));
+    },
     outdoorHumidity: (grade: OutdoorHumidityRating) => {
       const value = valueIndex(outdoorHumidityValues, grade);
       return stateColors((role) => native._env_color_outdoor_humidity(value, role));
@@ -915,6 +941,10 @@ export async function createEnvironmentRating(
     outdoorTemperature: Object.freeze({
       rate: (celsius: number) =>
         enumValue(outdoorTemperatureValues, native._outdoor_temperature_rate(numeric(celsius)))
+    }),
+    outdoorPressure: Object.freeze({
+      rate: (pressure: number, pressure3hAgo = NaN) =>
+        enumValue(outdoorPressureValues, native._outdoor_pressure_rate(numeric(pressure), numeric(pressure3hAgo)))
     }),
     outdoorHumidity: Object.freeze({
       rate: (rh: number) =>

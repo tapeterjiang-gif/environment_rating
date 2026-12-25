@@ -50,7 +50,7 @@ The supplied Web and C helpers fall back to English for unsupported languages. T
 
 ## Rating reference copy
 
-The `standards` node in each locale catalog provides `name`, `description`, and `organization` for 19 references. Stable IDs, source URLs, and organization websites are listed under `standards` in `manifest.json`.
+The `standards` node in each locale catalog provides `name`, `description`, and `organization` for 20 references. Stable IDs, source URLs, and organization websites are listed under `standards` in `manifest.json`.
 
 Keys include `env_standard_who_uv_index_name`, `env_standard_who_uv_index_description`, and `env_standard_who_uv_index_organization`. Numbered `organization_1` and `organization_2` keys support separate links for references with multiple organizations. Web can use `getStandard('en', 'who_uv_index')`; firmware can use `env_text_get()` with the same keys.
 

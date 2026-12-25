@@ -19,6 +19,7 @@ import {
   UVIndexRating,
   ThermalSensation,
   aqiIconUrl,
+  pressureIconUrl,
   createEnvironmentRating,
   materialIcon
 } from "../dist/index.js";
@@ -54,11 +55,13 @@ test("UV index follows WHO five exposure categories", () => {
 });
 
 
-test("packaged AQI and Material icons and license match source files", async () => {
+test("packaged custom and Material icons and license match source files", async () => {
   const source = new URL("../../assets/icons/material/", import.meta.url);
   const packaged = new URL("../dist/icons/", import.meta.url);
   const files = (await readdir(source)).filter(name => name.endsWith(".svg") || name === "LICENSE");
   assert.deepEqual((await readdir(packaged)).sort(), [...files, "custom"].sort());
+  assert.equal(materialIcon(EnvironmentParameter.outdoorPressure), null);
+  assert.deepEqual(await readFile(new URL(pressureIconUrl)), await readFile(new URL("../custom/pressure.svg", source)));
   assert.equal(aqiIconUrl, new URL("custom/aqi.svg", packaged).href);
   assert.deepEqual(await readFile(new URL(aqiIconUrl)), await readFile(new URL("../custom/aqi.svg", source)));
   for (const file of files) {
@@ -474,6 +477,7 @@ test("WebAssembly colors agree with every published identity and supported grade
     hcho: EnvironmentParameter.formaldehyde,
     uv_index: EnvironmentParameter.uvIndex,
     outdoor_temperature: EnvironmentParameter.temperature,
+    outdoor_pressure: EnvironmentParameter.outdoorPressure,
     outdoor_humidity: EnvironmentParameter.humidity,
     outdoor_pm25: EnvironmentParameter.pm25,
     outdoor_pm10: EnvironmentParameter.pm10,
@@ -485,6 +489,7 @@ test("WebAssembly colors agree with every published identity and supported grade
   }
 
   const lookup = {
+    outdoor_pressure: colors.outdoorPressure,
     outdoor_humidity: colors.outdoorHumidity,
     outdoor_temperature: colors.outdoorTemperature,
     pmv: colors.thermal,
@@ -570,4 +575,19 @@ test("outdoor humidity uses the current percentage independently of indoor comfo
   }
   assert.equal(rating.thermal.rateHumidity(45), HumidityRating.suitable);
   assert.equal(rating.colors.outdoorHumidity("invalid"), null);
+});
+
+test("pressure trend compares only two valid hPa readings three hours apart", () => {
+  const {rate} = rating.outdoorPressure;
+  assert.equal(rate(1013.2, 1015.6), "falling");
+  assert.equal(rate(800, 800.04), "steady");
+  assert.equal(rate(1000.05, 1000), "rising");
+  assert.equal(rate(1003.55, 1000), "rising-quickly");
+  assert.equal(rate(1000, 1003.55), "falling-quickly");
+  assert.equal(rate(1000), "unknown");
+  for (const invalid of [0, -1, NaN, Infinity, "1000", null]) {
+    assert.equal(rate(invalid, 1000), "unknown");
+    assert.equal(rate(1000, invalid), "unknown");
+  }
+  assert.equal(rating.colors.outdoorPressure("invalid"), null);
 });

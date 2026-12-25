@@ -57,6 +57,8 @@ const exportedFunctions = [
   "_air_rate_so2_epa",
   "_outdoor_temperature_rate",
   "_env_color_outdoor_temperature",
+  "_outdoor_pressure_rate",
+  "_env_color_outdoor_pressure",
   "_outdoor_humidity_rate",
   "_env_color_outdoor_humidity",
   "_uv_index_rate",
@@ -87,6 +89,7 @@ const args = [
   join(projectDirectory, "c", "sound_light_rating.c"),
   join(projectDirectory, "c", "environment_color.c"),
   join(projectDirectory, "c", "outdoor_temperature_rating.c"),
+  join(projectDirectory, "c", "outdoor_pressure_rating.c"),
   join(projectDirectory, "c", "outdoor_humidity_rating.c"),
   join(projectDirectory, "c", "uv_index_rating.c"),
   join(projectDirectory, "c", "outdoor_index_rating.c"),
@@ -133,7 +136,9 @@ for (const file of iconFiles) {
   copyFileSync(join(iconSourceDirectory, file), join(iconOutputDirectory, file));
 }
 mkdirSync(join(iconOutputDirectory, "custom"), { recursive: true });
-copyFileSync(join(projectDirectory, "assets", "icons", "custom", "aqi.svg"), join(iconOutputDirectory, "custom", "aqi.svg"));
+for (const icon of ["aqi.svg", "pressure.svg"]) {
+  copyFileSync(join(projectDirectory, "assets", "icons", "custom", icon), join(iconOutputDirectory, "custom", icon));
+}
 copyFileSync(join(projectDirectory, "LICENSE-SCOPE.md"), join(outputDirectory, "LICENSE-SCOPE.md"));
 copyFileSync(outputFile, join(outputDirectory, "environment-rating-wasm.mjs"));
 copyFileSync(

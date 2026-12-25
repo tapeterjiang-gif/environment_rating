@@ -41,6 +41,8 @@
       && rating.air.no2Epa(54) === AirQuality.fair
       && rating.air.so2Eea(276) === AirQuality.extremelyPoor
       && rating.air.so2Epa(305, 304) === AirQuality.poor
+      && rating.outdoorPressure.rate(1013.2, 1015.6) === "falling"
+      && rating.outdoorPressure.rate(1013.2) === "unknown"
       && rating.outdoorHumidity.rate(80) === OutdoorHumidityRating.humid
       && rating.outdoorTemperature.rate(-0.1) === OutdoorTemperatureRating.cold
       && rating.uvIndex.rate(7.5) === UVIndexRating.veryHigh

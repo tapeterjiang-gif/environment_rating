@@ -283,6 +283,27 @@
   <string name="env_outdoor_pm25_rating_very_poor_detail" formatted="false">Сейчас концентрация PM2.5 очень высокая. По возможности тренируйтесь в помещении с более чистым воздухом и следите за местными сообщениями о качестве воздуха.</string>
   <string name="env_outdoor_pm25_rating_very_poor_label" formatted="false">Очень плохо</string>
   <string name="env_outdoor_pm25_rating_very_poor_summary" formatted="false">Очень высокий уровень. Занимайтесь в помещении с чистым воздухом.</string>
+  <string name="env_outdoor_pressure_advice" formatted="false">Тенденцию определяют по изменению ΔP за три часа. Из текущего значения вычитают показание трёхчасовой давности. Сравнивают один тип давления в одной точке на одной высоте. Разность округляют до 0,1 гПа.</string>
+  <string name="env_outdoor_pressure_description" formatted="false">Атмосферное давление — это сила, с которой воздух действует на единицу площади. Обычно оно снижается с высотой. Само давление на станции или на уровне моря не оценивается.</string>
+  <string name="env_outdoor_pressure_name" formatted="false">Атмосферное давление</string>
+  <string name="env_outdoor_pressure_rating_falling_detail" formatted="false">Давление ниже, чем три часа назад. Перед выходом уточните прогноз ветра и осадков.</string>
+  <string name="env_outdoor_pressure_rating_falling_label" formatted="false">Падает</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_detail" formatted="false">За последние три часа давление быстро упало. Перед выходом проверьте местный прогноз и предупреждения о непогоде.</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_label" formatted="false">Быстро падает</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_summary" formatted="false">За последние три часа давление быстро упало. Перед выходом проверьте местный прогноз и предупреждения о непогоде.</string>
+  <string name="env_outdoor_pressure_rating_falling_summary" formatted="false">Давление ниже, чем три часа назад. Перед выходом уточните прогноз ветра и осадков.</string>
+  <string name="env_outdoor_pressure_rating_rising_detail" formatted="false">Давление выше, чем три часа назад. Следите за изменениями, поскольку рост давления не гарантирует ясную погоду.</string>
+  <string name="env_outdoor_pressure_rating_rising_label" formatted="false">Растёт</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_detail" formatted="false">За последние три часа давление быстро выросло. Перед выходом проверьте местный прогноз погоды.</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_label" formatted="false">Быстро растёт</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_summary" formatted="false">За последние три часа давление быстро выросло. Перед выходом проверьте местный прогноз погоды.</string>
+  <string name="env_outdoor_pressure_rating_rising_summary" formatted="false">Давление выше, чем три часа назад. Следите за изменениями, поскольку рост давления не гарантирует ясную погоду.</string>
+  <string name="env_outdoor_pressure_rating_steady_detail" formatted="false">Давление почти такое же, как три часа назад. Возможные колебания видны на графике.</string>
+  <string name="env_outdoor_pressure_rating_steady_label" formatted="false">Стабильно</string>
+  <string name="env_outdoor_pressure_rating_steady_summary" formatted="false">Давление почти такое же, как три часа назад. Возможные колебания видны на графике.</string>
+  <string name="env_outdoor_pressure_rating_unknown_detail" formatted="false">Нет сопоставимых данных. Проверьте, оставался ли прибор на месте и есть ли показания сейчас и три часа назад.</string>
+  <string name="env_outdoor_pressure_rating_unknown_label" formatted="false">Нет данных</string>
+  <string name="env_outdoor_pressure_rating_unknown_summary" formatted="false">Нет сопоставимых данных. Проверьте, оставался ли прибор на месте и есть ли показания сейчас и три часа назад.</string>
   <string name="env_outdoor_temperature_advice" formatted="false">Показания в °C не округляются. На границе выбирается более тёплая ступень. На ощущения влияют ветер, солнце и влажность. Перед выходом проверьте местные предупреждения о погоде.</string>
   <string name="env_outdoor_temperature_description" formatted="false">Для текущей температуры воздуха на улице предусмотрено 12 градаций по материалам CMA и JMA. Границы одинаковы для всех регионов и времён года.</string>
   <string name="env_outdoor_temperature_name" formatted="false">Температура на улице</string>
@@ -474,6 +495,10 @@
   <string name="env_standard_jma_temperature_name" formatted="false">Термины прогноза погоды для температуры и влажности</string>
   <string name="env_standard_jma_temperature_organization" formatted="false">Метеорологическое управление Японии (JMA)</string>
   <string name="env_standard_jma_temperature_organization_1" formatted="false">Метеорологическое управление Японии (JMA)</string>
+  <string name="env_standard_met_office_pressure_description" formatted="false">В морском прогнозе Met Office описано изменение давления за три часа. В руководстве используется пять категорий. При нулевой разности давление считается стабильным, а изменение на 3,6 гПа и более в любую сторону — быстрым. По одной тенденции нельзя предсказать погоду.</string>
+  <string name="env_standard_met_office_pressure_name" formatted="false">Барическая тенденция в сводках метеостанций</string>
+  <string name="env_standard_met_office_pressure_organization" formatted="false">Метеорологическая служба Великобритании (Met Office)</string>
+  <string name="env_standard_met_office_pressure_organization_1" formatted="false">Метеорологическая служба Великобритании (Met Office)</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">Эталонные уровни воздействия OEHHA штата Калифорния подтверждают оценку риска для здоровья. Его часовая концентрация острого формальдегида составляет 0,055 мг/м³. Проект предлагает этот вариант с шестью диапазонами, определяемыми продуктом. Это медицинский справочник штата Калифорния, а не общенациональный законный предел США.</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">Калифорния OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">Калифорнийское управление по оценке опасностей для здоровья окружающей среды (OEHHA)</string>

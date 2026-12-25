@@ -816,6 +816,43 @@
           "detail": "PM10 levels are now in the highest band. Postpone outdoor activities and follow local alerts when planning trips."
         }
       }
+    },
+    "outdoor_pressure": {
+      "name": "Atmospheric pressure",
+      "description": "Atmospheric pressure is the force of air per unit area. It generally decreases with altitude. Neither station nor sea-level pressure is rated on its own.",
+      "advice": "The trend uses the three-hour change ΔP. Subtract the reading three hours ago from the current one, using the same location, elevation and pressure type. Round the change to the nearest 0.1 hPa before classifying it.",
+      "ratings": {
+        "unknown": {
+          "label": "Unknown",
+          "summary": "Comparable readings are missing. Check that the device stayed in place and that readings are available now and three hours ago.",
+          "detail": "Comparable readings are missing. Check that the device stayed in place and that readings are available now and three hours ago."
+        },
+        "rising_quickly": {
+          "label": "Rising quickly",
+          "summary": "Pressure has risen quickly over the past three hours. Check the local forecast before heading out.",
+          "detail": "Pressure has risen quickly over the past three hours. Check the local forecast before heading out."
+        },
+        "rising": {
+          "label": "Rising",
+          "summary": "Pressure is higher than three hours ago. Keep an eye on the trend, as rising pressure alone does not guarantee clear skies.",
+          "detail": "Pressure is higher than three hours ago. Keep an eye on the trend, as rising pressure alone does not guarantee clear skies."
+        },
+        "steady": {
+          "label": "Steady",
+          "summary": "Pressure is about the same as three hours ago. Check the history for fluctuations in between.",
+          "detail": "Pressure is about the same as three hours ago. Check the history for fluctuations in between."
+        },
+        "falling": {
+          "label": "Falling",
+          "summary": "Pressure is lower than three hours ago. Check local wind and rain forecasts before going out.",
+          "detail": "Pressure is lower than three hours ago. Check local wind and rain forecasts before going out."
+        },
+        "falling_quickly": {
+          "label": "Falling quickly",
+          "summary": "Pressure has fallen quickly over the past three hours. Check local forecasts and warnings before planning outdoor activities.",
+          "detail": "Pressure has fallen quickly over the past three hours. Check local forecasts and warnings before planning outdoor activities."
+        }
+      }
     }
   },
   "standards": {
@@ -913,6 +950,11 @@
       "name": "Forecast terms for temperature and humidity",
       "description": "JMA uses daily highs of 25, 30, 35 and 40°C to classify hot days. It describes air below about 50% relative humidity as dry and air at about 80% or above as humid. This guide applies those values to current readings and labels the middle humidity band “Moderate”.",
       "organization": "Japan Meteorological Agency (JMA)"
+    },
+    "met_office_pressure": {
+      "name": "Pressure tendency in station reports",
+      "organization": "UK Met Office",
+      "description": "The Met Office describes three-hour pressure changes in its shipping forecast. This guide simplifies them into five bands. Zero change is steady and a change of 3.6 hPa or more in either direction is quick. A trend alone cannot predict the weather."
     }
   }
 }

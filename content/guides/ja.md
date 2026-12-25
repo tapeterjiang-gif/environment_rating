@@ -50,7 +50,7 @@ env_co2_rating_moderate_detail
 
 ## 評価基準の説明文
 
-各言語カタログの `standards` には19件の基準・参考資料の `name`（名称）、`description`（概要）、`organization`（発行機関）があります。固定ID、出典URL、機関の公式サイトは `manifest.json` の `standards` を参照してください。
+各言語カタログの `standards` には20件の基準・参考資料の `name`（名称）、`description`（概要）、`organization`（発行機関）があります。固定ID、出典URL、機関の公式サイトは `manifest.json` の `standards` を参照してください。
 
 キーの例は `env_standard_who_uv_index_name`、`env_standard_who_uv_index_description`、`env_standard_who_uv_index_organization` です。複数機関の場合は `organization_1`、`organization_2` も生成し、個別リンクに使えます。Webは `getStandard('ja', 'who_uv_index')`、ファームウェアは同じキーを `env_text_get()` で取得できます。
 

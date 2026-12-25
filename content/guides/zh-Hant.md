@@ -50,7 +50,7 @@ env_co2_rating_moderate_detail
 
 ## 評級標準說明
 
-六個語言來源檔案的 `standards` 節點提供 19 項標準與參考資料的 `name`（名稱）、`description`（簡介）、`organization`（發布組織）。固定ID、出處與組織官網連結見 `manifest.json` 的 `standards`。
+六個語言來源檔案的 `standards` 節點提供 20 項標準與參考資料的 `name`（名稱）、`description`（簡介）、`organization`（發布組織）。固定ID、出處與組織官網連結見 `manifest.json` 的 `standards`。
 
 文字鍵包括 `env_standard_who_uv_index_name`、`env_standard_who_uv_index_description`、`env_standard_who_uv_index_organization`。多組織標準另產生 `organization_1`、`organization_2`，方便分別連結官網。Web 可用 `getStandard('zh-Hant', 'who_uv_index')` 取得文字；韌體可用 `env_text_get()` 查詢相同鍵。
 

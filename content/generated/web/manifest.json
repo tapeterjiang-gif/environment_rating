@@ -803,6 +803,42 @@
           "value": 6
         }
       ]
+    },
+    "outdoor_pressure": {
+      "group": "outdoor",
+      "enumType": "outdoor_pressure_rating_t",
+      "ratings": [
+        {
+          "id": "unknown",
+          "enum": "OUTDOOR_PRESSURE_UNKNOWN",
+          "value": 0
+        },
+        {
+          "id": "rising_quickly",
+          "enum": "OUTDOOR_PRESSURE_RISING_QUICKLY",
+          "value": 1
+        },
+        {
+          "id": "rising",
+          "enum": "OUTDOOR_PRESSURE_RISING",
+          "value": 2
+        },
+        {
+          "id": "steady",
+          "enum": "OUTDOOR_PRESSURE_STEADY",
+          "value": 3
+        },
+        {
+          "id": "falling",
+          "enum": "OUTDOOR_PRESSURE_FALLING",
+          "value": 4
+        },
+        {
+          "id": "falling_quickly",
+          "enum": "OUTDOOR_PRESSURE_FALLING_QUICKLY",
+          "value": 5
+        }
+      ]
     }
   },
   "standards": {
@@ -1001,6 +1037,16 @@
         {
           "name": "日本气象厅（JMA）",
           "url": "https://www.jma.go.jp/"
+        }
+      ]
+    },
+    "met_office_pressure": {
+      "group": "outdoor",
+      "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/library-and-archive/library/publications/factsheets/factsheet_8_shipping_forecast_2025.pdf#page=23",
+      "organizations": [
+        {
+          "name": "英国气象局（Met Office）",
+          "url": "https://www.metoffice.gov.uk/"
         }
       ]
     }

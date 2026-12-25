@@ -2,6 +2,7 @@
 #include "air_quality_rating.h"
 #include "thermal_comfort.h"
 #include "sound_light_rating.h"
+#include "outdoor_pressure_rating.h"
 #include "outdoor_humidity_rating.h"
 #include "outdoor_temperature_rating.h"
 #include "uv_index_rating.h"
@@ -17,6 +18,7 @@ int main(void)
 {
     const char *name = env_text_get("zh-Hans", "env_co2_name");
     assert(strcmp(env_text_get_rating("zh-Hans", "outdoor_temperature", OUTDOOR_TEMP_WARM, "label"), "温暖") == 0);
+    assert(strcmp(env_text_get_rating("zh-Hans", "outdoor_pressure", OUTDOOR_PRESSURE_FALLING, "label"), "下降") == 0);
     assert(strcmp(env_text_get_rating("zh-Hans", "outdoor_humidity", OUTDOOR_HUMIDITY_MODERATE, "label"), "适中") == 0);
     assert(strcmp(env_text_rating_id("outdoor_pm25", AIR_FAIR), "fair") == 0);
     assert(strcmp(env_text_rating_id("outdoor_pm10", AIR_EXTREMELY_POOR), "extremely_poor") == 0);

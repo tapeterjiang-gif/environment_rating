@@ -63,7 +63,7 @@ test('design downloads match the SVG masters, six catalogs and published colors'
     for(const name of ['LICENSE','LICENSE-SCOPE.md'])assert.deepEqual(archive.get(name),await read(name));
   }
   const mapping=JSON.parse(icons.get('icons.json'));
-  assert.equal(Object.keys(mapping).length,20);
+  assert.equal(Object.keys(mapping).length,21);
   for(const file of [...Object.values(mapping),'icons/material/LICENSE']){
     assert.deepEqual(icons.get(file),await read('assets/'+file));
     assert.deepEqual(design.get(file),icons.get(file));
@@ -92,6 +92,7 @@ test('design downloads match the SVG masters, six catalogs and published colors'
       assert.ok(css.includes('--env-'+id.replaceAll('_','-')+'-'+role+': '+colors[role]+';'), id);
     }
   }
+  assert.equal(mapping.outdoor_pressure,'icons/custom/pressure.svg');
   assert.equal(mapping.aqi_hj,'icons/custom/aqi.svg');
   assert.equal(mapping.aqi_epa,mapping.aqi_hj);
   for(const [id,metric] of Object.entries(manifest.metrics)){

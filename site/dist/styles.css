@@ -349,7 +349,7 @@ details > div { padding: 0 18px 18px; }
 #icon-resources .ref-links { margin-top: 8px; }
 .icon-gallery {
   display: grid;
-  grid-template-columns: max-content repeat(6, minmax(max-content, 1fr));
+  grid-template-columns: max-content repeat(7, minmax(max-content, 1fr));
   column-gap: clamp(10px, 1.5vw, 20px);
   overflow-x: auto;
   white-space: nowrap;
@@ -648,6 +648,7 @@ details > div { padding: 0 18px 18px; }
   .picker-panel button { min-height:44px; }
 }
 .picker-toggle:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+.pressure-change { flex-basis:100%; white-space:pre; }
 .demo-number.paired { display:grid; gap:6px; font-size:1.65rem; letter-spacing:-.02em; }
 .demo-number.paired small { font-size:.8rem; display:inline-block; min-width:3em; }
 .demo-grid {

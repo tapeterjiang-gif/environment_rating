@@ -8,6 +8,7 @@ set(rating_modules
     environment_color
     outdoor_temperature_rating
     outdoor_humidity_rating
+    outdoor_pressure_rating
     uv_index_rating
     outdoor_index_rating
 )

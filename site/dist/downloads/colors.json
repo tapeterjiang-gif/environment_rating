@@ -68,6 +68,10 @@
       "primary": "#B4533C",
       "background": "#F8EAE5"
     },
+    "outdoor_pressure": {
+      "primary": "#0284C7",
+      "background": "#E0F2FE"
+    },
     "uv_index": {
       "primary": "#6853BE",
       "background": "#EEEAFB"
@@ -528,6 +532,44 @@
         "background": "#DBEAFE",
         "graphic": "#60A5FA",
         "text": "#1E3A8A"
+      }
+    },
+    "outdoor_pressure": {
+      "unknown": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#334155"
+      },
+      "rising_quickly": {
+        "status": "#2563EB",
+        "background": "#DBEAFE",
+        "graphic": "#60A5FA",
+        "text": "#1E40AF"
+      },
+      "rising": {
+        "status": "#0EA5E9",
+        "background": "#E0F2FE",
+        "graphic": "#7DD3FC",
+        "text": "#075985"
+      },
+      "steady": {
+        "status": "#64748B",
+        "background": "#F1F5F9",
+        "graphic": "#94A3B8",
+        "text": "#475569"
+      },
+      "falling": {
+        "status": "#8B5CF6",
+        "background": "#EDE9FE",
+        "graphic": "#C4B5FD",
+        "text": "#5B21B6"
+      },
+      "falling_quickly": {
+        "status": "#6D28D9",
+        "background": "#EDE9FE",
+        "graphic": "#A78BFA",
+        "text": "#4C1D95"
       }
     },
     "pm10": {

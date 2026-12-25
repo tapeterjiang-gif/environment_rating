@@ -283,6 +283,27 @@
   <string name="env_outdoor_pm25_rating_very_poor_detail" formatted="false">現在、PM2.5 の濃度はかなり高くなっています。空気のきれいな室内で運動し、地域の大気情報を確認しましょう。</string>
   <string name="env_outdoor_pm25_rating_very_poor_label" formatted="false">非常に悪い</string>
   <string name="env_outdoor_pm25_rating_very_poor_summary" formatted="false">現在はかなり高めです。室内での運動を検討しましょう。</string>
+  <string name="env_outdoor_pressure_advice" formatted="false">現在の気圧から3時間前の気圧を引いた変化量 ΔP で傾向を示します。同じ場所、同じ高さで同じ種類の気圧を比較し、差を小数第1位に四捨五入して判定します。</string>
+  <string name="env_outdoor_pressure_description" formatted="false">気圧は単位面積にかかる空気の力で、一般に標高が高いほど低くなります。現地気圧も海面気圧も、値自体は評価しません。</string>
+  <string name="env_outdoor_pressure_name" formatted="false">気圧</string>
+  <string name="env_outdoor_pressure_rating_falling_detail" formatted="false">現在の気圧は3時間前より低くなっています。外出前に雨や風の予報を確認しましょう。</string>
+  <string name="env_outdoor_pressure_rating_falling_label" formatted="false">下降</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_detail" formatted="false">過去3時間で気圧が急下降しました。屋外での活動を計画する前に、天気予報や警報を確認しましょう。</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_label" formatted="false">急下降</string>
+  <string name="env_outdoor_pressure_rating_falling_quickly_summary" formatted="false">過去3時間で気圧が急下降しました。屋外での活動を計画する前に、天気予報や警報を確認しましょう。</string>
+  <string name="env_outdoor_pressure_rating_falling_summary" formatted="false">現在の気圧は3時間前より低くなっています。外出前に雨や風の予報を確認しましょう。</string>
+  <string name="env_outdoor_pressure_rating_rising_detail" formatted="false">現在の気圧は3時間前より高くなっています。必ずしも晴れるとは限らないので、変化を見守りましょう。</string>
+  <string name="env_outdoor_pressure_rating_rising_label" formatted="false">上昇</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_detail" formatted="false">過去3時間で気圧が急上昇しました。外出前に最新の天気予報を確認しましょう。</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_label" formatted="false">急上昇</string>
+  <string name="env_outdoor_pressure_rating_rising_quickly_summary" formatted="false">過去3時間で気圧が急上昇しました。外出前に最新の天気予報を確認しましょう。</string>
+  <string name="env_outdoor_pressure_rating_rising_summary" formatted="false">現在の気圧は3時間前より高くなっています。必ずしも晴れるとは限らないので、変化を見守りましょう。</string>
+  <string name="env_outdoor_pressure_rating_steady_detail" formatted="false">現在の気圧は3時間前とほぼ同じです。途中の変動は履歴で確認できます。</string>
+  <string name="env_outdoor_pressure_rating_steady_label" formatted="false">横ばい</string>
+  <string name="env_outdoor_pressure_rating_steady_summary" formatted="false">現在の気圧は3時間前とほぼ同じです。途中の変動は履歴で確認できます。</string>
+  <string name="env_outdoor_pressure_rating_unknown_detail" formatted="false">比較できる記録がありません。設置場所が変わっていないことと、現在および3時間前の記録を確認してください。</string>
+  <string name="env_outdoor_pressure_rating_unknown_label" formatted="false">不明</string>
+  <string name="env_outdoor_pressure_rating_unknown_summary" formatted="false">比較できる記録がありません。設置場所が変わっていないことと、現在および3時間前の記録を確認してください。</string>
   <string name="env_outdoor_temperature_advice" formatted="false">摂氏の値を丸めずに使い、境界値は暖かい側に含めます。体感は風や日差し、湿度で変わります。外出前に地元の気象情報も確認しましょう。</string>
   <string name="env_outdoor_temperature_description" formatted="false">屋外の現在の気温を、中国気象局と日本の気象庁の資料を参考に12段階で表します。地域や季節にかかわらず、区切りは共通です。</string>
   <string name="env_outdoor_temperature_name" formatted="false">屋外気温</string>
@@ -474,6 +495,10 @@
   <string name="env_standard_jma_temperature_name" formatted="false">予報用語「気温、湿度」</string>
   <string name="env_standard_jma_temperature_organization" formatted="false">気象庁（JMA）</string>
   <string name="env_standard_jma_temperature_organization_1" formatted="false">気象庁（JMA）</string>
+  <string name="env_standard_met_office_pressure_description" formatted="false">英国気象庁の海上予報は過去3時間の気圧変化を示します。本ガイドでは5段階に簡略化し、変化がゼロなら横ばい、上下いずれも3.6 hPa以上なら急な変化とします。傾向だけで天気は予測できません。</string>
+  <string name="env_standard_met_office_pressure_name" formatted="false">観測所の報告における気圧変化傾向</string>
+  <string name="env_standard_met_office_pressure_organization" formatted="false">英国気象庁（Met Office）</string>
+  <string name="env_standard_met_office_pressure_organization_1" formatted="false">英国気象庁（Met Office）</string>
   <string name="env_standard_oehha_hcho_2008_description" formatted="false">カリフォルニア州OEHHAの参考曝露レベルは健康リスク評価に用いられ、ホルムアルデヒドの1時間急性参考値は0.055 mg/m³です。本製品は選択肢として提供します。米国全体の法的限度値ではなく、6段階も製品の対応付けです。</string>
   <string name="env_standard_oehha_hcho_2008_name" formatted="false">カリフォルニア OEHHA 2008</string>
   <string name="env_standard_oehha_hcho_2008_organization" formatted="false">カリフォルニア州環境健康有害性評価局（OEHHA）</string>

@@ -1,8 +1,8 @@
 {
   "all": {
     "file": "environment-copy-all.zip",
-    "bytes": 3030357,
-    "sha256": "42cda058b1e3e07003513762730e1ba4a47eff19067c45c922a336cc5640a61c",
+    "bytes": 3170158,
+    "sha256": "80ebf0e8ebe8553b1fccb0ee3d2fd1e2fa92bd775543afed146212504ecf71c4",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -11,6 +11,7 @@
       "c/environment_text.h",
       "c/outdoor_humidity_rating.h",
       "c/outdoor_index_rating.h",
+      "c/outdoor_pressure_rating.h",
       "c/outdoor_temperature_rating.h",
       "c/sound_light_rating.h",
       "c/thermal_comfort.h",
@@ -55,8 +56,8 @@
   },
   "ios": {
     "file": "environment-copy-ios.zip",
-    "bytes": 775269,
-    "sha256": "2911c8ed58bdd74d0534b4439675b1a692a0006920ba30b38e161e0cbfc9f9c3",
+    "bytes": 810628,
+    "sha256": "97be2f21de6a0894bb4c7259f6e13388ffd8d58c94a376ccb86a1059af6a96ca",
     "files": [
       "EnvironmentCopy.xcstrings",
       "LICENSE",
@@ -65,8 +66,8 @@
   },
   "android": {
     "file": "environment-copy-android.zip",
-    "bytes": 578305,
-    "sha256": "f3c6424244db117f6a673be5665eda640a4e63c0e3d0c48fa6dacceb18092ed7",
+    "bytes": 605749,
+    "sha256": "09f75b6028b217ee8cdd319c5444aa8d5f9b48bc65fe2a84f0df9bfaa1df0944",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -80,8 +81,8 @@
   },
   "web": {
     "file": "environment-copy-web.zip",
-    "bytes": 823406,
-    "sha256": "1309549d1b25308dcb6ceecac69be43720ab47835c630c208e6ed3866d9528f4",
+    "bytes": 861396,
+    "sha256": "cadb6d173e5a5653eec5674c44d70632cbcf81057dfd0a6b3342eed2a872adb9",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -98,8 +99,8 @@
   },
   "lvgl": {
     "file": "environment-copy-lvgl.zip",
-    "bytes": 409990,
-    "sha256": "c4b409f8ec2bcb4aca4c73b0a3b80415293d264cca1dce82c5480a068bd40a81",
+    "bytes": 428592,
+    "sha256": "c57a1ffbd6e26e936fe23632a0cd0df7ad279f15e9497c28aa1a3303be0f5570",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -108,6 +109,7 @@
       "c/environment_text.h",
       "c/outdoor_humidity_rating.h",
       "c/outdoor_index_rating.h",
+      "c/outdoor_pressure_rating.h",
       "c/outdoor_temperature_rating.h",
       "c/sound_light_rating.h",
       "c/thermal_comfort.h",

@@ -47,6 +47,15 @@ export declare const OutdoorHumidityRating: {
     readonly humid: "humid";
 };
 export type OutdoorHumidityRating = typeof OutdoorHumidityRating[keyof typeof OutdoorHumidityRating];
+export declare const OutdoorPressureRating: {
+    readonly unknown: "unknown";
+    readonly risingQuickly: "rising-quickly";
+    readonly rising: "rising";
+    readonly steady: "steady";
+    readonly falling: "falling";
+    readonly fallingQuickly: "falling-quickly";
+};
+export type OutdoorPressureRating = typeof OutdoorPressureRating[keyof typeof OutdoorPressureRating];
 export declare const UVIndexRating: {
     readonly unknown: "unknown";
     readonly low: "low";
@@ -152,12 +161,15 @@ export declare const EnvironmentParameter: {
     readonly co: "co";
     readonly so2: "so2";
     readonly no2: "no2";
+    readonly outdoorPressure: "outdoor-pressure";
     readonly uvIndex: "uv-index";
     readonly aqi: "aqi";
 };
 export type EnvironmentParameter = typeof EnvironmentParameter[keyof typeof EnvironmentParameter];
 /** Shared by the Chinese and U.S. outdoor Air Quality Index scales. */
 export declare const aqiIconUrl: string;
+/** Double-ring barometer with eight tick marks and a lower-right needle. */
+export declare const pressureIconUrl: string;
 export interface MaterialIcon {
     readonly name: string;
     readonly svgUrl: string;
@@ -268,6 +280,10 @@ export interface OutdoorTemperatureApi {
     /** Current outdoor air temperature in °C. No rounding or averaging. */
     rate(celsius: number): OutdoorTemperatureRating;
 }
+export interface OutdoorPressureApi {
+    /** Same location and pressure basis, hPa, three hours apart. Missing history yields unknown. */
+    rate(pressure: number, pressure3hAgo?: number): OutdoorPressureRating;
+}
 export interface OutdoorHumidityApi {
     /** Current outdoor relative humidity (0–100 %RH). No rounding. */
     rate(rh: number): OutdoorHumidityRating;
@@ -294,6 +310,7 @@ export interface EnvironmentColorsApi {
     /** Product palette for the selected external index scheme and native ordinal. */
     index(standard: OutdoorIndexStandard, grade: OutdoorIndexGrade): StateColors | null;
     outdoorTemperature(grade: OutdoorTemperatureRating): StateColors | null;
+    outdoorPressure(grade: OutdoorPressureRating): StateColors | null;
     outdoorHumidity(grade: OutdoorHumidityRating): StateColors | null;
     thermal(sensation: ThermalSensation): StateColors | null;
     humidity(rating: HumidityRating): StateColors | null;
@@ -306,6 +323,7 @@ export interface EnvironmentRating {
     readonly thermal: ThermalComfortApi;
     readonly soundLight: SoundLightRatingApi;
     readonly outdoorTemperature: OutdoorTemperatureApi;
+    readonly outdoorPressure: OutdoorPressureApi;
     readonly outdoorHumidity: OutdoorHumidityApi;
     readonly uvIndex: UVIndexRatingApi;
     readonly outdoorIndex: OutdoorIndexApi;
