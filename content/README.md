@@ -9,6 +9,8 @@
 
 JSON 结构为 `metrics.co2.name / description / advice / ratings.moderate.label / summary / detail`。在指标名称下展示“含义”。先显示 `description`，若 `advice` 非空，换行显示其内容。各档位后的 `summary` / `detail` 称为“建议”，分别用于简短与完整展示。小屏优先使用简短建议，详情界面显示含义及完整建议。不要在运行时截断长段落来制作短文案。
 
+“基础环境”包括温度、相对湿度和气压，沿用分组 ID `thermal`。气压在室内外共用 `outdoor_pressure`，不参与热舒适度计算。
+
 温度与 PMV 使用不同 ID：`temperature` 只有读数说明，`pmv` 才有七点冷热感评级。`outdoor_temperature` 按当前室外气温分为 12 档。`outdoor_humidity` 按当前室外相对湿度分为 3 档。`voc_index` 使用四档相对评级。所有有效评级均有 `unknown` 文案。
 
 室外颗粒物使用 `outdoor_pm25` 和 `outdoor_pm10`。室内外共用分档、图标和配色，分别提供含义和建议。

@@ -1,6 +1,6 @@
 # 环境评级标准
 
-本文汇总当前项目已实现的热舒适度、空气质量、声光和室外环境规则，与 [README.md](../README.md) 及代码一致。PM 和甲醛支持用分钟历史计算时段评级。其他指标由调用方按规定时段提供有效结果。评级不等同于正式达标判定。
+本文汇总当前项目已实现的基础环境、空气质量、声光和室外环境规则，与 [README.md](../README.md) 及代码一致。PM 和甲醛支持用分钟历史计算时段评级。其他指标由调用方按规定时段提供有效结果。评级不等同于正式达标判定。
 
 实时读数的颜色按当前值分档。标准要求时段平均值时，另行计算并标明时段，详见[环境指标颜色说明](COLOR_STANDARD.md#6-组合展示示例)。
 
@@ -10,8 +10,9 @@ Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Mate
 
 | 类别 | 环境参数 | Material 图标预览 | Apple · SF Symbols | Android 与其他平台 · Material Symbols Rounded |
 | --- | --- | --- | --- | --- |
-| 热舒适度 | 温度 | ![温度](../assets/icons/material/device_thermostat.svg) | `thermometer.medium` | `device_thermostat` |
-| 热舒适度 | 相对湿度 | ![相对湿度](../assets/icons/material/humidity_percentage.svg) | `humidity.fill` | `humidity_percentage` |
+| 基础环境 | 温度 | ![温度](../assets/icons/material/device_thermostat.svg) | `thermometer.medium` | `device_thermostat` |
+| 基础环境 | 相对湿度 | ![相对湿度](../assets/icons/material/humidity_percentage.svg) | `humidity.fill` | `humidity_percentage` |
+| 基础环境 | 气压 | ![气压](../assets/icons/custom/pressure.svg) | 自定义 SVG | 自定义 SVG |
 | 空气质量 | CO₂ | ![CO₂](../assets/icons/material/air.svg) | `wind` | `air` |
 | 空气质量 | PM2.5 | ![PM2.5](../assets/icons/material/blur_on.svg) | `aqi.medium` | `blur_on` |
 | 空气质量 | PM10 | ![PM10](../assets/icons/material/blur_on.svg) | `aqi.medium` | `blur_on` |
@@ -25,7 +26,7 @@ Apple 平台使用 SF Symbols；Android、Web、Linux 和设备屏幕使用 Mate
 | 室外环境 | 二氧化氮 NO₂ | ![二氧化氮](../assets/icons/custom/no2.svg) | `car.side.fill` | `directions_car` |
 | 室外环境 | 紫外线指数 | ![紫外线指数](../assets/icons/custom/uv-index.svg) | `sun.max.fill` | `flare` |
 
-## 1. 热舒适度
+## 1. 基础环境
 
 热舒适度模块分别输出 PMV、PPD、冷热提示和湿度提示，不生成综合等级，也不写入 Matter `AirQuality`。PMV/PPD 参考 ISO 7730:2025，冷热名称采用 ASHRAE 七点热感觉标尺；连续区间为产品规则。
 
@@ -58,6 +59,23 @@ PMV 为 0 时 PPD 为 5%；PMV 为 ±0.5、±1、±2、±3 时，PPD 分别约�
 仅接受有限的 0～100%RH；无效湿度或非法依据返回 `THERMAL_HUMIDITY_UNKNOWN`。产品全年室内目标为温度 20～26°C、相对湿度 40%～60%，但温度冷热提示仍由 PMV 决定，不按空气温度单独分档。
 
 来源：[ISO 7730:2025](https://www.iso.org/standard/85803.html)、[ASHRAE 七点热感觉标尺](https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/55_2017_d_20200731.pdf#page=17)、[EPA 湿度指南](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)、[UBA 湿度指南](https://www.umweltbundesamt.de/en/node/3086)。
+
+### 1.3 气压趋势
+
+室内外共用同一套气压趋势规则。气压不参与 PMV、PPD 或空气质量计算。
+
+ΔP = 当前气压 − 3 小时前的气压。同地点、同海拔、同口径比较，先求差，再四舍五入至 0.1 hPa，恰好居中时向远离零的方向取整。
+
+| 变化量 ΔP（hPa） | 趋势 | C 枚举 |
+| --- | --- | --- |
+| ≥ +3.6 | 快速上升 | `OUTDOOR_PRESSURE_RISING_QUICKLY` |
+| +0.1 至 +3.5 | 上升 | `OUTDOOR_PRESSURE_RISING` |
+| 0.0 | 平稳 | `OUTDOOR_PRESSURE_STEADY` |
+| −3.5 至 −0.1 | 下降 | `OUTDOOR_PRESSURE_FALLING` |
+| ≤ −3.6 | 快速下降 | `OUTDOOR_PRESSURE_FALLING_QUICKLY` |
+| 任一读数缺失、非有限或不大于零 | 未知 | `OUTDOOR_PRESSURE_UNKNOWN` |
+
+[英国气象局航运预报资料，第 23 页](https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/library-and-archive/library/publications/factsheets/factsheet_8_shipping_forecast_2025.pdf#page=23)将 0.1–1.5、1.6–3.5、3.6–6.0 hPa 分别描述为缓慢、一般、快速变化。项目合并前两档，将快速档延伸到 6.0 hPa 以上，并将舍入后零变化定义为平稳。不能从两个端点推断中间走势，也不按绝对气压评价好坏。
 
 ## 2. 空气质量
 
@@ -390,15 +408,4 @@ C 使用 `outdoor_humidity_rate(rh)`，Web 使用 `rating.outdoorHumidity.rate(r
 
 ### 4.10 气压趋势
 
-ΔP = 当前气压 − 3 小时前的气压。同地点、同海拔、同口径比较，先求差，再四舍五入至 0.1 hPa，恰好居中时向远离零的方向取整。
-
-| 变化量 ΔP（hPa） | 趋势 | C 枚举 |
-| --- | --- | --- |
-| ≥ +3.6 | 快速上升 | `OUTDOOR_PRESSURE_RISING_QUICKLY` |
-| +0.1 至 +3.5 | 上升 | `OUTDOOR_PRESSURE_RISING` |
-| 0.0 | 平稳 | `OUTDOOR_PRESSURE_STEADY` |
-| −3.5 至 −0.1 | 下降 | `OUTDOOR_PRESSURE_FALLING` |
-| ≤ −3.6 | 快速下降 | `OUTDOOR_PRESSURE_FALLING_QUICKLY` |
-| 任一读数缺失、非有限或不大于零 | 未知 | `OUTDOOR_PRESSURE_UNKNOWN` |
-
-[英国气象局航运预报资料，第 23 页](https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/library-and-archive/library/publications/factsheets/factsheet_8_shipping_forecast_2025.pdf#page=23)将 0.1–1.5、1.6–3.5、3.6–6.0 hPa 分别描述为缓慢、一般、快速变化。项目合并前两档，将快速档延伸到 6.0 hPa 以上，并将舍入后零变化定义为平稳。不能从两个端点推断中间走势，也不按绝对气压评价好坏。
+室外气压与室内共用[气压趋势](#13-气压趋势)规则。

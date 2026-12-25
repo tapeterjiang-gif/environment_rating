@@ -230,8 +230,8 @@ function text(key) {
   const source=designCopy['zh-Hans'][key] ?? flat['zh-Hans'][key];
   return `<span data-copy-key="${key}">${escape(source)}</span>`;
 }
-const displayGroups = {thermal:['temperature','humidity'],air:['co2','pm25','pm10','hcho','voc_index'],sound_light:['noise','illuminance'],outdoor:['aqi_hj','aqi_epa','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','outdoor_temperature','outdoor_humidity','outdoor_pressure','uv_index']};
-const titles = {thermal:'热舒适度',air:'空气质量',sound_light:'声光环境',outdoor:'室外环境'};
+const displayGroups = {thermal:['temperature','humidity','outdoor_pressure'],air:['co2','pm25','pm10','hcho','voc_index'],sound_light:['noise','illuminance'],outdoor:['aqi_hj','aqi_epa','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','outdoor_temperature','outdoor_humidity','uv_index']};
+const titles = {thermal:'基础环境',air:'空气质量',sound_light:'声光环境',outdoor:'室外环境'};
 const sourceLinks={
   aqi_hj:manifest.standards.hj_633_2026.url,
   aqi_epa:'https://www.airnow.gov/aqi/aqi-basics/',

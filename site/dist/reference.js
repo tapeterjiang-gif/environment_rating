@@ -88,8 +88,8 @@
     </div>`;
   const metric=$('#demo-metric');
   const categories=[
-    ['pmv','humidity'], ['co2','pm25','pm10','hcho','voc_index'], ['noise','illuminance'],
-    ['outdoor_temperature','outdoor_humidity','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','aqi_hj','outdoor_pressure','uv_index']
+    ['pmv','humidity','outdoor_pressure'], ['co2','pm25','pm10','hcho','voc_index'], ['noise','illuminance'],
+    ['outdoor_temperature','outdoor_humidity','outdoor_pm25','outdoor_pm10','o3','co','so2','no2','aqi_hj','uv_index']
   ];
   const panel=$('#metric-panel'), standards=$('#scheme-panel');
   const sharedIcons = {pmv:'temperature', outdoor_temperature:'temperature', outdoor_humidity:'humidity', outdoor_pm25:'pm25', outdoor_pm10:'pm10', aqi_hj:'aqi', aqi_epa:'aqi'};

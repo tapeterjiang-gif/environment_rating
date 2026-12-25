@@ -10,11 +10,11 @@
 
 **使用与授权**　项目原创代码、文档、多语言文案及配色定义允许按 Apache 2.0 条款使用、修改和商业集成。再分发时请附上许可证，保留适用的声明，并在修改过的文件中注明变更。青萍品牌素材及自定义图标不在项目许可范围内。详见[授权范围](LICENSE-SCOPE.md)。
 
-评级库支持 ESP32（RTOS）、RK3506（Linux）、iOS、Android 和 Web，核心采用可重入 C99 实现，兼容 C++、Swift、Kotlin/Java 和 TypeScript。热舒适度、空气质量、声光与室外环境独立输出；颜色模块为已支持的指标提供界面配色。评级模块无需初始化、动态内存或历史状态。
+评级库支持 ESP32（RTOS）、RK3506（Linux）、iOS、Android 和 Web，核心采用可重入 C99 实现，兼容 C++、Swift、Kotlin/Java 和 TypeScript。基础环境、空气质量、声光与室外环境独立输出；颜色模块为已支持的指标提供界面配色。评级模块无需初始化、动态内存或历史状态。
 
 版本：v0.58。空气质量评级标准核对日期：2026-09-12；传感器规格核对日期：2026-09-23。
 
-- [1. 热舒适度](#1-热舒适度)：PMV、PPD、冷热与湿度提示。
+- [1. 基础环境](#1-基础环境)：温度、相对湿度、气压趋势及热舒适度。
 - [2. 空气质量](#2-空气质量)：室内 CO₂、PM、甲醛及整体评级，另含独立的 VOC 指数。
 - [3. 声光](#3-声光)：噪声提示与照度活动参考。
 - [4. 室外环境](#4-室外环境)：室外气温、相对湿度、PM2.5、PM10、O₃、CO、SO₂、NO₂、气压趋势、紫外线指数和外部 AQI。
@@ -71,7 +71,7 @@ node scripts/version-site-assets.mjs
 | [设计参考网页](site/dist/design.html) | 图标资源、颜色值和各等级的建议说明文案 |
 | [开发参考网页](site/dist/developer.html) | 各平台接入示例、评级与文案映射和资源下载 |
 | [跨平台文案资源](content/README.md) | 六语言 JSON 文案源、iOS / Android / Web / LVGL 资源与接入示例 |
-| [环境评级标准](docs/rating.md) | 热舒适度、空气质量、声光和室外环境的评级依据与分级表 |
+| [环境评级标准](docs/rating.md) | 基础环境、空气质量、声光和室外环境的评级依据与分级表 |
 | [环境指标颜色说明](docs/COLOR_STANDARD.md) | 参数识别色、等级状态色、实际色样和可访问性规则 |
 | [Android 使用指南](android/README.md) | Android AAR、Kotlin/Java、JNI 与 NDK/CMake 接入方法 |
 | [Web 使用指南](web/README.md) | 浏览器、Web Worker 和 Node.js 的 Wasm/TypeScript 接入方法 |
@@ -107,8 +107,9 @@ AQI 在各平台共用自定义 SVG。其余指标的原生接口在 Apple 平�
 
 | 类别 | 环境参数 | 图标预览 | Apple · SF Symbols | Android 与其他平台 · Material Symbols Rounded |
 | --- | --- | --- | --- | --- |
-| 热舒适度 | 温度 | ![温度](assets/icons/material/device_thermostat.svg) | `thermometer.medium` | `device_thermostat` |
-| 热舒适度 | 相对湿度 | ![相对湿度](assets/icons/material/humidity_percentage.svg) | `humidity.fill` | `humidity_percentage` |
+| 基础环境 | 温度 | ![温度](assets/icons/material/device_thermostat.svg) | `thermometer.medium` | `device_thermostat` |
+| 基础环境 | 相对湿度 | ![相对湿度](assets/icons/material/humidity_percentage.svg) | `humidity.fill` | `humidity_percentage` |
+| 基础环境 | 气压 | ![气压](assets/icons/custom/pressure.svg) | 自定义 SVG | 自定义 SVG |
 | 空气质量 | CO₂ | ![CO₂](assets/icons/material/air.svg) | `wind` | `air` |
 | 空气质量 | PM2.5 | ![PM2.5](assets/icons/material/blur_on.svg) | `aqi.medium` | `blur_on` |
 | 空气质量 | PM10 | ![PM10](assets/icons/material/blur_on.svg) | `aqi.medium` | `blur_on` |
@@ -121,7 +122,6 @@ AQI 在各平台共用自定义 SVG。其余指标的原生接口在 Apple 平�
 | 室外环境 | 一氧化碳 CO | ![一氧化碳](assets/icons/custom/co.svg) | `smoke.fill` | `detector_smoke` |
 | 室外环境 | 二氧化硫 SO₂ | ![二氧化硫](assets/icons/custom/so2.svg) | `cloud.fog.fill` | `foggy` |
 | 室外环境 | 二氧化氮 NO₂ | ![二氧化氮](assets/icons/custom/no2.svg) | `car.side.fill` | `directions_car` |
-| 室外环境 | 气压 | ![气压](assets/icons/custom/pressure.svg) | 自定义 SVG | 自定义 SVG |
 | 室外环境 | 紫外线指数 | ![紫外线指数](assets/icons/custom/uv-index.svg) | `sun.max.fill` | `flare` |
 
 C/C++ 使用 `env_icon_name()` 查询两套名称；Swift 使用 `EnvironmentParameter.sfSymbolName`；Android 使用 `EnvironmentParameter.materialSymbolName` 和 `iconResource`；Web 使用 `materialIcon()` 取得名称及随包发布的 SVG 地址。Material SVG 原文件位于 [`assets/icons/material`](assets/icons/material)，采用 Apache 2.0 许可。
@@ -286,7 +286,7 @@ env_rgb_t graphic = env_color_air(ENV_PARAM_PM25, quality,
 
 颜色函数只读取评级枚举，不再次接收评级标准或原始测量值，因此不会重复评级阈值。单项污染物评级使用 `env_color_air()`，VOC 指数使用 `env_color_voc()`。完整色值与使用方式见 [环境指标颜色说明](docs/COLOR_STANDARD.md)。
 
-## 1. 热舒适度
+## 1. 基础环境
 
 独立模块 `thermal_comfort.h/.c`，提供 PMV、PPD 与冷热提示。参考 ISO 7730:2025 的 Fanger PMV/PPD 模型，采用 ASHRAE 七点热感觉名称。首版限定外部机械功为零，不评估局部不适、适应性舒适度或完整标准符合性。独立湿度提示按所选依据评价，与冷热提示分别输出。
 
@@ -417,6 +417,16 @@ Matter 1.6 的 Air Quality Sensor 设备类型允许在同一 Endpoint 上选配
 温湿度 Cluster 没有 PMV、PPD、冷热和干湿提示的标准属性，也没有 `LevelValue`；这些结果不写入 `AirQuality`。
 
 来源：[Matter 1.6 设备类型](https://github.com/project-chip/connectedhomeip/blob/master/data_model/1.6/device_types/AirQualitySensor.xml)、[温度 Cluster](https://github.com/project-chip/connectedhomeip/blob/master/data_model/1.6/clusters/TemperatureMeasurement.xml)、[湿度 Cluster](https://github.com/project-chip/connectedhomeip/blob/master/data_model/1.6/clusters/WaterContentMeasurement.xml)。
+
+### 1.7 气压趋势
+
+室内外共用同一套气压趋势规则。气压不参与 PMV、PPD 或空气质量计算。
+
+显示当前气压，单位 hPa，保留一位小数。当地实测气压和海平面气压均可使用，绝对值不分档。调用方负责保存历史、校验时间戳，并确保两次读数来自同一地点、高度和气压类型。设备移动或切换数据源后，等到有可比的历史记录再判断趋势。
+
+C 调用 `outdoor_pressure_rate(1013.2, 1015.6)`，Web 调用 `rating.outdoorPressure.rate(1013.2, 1015.6)`。第一个参数为当前气压，第二个为 3 小时前的气压。示例变化量为 −2.4 hPa，返回 `OUTDOOR_PRESSURE_FALLING` 或 `"falling"`。历史缺失时 C 传入 `NAN`，Web 可省略第二个参数。仍可展示有效的当前气压，趋势为未知。
+
+[五档规则](docs/rating.md#13-气压趋势)参考英国气象局的航运预报用语。文案 ID 为 `outdoor_pressure`。该趋势仅反映两个时点的差异，不能单独预测天气。
 
 ## 2. 空气质量
 
@@ -864,11 +874,7 @@ C 调用 `outdoor_humidity_rate(65.0)`，返回 `OUTDOOR_HUMIDITY_MODERATE`。We
 
 ### 4.10 气压趋势
 
-显示当前气压，单位 hPa，保留一位小数。当地实测气压和海平面气压均可使用，绝对值不分档。调用方负责保存历史、校验时间戳，并确保两次读数来自同一地点、高度和气压类型。设备移动或切换数据源后，等到有可比的历史记录再判断趋势。
-
-C 调用 `outdoor_pressure_rate(1013.2, 1015.6)`，Web 调用 `rating.outdoorPressure.rate(1013.2, 1015.6)`。第一个参数为当前气压，第二个为 3 小时前的气压。示例变化量为 −2.4 hPa，返回 `OUTDOOR_PRESSURE_FALLING` 或 `"falling"`。历史缺失时 C 传入 `NAN`，Web 可省略第二个参数。仍可展示有效的当前气压，趋势为未知。
-
-[五档规则](docs/rating.md#410-气压趋势)参考英国气象局的航运预报用语。文案 ID 为 `outdoor_pressure`。该趋势仅反映两个时点的差异，不能单独预测天气。
+室外气压与室内共用[气压趋势](#17-气压趋势)规则。
 
 ## 5. 代码引用的标准与指南
 

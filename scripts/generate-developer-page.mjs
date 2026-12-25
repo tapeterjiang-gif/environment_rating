@@ -100,7 +100,7 @@ for(const [locale,meta] of Object.entries(locales)){
   const label=copy.metrics.co2.ratings.moderate.label;
   const groups=t.groups.split(' / ');
   const modules=[
-    ['thermal','−40…80 °C · 0…100 %RH','thermal_pmv · thermal_rate_humidity','PMV / PPD · UBA'],
+    ['thermal','−40…80 °C · 0…100 %RH · hPa (Δ 3 h)','thermal_pmv · thermal_rate_humidity · outdoor_pressure_rate','PMV / PPD · UBA · Met Office'],
     ['air','CO₂ ppm · PM μg/m³ · HCHO mg/m³','air_rate_co2 · air_rate_pm25 · air_rate_hcho','PM → EEA · HCHO → WHO'],
     ['sound-light','dB(A) · lx','noise_rate · illuminance_rate','WHO · RP-11-26'],
     ['outdoor','°C · %RH · PM2.5 / PM10 μg/m³ · O₃ · CO · SO₂ · NO₂ · AQI 0…500 · hPa (Δ 3 h) · UVI','outdoor_temperature_rate · outdoor_humidity_rate · air_rate_pm25 · air_rate_pm10 · air_rate_o3_eea · outdoor_index_rate · outdoor_pressure_rate · uv_index_rate','PM → EEA · AQI → HJ / EPA']

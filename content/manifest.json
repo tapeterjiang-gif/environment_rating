@@ -805,7 +805,7 @@
       ]
     },
     "outdoor_pressure": {
-      "group": "outdoor",
+      "group": "thermal",
       "enumType": "outdoor_pressure_rating_t",
       "ratings": [
         {
@@ -1041,7 +1041,7 @@
       ]
     },
     "met_office_pressure": {
-      "group": "outdoor",
+      "group": "thermal",
       "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/library-and-archive/library/publications/factsheets/factsheet_8_shipping_forecast_2025.pdf#page=23",
       "organizations": [
         {

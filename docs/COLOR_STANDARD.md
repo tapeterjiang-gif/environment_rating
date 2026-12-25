@@ -19,7 +19,7 @@
 
 图表按表达目的选色：只区分参数时使用参数识别色；表达评级分布或区间时使用各状态表中的**图示色**。图示色在视觉明度上介于标签背景与标签文字之间，比背景清楚、比文字柔和，适合柱形图、面积图、仪表填充等较大面积图形。图形上的文字优先放在图形外；必须叠加时，应按实际背景检查对比度。
 
-## 2. 热舒适度
+## 2. 基础环境
 
 ### 参数识别色
 
@@ -27,6 +27,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 温度 | ![温度](../assets/icons/material/device_thermostat.svg) | `thermometer.medium` | `device_thermostat` | ![#F97316](../assets/colors/F97316.svg) | 温暖橙 | `#F97316` | `#FFEDD5` |
 | 相对湿度 | ![相对湿度](../assets/icons/material/humidity_percentage.svg) | `humidity.fill` | `humidity_percentage` | ![#0891B2](../assets/colors/0891B2.svg) | 水润青 | `#0891B2` | `#CFFAFE` |
+| 气压 | ![气压](../assets/icons/custom/pressure.svg) | 自定义 SVG | 自定义 SVG | ![#0284C7](../assets/colors/0284C7.svg) | 天空蓝 | `#0284C7` | `#E0F2FE` |
 
 ### PMV 冷热感状态色
 
@@ -56,6 +57,19 @@ EPA 与 UBA 的阈值不同，但相同提示使用相同颜色；UBA 不产生 
 | Suitable 适宜 | ![#16A34A](../assets/colors/16A34A.svg) | `#16A34A` | `#DCFCE7` | ![#4ADE80](../assets/colors/4ADE80.svg) `#4ADE80` | `#14532D` |
 | SlightlyHumid 略湿 | ![#0284C7](../assets/colors/0284C7.svg) | `#0284C7` | `#E0F2FE` | ![#38BDF8](../assets/colors/38BDF8.svg) `#38BDF8` | `#0C4A6E` |
 | Humid 偏湿 | ![#1D4ED8](../assets/colors/1D4ED8.svg) | `#1D4ED8` | `#DBEAFE` | ![#60A5FA](../assets/colors/60A5FA.svg) `#60A5FA` | `#1E3A8A` |
+
+### 气压趋势状态色
+
+蓝色表示上升，紫色表示下降，深浅表示变化速度。平稳与未知均用灰色，需同时显示文字。当前气压数值使用识别色。趋势色由 `env_color_outdoor_pressure` 或 `rating.colors.outdoorPressure` 获取。
+
+| 趋势 | 状态色 | 标签背景 | 图示色 | 标签文字 |
+| --- | --- | --- | --- | --- |
+| 快速上升 | `#2563EB` | `#DBEAFE` | `#60A5FA` | `#1E40AF` |
+| 上升 | `#0EA5E9` | `#E0F2FE` | `#7DD3FC` | `#075985` |
+| 平稳 | `#64748B` | `#F1F5F9` | `#94A3B8` | `#475569` |
+| 下降 | `#8B5CF6` | `#EDE9FE` | `#C4B5FD` | `#5B21B6` |
+| 快速下降 | `#6D28D9` | `#EDE9FE` | `#A78BFA` | `#4C1D95` |
+| 未知 | `#64748B` | `#F1F5F9` | `#94A3B8` | `#334155` |
 
 ## 3. 空气质量
 
@@ -180,7 +194,6 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 | 一氧化碳 CO | ![一氧化碳](../assets/icons/custom/co.svg) | `smoke.fill` | `detector_smoke` | ![#56616D](../assets/colors/56616D.svg) | 石墨灰 | `#56616D` | `#EDF0F3` |
 | 二氧化硫 SO₂ | ![二氧化硫](../assets/icons/custom/so2.svg) | `cloud.fog.fill` | `foggy` | ![#9A6B0A](../assets/colors/9A6B0A.svg) | 硫磺金 | `#9A6B0A` | `#FAF1D8` |
 | 二氧化氮 NO₂ | ![二氧化氮](../assets/icons/custom/no2.svg) | `car.side.fill` | `directions_car` | ![#B4533C](../assets/colors/B4533C.svg) | 尾气赭红 | `#B4533C` | `#F8EAE5` |
-| 气压 | ![气压](../assets/icons/custom/pressure.svg) | 自定义 SVG | 自定义 SVG | ![#0284C7](../assets/colors/0284C7.svg) | 天空蓝 | `#0284C7` | `#E0F2FE` |
 | 紫外线指数 | ![紫外线指数](../assets/icons/custom/uv-index.svg) | `sun.max.fill` | `flare` | ![#6853BE](../assets/colors/6853BE.svg) | 紫外紫 | `#6853BE` | `#EEEAFB` |
 
 室外气温、相对湿度和颗粒物的图标及识别色与室内共用。下载资源中的 `outdoor_pm25`、`outdoor_pm10` 分别沿用 `pm25`、`pm10` 的全部配色。室外气温和相对湿度各有独立的分档色。室外污染物沿用第 3 节的六档等级色，通过 `env_color_air()` 或 `rating.colors.air()` 查询。
@@ -216,18 +229,7 @@ CO₂ 的 Moderate 采用与 PM2.5“中等”相同的状态色、标签背景�
 | 适中 | `#16A34A` | `#DCFCE7` | `#4ADE80` | `#14532D` |
 | 潮湿 | `#1D4ED8` | `#DBEAFE` | `#60A5FA` | `#1E3A8A` |
 
-### 气压趋势状态色
-
-蓝色表示上升，紫色表示下降，深浅表示变化速度。平稳与未知均用灰色，需同时显示文字。当前气压数值使用识别色。趋势色由 `env_color_outdoor_pressure` 或 `rating.colors.outdoorPressure` 获取。
-
-| 趋势 | 状态色 | 标签背景 | 图示色 | 标签文字 |
-| --- | --- | --- | --- | --- |
-| 快速上升 | `#2563EB` | `#DBEAFE` | `#60A5FA` | `#1E40AF` |
-| 上升 | `#0EA5E9` | `#E0F2FE` | `#7DD3FC` | `#075985` |
-| 平稳 | `#64748B` | `#F1F5F9` | `#94A3B8` | `#475569` |
-| 下降 | `#8B5CF6` | `#EDE9FE` | `#C4B5FD` | `#5B21B6` |
-| 快速下降 | `#6D28D9` | `#EDE9FE` | `#A78BFA` | `#4C1D95` |
-| 未知 | `#64748B` | `#F1F5F9` | `#94A3B8` | `#334155` |
+室外气压沿用基础环境的[气压趋势状态色](#气压趋势状态色)。
 
 ### 紫外线指数等级状态色
 

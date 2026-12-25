@@ -1,8 +1,8 @@
 {
   "all": {
     "file": "environment-copy-all.zip",
-    "bytes": 3170158,
-    "sha256": "80ebf0e8ebe8553b1fccb0ee3d2fd1e2fa92bd775543afed146212504ecf71c4",
+    "bytes": 3170321,
+    "sha256": "6c746816c1657b3e6334cbaa39cf147ca3c12c7d476cd34d1d78dcc7718b62c1",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",
@@ -82,7 +82,7 @@
   "web": {
     "file": "environment-copy-web.zip",
     "bytes": 861396,
-    "sha256": "cadb6d173e5a5653eec5674c44d70632cbcf81057dfd0a6b3342eed2a872adb9",
+    "sha256": "5dcff0a9b6fb954f0a695fa429fc95273931d3fc33b636bf0bd33790b33589f2",
     "files": [
       "LICENSE",
       "LICENSE-SCOPE.md",

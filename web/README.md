@@ -93,7 +93,7 @@ const hcho = rating.period.formaldehyde(Array(30).fill(0.04), FormaldehydeStanda
 
 室外气温使用 `rating.outdoorTemperature.rate(celsius)`。直接传入当前摄氏度读数，保留小数。例如 22.5°C 返回 `OutdoorTemperatureRating.warm`，35°C 返回 `OutdoorTemperatureRating.veryHot`。缺测请传 `NaN`，得到 `unknown`。详见[12 档边界与参考资料](../docs/rating.md#47-室外气温)。气温不参与室内 PMV 或室外 AQI。
 
-气压趋势使用 `rating.outdoorPressure.rate(1013.2, 1015.6)`，依次传入当前和 3 小时前的气压（hPa），返回 `"falling"`。缺少历史时省略第二个参数，返回 `"unknown"`。调用方须确认地点、高度和气压口径一致。参见[气压趋势分档表](../docs/rating.md#410-气压趋势)。
+气压趋势使用 `rating.outdoorPressure.rate(1013.2, 1015.6)`，依次传入当前和 3 小时前的气压（hPa），返回 `"falling"`。缺少历史时省略第二个参数，返回 `"unknown"`。调用方须确认地点、高度和气压口径一致。参见[气压趋势分档表](../docs/rating.md#13-气压趋势)。
 
 室外相对湿度使用 `rating.outdoorHumidity.rate(rh)`，传入 0–100 的当前百分数。49.9、50、80 分别对应 `OutdoorHumidityRating.dry`、`moderate`、`humid`。100 仍为潮湿，超出范围或非有限值返回 `unknown`。参见[室外相对湿度分档表](../docs/rating.md#48-室外相对湿度)。室内继续使用 `rating.thermal.rateHumidity()`。
 

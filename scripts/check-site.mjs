@@ -91,7 +91,7 @@ for (const [card] of cards) {
 if (svgBody(detail.match(/<svg class="aqi-symbol"[^>]*>[\s\S]*?<\/svg>/)?.[0] ?? "") !== icons.get("aqi")) {
   throw new Error("Missing or outdated AQI icon in the outdoor guide");
 }
-const heroNames = ["temperature", "humidity", "air", "blur_on", "science", "noise", "light_mode", "aqi", "uv-index", "so2"];
+const heroNames = ["temperature", "humidity", "pressure", "air", "blur_on", "science", "noise", "light_mode", "aqi", "uv-index", "so2"];
 for (const file of publishedIcons) {
   if (file.endsWith(".svg")) throw new Error("Unreferenced guide icon: " + file);
 }
@@ -173,10 +173,11 @@ function exerciseReferences(){
     ]);
     const colors = groups('.color-gallery .color-resource-group');
     if (colors.length !== 4 || JSON.stringify(colors) !== JSON.stringify(groups('.icon-resource-group'))) return;
+    if (colors[0].slice(1).join() !== 'temperature,humidity,outdoor_pressure') return;
     const statuses = groups('.status-gallery .color-resource-group');
     const expected = [
-      ['pmv', 'humidity'], ['co2', 'pm25', 'voc_index'], ['noise', 'illuminance'],
-      ['aqi_hj', 'outdoor_temperature', 'outdoor_humidity', 'outdoor_pressure', 'uv_index']
+      ['pmv', 'humidity', 'outdoor_pressure'], ['co2', 'pm25', 'voc_index'], ['noise', 'illuminance'],
+      ['aqi_hj', 'outdoor_temperature', 'outdoor_humidity', 'uv_index']
     ].map((ids, i) => [colors[i][0], ...ids]);
     if (JSON.stringify(statuses) !== JSON.stringify(expected)) return;
     for (const swatch of document.querySelectorAll('.color-resource')) {
@@ -203,6 +204,7 @@ function exerciseReferences(){
     if (choices[choices.length - 1]?.value !== 'uv_index' ||
         !document.querySelector('#rating-copy .metric-explainer:last-child [data-copy-key="env_uv_index_name"]') ||
         !document.querySelector('#standard-copy .standard-copy-card:last-child [data-copy-key="env_standard_who_uv_index_name"]')) return;
+    if (Array.from(choices).slice(0,3).map(b => b.value).join() !== 'pmv,humidity,outdoor_pressure') return;
     if(choices.length!==20 || panel.querySelectorAll('[role=group]').length!==4) return;
     select.click();
     if(panel.hidden || document.activeElement.value!=='co2') return;
